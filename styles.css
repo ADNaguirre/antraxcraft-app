@@ -318,3 +318,9 @@ body.sin-anim *,body.sin-anim *::before,body.sin-anim *::after{animation:none!im
 @keyframes tiembla{25%{translate:-3px 0}75%{translate:3px 0}}
 @media (prefers-reduced-motion:reduce){.carta.error .frente{animation:none}}
 .carta.hecha .frente{padding:12%}
+
+.conectados{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:13.5px;color:var(--suave);text-shadow:0 1px 6px #000}
+.conectados[hidden]{display:none}
+.punto-vivo{width:9px;height:9px;border-radius:50%;background:var(--esmeralda);box-shadow:0 0 0 0 rgba(75,224,138,.6);animation:vivo 2s infinite}
+@keyframes vivo{70%{box-shadow:0 0 0 7px rgba(75,224,138,0)}100%{box-shadow:0 0 0 0 rgba(75,224,138,0)}}
+@media (prefers-reduced-motion:reduce){.punto-vivo{animation:none}}

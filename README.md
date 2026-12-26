@@ -1,6 +1,9 @@
-# AntraxCraft App v0.8.0
+# AntraxCraft App v0.8.1
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.8.1
+- En Inicio aparece cuántas personas tienen la app abierta en ese momento. Cada app avisa una vez por minuto, solo si está abierta y a la vista, y solo envía un identificador al azar. Necesita el servicio de premios actualizado (`worker.js`).
 
 ## Novedad de la 0.8.0
 - Memoria de runas pasa a ser **Memoria de Antrax**: 12 niveles, de 4 a 42 cartas, con un número limitado de intentos fallidos (nivel 1: 4 cartas y 6 intentos). Ganas de 1 a 3 estrellas según cuántos fallos uses.

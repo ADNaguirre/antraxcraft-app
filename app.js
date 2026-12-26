@@ -293,6 +293,32 @@
   if (NOMBRES.includes(inicial)) ir(inicial, false);
 
   actualizarEstado(); cargarAnuncios(); cargarInfo();
+  // ---------- Personas con la app abierta ahora ----------
+  // La app avisa al servicio de premios cada minuto, solo si está abierta y a la vista.
+  // Solo se envía un identificador al azar de este dispositivo.
+  const API_PRES = (C.apiPremios || '').replace(/\/+$/, '');
+  let ultimoLatido = 0;
+  function idDispositivo() {
+    let d = AX.leer('dispositivo', '');
+    if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); AX.guardar('dispositivo', d); }
+    return d;
+  }
+  async function latido() {
+    if (!API_PRES || document.hidden || Date.now() - ultimoLatido < 15000) return;
+    ultimoLatido = Date.now();
+    try {
+      const r = await fetch(API_PRES + '/presencia', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dispositivo: idDispositivo() }) });
+      const d = await r.json();
+      if (!r.ok || !Number.isFinite(d.conectados)) return;
+      const n = Math.max(1, d.conectados);
+      $('conectados-texto').textContent = n === 1 ? 'Eres la única persona en la app ahora' : `${n} personas en la app ahora`;
+      $('conectados').hidden = false;
+    } catch (e) { /* sin conexión: el contador simplemente no aparece */ }
+  }
+  latido();
+  setInterval(latido, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) latido(); });
+
   setInterval(actualizarEstado, Math.max(30, C.refrescoSegundos) * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { actualizarEstado(); cargarAnuncios(); } });
   setTimeout(() => document.body.classList.remove('cargando'), 1100);
