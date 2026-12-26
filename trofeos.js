@@ -11,15 +11,16 @@
 
   // ---------- Estadísticas que salen de los minijuegos ----------
   function estadisticas() {
-    const m = AX.leer('mina2', {}), s = AX.leer('stats', {});
+    const m = AX.leer('mina2', {}), s = AX.leer('stats', {}), mem = AX.leer('memoria3', {}) || {};
     const rot = m.rot || {};
     return {
       toques: m.toques || 0,
       nivelPico: m.nPico || 0,
       bloques: Object.keys(rot).filter((k) => rot[k] > 0).length,
       obsidiana: rot[28] > 0 ? 1 : 0,
-      victoriasMemoria: s.victoriasMemoria || 0,
-      movimientosMemoria: AX.leer('mejor.memoria', 0) || null,
+      nivelMemoria: mem.sup || 0,
+      estrellasMemoria: Object.values(mem.est || {}).reduce((a, b) => a + b, 0),
+      perfectoMemoria: mem.perf || 0,
       puntosAtrapa: AX.leer('mejor.atrapa', 0) || 0,
       puntosNinja: AX.leer('mejor.ninja', 0) || 0,
       cabezasNinja: s.cabezasNinja || 0,

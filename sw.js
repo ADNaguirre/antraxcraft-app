@@ -1,7 +1,7 @@
 // Guarda la app para que abra sin conexión. Siempre pide primero a internet (sin usar copias viejas del navegador)
 // y solo usa lo guardado cuando no hay conexión, así las versiones nuevas llegan a todos.
-const CACHE = 'antraxcraft-v8';
-const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'minadatos.js', 'trofeos.js', 'config.js', 'manifest.webmanifest',
+const CACHE = 'antraxcraft-v9';
+const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'memoria.js', 'minadatos.js', 'trofeos.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

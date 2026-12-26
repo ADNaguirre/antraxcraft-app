@@ -1,6 +1,11 @@
-# AntraxCraft App v0.7.0
+# AntraxCraft App v0.8.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.8.0
+- Memoria de runas pasa a ser **Memoria de Antrax**: 12 niveles, de 4 a 42 cartas, con un número limitado de intentos fallidos (nivel 1: 4 cartas y 6 intentos). Ganas de 1 a 3 estrellas según cuántos fallos uses.
+- Siete temáticas de cartas: bloques, herramientas, armas, comida, criaturas, gemas y runas, y personajes. Los últimos niveles las mezclan.
+- Trofeos nuevos de memoria (niveles, estrellas y un nivel sin fallos) en lugar de los anteriores.
 
 ## Novedad de la 0.7.0
 - Nuevo minijuego: Filo de diamante. Corta cabezas de criaturas con tu espada, esquiva la dinamita (3 vidas) y atrapa bonus: vida extra, puntos dobles, horda, sin dinamita y cámara lenta.

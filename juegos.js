@@ -228,64 +228,6 @@
     return { destruir() { clearInterval(reloj); clearInterval(auto2); clearTimeout(avisoT); document.removeEventListener('visibilitychange', visibilidad); guardar(); }, _estado: () => est, _datos: D };
   }
 
-  // ---------- Memoria de runas: encuentra las parejas ----------
-  function juegoMemoria(cuerpo, marco) {
-    const PAREJAS = 8;
-    const panel = el('div', 'memoria');
-    const tablero = el('div', 'memoria-tablero');
-    panel.append(tablero);
-    cuerpo.append(panel);
-
-    let abiertas = [], bloqueo = false, movs = 0, aciertos = 0, t0 = 0, reloj = 0, segs = 0;
-    const mazo = [];
-    for (let i = 0; i < PAREJAS; i++) mazo.push(i, i);
-    const r = AX.rng((Date.now() & 0x7fffffff) | 1);
-    for (let i = mazo.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [mazo[i], mazo[j]] = [mazo[j], mazo[i]]; }
-
-    for (const runa of mazo) {
-      const c = el('button', 'carta'); c.type = 'button'; c.dataset.runa = runa; c.setAttribute('aria-label', 'Carta oculta');
-      const dorso = el('span', 'cara dorso'); const frente = el('span', 'cara frente');
-      frente.append(AX.runa(runa * 7919 + 13, `hsl(${(runa * 47 + 20) % 360} 85% 66%)`));
-      c.append(dorso, frente);
-      c.addEventListener('click', () => voltear(c));
-      tablero.append(c);
-    }
-    function info() { marco.info(`${movs} movimientos, ${segs} s`); }
-    info();
-    function voltear(c) {
-      if (bloqueo || c.classList.contains('abierta') || c.classList.contains('hecha')) return;
-      if (!t0) { t0 = Date.now(); reloj = setInterval(() => { segs = Math.floor((Date.now() - t0) / 1000); info(); }, 500); }
-      AX.vibrar(8);
-      c.classList.add('abierta'); abiertas.push(c);
-      if (abiertas.length < 2) return;
-      movs++; info(); bloqueo = true;
-      const [a, b] = abiertas;
-      if (a.dataset.runa === b.dataset.runa) {
-        setTimeout(() => {
-          a.classList.add('hecha'); b.classList.add('hecha'); abiertas = []; bloqueo = false; aciertos++;
-          AX.vibrar(20);
-          if (aciertos === PAREJAS) ganar();
-        }, 350);
-      } else {
-        setTimeout(() => { a.classList.remove('abierta'); b.classList.remove('abierta'); abiertas = []; bloqueo = false; }, 800);
-      }
-    }
-    function ganar() {
-      clearInterval(reloj); segs = Math.floor((Date.now() - t0) / 1000); info();
-      const mejor = AX.leer('mejor.memoria', 0);
-      const record = !mejor || movs < mejor;
-      if (record) AX.guardar('mejor.memoria', movs);
-      AX.sumar('victoriasMemoria'); if (window.Trofeos) Trofeos.revisar();
-      const r = tablero.getBoundingClientRect(); if (record) AX.confeti(r.left + r.width / 2, r.top + 60);
-      marco.fin({
-        titulo: record ? 'Nuevo récord' : 'Lo lograste',
-        texto: `${movs} movimientos en ${segs} segundos.${record ? '' : ` Tu récord es ${mejor}.`}`,
-        otra: () => { marco.reiniciar(); }
-      });
-    }
-    return { destruir() { clearInterval(reloj); }, _estado: () => ({ movs, aciertos }) };
-  }
-
   // ---------- Atrapagemas: atrapa gemas y esquiva rocas ----------
   function juegoAtrapa(cuerpo, marco) {
     const LW = 300, LH = 440;
@@ -795,7 +737,7 @@
   // ---------- Marco común ----------
   const LISTA = [
     { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe 29 bloques, de tierra a obsidiana, y mejora tu equipo. Es un juego largo.', crear: juegoMina, mejor: () => { const m = AX.leer('mina2', null); if (!m) return 'Sin jugar'; const d = Object.keys(m.rot || {}).filter((k) => m.rot[k] > 0).length; return `${d} de 29 bloques, ${AX.formato(m.total)} minerales`; }, icono: () => AX.roca(AX.hash('antrax-roca'), { h: 235, s: 14, l: 0, v: 'hsl(235 14% 78%)' }) },
-    { id: 'memoria', nombre: 'Memoria de runas', desc: 'Encuentra las ocho parejas con la menor cantidad de movimientos.', crear: juegoMemoria, mejor: () => { const m = AX.leer('mejor.memoria', 0); return m ? `Récord: ${m} movimientos` : 'Sin récord'; }, icono: () => AX.runa(3 * 7919 + 13, '#a58bff') },
+    { id: 'memoria', nombre: 'Memoria de Antrax', desc: 'Encuentra las parejas en 12 niveles. Cada uno trae más cartas y menos margen de error.', crear: (c, m) => MemoriaAntrax.crear(c, m), mejor: () => { const p = MemoriaAntrax.progreso(); return p.sup ? `Nivel ${p.sup} superado, ${MemoriaAntrax.totalEstrellas()} estrellas` : 'Sin jugar'; }, icono: () => AX.runa(3 * 7919 + 13, '#a58bff') },
     { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Atrapa gemas con la carreta y esquiva las rocas que caen.', crear: juegoAtrapa, mejor: () => { const m = AX.leer('mejor.atrapa', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.gema('#46d6e0') },
     { id: 'ninja', nombre: 'Filo de diamante', desc: 'Corta cabezas con tu espada, esquiva la dinamita y atrapa bonus.', crear: juegoNinja, mejor: () => { const m = AX.leer('mejor.ninja', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.espada() }
   ];
@@ -846,5 +788,5 @@
   window.addEventListener('popstate', () => { if (activo) { cerrarInterno(); window.dispatchEvent(new Event('juego-cerrado')); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activo) history.back(); });
 
-  window.Juegos = { lista: LISTA, abrir, activo: () => activo };
+  window.Juegos = { lista: LISTA, abrir, activo: () => activo, criaturas: MOBS };
 })();
