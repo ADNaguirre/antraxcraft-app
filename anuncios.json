@@ -1,0 +1,26 @@
+{
+  "actualizado": "2026-12-25",
+  "anuncios": [
+    {
+      "tipo": "aviso",
+      "fecha": "2026-12-25",
+      "titulo": "Bienvenido a la app de AntraxCraft",
+      "texto": "Aquí verás si el servidor está en línea y los anuncios del equipo. Este texto es de ejemplo: edita el archivo anuncios.json para cambiarlo."
+    },
+    {
+      "tipo": "novedad",
+      "titulo": "Launcher 0.5.2",
+      "texto": "El launcher ahora instala también el mod Dungeons Arise: Seven Seas."
+    },
+    {
+      "tipo": "novedad",
+      "titulo": "Launcher 0.5.1",
+      "texto": "Después de actualizar, el launcher muestra una ventana con las novedades."
+    },
+    {
+      "tipo": "novedad",
+      "titulo": "Launcher 0.5.0",
+      "texto": "Botón Reparar, modo de pantalla (completa o ventana) y el servidor aparece como AntraxCraft en Multijugador."
+    }
+  ]
+}

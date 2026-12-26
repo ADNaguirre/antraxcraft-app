@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AntraxCraft</title>
+  <meta name="theme-color" content="#1b1410">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AntraxCraft">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <h1 id="titulo">AntraxCraft</h1>
+      <p id="lema" class="lema"></p>
+    </header>
+
+    <section class="tarjeta" aria-labelledby="h-estado">
+      <div class="fila-titulo">
+        <h2 id="h-estado">Servidor</h2>
+        <button id="btn-refrescar" class="mini" type="button">Actualizar</button>
+      </div>
+      <div class="estado" id="estado" aria-live="polite">
+        <span id="punto" class="punto cargando"></span>
+        <span id="estado-texto">Consultando…</span>
+      </div>
+      <p id="estado-detalle" class="detalle"></p>
+      <ul id="jugadores" class="jugadores" hidden></ul>
+      <p class="direccion"><span id="direccion"></span></p>
+      <p id="estado-hora" class="hora"></p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="h-anuncios">
+      <h2 id="h-anuncios">Anuncios y novedades</h2>
+      <div id="anuncios" aria-live="polite"><p class="detalle">Cargando…</p></div>
+    </section>
+
+    <a id="discord" class="boton" href="#" target="_blank" rel="noopener noreferrer">Unirse al Discord</a>
+
+    <p id="instalar" class="instalar" hidden></p>
+    <footer class="pie"><span id="version"></span></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
