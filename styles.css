@@ -490,3 +490,18 @@ body[data-vista=chat] #vistas{overflow:hidden}
 .codigo-caja.grande .codigo{font-size:34px}
 .comando{margin:0 0 6px;padding:10px 12px;border-radius:6px;background:rgba(10,7,18,.8);border:1px solid var(--borde);font:700 17px ui-monospace,Menlo,Consolas,monospace;color:var(--esmeralda);word-break:break-all}
 .pestanas{flex-wrap:wrap}
+
+/* Instalar desde la pantalla de inicio */
+.casa-instalar{margin:10px 0 2px;padding:12px 14px;background:var(--relleno);border:1px solid var(--borde);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ci-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ci-cab strong{font:700 16px/1.2 var(--serif);color:var(--oro)}
+.ci-texto{margin:4px 0 10px;font-size:13.5px;color:var(--suave)}
+.casa-instalar .btn-madera{width:100%}
+.ci-pasos{margin:0;padding-left:20px;font-size:13.5px;display:flex;flex-direction:column;gap:5px}
+.casa-instalar[hidden],.ci-pasos[hidden]{display:none}
+/* Guía */
+.glosario{margin:6px 0 0;display:grid;grid-template-columns:1fr;gap:2px 0}
+.glosario dt{font-weight:700;color:var(--oro);margin-top:10px}
+.glosario dd{margin:0;color:var(--suave);font-size:14.5px}
+.panel h4{margin:16px 0 0;font:700 15.5px/1.3 var(--serif);color:var(--oro)}
+code.comando{display:inline-block;padding:2px 8px;border-radius:7px;background:#0008;border:1px solid var(--borde);font:600 14px ui-monospace,Menlo,Consolas,monospace;color:#ffe9b0;cursor:pointer;word-break:break-all}

@@ -41,7 +41,7 @@
   // Íconos
   $('btn-refrescar').append(icono('refrescar', 20));
   $('ip-accion').append(icono('copiar', 22));
-  $('banner-cerrar').append(icono('cerrar', 18));
+  $('banner-cerrar').append(icono('cerrar', 18)); $('ci-cerrar').append(icono('cerrar', 18));
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
@@ -424,28 +424,61 @@
   }
 
   // ---------- Instalación ----------
-  const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const modoApp = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches
+    || window.matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
+  if (modoApp) AX.guardar('instalada', true);          // ya la abrió como app: no se le vuelve a ofrecer
+  const instalada = modoApp || AX.leer('instalada', false);
   const ua = navigator.userAgent;
   const esIphone = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const esAndroid = /android/i.test(ua);
+  const enCelular = esIphone || esAndroid;
   let eventoInstalar = null;
+  $('banner-instalar').hidden = true;                  // el aviso ahora vive en la pantalla de inicio del celular
   if (!instalada) {
     $('instalar').hidden = false;
     if (esIphone) $('guia-iphone').open = true;
     else if (esAndroid) $('guia-android').open = true;
     else { $('guia-android').open = true; $('guia-iphone').open = true; }
-    if (!AX.leer('bannerOculto', false)) $('banner-instalar').hidden = false;
   }
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); eventoInstalar = e; $('btn-instalar').hidden = false; });
-  $('btn-instalar').addEventListener('click', async () => {
+  const POSPUESTO = 7 * 86400000;
+  function pintarInstalar() {
+    const caja = $('casa-instalar');
+    const pospuesto = Date.now() - AX.leer('instalarPospuesto', 0) < POSPUESTO;
+    if (instalada || !enCelular || pospuesto) { caja.hidden = true; return; }
+    caja.hidden = false;
+    const pasos = $('ci-pasos'), boton = $('ci-instalar'), texto = $('ci-texto');
+    boton.hidden = !eventoInstalar;
+    pasos.replaceChildren();
+    if (eventoInstalar) { texto.textContent = 'Instálala con un toque: se abre a pantalla completa y sin barra del navegador.'; pasos.hidden = true; return; }
+    texto.textContent = 'Ábrela a pantalla completa, sin barra del navegador.';
+    const lista = esIphone
+      ? ['Abre esta página en Safari (si viniste de otra app, copia el enlace y pégalo en Safari).', 'Toca Compartir, el cuadro con una flecha hacia arriba.', 'Elige «Agregar a pantalla de inicio» y toca Agregar.']
+      : ['Toca los tres puntos de Chrome, arriba a la derecha.', 'Elige «Instalar app» o «Agregar a pantalla de inicio».', 'Confirma con Instalar.'];
+    for (const p of lista) pasos.append(el('li', '', p));
+    pasos.hidden = false;
+  }
+  pintarInstalar();
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); eventoInstalar = e; $('btn-instalar').hidden = false; pintarInstalar(); });
+  async function instalarAhora() {
     if (!eventoInstalar) return;
-    eventoInstalar.prompt(); try { await eventoInstalar.userChoice; } catch { /* sin respuesta */ }
-    eventoInstalar = null; $('btn-instalar').hidden = true;
-  });
-  window.addEventListener('appinstalled', () => { $('instalar').hidden = true; $('banner-instalar').hidden = true; });
-  $('banner-cerrar').addEventListener('click', () => { AX.guardar('bannerOculto', true); $('banner-instalar').hidden = true; });
-  $('banner-ir').addEventListener('click', () => { ir('guia'); setTimeout(() => $('instalar').scrollIntoView({ behavior: AX.reducido() ? 'auto' : 'smooth', block: 'start' }), 60); });
+    const ev = eventoInstalar; eventoInstalar = null; $('btn-instalar').hidden = true;
+    ev.prompt(); let r = null; try { r = await ev.userChoice; } catch { /* sin respuesta */ }
+    if (r && r.outcome === 'accepted') { AX.guardar('instalada', true); $('instalar').hidden = true; $('casa-instalar').hidden = true; AX.toast('Instalando… búscala en tu pantalla de inicio'); }
+    else pintarInstalar();
+  }
+  $('btn-instalar').addEventListener('click', instalarAhora);
+  $('ci-instalar').addEventListener('click', instalarAhora);
+  $('ci-cerrar').addEventListener('click', () => { AX.guardar('instalarPospuesto', Date.now()); $('casa-instalar').hidden = true; });
+  window.addEventListener('appinstalled', () => { AX.guardar('instalada', true); $('instalar').hidden = true; $('casa-instalar').hidden = true; });
+  $('banner-cerrar').addEventListener('click', () => { $('banner-instalar').hidden = true; });
+  $('banner-ir').addEventListener('click', () => { ir('guia'); });
   $('btn-jugar').addEventListener('click', () => { ir('guia'); });
+  // Tocar un comando de la guía lo copia.
+  document.addEventListener('click', async (e) => {
+    const c = e.target.closest && e.target.closest('code.comando'); if (!c) return;
+    const t = c.textContent.trim();
+    try { await navigator.clipboard.writeText(t); AX.toast(`Copiado: ${t}`); AX.vibrar(8); } catch { /* sin permiso para copiar */ }
+  });
 
   // ---------- Juegos ----------
   function pintarJuegos() {

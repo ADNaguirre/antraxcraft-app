@@ -40,6 +40,16 @@
     <section class="vista activa casa" id="v-casa" aria-label="Pantalla de inicio">
       <img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros">
 
+      <section id="casa-instalar" class="casa-instalar" aria-label="Instalar la app" hidden>
+        <div class="ci-cab">
+          <strong>Ponla en tu pantalla de inicio</strong>
+          <button id="ci-cerrar" class="icono-btn" type="button" aria-label="Ahora no"></button>
+        </div>
+        <p id="ci-texto" class="ci-texto">Ábrela con un toque, a pantalla completa y sin barra del navegador.</p>
+        <button id="ci-instalar" class="btn-madera" type="button" hidden>Instalar ahora</button>
+        <ol id="ci-pasos" class="ci-pasos" hidden></ol>
+      </section>
+
       <div id="widgets" class="widgets">
         <div class="widget w-reloj" data-w="reloj" aria-label="Hora y fecha">
           <span class="w-hora"><span id="w-hora">--:--</span><small id="w-sufijo"></small></span>
@@ -183,6 +193,58 @@
             <li>Abre AntraxCraft desde el ícono nuevo.</li>
           </ol>
         </details>
+      </section>
+
+      <section id="g-app" class="panel">
+        <h3>Qué hay en la app</h3>
+        <p class="panel-sub">Toca una aplicación en la pantalla de inicio. Para volver, usa la flecha de arriba, la barra de abajo o el botón Atrás del teléfono.</p>
+        <dl class="glosario">
+          <dt>Servidor</dt><dd>Si está encendido, cuántos hay conectados y la IP para copiar.</dd>
+          <dt>Novedades</dt><dd>Avisos y cambios del servidor.</dd>
+          <dt>Juegos</dt><dd>Minijuegos que dan progreso para los trofeos.</dd>
+          <dt>Trofeos</dt><dd>Retos con premio. Al cumplir uno obtienes un código para canjear en el juego.</dd>
+          <dt>Mensajes y Contactos</dt><dd>Chats con tus amigos y solicitudes. Necesitas una cuenta.</dd>
+          <dt>Mi cuenta</dt><dd>Tu perfil, la verificación del nombre y la conexión con el celular del juego.</dd>
+          <dt>Ajustes</dt><dd>Fondo de pantalla (o una foto tuya), widgets y vibración.</dd>
+        </dl>
+      </section>
+
+      <section id="g-cuenta" class="panel">
+        <h3>Crea tu cuenta y verifica tu nombre</h3>
+        <p class="panel-sub">Tu cuenta usa tu nombre de Minecraft. Verificarlo evita que otra persona se haga pasar por ti.</p>
+        <ol class="camino">
+          <li>Abre <b>Mi cuenta</b>, toca <b>Crear cuenta</b>, escribe tu nombre exacto de Minecraft y una contraseña que no uses en otros sitios.</li>
+          <li>Entra al servidor y regresa a <b>Mi cuenta</b>. Toca <b>Obtener código para el juego</b>.</li>
+          <li>En Minecraft escribe <code class="comando">/celular CODIGO</code> con ese código. Vale 2 minutos y se usa una sola vez.</li>
+          <li>Listo: tu nombre queda <b>verificado</b> (palomita verde) y el celular del juego queda conectado.</li>
+        </ol>
+        <h4>¿Alguien registró tu nombre, o olvidaste tu contraseña?</h4>
+        <ol class="camino">
+          <li>Entra al servidor y escribe <code class="comando">/app</code>. Te da un código de 10 minutos.</li>
+          <li>En la app abre <b>Mi cuenta</b>, toca <b>Tengo un código</b>, escribe el código y una contraseña nueva.</li>
+        </ol>
+      </section>
+
+      <section id="g-comandos" class="panel">
+        <h3>Comandos en el juego</h3>
+        <p class="panel-sub">Se escriben en el chat de Minecraft. Toca un comando para copiarlo.</p>
+        <dl class="glosario comandos">
+          <dt><code class="comando">/celular</code></dt><dd>Abre el celular del juego: Mensajes, Contactos y Trofeos. Necesitas haberlo conectado antes.</dd>
+          <dt><code class="comando">/celular CODIGO</code></dt><dd>Conecta tu cuenta de la app con el juego y verifica tu nombre. El código sale en Mi cuenta.</dd>
+          <dt><code class="comando">/app</code></dt><dd>Te da un código para reclamar tu nombre o recuperar tu contraseña en la app.</dd>
+          <dt><code class="comando">/canjear CODIGO</code></dt><dd>Canjea el código de un trofeo y recibes el premio. También puedes reclamar desde Trofeos del celular del juego, sin código.</dd>
+        </dl>
+      </section>
+
+      <section id="g-celular" class="panel">
+        <h3>Cómo usar el celular del juego</h3>
+        <ol class="camino">
+          <li>Escribe <code class="comando">/celular</code>. Se abre un menú con tres apps.</li>
+          <li><b>Mensajes:</b> toca un amigo para ver el chat. Con <b>Escribir mensaje</b> se cierra el menú: escribe tu mensaje en el chat y se envía solo a esa persona. Escribe «cancelar» para salir.</li>
+          <li><b>Contactos:</b> clic izquierdo acepta una solicitud y clic derecho la rechaza. <b>Agregar contacto</b> pide el nombre de Minecraft de tu amigo.</li>
+          <li><b>Trofeos:</b> los trofeos con brillo dorado están listos. Tócalos para recibir el premio al instante.</li>
+        </ol>
+        <p class="panel-sub">La conexión dura hasta que salgas del servidor. Si se desconecta, vuelve a usar <code class="comando">/celular CODIGO</code>.</p>
       </section>
 
       <section id="sec-reglas" class="panel" hidden>
