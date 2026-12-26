@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión. Los anuncios siempre se piden primero a internet.
-const CACHE = 'antraxcraft-v1';
+const CACHE = 'antraxcraft-v2';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -31,7 +31,7 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // Archivos de la app: caché primero y se refresca en segundo plano.
+  // Archivos de la app (y fondo.jpg / logo.png si existen): caché primero y se refresca en segundo plano.
   e.respondWith(
     caches.match(req).then((hit) => {
       const red = fetch(req).then((r) => {

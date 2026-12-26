@@ -4,6 +4,14 @@
   const $ = (id) => document.getElementById(id);
   const direccion = `${C.host}:${C.puerto}`;
 
+  // ---------- Imágenes opcionales: fondo.jpg y logo.png (si no están, se usa el diseño de respaldo) ----------
+  const fondo = new Image();
+  fondo.onload = () => document.body.classList.add('con-fondo');
+  fondo.src = 'fondo.jpg';
+  const logo = $('logo');
+  logo.addEventListener('load', () => { logo.hidden = false; $('cartel').hidden = true; });
+  logo.src = 'logo.png';
+
   // ---------- Servicios de estado (el celular no puede consultar Minecraft directamente) ----------
   const proveedores = [
     {
@@ -89,6 +97,12 @@
     const [a, m, d] = s.split('-').map(Number);
     return new Date(a, m - 1, d).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
   }
+  function mensajeAnuncios(texto) {
+    const cont = $('anuncios');
+    cont.replaceChildren();
+    const p = document.createElement('p'); p.className = 'detalle'; p.textContent = texto;
+    cont.append(p);
+  }
   async function cargarAnuncios() {
     const cont = $('anuncios');
     try {
@@ -96,8 +110,8 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const datos = await r.json();
       const items = Array.isArray(datos.anuncios) ? datos.anuncios : [];
+      if (items.length === 0) { mensajeAnuncios('Todavía no hay anuncios.'); return; }
       cont.replaceChildren();
-      if (items.length === 0) { cont.innerHTML = ''; const p = document.createElement('p'); p.className = 'detalle'; p.textContent = 'Todavía no hay anuncios.'; cont.append(p); return; }
       for (const a of items) {
         const art = document.createElement('article'); art.className = 'anuncio';
         const meta = document.createElement('div'); meta.className = 'meta';
@@ -112,11 +126,38 @@
         cont.append(art);
       }
     } catch {
-      cont.replaceChildren();
-      const p = document.createElement('p'); p.className = 'detalle'; p.textContent = 'No se pudieron cargar los anuncios.';
-      cont.append(p);
+      mensajeAnuncios('No se pudieron cargar los anuncios.');
     }
   }
+
+  // ---------- Instalación en la pantalla de inicio ----------
+  const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const esIphone = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const esAndroid = /android/i.test(ua);
+  let eventoInstalar = null;
+
+  function mostrarGuia() {
+    if (instalada) return;
+    $('instalar').hidden = false;
+    // Se abre la guía que corresponde al dispositivo; en una computadora quedan las dos abiertas.
+    if (esIphone) $('guia-iphone').open = true;
+    else if (esAndroid) $('guia-android').open = true;
+    else { $('guia-android').open = true; $('guia-iphone').open = true; }
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    eventoInstalar = e;
+    $('btn-instalar').hidden = false; // Android/Chrome: instalación con un toque
+  });
+  $('btn-instalar').addEventListener('click', async () => {
+    if (!eventoInstalar) return;
+    eventoInstalar.prompt();
+    try { await eventoInstalar.userChoice; } catch { /* sin respuesta */ }
+    eventoInstalar = null;
+    $('btn-instalar').hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { $('instalar').hidden = true; });
 
   // ---------- Arranque ----------
   $('titulo').textContent = C.nombre;
@@ -126,16 +167,7 @@
   $('version').textContent = `${C.nombre} App v${C.version}`;
   $('btn-refrescar').addEventListener('click', () => { actualizarEstado(); cargarAnuncios(); });
 
-  const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (!instalada) {
-    const esIphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const aviso = $('instalar');
-    aviso.textContent = esIphone
-      ? 'Para instalarla en tu iPhone: toca Compartir y luego "Agregar a pantalla de inicio".'
-      : 'Para instalarla: abre el menú del navegador y elige "Instalar app" o "Agregar a pantalla de inicio".';
-    aviso.hidden = false;
-  }
-
+  mostrarGuia();
   actualizarEstado();
   cargarAnuncios();
   setInterval(actualizarEstado, Math.max(30, C.refrescoSegundos) * 1000);

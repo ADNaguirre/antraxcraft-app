@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AntraxCraft</title>
-  <meta name="theme-color" content="#1b1410">
+  <meta name="theme-color" content="#120c08">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,35 +15,68 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="escena" aria-hidden="true"></div>
+  <div class="sombra" aria-hidden="true"></div>
+
   <main class="app">
     <header class="cabecera">
-      <h1 id="titulo">AntraxCraft</h1>
-      <p id="lema" class="lema"></p>
+      <img id="logo" class="logo" alt="AntraxCraft" hidden>
+      <div id="cartel" class="cartel">
+        <h1 id="titulo">AntraxCraft</h1>
+        <p id="lema" class="lema"></p>
+      </div>
     </header>
 
-    <section class="tarjeta" aria-labelledby="h-estado">
+    <section class="placa" aria-labelledby="h-estado">
       <div class="fila-titulo">
         <h2 id="h-estado">Servidor</h2>
-        <button id="btn-refrescar" class="mini" type="button">Actualizar</button>
+        <button id="btn-refrescar" class="mini-btn" type="button">Actualizar</button>
       </div>
-      <div class="estado" id="estado" aria-live="polite">
+      <div class="estado" aria-live="polite">
         <span id="punto" class="punto cargando"></span>
         <span id="estado-texto">Consultando…</span>
       </div>
       <p id="estado-detalle" class="detalle"></p>
       <ul id="jugadores" class="jugadores" hidden></ul>
-      <p class="direccion"><span id="direccion"></span></p>
+      <p class="direccion" id="direccion"></p>
       <p id="estado-hora" class="hora"></p>
     </section>
 
-    <section class="tarjeta" aria-labelledby="h-anuncios">
+    <section class="placa" id="instalar" hidden aria-labelledby="h-instalar">
+      <h2 id="h-instalar">Instálala en tu celular</h2>
+      <p class="detalle">Así la abres con un toque desde tu pantalla de inicio, como cualquier otra app.</p>
+      <button id="btn-instalar" class="mini-btn grande" type="button" hidden>Instalar ahora</button>
+
+      <details id="guia-android" class="guia">
+        <summary>Android (Chrome)</summary>
+        <ol>
+          <li>Abre esta página en <b>Chrome</b>.</li>
+          <li>Toca los <b>tres puntos</b> (⋮) de arriba a la derecha.</li>
+          <li>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li>
+          <li>Confirma con <b>Instalar</b>.</li>
+          <li>Busca el ícono de AntraxCraft en tu pantalla de inicio o en tus apps.</li>
+        </ol>
+      </details>
+
+      <details id="guia-iphone" class="guia">
+        <summary>iPhone (Safari)</summary>
+        <ol>
+          <li>Abre esta página en <b>Safari</b>. Si llegaste desde otra app (WhatsApp, Instagram, Facebook), copia el enlace y pégalo en Safari.</li>
+          <li>Toca el botón <b>Compartir</b> (el cuadro con una flecha hacia arriba), en la barra de abajo o de arriba.</li>
+          <li>Desliza el menú y elige <b>Agregar a pantalla de inicio</b>.</li>
+          <li>Toca <b>Agregar</b>, arriba a la derecha.</li>
+          <li>Abre AntraxCraft desde el ícono nuevo de tu pantalla de inicio.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="placa" aria-labelledby="h-anuncios">
       <h2 id="h-anuncios">Anuncios y novedades</h2>
       <div id="anuncios" aria-live="polite"><p class="detalle">Cargando…</p></div>
     </section>
 
-    <a id="discord" class="boton" href="#" target="_blank" rel="noopener noreferrer">Unirse al Discord</a>
+    <a id="discord" class="btn-madera" href="#" target="_blank" rel="noopener noreferrer">Unirse al Discord</a>
 
-    <p id="instalar" class="instalar" hidden></p>
     <footer class="pie"><span id="version"></span></footer>
   </main>
 
