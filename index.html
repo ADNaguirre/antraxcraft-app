@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AntraxCraft</title>
-  <meta name="theme-color" content="#120c08">
+  <meta name="theme-color" content="#0e0b1a">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,93 +15,164 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="escena" aria-hidden="true"></div>
-  <div class="sombra" aria-hidden="true"></div>
+<body class="cargando">
+  <div class="fondo-img" aria-hidden="true"></div>
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div class="velo" aria-hidden="true"></div>
 
-  <main class="app">
-    <header class="cabecera">
-      <img id="logo" class="logo" alt="AntraxCraft" hidden>
-      <div id="cartel" class="cartel">
-        <h1 id="titulo">AntraxCraft</h1>
-        <p id="lema" class="lema"></p>
-      </div>
-    </header>
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-portal"></div>
+    <p class="splash-nombre">AntraxCraft</p>
+  </div>
 
-    <section class="placa" aria-labelledby="h-estado">
-      <div class="fila-titulo">
-        <h2 id="h-estado">Servidor</h2>
-        <button id="btn-refrescar" class="mini-btn" type="button">Actualizar</button>
+  <main id="vistas">
+    <!-- INICIO -->
+    <section class="vista activa" id="v-inicio" role="tabpanel" aria-label="Inicio">
+      <header class="hero">
+        <img id="logo" class="logo" alt="AntraxCraft" hidden>
+        <div id="marca" class="marca">
+          <h1 id="titulo">AntraxCraft</h1>
+          <p id="lema" class="lema"></p>
+        </div>
+      </header>
+
+      <div class="orbe-zona">
+        <div class="orbe" id="orbe" data-estado="cargando">
+          <span class="anillo"></span><span class="anillo anillo-2"></span><span class="halo"></span>
+          <div class="orbe-centro">
+            <span id="num" class="num">0</span>
+            <span id="num-max" class="num-max"></span>
+          </div>
+        </div>
+        <p id="estado-texto" class="estado-titulo">Consultando el portal</p>
+        <p id="estado-detalle" class="estado-detalle"></p>
+        <div class="barra" aria-hidden="true"><div id="barra-fill"></div></div>
+        <button id="btn-refrescar" class="icono-btn refrescar" type="button" aria-label="Actualizar estado"></button>
       </div>
-      <div class="estado" aria-live="polite">
-        <span id="punto" class="punto cargando"></span>
-        <span id="estado-texto">Consultando…</span>
-      </div>
-      <p id="estado-detalle" class="detalle"></p>
+
       <ul id="jugadores" class="jugadores" hidden></ul>
-      <div class="ip-fila">
-        <span id="direccion" class="direccion"></span>
-        <button id="btn-copiar" class="mini-btn" type="button">Copiar IP</button>
-      </div>
+
+      <button id="btn-copiar" class="bloque ip" type="button">
+        <span class="ip-texto">
+          <span class="ip-etiqueta">Dirección del servidor</span>
+          <span id="direccion" class="ip-valor"></span>
+        </span>
+        <span class="ip-accion" id="ip-accion"></span>
+      </button>
       <p id="estado-hora" class="hora"></p>
+
+      <div class="acciones">
+        <button id="btn-jugar" class="btn-madera" type="button">Cómo jugar</button>
+        <a id="discord" class="btn-vidrio" href="#" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+
+      <div id="banner-instalar" class="bloque banner" hidden>
+        <p><strong>Ponla en tu pantalla de inicio</strong> y ábrela con un toque.</p>
+        <div class="banner-botones">
+          <button id="banner-ir" class="btn-vidrio chico" type="button">Ver cómo</button>
+          <button id="banner-cerrar" class="icono-btn" type="button" aria-label="Ocultar aviso"></button>
+        </div>
+      </div>
+
+      <button id="teaser" class="bloque teaser" type="button" hidden>
+        <span class="teaser-meta"><span id="teaser-tipo" class="etiqueta"></span><span id="teaser-fecha" class="fecha"></span></span>
+        <strong id="teaser-titulo"></strong>
+        <span id="teaser-texto" class="teaser-texto"></span>
+      </button>
     </section>
 
-    <section class="placa" id="instalar" hidden aria-labelledby="h-instalar">
-      <h2 id="h-instalar">Instálala en tu celular</h2>
-      <p class="detalle">Así la abres con un toque desde tu pantalla de inicio, como cualquier otra app.</p>
-      <button id="btn-instalar" class="mini-btn grande" type="button" hidden>Instalar ahora</button>
-
-      <details id="guia-android" class="guia">
-        <summary>Android (Chrome)</summary>
-        <ol>
-          <li>Abre esta página en <b>Chrome</b>.</li>
-          <li>Toca los <b>tres puntos</b> (⋮) de arriba a la derecha.</li>
-          <li>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li>
-          <li>Confirma con <b>Instalar</b>.</li>
-          <li>Busca el ícono de AntraxCraft en tu pantalla de inicio o en tus apps.</li>
-        </ol>
-      </details>
-
-      <details id="guia-iphone" class="guia">
-        <summary>iPhone (Safari)</summary>
-        <ol>
-          <li>Abre esta página en <b>Safari</b>. Si llegaste desde otra app (WhatsApp, Instagram, Facebook), copia el enlace y pégalo en Safari.</li>
-          <li>Toca el botón <b>Compartir</b> (el cuadro con una flecha hacia arriba), en la barra de abajo o de arriba.</li>
-          <li>Desliza el menú y elige <b>Agregar a pantalla de inicio</b>.</li>
-          <li>Toca <b>Agregar</b>, arriba a la derecha.</li>
-          <li>Abre AntraxCraft desde el ícono nuevo de tu pantalla de inicio.</li>
-        </ol>
-      </details>
+    <!-- NOVEDADES -->
+    <section class="vista" id="v-novedades" role="tabpanel" aria-label="Novedades">
+      <h2 class="vista-titulo">Novedades</h2>
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por tipo"></div>
+      <div id="anuncios" class="lista-anuncios" aria-live="polite"><p class="vacio">Cargando…</p></div>
     </section>
 
-    <section class="placa" aria-labelledby="h-anuncios">
-      <h2 id="h-anuncios">Anuncios y novedades</h2>
-      <div id="anuncios" aria-live="polite"><p class="detalle">Cargando…</p></div>
+    <!-- JUEGOS -->
+    <section class="vista" id="v-juegos" role="tabpanel" aria-label="Juegos">
+      <h2 class="vista-titulo">Juegos</h2>
+      <p class="vista-sub">Para pasar el rato mientras el servidor despierta. Tus récords se guardan en este celular.</p>
+      <div id="lista-juegos" class="lista-juegos"></div>
     </section>
 
-    <section class="placa" id="sec-entrar" hidden aria-labelledby="h-entrar">
-      <h2 id="h-entrar">Cómo entrar al servidor</h2>
-      <p id="entrar-intro" class="detalle"></p>
-      <ol id="entrar-pasos" class="pasos"></ol>
-      <a id="btn-descargar" class="mini-btn grande" href="#" target="_blank" rel="noopener noreferrer" hidden>Descargar el launcher</a>
+    <!-- GUÍA -->
+    <section class="vista" id="v-guia" role="tabpanel" aria-label="Guía">
+      <h2 class="vista-titulo">Guía</h2>
+
+      <section id="sec-entrar" class="panel" hidden>
+        <h3>Cómo entrar al servidor</h3>
+        <p id="entrar-intro" class="panel-sub"></p>
+        <ol id="entrar-pasos" class="camino"></ol>
+        <a id="btn-descargar" class="btn-madera" href="#" target="_blank" rel="noopener noreferrer" hidden>Descargar el launcher</a>
+      </section>
+
+      <section id="instalar" class="panel" hidden>
+        <h3>Instálala en tu celular</h3>
+        <p class="panel-sub">Se abre con un toque desde tu pantalla de inicio, como cualquier otra app.</p>
+        <button id="btn-instalar" class="btn-madera" type="button" hidden>Instalar ahora</button>
+        <details id="guia-android" class="fila">
+          <summary>Android con Chrome</summary>
+          <ol>
+            <li>Abre esta página en <b>Chrome</b>.</li>
+            <li>Toca los <b>tres puntos</b> de arriba a la derecha.</li>
+            <li>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li>
+            <li>Confirma con <b>Instalar</b>.</li>
+            <li>Busca el ícono de AntraxCraft en tu pantalla de inicio o en tus apps.</li>
+          </ol>
+        </details>
+        <details id="guia-iphone" class="fila">
+          <summary>iPhone con Safari</summary>
+          <ol>
+            <li>Abre esta página en <b>Safari</b>. Si llegaste desde WhatsApp, Instagram o Facebook, copia el enlace y pégalo en Safari.</li>
+            <li>Toca el botón <b>Compartir</b>, el cuadro con una flecha hacia arriba.</li>
+            <li>Desliza el menú y elige <b>Agregar a pantalla de inicio</b>.</li>
+            <li>Toca <b>Agregar</b>, arriba a la derecha.</li>
+            <li>Abre AntraxCraft desde el ícono nuevo.</li>
+          </ol>
+        </details>
+      </section>
+
+      <section id="sec-reglas" class="panel" hidden>
+        <h3>Reglas del servidor</h3>
+        <ol id="reglas" class="decreto"></ol>
+      </section>
+
+      <section id="sec-faq" class="panel" hidden>
+        <h3>Preguntas frecuentes</h3>
+        <div id="faq"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Ajustes de la app</h3>
+        <div class="ajuste">
+          <span><strong>Animaciones</strong><small>Desactívalas si tu celular va lento o quieres ahorrar batería.</small></span>
+          <button id="sw-anim" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Animaciones"></button>
+        </div>
+        <div class="ajuste">
+          <span><strong>Vibración</strong><small>Un pequeño toque al jugar y al pulsar botones.</small></span>
+          <button id="sw-vib" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Vibración"></button>
+        </div>
+      </section>
+
+      <p class="pie"><span id="version"></span></p>
     </section>
-
-    <section class="placa" id="sec-reglas" hidden aria-labelledby="h-reglas">
-      <h2 id="h-reglas">Reglas del servidor</h2>
-      <ol id="reglas" class="pasos"></ol>
-    </section>
-
-    <section class="placa" id="sec-faq" hidden aria-labelledby="h-faq">
-      <h2 id="h-faq">Preguntas frecuentes</h2>
-      <div id="faq"></div>
-    </section>
-
-    <a id="discord" class="btn-madera" href="#" target="_blank" rel="noopener noreferrer">Unirse al Discord</a>
-
-    <footer class="pie"><span id="version"></span></footer>
   </main>
 
+  <nav class="tabbar" role="tablist" aria-label="Secciones">
+    <button class="tab activa" role="tab" aria-selected="true" data-vista="inicio" type="button"><span class="tab-ico"></span><span class="tab-txt">Inicio</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="novedades" type="button"><span class="tab-ico"></span><span class="tab-txt">Novedades</span><span id="insignia" class="insignia" hidden></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="juegos" type="button"><span class="tab-ico"></span><span class="tab-txt">Juegos</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="guia" type="button"><span class="tab-ico"></span><span class="tab-txt">Guía</span></button>
+  </nav>
+
+  <div id="juego" class="juego" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confeti" class="confeti" aria-hidden="true"></div>
+
   <script src="config.js"></script>
+  <script src="util.js"></script>
+  <script src="escena.js"></script>
+  <script src="juegos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

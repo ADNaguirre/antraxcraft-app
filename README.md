@@ -1,26 +1,28 @@
-# AntraxCraft App (v0.3.0)
+# AntraxCraft App v0.4.0
 
-App web instalable para celular (Android y iPhone): estado del servidor con botón para copiar la IP, guía de instalación, anuncios y novedades, cómo entrar al servidor, reglas, preguntas frecuentes y enlace al Discord.
+App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
 
-## Actualizar desde la v0.2.0
-Sube estos archivos al repositorio y acepta reemplazar los que ya existen:
-`index.html`, `styles.css`, `app.js`, `config.js`, `sw.js` y `README.md`.
-Además sube el archivo NUEVO `info.json`.
-NO hace falta volver a subir `anuncios.json`, `manifest.webmanifest`, la carpeta `icons`, ni `fondo.jpg` / `logo.png` si ya los pusiste.
+## Qué trae la 0.4.0
+- Diseño nuevo: pueblo nocturno animado de fondo con tres portales, esfera de estado del servidor, barra de pestañas abajo.
+- Cuatro pestañas: Inicio, Novedades, Juegos y Guía.
+- Tres minijuegos: Mina de Antrax, Memoria de runas y Atrapagemas (récords guardados en el celular).
+- Interruptor de animaciones y de vibración en la Guía. Respeta "reducir movimiento" del sistema.
 
-## Editar reglas, preguntas frecuentes y pasos para entrar
-Edita `info.json` desde GitHub (icono del lápiz) y guarda. Tiene tres partes:
-- `entrar`: un texto `intro` y la lista de `pasos`.
-- `reglas`: una lista de textos.
-- `faq`: una lista de `pregunta` y `respuesta`.
-Si borras una parte (o dejas la lista vacía), esa sección deja de mostrarse. Cuida las comillas y las comas, porque un error en el archivo hace que ninguna de las tres secciones aparezca.
-IMPORTANTE: las reglas que trae son de ejemplo. Cámbialas por las reales antes de compartir la app.
+## Cómo subirla a GitHub
+En el repositorio `antraxcraft-app`: Add file > Upload files y arrastra los archivos de este zip.
+- Archivos nuevos: `util.js`, `escena.js`, `juegos.js`.
+- Archivos que se reemplazan: `index.html`, `styles.css`, `app.js`, `sw.js`, `config.js`, `manifest.webmanifest`, `README.md`.
+- No subas ni sobrescribas `anuncios.json`, `info.json` ni la carpeta `icons/` si ya los editaste.
 
-## Anuncios
-Edita `anuncios.json`. Cada anuncio tiene `tipo` (`aviso`, `evento`, `mantenimiento` o `novedad`), `titulo`, `texto` y, opcional, `fecha` con formato AAAA-MM-DD. El primero de la lista aparece arriba.
+Tras publicar, cierra la app por completo y ábrela dos veces para que tome la versión nueva.
 
-## Cambiar IP, puerto, Discord o el enlace de descarga del launcher
-Edita `config.js`. El botón "Descargar el launcher" apunta a la última versión publicada en GitHub Releases del repositorio del launcher.
+## Imágenes opcionales
+Pon junto a `index.html`:
+- `fondo.jpg`: imagen de fondo (ideal 1080 px de ancho, menos de 400 KB). Si existe, reemplaza la escena dibujada y solo quedan las partículas.
+- `logo.png`: logo con fondo transparente, se muestra en lugar del título.
+Puedes usar las del launcher (`src/renderer/ui/assets/`). Si agregas archivos nuevos, súbelos también y sube el número de `antraxcraft-v4` en `sw.js`.
 
-## Que se vea igual que el launcher (opcional)
-Copia `fondo.jpg` y `logo.png` del launcher a la raíz del repositorio, junto a `index.html`.
+## Editar contenido
+- `anuncios.json`: avisos y novedades.
+- `info.json`: pasos para entrar, reglas y preguntas frecuentes (las reglas incluidas son de ejemplo, cámbialas).
+- `config.js`: IP, puerto, Discord y enlace de descarga del launcher.

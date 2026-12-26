@@ -1,0 +1,186 @@
+// Utilidades compartidas: guardado local, toasts, confeti, íconos y avatares generados.
+(() => {
+  'use strict';
+  const PREFIJO = 'antrax.';
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const ICONOS = {
+    inicio: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    novedades: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    juegos: '<path d="M6 12h4M8 10v4"/><path d="M15 13h.01M18 11h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/>',
+    guia: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    copiar: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    refrescar: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+    volver: '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>',
+    aviso: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    evento: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    mantenimiento: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    novedad: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+    corazon: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    chat: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    descargar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    cerrar: '<path d="M18 6L6 18M6 6l12 12"/>',
+    jugar: '<path d="M5 3l14 9-14 9V3z"/>',
+    pico: '<path d="M14 10l-9 9"/><path d="M4 8c2-4 8-6 14-4 2 6 0 12-4 14"/>'
+  };
+
+  const AX = {
+    leer(clave, def) {
+      try { const v = localStorage.getItem(PREFIJO + clave); return v === null ? def : JSON.parse(v); } catch { return def; }
+    },
+    guardar(clave, valor) {
+      try { localStorage.setItem(PREFIJO + clave, JSON.stringify(valor)); } catch { /* sin almacenamiento */ }
+    },
+    reducido() { return document.body.classList.contains('sin-anim'); },
+    vibrar(ms = 10) {
+      if (AX.leer('vibracion', true) && navigator.vibrate) { try { navigator.vibrate(ms); } catch { /* no disponible */ } }
+    },
+    el(tag, clase, texto) {
+      const e = document.createElement(tag);
+      if (clase) e.className = clase;
+      if (texto !== undefined) e.textContent = texto;
+      return e;
+    },
+    icono(nombre, tam = 22) {
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', tam); s.setAttribute('height', tam);
+      s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor');
+      s.setAttribute('stroke-width', '2'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+      s.setAttribute('aria-hidden', 'true'); s.classList.add('ico');
+      s.innerHTML = ICONOS[nombre] || '';
+      return s;
+    },
+    hash(texto) {
+      let h = 2166136261;
+      for (const c of String(texto)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    },
+    rng(semilla) {
+      let s = (semilla | 0) || 1;
+      return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; };
+    },
+    // Dibujo de píxeles simétrico (para avatares y runas). celdas: lado del cuadro.
+    pixeles(semilla, lado, color, relleno = 0.5) {
+      const r = AX.rng(semilla);
+      const mitad = Math.ceil(lado / 2);
+      let mapa, n;
+      let intentos = 0;
+      do {
+        mapa = []; n = 0;
+        for (let y = 0; y < lado; y++) for (let x = 0; x < mitad; x++) { const v = r() < relleno; mapa.push(v); if (v) n += (x === mitad - 1 && lado % 2) ? 1 : 2; }
+        intentos++;
+      } while ((n < lado * lado * 0.3 || n > lado * lado * 0.62) && intentos < 40);
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', `0 0 ${lado} ${lado}`); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
+      for (let y = 0; y < lado; y++) for (let x = 0; x < mitad; x++) {
+        if (!mapa[y * mitad + x]) continue;
+        for (const xx of new Set([x, lado - 1 - x])) {
+          const rc = document.createElementNS(NS, 'rect');
+          rc.setAttribute('x', xx); rc.setAttribute('y', y); rc.setAttribute('width', 1); rc.setAttribute('height', 1); rc.setAttribute('fill', color);
+          s.append(rc);
+        }
+      }
+      return s;
+    },
+    // Roca de mina: bloque irregular con luz arriba a la izquierda y vetas de mineral.
+    roca(semilla) {
+      const r = AX.rng(semilla), L = 12;
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', `0 0 ${L} ${L}`); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
+      const celdas = [];
+      for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+        const dx = x - 5.5, dy = y - 5.5;
+        if (Math.hypot(dx, dy * 1.05) < 5.1 + (r() - 0.5) * 1.9) celdas.push([x, y, 40 + (-(dx + dy)) * 3.4 + (r() - 0.5) * 9]);
+      }
+      let vetas = 0;
+      celdas.forEach((c, i) => { c[3] = r() < 0.07 && c[0] > 1 && c[0] < 10 && c[1] > 1 && c[1] < 10; if (c[3]) vetas++; });
+      for (let i = 0; vetas < 4 && i < celdas.length; i += 9) { if (!celdas[i][3]) { celdas[i][3] = true; vetas++; } }
+      for (const [x, y, l, veta] of celdas) {
+        const rc = document.createElementNS(NS, 'rect');
+        rc.setAttribute('x', x); rc.setAttribute('y', y); rc.setAttribute('width', 1); rc.setAttribute('height', 1);
+        rc.setAttribute('fill', veta ? `hsl(185 70% ${58 + (l - 40) * 0.4}%)` : `hsl(235 14% ${Math.max(18, Math.min(68, l))}%)`);
+        s.append(rc);
+      }
+      return s;
+    },
+    // Runa: un tallo central y trazos a los lados, como un glifo grabado.
+    runa(semilla, color) {
+      const r = AX.rng(semilla), L = 7, m = 3;
+      const mapa = Array.from({ length: L }, () => Array(L).fill(false));
+      for (let y = 0; y < L; y++) if (!(y > 0 && y < L - 1 && r() < 0.18)) mapa[y][m] = true;
+      const dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+      for (let k = 0; k < 3; k++) {
+        let x = Math.floor(r() * 3), y = Math.floor(r() * L);
+        const d = dirs[Math.floor(r() * dirs.length)], largo = 2 + Math.floor(r() * 2);
+        for (let i = 0; i < largo; i++) { if (x >= 0 && x < L && y >= 0 && y < L) { mapa[y][x] = true; mapa[y][L - 1 - x] = true; } x += d[0]; y += d[1]; }
+      }
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', `0 0 ${L} ${L}`); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
+      for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) if (mapa[y][x]) {
+        const rc = document.createElementNS(NS, 'rect');
+        rc.setAttribute('x', x); rc.setAttribute('y', y); rc.setAttribute('width', 1); rc.setAttribute('height', 1); rc.setAttribute('fill', color);
+        s.append(rc);
+      }
+      return s;
+    },
+    // Gema de píxeles (rombo con brillo).
+    gema(color) {
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', '0 0 9 9'); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
+      const ancho = [1, 3, 5, 7, 9, 7, 5, 3, 1];
+      ancho.forEach((a, y) => {
+        const x0 = (9 - a) / 2;
+        for (let i = 0; i < a; i++) {
+          const rc = document.createElementNS(NS, 'rect');
+          rc.setAttribute('x', x0 + i); rc.setAttribute('y', y); rc.setAttribute('width', 1); rc.setAttribute('height', 1);
+          rc.setAttribute('fill', color); rc.setAttribute('opacity', (y < 4 && i < 2) || (y === 4 && i < 2) ? 1 : y > 4 ? 0.65 : 0.85);
+          if (y === 3 && i === 1) rc.setAttribute('fill', '#ffffff');
+          s.append(rc);
+        }
+      });
+      return s;
+    },
+    avatar(nombre) {
+      const h = AX.hash(nombre);
+      const cont = AX.el('span', 'avatar');
+      cont.style.background = `hsl(${h % 360} 38% 20%)`;
+      cont.append(AX.pixeles(h, 5, `hsl(${h % 360} 75% 66%)`, 0.55));
+      return cont;
+    },
+    toast(texto) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = texto;
+      t.classList.add('visible');
+      clearTimeout(AX._tt);
+      AX._tt = setTimeout(() => t.classList.remove('visible'), 2200);
+    },
+    confeti(x, y) {
+      if (AX.reducido()) return;
+      const capa = document.getElementById('confeti');
+      if (!capa) return;
+      const colores = ['#ffb347', '#ffd38a', '#8f6bff', '#4be08a', '#46d6e0', '#ff6b5e'];
+      for (let i = 0; i < 26; i++) {
+        const p = AX.el('i');
+        p.style.cssText = `left:${x}px;top:${y}px;background:${colores[i % colores.length]}`;
+        capa.append(p);
+        const ang = Math.random() * Math.PI * 2, d = 60 + Math.random() * 140;
+        const a = p.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${Math.cos(ang) * d}px,${Math.sin(ang) * d + 90}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }
+        ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        a.onfinish = () => p.remove();
+      }
+    },
+    formato(n) {
+      n = Math.floor(n);
+      if (n < 1000) return String(n);
+      const u = ['k', 'M', 'B', 'T'];
+      let i = -1; let v = n;
+      while (v >= 1000 && i < u.length - 1) { v /= 1000; i++; }
+      return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace(/\.?0+$/, '') + u[i];
+    }
+  };
+  window.AX = AX;
+})();
