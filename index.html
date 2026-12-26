@@ -95,6 +95,13 @@
       <div id="lista-juegos" class="lista-juegos"></div>
     </section>
 
+    <!-- TROFEOS -->
+    <section class="vista" id="v-trofeos" role="tabpanel" aria-label="Trofeos">
+      <h2 class="vista-titulo">Trofeos</h2>
+      <p class="vista-sub">Cumple retos en los minijuegos, reclama un código y canjéalo dentro del servidor.</p>
+      <div id="trofeos-contenido"></div>
+    </section>
+
     <!-- GUÍA -->
     <section class="vista" id="v-guia" role="tabpanel" aria-label="Guía">
       <h2 class="vista-titulo">Guía</h2>
@@ -166,6 +173,7 @@
     <button class="tab activa" role="tab" aria-selected="true" data-vista="inicio" type="button"><span class="tab-ico"></span><span class="tab-txt">Inicio</span></button>
     <button class="tab" role="tab" aria-selected="false" data-vista="novedades" type="button"><span class="tab-ico"></span><span class="tab-txt">Novedades</span><span id="insignia" class="insignia" hidden></span></button>
     <button class="tab" role="tab" aria-selected="false" data-vista="juegos" type="button"><span class="tab-ico"></span><span class="tab-txt">Juegos</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="trofeos" type="button"><span class="tab-ico"></span><span class="tab-txt">Trofeos</span><span id="insignia-trofeos" class="insignia" hidden></span></button>
     <button class="tab" role="tab" aria-selected="false" data-vista="guia" type="button"><span class="tab-ico"></span><span class="tab-txt">Guía</span></button>
   </nav>
 
@@ -178,6 +186,7 @@
   <script src="escena.js"></script>
   <script src="minadatos.js"></script>
   <script src="juegos.js"></script>
+  <script src="trofeos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,6 +1,11 @@
-# AntraxCraft App v0.5.0
+# AntraxCraft App v0.6.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.6.0
+- Pestaña Trofeos: 14 retos de los minijuegos, con barra de progreso y premio.
+- Al cumplir un trofeo se reclama un código de 7 caracteres, ligado a tu nombre de Minecraft, que se canjea en el servidor con `/canjear`.
+- Los trofeos se editan en `trofeos.json`. Para activar los códigos hay que poner la dirección del servicio en `apiPremios` de `config.js` (ver la guía de premios).
 
 ## Novedad de la 0.5.0
 - Mina de Antrax rehecha como juego largo: 29 bloques de dureza creciente (de tierra a obsidiana), cada uno con su propio dibujo. Llegar a la obsidiana lleva unas 8 horas de juego o más.

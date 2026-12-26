@@ -1,0 +1,19 @@
+{
+  "grupos": ["Mina de Antrax", "Memoria de runas", "Atrapagemas"],
+  "trofeos": [
+    { "id": "mina_toques_100",   "grupo": "Mina de Antrax", "nombre": "Primeros golpes",      "desc": "Pica 100 veces.",                         "stat": "toques",   "meta": 100,   "minMin": 2,   "nivel": 1, "premio": "16 panes" },
+    { "id": "mina_toques_1000",  "grupo": "Mina de Antrax", "nombre": "Brazo de minero",      "desc": "Pica 1.000 veces.",                       "stat": "toques",   "meta": 1000,  "minMin": 15,  "nivel": 2, "premio": "12 lingotes de hierro" },
+    { "id": "mina_toques_10000", "grupo": "Mina de Antrax", "nombre": "Manos de piedra",      "desc": "Pica 10.000 veces.",                      "stat": "toques",   "meta": 10000, "minMin": 120, "nivel": 3, "premio": "16 lingotes de oro" },
+    { "id": "mina_pico_10",      "grupo": "Mina de Antrax", "nombre": "Pico bien afilado",    "desc": "Lleva el pico reforzado al nivel 10.",    "stat": "nivelPico","meta": 10,    "minMin": 5,   "nivel": 1, "premio": "1 pico de hierro" },
+    { "id": "mina_pico_50",      "grupo": "Mina de Antrax", "nombre": "Herrero experto",      "desc": "Lleva el pico reforzado al nivel 50.",    "stat": "nivelPico","meta": 50,    "minMin": 90,  "nivel": 2, "premio": "1 pico de diamante" },
+    { "id": "mina_bloques_8",    "grupo": "Mina de Antrax", "nombre": "Coleccionista",        "desc": "Descubre 8 bloques distintos en la mina.","stat": "bloques",  "meta": 8,     "minMin": 30,  "nivel": 1, "premio": "32 antorchas" },
+    { "id": "mina_bloques_20",   "grupo": "Mina de Antrax", "nombre": "Geólogo",              "desc": "Descubre 20 bloques distintos.",          "stat": "bloques",  "meta": 20,    "minMin": 240, "nivel": 2, "premio": "8 manzanas doradas" },
+    { "id": "mina_obsidiana",    "grupo": "Mina de Antrax", "nombre": "Corazón de obsidiana", "desc": "Rompe tu primer bloque de obsidiana.",    "stat": "obsidiana","meta": 1,     "minMin": 480, "nivel": 3, "premio": "1 lingote de netherita" },
+    { "id": "memoria_1",         "grupo": "Memoria de runas", "nombre": "Buena memoria",      "desc": "Gana una partida.",                       "stat": "victoriasMemoria", "meta": 1,  "minMin": 1,  "nivel": 1, "premio": "8 zanahorias doradas" },
+    { "id": "memoria_10",        "grupo": "Memoria de runas", "nombre": "Cabeza de elefante", "desc": "Gana 10 partidas.",                       "stat": "victoriasMemoria", "meta": 10, "minMin": 20, "nivel": 2, "premio": "16 filetes cocidos" },
+    { "id": "memoria_rapida",    "grupo": "Memoria de runas", "nombre": "Sin errores",        "desc": "Gana en 12 movimientos o menos.",         "stat": "movimientosMemoria", "meta": 12, "menor": true, "minMin": 5, "nivel": 3, "premio": "10 niveles de experiencia" },
+    { "id": "atrapa_50",         "grupo": "Atrapagemas", "nombre": "Buenas manos",            "desc": "Llega a 50 puntos.",                      "stat": "puntosAtrapa", "meta": 50,  "minMin": 3,  "nivel": 1, "premio": "16 lingotes de cobre" },
+    { "id": "atrapa_150",        "grupo": "Atrapagemas", "nombre": "Ojo de halcón",           "desc": "Llega a 150 puntos.",                     "stat": "puntosAtrapa", "meta": 150, "minMin": 15, "nivel": 2, "premio": "3 diamantes" },
+    { "id": "atrapa_300",        "grupo": "Atrapagemas", "nombre": "Lluvia de gemas",         "desc": "Llega a 300 puntos.",                     "stat": "puntosAtrapa", "meta": 300, "minMin": 40, "nivel": 3, "premio": "16 esmeraldas" }
+  ]
+}

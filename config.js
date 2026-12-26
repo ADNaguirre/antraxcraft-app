@@ -6,6 +6,8 @@ window.ANTRAX = {
   puerto: 25613,
   discord: 'https://discord.gg/Znj8DVereC',
   descargaLauncher: 'https://github.com/ADNaguirre/antraxcraft-launcher/releases/latest',
-  version: '0.5.0',
+  // Dirección del servicio de premios (Cloudflare). Déjala vacía hasta que lo publiques; la app funciona sin ella.
+  apiPremios: '',
+  version: '0.6.0',
   refrescoSegundos: 60
 };

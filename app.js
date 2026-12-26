@@ -26,7 +26,7 @@
   $('banner-cerrar').append(icono('cerrar', 18));
 
   // ---------- Navegación ----------
-  const NOMBRES = ['inicio', 'novedades', 'juegos', 'guia'];
+  const NOMBRES = ['inicio', 'novedades', 'juegos', 'trofeos', 'guia'];
   let vistaActual = 'inicio';
   function ir(nombre, arriba = true) {
     if (!NOMBRES.includes(nombre)) nombre = 'inicio';
@@ -38,6 +38,7 @@
     });
     if (arriba) window.scrollTo(0, 0);
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
+    if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
   }
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { AX.vibrar(6); ir(t.dataset.vista); }));
 
@@ -266,7 +267,8 @@
       cont.append(b);
     }
   }
-  window.addEventListener('juego-cerrado', pintarJuegos);
+  window.addEventListener('juego-cerrado', () => { pintarJuegos(); if (window.Trofeos) Trofeos.revisar(); });
+  if (window.Trofeos) Trofeos.iniciar();
 
   // ---------- Ajustes ----------
   function interruptor(id, clave, alCambiar) {

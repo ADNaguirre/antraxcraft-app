@@ -236,7 +236,7 @@ button.bloque:active{filter:brightness(1.15) drop-shadow(0 4px 8px rgba(0,0,0,.6
 .pie{margin:22px 0 0;text-align:center;font-size:12.5px;color:var(--tenue)}
 
 /* ---------- Barra inferior ---------- */
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(calc(100% - 24px),520px);height:var(--tab);display:grid;grid-template-columns:repeat(4,1fr);
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;width:min(calc(100% - 24px),520px);height:var(--tab);display:grid;grid-template-columns:repeat(5,1fr);
   background:rgba(18,13,28,.88);border:2px solid var(--borde);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px rgba(0,0,0,.6)}
 body.en-juego .tabbar{display:none}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--tenue);font-size:12px;transition:color .2s}
@@ -258,3 +258,36 @@ body.en-juego .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 body.sin-anim *,body.sin-anim *::before,body.sin-anim *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @supports not (clip-path:polygon(0 0)){.bloque{clip-path:none;border:3px solid var(--borde)}}
+
+/* ---------- Trofeos ---------- */
+.trofeos-jugador h3{margin:0 0 4px;font:700 18px var(--serif);color:var(--oro)}
+.trofeos-jugador .vista-sub{margin:0 0 12px}
+.campo-fila{display:flex;gap:10px;align-items:stretch}
+.campo{flex:1;min-width:0;padding:12px 14px;font:600 16px var(--sans);color:var(--pergamino);background:rgba(10,7,18,.7);border:2px solid var(--borde);border-radius:6px}
+.campo:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+.trofeos-resumen{margin:4px 2px 14px;font-weight:600;color:var(--suave)}
+.aviso-premios{margin:0 0 14px;padding:12px 14px;border-left:4px solid var(--portal,#8f6bff);background:var(--relleno);font-size:14.5px;color:#e6d8bf}
+.grupo-titulo{margin:22px 0 10px;font:700 20px var(--serif);color:var(--oro)}
+.lista-trofeos{display:flex;flex-direction:column;gap:10px}
+.trofeo{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:14px;background:var(--relleno);border-left:4px solid var(--borde);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.trofeo.listo{border-left-color:var(--ambar)}
+.trofeo.reclamado{border-left-color:#7ed99a}
+.trofeo h4{margin:0 0 2px;font:700 17px/1.25 var(--serif)}
+.trofeo-desc{margin:0 0 8px;font-size:14px;color:var(--suave)}
+.trofeo-prog{margin:6px 0 0;font-size:13px;color:var(--tenue)}
+.trofeo-premio{margin:8px 0 0;font-size:14px;color:var(--oro)}
+.trofeo .btn-madera{margin-top:10px}
+.tbarra{height:8px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.tbarra span{display:block;height:100%;background:linear-gradient(90deg,var(--ambar),#ffd38a)}
+.medalla{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--m,#8d7f68);color:var(--m,#8d7f68);background:rgba(255,255,255,.04);opacity:.7}
+.medalla.n1{--m:#c98b55}.medalla.n2{--m:#cdd5e4}.medalla.n3{--m:#ffd36a}
+.medalla.lograda{opacity:1;background:color-mix(in srgb,var(--m) 18%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--m) 55%,transparent)}
+.codigo-caja{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:2px dashed var(--ambar);border-radius:6px;background:rgba(255,179,71,.08)}
+.codigo{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--oro)}
+.estado-canje{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-weight:600}
+.estado-canje.ok{color:#9be3b0}
+.modal-velo{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(5,3,10,.72);backdrop-filter:blur(4px)}
+.modal{width:min(100%,420px);padding:20px;background:#1a1226}
+.modal h3{margin:0 0 8px;font:700 20px var(--serif);color:var(--oro)}
+.modal p{margin:0 0 16px;color:#e6d8bf}
+.modal-fila{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}

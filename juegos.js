@@ -10,7 +10,7 @@
   // con una simulación: llegar a la obsidiana lleva unas 8 horas de juego o más.
   function juegoMina(cuerpo, marco) {
     const D = window.MinaDatos, B = D.bloques, N = B.length;
-    const base = { oro: 0, total: 0, nPico: 0, nAyud: 0, nCarr: 0, nTala: 0, nMaq: 0, nSuerte: 0, mena: 0, dano: 0, rotas: 0, rot: {}, cofreN: 0, fijo: false, compra: 1, t: Date.now() };
+    const base = { oro: 0, total: 0, nPico: 0, nAyud: 0, nCarr: 0, nTala: 0, nMaq: 0, nSuerte: 0, mena: 0, dano: 0, rotas: 0, toques: 0, rot: {}, cofreN: 0, fijo: false, compra: 1, t: Date.now() };
     const est = Object.assign({}, base, AX.leer('mina2', {}));
     if (!est.rot || typeof est.rot !== 'object') est.rot = {};
     const toque = () => D.toque(est.nPico);
@@ -146,7 +146,7 @@
       }
       marco.info(`Bloques: ${descubiertos()} de ${N}`);
     }
-    function guardar() { est.t = Date.now(); AX.guardar('mina2', est); }
+    function guardar() { est.t = Date.now(); AX.guardar('mina2', est); if (window.Trofeos) Trofeos.revisar(); }
 
     function flotante(x, y, txt, clase) {
       const f = el('span', 'flota' + (clase ? ' ' + clase : ''), txt);
@@ -200,6 +200,7 @@
       return ganancia;
     }
     roca.addEventListener('pointerdown', (e) => {
+      est.toques = (est.toques || 0) + 1;
       const gan = picar(toque());
       AX.vibrar(8);
       roca.classList.remove('golpe'); void roca.offsetWidth; roca.classList.add('golpe');
@@ -263,6 +264,7 @@
       const mejor = AX.leer('mejor.memoria', 0);
       const record = !mejor || movs < mejor;
       if (record) AX.guardar('mejor.memoria', movs);
+      AX.sumar('victoriasMemoria'); if (window.Trofeos) Trofeos.revisar();
       const r = tablero.getBoundingClientRect(); if (record) AX.confeti(r.left + r.width / 2, r.top + 60);
       marco.fin({
         titulo: record ? 'Nuevo récord' : 'Lo lograste',
@@ -331,7 +333,7 @@
     function terminar() {
       est.jugando = false;
       const mejor = AX.leer('mejor.atrapa', 0), record = est.puntos > mejor;
-      if (record) { AX.guardar('mejor.atrapa', est.puntos); const r = cv.getBoundingClientRect(); AX.confeti(r.left + r.width / 2, r.top + 80); }
+      if (record) { AX.guardar('mejor.atrapa', est.puntos); if (window.Trofeos) setTimeout(() => Trofeos.revisar(), 0); const r = cv.getBoundingClientRect(); AX.confeti(r.left + r.width / 2, r.top + 80); }
       mensaje(record ? 'Nuevo récord' : 'Se acabó',
         `${est.puntos} puntos.${record ? '' : ` Tu récord es ${mejor}.`}`, 'Jugar de nuevo', empezar);
     }
