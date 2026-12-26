@@ -228,13 +228,30 @@
     return { destruir() { clearInterval(reloj); clearInterval(auto2); clearTimeout(avisoT); document.removeEventListener('visibilitychange', visibilidad); guardar(); }, _estado: () => est, _datos: D };
   }
 
+  // Los juegos de arcade usan todo el alto disponible: el campo de juego crece hacia arriba según la pantalla.
+  function areaLibre(cuerpo) {
+    const cs = getComputedStyle(cuerpo);
+    return [cuerpo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), cuerpo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)];
+  }
+  function alturaLogica(cuerpo, LW) {
+    const [w, h] = areaLibre(cuerpo);
+    if (!(w > 0) || !(h > 0)) return 440;
+    return Math.max(440, Math.min(720, Math.round(LW * h / w)));
+  }
+  // Ajusta la caja del juego para que quepa completa (por ancho o por alto) conservando la proporción del campo.
+  function ajustarCaja(caja, cv, cuerpo, LW, LH) {
+    cv.style.aspectRatio = `${LW} / ${LH}`;
+    const [w, h] = areaLibre(cuerpo);
+    if (w > 0 && h > 0) caja.style.width = Math.floor(Math.min(w, h * LW / LH)) + 'px';
+  }
+
   // ---------- Atrapagemas: atrapa gemas y esquiva rocas ----------
   function juegoAtrapa(cuerpo, marco) {
-    const LW = 300, LH = 440;
+    const LW = 300, LH = alturaLogica(cuerpo, 300), K = Math.sqrt(LH / 440);
     const cv = el('canvas', 'atrapa-cv'); cv.width = LW * 2; cv.height = LH * 2;
     const g = cv.getContext('2d'); g.scale(2, 2);
-    cuerpo.append(el('div', 'atrapa')); cuerpo.firstChild.append(cv);
-    const velo = el('div', 'atrapa-velo'); cuerpo.firstChild.append(velo);
+    const caja0 = el('div', 'atrapa'); caja0.append(cv); cuerpo.append(caja0); ajustarCaja(caja0, cv, cuerpo, LW, LH);
+    const velo = el('div', 'atrapa-velo'); caja0.append(velo);
 
     const rr = AX.rng(Date.now() | 1);
     const est = { x: LW / 2, objetivo: LW / 2, puntos: 0, vidas: 3, items: [], chispas: [], t: 0, spawn: 0.6, jugando: false, sacudida: 0 };
@@ -255,7 +272,7 @@
     function nuevoItem() {
       const pRoca = Math.min(0.42, 0.26 + est.t * 0.002), q = rr();
       const tipo = q < pRoca ? 'roca' : q < pRoca + 0.08 ? 'rara' : 'gema';
-      est.items.push({ tipo, x: 18 + rr() * (LW - 36), y: -14, vy: (110 + est.t * 3.2) * (0.85 + rr() * 0.4), r: tipo === 'rara' ? 12 : 10, giro: rr() * 6 });
+      est.items.push({ tipo, x: 18 + rr() * (LW - 36), y: -14, vy: (110 + est.t * 3.2) * (0.85 + rr() * 0.4) * K, r: tipo === 'rara' ? 12 : 10, giro: rr() * 6 });
     }
     function chispas(x, y, color) {
       for (let i = 0; i < 9; i++) est.chispas.push({ x, y, vx: (rr() - 0.5) * 140, vy: -rr() * 120, v: 0.5, color });
@@ -391,11 +408,11 @@
   }
 
   function juegoNinja(cuerpo, marco) {
-    const LW = 300, LH = 440, GRAV = 430;
+    const LW = 300, LH = alturaLogica(cuerpo, 300), GRAV = 430, KH = LH / 440;
     const SP = crearSprites();
     const cv = el('canvas', 'atrapa-cv'); cv.width = LW * 2; cv.height = LH * 2;
     const g = cv.getContext('2d'); g.scale(2, 2);
-    const caja = el('div', 'atrapa'); caja.append(cv); cuerpo.append(caja);
+    const caja = el('div', 'atrapa'); caja.append(cv); cuerpo.append(caja); ajustarCaja(caja, cv, cuerpo, LW, LH);
     const velo = el('div', 'atrapa-velo'); caja.append(velo);
 
     const rr = AX.rng(Date.now() | 1);
@@ -454,7 +471,7 @@
     }
     function lanzar(it) {
       it.x = 30 + rr() * (LW - 60); it.y = LH + it.r;
-      const h = it.h[0] + rr() * (it.h[1] - it.h[0]);
+      const h = (it.h[0] + rr() * (it.h[1] - it.h[0])) * KH;
       it.vy = -Math.sqrt(2 * GRAV * h);
       const T = 2 * Math.abs(it.vy) / GRAV;
       it.vx = (LW * 0.5 + (rr() - 0.5) * LW * 0.55 - it.x) / T;

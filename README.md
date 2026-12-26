@@ -1,6 +1,9 @@
-# AntraxCraft App v0.12.0
+# AntraxCraft App v0.12.1
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.12.1
+Los juegos de arcade (Atrapagemas y Filo de diamante) usan todo el alto de la pantalla: el campo crece según el celular.
 
 ## Novedad de la 0.12.0
 Notificaciones: en Ajustes → Notificaciones se activan avisos en el celular (aunque la app esté cerrada) de mensajes nuevos, solicitudes de contacto, noticias y trofeos cumplidos, y se elige cuáles. Al tocar un aviso se abre la sección correspondiente. En el juego, los mismos avisos salen en el chat con sonido y botón [Abrir]. La guía explica todo.

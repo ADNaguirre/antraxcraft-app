@@ -209,7 +209,7 @@ button.bloque:active{filter:brightness(1.15) drop-shadow(0 4px 8px rgba(0,0,0,.6
 .carta.abierta .frente,.carta.hecha .frente{transform:rotateY(360deg)}
 .carta.hecha .frente{border-color:var(--esmeralda);box-shadow:0 0 14px rgba(75,224,138,.45)}
 
-.atrapa{position:relative;width:100%;max-width:340px}
+.atrapa{position:relative;width:100%;margin:0 auto}
 .atrapa-cv{display:block;width:100%;height:auto;aspect-ratio:300/440;touch-action:none;border:2px solid var(--borde);background:#0e0a1c}
 .atrapa-velo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(10,7,18,.82)}
 .atrapa-velo h3{margin:0;font:700 26px var(--serif);color:var(--oro)}
