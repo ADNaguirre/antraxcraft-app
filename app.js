@@ -295,5 +295,23 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { actualizarEstado(); cargarAnuncios(); } });
   setTimeout(() => document.body.classList.remove('cargando'), 1100);
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => undefined);
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const tuvoControl = !!navigator.serviceWorker.controller;
+    let recargado = false;
+    // Cuando una versión nueva toma el control, recarga una sola vez para mostrarla.
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (tuvoControl && !recargado) { recargado = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => undefined); });
+    }).catch(() => undefined);
+  }
+  // Botón de rescate: borra lo guardado de la app (no toca tus récords ni tu progreso) y la vuelve a descargar.
+  $('btn-actualizar')?.addEventListener('click', async () => {
+    const b = $('btn-actualizar'); b.disabled = true; b.textContent = 'Actualizando...';
+    try {
+      const regs = await (navigator.serviceWorker?.getRegistrations?.() || []);
+      await Promise.all(regs.map((r) => r.unregister()));
+      if (window.caches) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    } catch (e) { /* si algo falla, igual recarga */ }
+    location.replace(location.pathname + '?v=' + Date.now());
+  });
 })();
