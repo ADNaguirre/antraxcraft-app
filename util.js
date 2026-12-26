@@ -23,6 +23,9 @@
     check: '<path d="M20 6L9 17l-5-5"/>',
     cerrar: '<path d="M18 6L6 18M6 6l12 12"/>',
     jugar: '<path d="M5 3l14 9-14 9V3z"/>',
+    ajustes: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    servidor: '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/>',
+    camara: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
     pico: '<path d="M14 10l-9 9"/><path d="M4 8c2-4 8-6 14-4 2 6 0 12-4 14"/>'
   };
 
@@ -210,6 +213,7 @@
       if (AX.reducido()) return;
       const capa = document.getElementById('confeti');
       if (!capa) return;
+      const r0 = capa.getBoundingClientRect(); x -= r0.left; y -= r0.top; // el celular puede estar enmarcado
       const colores = ['#ffb347', '#ffd38a', '#8f6bff', '#4be08a', '#46d6e0', '#ff6b5e'];
       for (let i = 0; i < 26; i++) {
         const p = AX.el('i');

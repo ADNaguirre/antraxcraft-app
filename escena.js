@@ -106,7 +106,7 @@
 
   function dibujar(t, dt) {
     cx.clearRect(0, 0, W, H);
-    const s = Math.sin(t / 5000) * 9 + Math.max(-12, Math.min(12, -(window.scrollY || 0) * 0.03));
+    const s = Math.sin(t / 5000) * 9 + Math.max(-12, Math.min(12, -((document.getElementById('vistas') || {}).scrollTop || 0) * 0.03));
 
     if (!soloParticulas) {
       cx.drawImage(cielo, 0, 0, W, H);

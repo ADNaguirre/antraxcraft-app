@@ -1,6 +1,11 @@
-# AntraxCraft App v0.8.1
+# AntraxCraft App v0.9.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.9.0
+La app ahora es un celular: pantalla de inicio con widgets (hora y fecha, servidor, trofeos, novedades), aplicaciones (los 4 juegos, Guía, Discord y Ajustes) y un dock con Servidor, Novedades, Juegos y Trofeos. Cada aplicación se abre a pantalla completa y se regresa con la flecha, la píldora de abajo o el botón Atrás del teléfono. Trae el arte de AntraxCraft: logo de la isla en la pantalla de carga y como ícono de la app, rótulo de la taberna en el inicio y 4 fondos de pantalla. En Ajustes se puede elegir fondo o subir una foto propia. En computadora el celular se muestra enmarcado.
+
+Archivos nuevos: carpeta `img/` (logos y fondos). Súbela completa junto con el resto. El ícono de la app (`icons/`) también cambia: si ya la tenías instalada, quita y vuelve a instalar para ver el ícono nuevo.
 
 ## Novedad de la 0.8.1
 - En Inicio aparece cuántas personas tienen la app abierta en ese momento. Cada app avisa una vez por minuto, solo si está abierta y a la vista, y solo envía un identificador al azar. Necesita el servicio de premios actualizado (`worker.js`).
@@ -49,11 +54,9 @@ En el repositorio `antraxcraft-app`: Add file > Upload files y arrastra los arch
 
 Tras publicar, cierra la app por completo y ábrela dos veces para que tome la versión nueva.
 
-## Imágenes opcionales
-Pon junto a `index.html`:
-- `fondo.jpg`: imagen de fondo (ideal 1080 px de ancho, menos de 400 KB). Si existe, reemplaza la escena dibujada y solo quedan las partículas.
-- `logo.png`: logo con fondo transparente, se muestra en lugar del título.
-Puedes usar las del launcher (`src/renderer/ui/assets/`). Si agregas archivos nuevos, súbelos también y sube el número de `antraxcraft-v4` en `sw.js`.
+## Imágenes
+
+Logos y fondos de pantalla viven en `img/`. Los fondos se eligen en Ajustes; para agregar uno nuevo se añade a la lista `FONDOS` de `app.js` (ideal vertical, 1080×1920, menos de 250 KB en WebP).
 
 ## Editar contenido
 - `anuncios.json`: avisos y novedades.

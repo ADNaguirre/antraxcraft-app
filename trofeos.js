@@ -196,6 +196,7 @@
   function actualizarInsignia() {
     const ins = document.getElementById('insignia-trofeos'); if (!ins) return;
     const n = listosParaReclamar(); ins.textContent = String(n); ins.hidden = n === 0 || document.getElementById('v-trofeos')?.classList.contains('activa');
+    window.dispatchEvent(new Event('trofeos-cambio'));
   }
 
   async function cargar() {
@@ -213,6 +214,7 @@
     revisar,
     mostrar() { pintar(); actualizarInsignia(); sincronizar(); if (!cargado) cargar(); },
     iniciar() { avisarPresencia(); cargar().then(sincronizar); },
+    resumen() { const st = estadisticas(); return { cargado, total: lista.length, logrados: lista.filter((x) => cumplido(x, st)).length, listos: listosParaReclamar() }; },
     _estado: () => ({ lista, reclamos, estadisticas: estadisticas() })
   };
 })();

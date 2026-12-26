@@ -11,21 +11,64 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AntraxCraft">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="cargando">
+<div id="telefono" class="telefono">
   <div class="fondo-img" aria-hidden="true"></div>
   <canvas id="escena" aria-hidden="true"></canvas>
   <div class="velo" aria-hidden="true"></div>
 
   <div id="splash" class="splash" aria-hidden="true">
-    <div class="splash-portal"></div>
-    <p class="splash-nombre">AntraxCraft</p>
+    <img class="splash-logo" src="img/logo-isla.webp" alt="" width="240" height="244">
+    <div class="splash-barra"><i></i></div>
   </div>
 
+  <div class="barra-estado" aria-hidden="true">
+    <span id="eb-hora" class="eb-hora"></span>
+    <span class="eb-der"><span id="eb-servidor" class="eb-punto"></span><span id="eb-bateria" class="eb-bateria" hidden></span></span>
+  </div>
+  <header id="barra-app" class="barra-app">
+    <button id="btn-atras" class="icono-btn" type="button" aria-label="Volver al inicio"></button>
+    <h2 id="barra-titulo" class="barra-titulo"></h2>
+  </header>
+
   <main id="vistas">
+    <!-- PANTALLA DE INICIO -->
+    <section class="vista activa casa" id="v-casa" aria-label="Pantalla de inicio">
+      <img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros">
+
+      <div class="widgets-fila">
+        <div class="widget w-reloj" aria-label="Hora y fecha">
+          <span class="w-hora"><span id="w-hora">--:--</span><small id="w-sufijo"></small></span>
+          <span id="w-fecha" class="w-fecha"></span>
+        </div>
+        <div class="widget w-servidor" id="w-servidor" data-estado="cargando">
+          <button id="w-servidor-abrir" class="w-cuerpo" type="button" aria-label="Abrir Servidor">
+            <span class="w-etq"><span class="w-punto" aria-hidden="true"></span><span id="w-servidor-txt">Consultando</span></span>
+            <span class="w-jug"><b id="w-jug">–</b><small id="w-max"></small></span>
+            <span id="w-conect" class="w-conect" hidden></span>
+          </button>
+          <button id="w-ip" class="w-ip" type="button" aria-label="Copiar la IP del servidor"><span id="w-ip-txt"></span></button>
+        </div>
+      </div>
+
+      <button id="w-trofeos" class="widget w-trofeos" type="button" aria-label="Abrir Trofeos">
+        <span class="w-trofeos-cab"><strong>Trofeos</strong><span id="w-trofeos-n" class="w-trofeos-n">…</span></span>
+        <span class="tbarra" aria-hidden="true"><span id="w-trofeos-barra" style="width:0"></span></span>
+        <span id="w-trofeos-txt" class="w-trofeos-txt">Cumple retos y canjea premios en el servidor.</span>
+      </button>
+
+      <button id="w-nov" class="widget w-nov" type="button" aria-label="Abrir Novedades" hidden>
+        <span class="teaser-meta"><span id="w-nov-tipo" class="etiqueta"></span><span id="w-nov-fecha" class="fecha"></span></span>
+        <strong id="w-nov-titulo"></strong>
+      </button>
+
+      <div id="apps" class="apps" role="group" aria-label="Aplicaciones"></div>
+    </section>
+
     <!-- INICIO -->
     <section class="vista activa" id="v-inicio" role="tabpanel" aria-label="Inicio">
       <header class="hero">
@@ -150,8 +193,20 @@
         <div id="faq"></div>
       </section>
 
+    </section>
+    <!-- AJUSTES -->
+    <section class="vista" id="v-ajustes" role="tabpanel" aria-label="Ajustes">
+      <h2 class="vista-titulo">Ajustes</h2>
+
       <section class="panel">
-        <h3>Ajustes de la app</h3>
+        <h3>Fondo de pantalla</h3>
+        <p class="panel-sub">Elige el paisaje de tu celular de AntraxCraft. Se guarda en este dispositivo.</p>
+        <div id="fondos" class="fondos" role="radiogroup" aria-label="Fondo de pantalla"></div>
+        <input id="fondo-archivo" type="file" accept="image/*" hidden>
+      </section>
+
+      <section class="panel">
+        <h3>La app</h3>
         <div class="ajuste">
           <span><strong>Animaciones</strong><small>Desactívalas si tu celular va lento o quieres ahorrar batería.</small></span>
           <button id="sw-anim" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Animaciones"></button>
@@ -170,17 +225,13 @@
     </section>
   </main>
 
-  <nav class="tabbar" role="tablist" aria-label="Secciones">
-    <button class="tab activa" role="tab" aria-selected="true" data-vista="inicio" type="button"><span class="tab-ico"></span><span class="tab-txt">Inicio</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-vista="novedades" type="button"><span class="tab-ico"></span><span class="tab-txt">Novedades</span><span id="insignia" class="insignia" hidden></span></button>
-    <button class="tab" role="tab" aria-selected="false" data-vista="juegos" type="button"><span class="tab-ico"></span><span class="tab-txt">Juegos</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-vista="trofeos" type="button"><span class="tab-ico"></span><span class="tab-txt">Trofeos</span><span id="insignia-trofeos" class="insignia" hidden></span></button>
-    <button class="tab" role="tab" aria-selected="false" data-vista="guia" type="button"><span class="tab-ico"></span><span class="tab-txt">Guía</span></button>
-  </nav>
+  <nav id="dock" class="dock" aria-label="Aplicaciones principales"></nav>
+  <button id="pill" class="pill" type="button" aria-label="Volver al inicio"><i></i></button>
 
   <div id="juego" class="juego" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="confeti" class="confeti" aria-hidden="true"></div>
+</div>
 
   <script src="config.js"></script>
   <script src="util.js"></script>

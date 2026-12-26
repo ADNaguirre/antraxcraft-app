@@ -10,37 +10,134 @@
   if (!quiereAnim) document.body.classList.add('sin-anim');
   Escena.iniciar($('escena'));
 
-  const fondo = new Image();
-  // Fondo opcional del launcher (fondo.jpg) y logo (logo.png)
+  // ---------- Fondo de pantalla ----------
   const capaFondo = document.querySelector('.fondo-img');
-  fondo.onload = () => { capaFondo.style.backgroundImage = "url('fondo.jpg')"; document.body.classList.add('con-fondo'); Escena.soloParticulas(true); };
-  fondo.src = 'fondo.jpg';
+  const FONDOS = [
+    { id: 'plaza', nombre: 'La plaza', archivo: 'img/fondo-plaza.webp', mini: 'img/mini/fondo-plaza.jpg' },
+    { id: 'cascadas', nombre: 'Cascadas', archivo: 'img/fondo-cascadas.webp', mini: 'img/mini/fondo-cascadas.jpg' },
+    { id: 'portal', nombre: 'El portal', archivo: 'img/fondo-portal.webp', mini: 'img/mini/fondo-portal.jpg' },
+    { id: 'castillo', nombre: 'El castillo', archivo: 'img/fondo-castillo.webp', mini: 'img/mini/fondo-castillo.jpg' },
+    { id: 'noche', nombre: 'Noche' }
+  ];
+  const FONDO_INICIAL = 'plaza';
+  function urlFondo(id) {
+    if (id === 'foto') return AX.leer('fondoFoto', '') || null;
+    const f = FONDOS.find((x) => x.id === id);
+    return f && f.archivo ? f.archivo : null;
+  }
+  function aplicarFondo(id) {
+    let url = urlFondo(id);
+    if (!url && id !== 'noche') { id = FONDO_INICIAL; url = urlFondo(id); }
+    if (url) { capaFondo.style.backgroundImage = `url("${url}")`; document.body.classList.add('con-fondo'); Escena.soloParticulas(true); }
+    else { capaFondo.style.backgroundImage = ''; document.body.classList.remove('con-fondo'); Escena.soloParticulas(false); }
+    document.body.dataset.fondo = id;
+    document.querySelectorAll('.fondo-op').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === id)));
+  }
+  aplicarFondo(AX.leer('fondo', FONDO_INICIAL));
   const logo = $('logo');
   logo.addEventListener('load', () => { logo.hidden = false; $('marca').hidden = true; });
-  logo.src = 'logo.png';
+  logo.src = 'img/logo-isla.webp';
 
   // Íconos
-  document.querySelectorAll('.tab').forEach((t) => t.querySelector('.tab-ico').append(icono(t.dataset.vista, 24)));
   $('btn-refrescar').append(icono('refrescar', 20));
   $('ip-accion').append(icono('copiar', 22));
   $('banner-cerrar').append(icono('cerrar', 18));
+  $('btn-atras').append(icono('volver', 22));
 
-  // ---------- Navegación ----------
-  const NOMBRES = ['inicio', 'novedades', 'juegos', 'trofeos', 'guia'];
-  let vistaActual = 'inicio';
-  function ir(nombre, arriba = true) {
-    if (!NOMBRES.includes(nombre)) nombre = 'inicio';
+  // ---------- Celular: aplicaciones, dock y navegación ----------
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', guia: 'Guía', ajustes: 'Ajustes' };
+  const NOMBRES = ['casa', ...Object.keys(TITULOS)];
+  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e' };
+  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo' };
+  let vistaActual = 'casa';
+
+  function crearApp(def) {
+    const b = el(def.enlace ? 'a' : 'button', 'app');
+    if (def.enlace) { b.href = def.enlace; b.target = '_blank'; b.rel = 'noopener noreferrer'; } else b.type = 'button';
+    b.dataset.app = def.id; b.setAttribute('aria-label', def.nombre);
+    const ic = el('span', 'app-ico' + (def.pixel ? ' pixel' : ''));
+    if (def.tono) ic.style.setProperty('--tono', def.tono);
+    ic.append(def.pixel || icono(def.ico, 30));
+    b.append(ic, el('span', 'app-nom', def.corto || def.nombre));
+    if (def.insignia) { const i = el('span', 'insignia'); i.id = def.insignia; i.hidden = true; b.append(i); }
+    b.addEventListener('click', () => { AX.vibrar(8); if (def.juego) Juegos.abrir(def.juego); else if (def.vista) ir(def.vista); });
+    return b;
+  }
+  function construirCasa() {
+    const apps = $('apps'), dock = $('dock');
+    for (const j of Juegos.lista) apps.append(crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, juego: j.id, pixel: j.icono(), tono: TONO[j.id] }));
+    apps.append(
+      crearApp({ id: 'guia', nombre: 'Guía', vista: 'guia', ico: 'guia', tono: '#ffb347' }),
+      crearApp({ id: 'discord', nombre: 'Discord', enlace: C.discord, ico: 'chat', tono: '#8f6bff' }),
+      crearApp({ id: 'ajustes', nombre: 'Ajustes', vista: 'ajustes', ico: 'ajustes', tono: '#cdbb9c' })
+    );
+    dock.append(
+      crearApp({ id: 'inicio', nombre: 'Servidor', vista: 'inicio', ico: 'servidor', tono: '#4be08a' }),
+      crearApp({ id: 'novedades', nombre: 'Novedades', vista: 'novedades', ico: 'novedades', tono: '#ffb347', insignia: 'insignia' }),
+      crearApp({ id: 'juegos', nombre: 'Juegos', vista: 'juegos', ico: 'juegos', tono: '#46d6e0' }),
+      crearApp({ id: 'trofeos', nombre: 'Trofeos', vista: 'trofeos', ico: 'trofeos', tono: '#ffd36a', insignia: 'insignia-trofeos' })
+    );
+  }
+  construirCasa();
+
+  function mostrar(nombre, arriba = true) {
     vistaActual = nombre;
+    document.body.dataset.vista = nombre;
     document.querySelectorAll('.vista').forEach((v) => v.classList.toggle('activa', v.id === 'v-' + nombre));
-    document.querySelectorAll('.tab').forEach((t) => {
-      const on = t.dataset.vista === nombre;
-      t.classList.toggle('activa', on); t.setAttribute('aria-selected', String(on));
-    });
-    if (arriba) window.scrollTo(0, 0);
+    $('barra-titulo').textContent = TITULOS[nombre] || '';
+    if (arriba) $('vistas').scrollTop = 0;
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
+    if (nombre === 'casa') pintarCasa();
   }
-  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { AX.vibrar(6); ir(t.dataset.vista); }));
+  // Cada aplicación abierta es una entrada del historial: el botón Atrás del teléfono vuelve al inicio.
+  function ir(nombre, arriba = true) {
+    if (!NOMBRES.includes(nombre)) nombre = 'casa';
+    if (nombre === vistaActual) { if (arriba) $('vistas').scrollTop = 0; return; }
+    if (nombre === 'casa') { if (history.state && history.state.app) history.back(); else mostrar('casa'); return; }
+    if (vistaActual === 'casa') history.pushState({ app: nombre }, ''); else history.replaceState({ app: nombre }, '');
+    mostrar(nombre, arriba);
+  }
+  window.addEventListener('popstate', (e) => {
+    if (e.state && e.state.juego) return;
+    const destino = (e.state && e.state.app) || 'casa';
+    if (destino !== vistaActual && NOMBRES.includes(destino)) mostrar(destino, false);
+  });
+  $('btn-atras').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
+  $('pill').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !Juegos.activo() && vistaActual !== 'casa') ir('casa'); });
+
+  // ---------- Widgets de la pantalla de inicio ----------
+  const pad2 = (n) => String(n).padStart(2, '0');
+  function relojes() {
+    const d = new Date(), h = d.getHours();
+    $('w-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
+    $('w-sufijo').textContent = h < 12 ? 'a. m.' : 'p. m.';
+    const f = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+    $('w-fecha').textContent = f.charAt(0).toUpperCase() + f.slice(1);
+    $('eb-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
+  }
+  relojes(); setInterval(relojes, 15000);
+  if (navigator.getBattery) {
+    navigator.getBattery().then((b) => {
+      const p = () => { const n = $('eb-bateria'); n.textContent = Math.round(b.level * 100) + '%'; n.hidden = false; };
+      p(); b.addEventListener('levelchange', p);
+    }).catch(() => undefined);
+  }
+  function pintarWidgetTrofeos() {
+    if (!window.Trofeos) return;
+    const r = Trofeos.resumen(), w = $('w-trofeos');
+    if (!r.cargado || !r.total) return;
+    $('w-trofeos-n').textContent = `${r.logrados} de ${r.total}`;
+    $('w-trofeos-barra').style.width = Math.round((r.logrados / r.total) * 100) + '%';
+    w.classList.toggle('listo', r.listos > 0);
+    $('w-trofeos-txt').textContent = r.listos > 0 ? (r.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${r.listos} premios por reclamar`) : (r.logrados === r.total ? 'Los tienes todos' : 'Sigue jugando para completar más retos');
+  }
+  function pintarCasa() { pintarWidgetTrofeos(); }
+  window.addEventListener('trofeos-cambio', pintarWidgetTrofeos);
+  $('w-servidor-abrir').addEventListener('click', () => { AX.vibrar(8); ir('inicio'); });
+  $('w-trofeos').addEventListener('click', () => { AX.vibrar(8); ir('trofeos'); });
+  $('w-nov').addEventListener('click', () => { AX.vibrar(8); ir('novedades'); });
 
   // ---------- Estado del servidor ----------
   const proveedores = [
@@ -85,6 +182,19 @@
     $('estado-detalle').textContent = detalle;
   }
 
+  function pintarWidgetServidor(e) {
+    const w = $('w-servidor'), eb = $('eb-servidor');
+    if (!e) {
+      w.dataset.estado = 'error'; $('w-servidor-txt').textContent = 'Sin datos'; $('w-jug').textContent = '–'; $('w-max').textContent = '';
+      eb.className = 'eb-punto';
+    } else if (e.enLinea) {
+      w.dataset.estado = 'on'; $('w-servidor-txt').textContent = 'En línea'; $('w-jug').textContent = String(e.jugadores);
+      $('w-max').textContent = e.max ? `/ ${e.max} jugando` : 'jugando'; eb.className = 'eb-punto on';
+    } else {
+      w.dataset.estado = 'off'; $('w-servidor-txt').textContent = 'Apagado'; $('w-jug').textContent = '0'; $('w-max').textContent = '';
+      eb.className = 'eb-punto off';
+    }
+  }
   let consultando = false;
   async function actualizarEstado() {
     if (consultando) return;
@@ -107,6 +217,7 @@
       pintarOrbe('off', 'Servidor apagado', 'Puede estar reiniciándose. Revisa las novedades o el Discord.');
       contar(0); $('num-max').textContent = ''; $('barra-fill').style.width = '0';
     }
+    pintarWidgetServidor(e);
     $('estado-hora').textContent = 'Última consulta a las ' + new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
     btn.disabled = false; btn.classList.remove('girando');
     consultando = false;
@@ -133,6 +244,17 @@
     } else { AX.toast(`No se pudo copiar. La IP es ${direccion}`); }
     clearTimeout(tCopia);
     tCopia = setTimeout(() => { b.classList.remove('copiada'); acc.replaceChildren(icono('copiar', 22)); }, 2200);
+  });
+
+  $('w-ip-txt').textContent = 'Copiar IP';
+  let tCopiaW = 0;
+  $('w-ip').addEventListener('click', async () => {
+    const ok = await copiarTexto(direccion), b = $('w-ip');
+    AX.vibrar(12);
+    if (ok) { AX.toast('IP copiada. Pégala en Multijugador.'); b.classList.add('copiada'); $('w-ip-txt').textContent = 'IP copiada'; }
+    else AX.toast(`No se pudo copiar. La IP es ${direccion}`);
+    clearTimeout(tCopiaW);
+    tCopiaW = setTimeout(() => { b.classList.remove('copiada'); $('w-ip-txt').textContent = 'Copiar IP'; }, 2200);
   });
 
   // ---------- Novedades ----------
@@ -186,6 +308,14 @@
     $('teaser-titulo').textContent = String(a.titulo ?? ''); $('teaser-texto').textContent = String(a.texto ?? '');
     t.hidden = false;
   }
+  function pintarWidgetNovedades() {
+    const a = anuncios[0], w = $('w-nov');
+    if (!a) { w.hidden = true; return; }
+    const tipo = TIPOS[a.tipo] ? a.tipo : 'aviso';
+    $('w-nov-tipo').className = 'etiqueta ' + tipo; $('w-nov-tipo').textContent = TIPOS[tipo];
+    $('w-nov-fecha').textContent = fechaLegible(a.fecha); $('w-nov-titulo').textContent = String(a.titulo ?? '');
+    w.hidden = false;
+  }
   $('teaser').addEventListener('click', () => ir('novedades'));
   async function cargarAnuncios() {
     try {
@@ -200,7 +330,7 @@
     if (primera) AX.guardar('vistos', anuncios.map(idDe)); // primera visita: nada cuenta como nuevo
     const n = nuevosIds.size;
     const ins = $('insignia'); ins.textContent = String(n); ins.hidden = n === 0 || vistaActual === 'novedades';
-    pintarFiltros(); pintarAnuncios(); pintarTeaser();
+    pintarFiltros(); pintarAnuncios(); pintarTeaser(); pintarWidgetNovedades();
   }
 
   // ---------- Guía (info.json) ----------
@@ -271,6 +401,42 @@
   if (window.Trofeos) Trofeos.iniciar();
 
   // ---------- Ajustes ----------
+  function pintarFondos() {
+    const cont = $('fondos'); cont.replaceChildren();
+    const opciones = [...FONDOS];
+    if (AX.leer('fondoFoto', '')) opciones.push({ id: 'foto', nombre: 'Mi foto', archivo: 'x' });
+    for (const f of opciones) {
+      const b = el('button', 'fondo-op' + (f.id === 'noche' ? ' noche' : '')); b.type = 'button'; b.dataset.id = f.id;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-label', 'Fondo ' + f.nombre);
+      if (f.mini) b.style.backgroundImage = `url("${f.mini}")`;
+      if (f.id === 'foto') b.style.backgroundImage = `url("${AX.leer('fondoFoto', '')}")`;
+      b.append(el('span', '', f.nombre));
+      b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('fondo', f.id); aplicarFondo(f.id); });
+      cont.append(b);
+    }
+    const sub = el('button', 'fondo-op noche'); sub.type = 'button'; sub.setAttribute('aria-label', 'Usar una foto mía');
+    sub.append(icono('camara', 30), el('span', '', 'Subir foto'));
+    sub.addEventListener('click', () => $('fondo-archivo').click());
+    cont.append(sub);
+    aplicarFondo(AX.leer('fondo', FONDO_INICIAL));
+  }
+  $('fondo-archivo').addEventListener('change', (ev) => {
+    const archivo = ev.target.files && ev.target.files[0]; ev.target.value = '';
+    if (!archivo || !/^image\//.test(archivo.type)) return;
+    const img = new Image(), url = URL.createObjectURL(archivo);
+    img.onload = () => {
+      // Se reduce para que ocupe poco espacio en el celular (vertical, hasta 1080 px de alto).
+      const k = Math.min(1, 1080 / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = el('canvas'); cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      const data = cv.toDataURL('image/jpeg', 0.82);
+      try { localStorage.setItem('antrax.fondoFoto', JSON.stringify(data)); } catch (e) { AX.toast('La foto es muy pesada para guardarla. Prueba con otra.'); return; }
+      AX.guardar('fondo', 'foto'); pintarFondos(); AX.toast('Fondo cambiado');
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); AX.toast('No se pudo abrir esa imagen.'); };
+    img.src = url;
+  });
   function interruptor(id, clave, alCambiar) {
     const sw = $(id); const valor = AX.leer(clave, true);
     sw.setAttribute('aria-checked', String(valor));
@@ -289,8 +455,11 @@
   $('direccion').textContent = direccion; $('discord').href = C.discord;
   $('version').textContent = `${C.nombre}, versión ${C.version}`;
   pintarJuegos();
+  pintarFondos();
   const inicial = location.hash.replace('#', '');
-  if (NOMBRES.includes(inicial)) ir(inicial, false);
+  if (history.state && history.state.app && NOMBRES.includes(history.state.app)) mostrar(history.state.app, false);
+  else if (inicial && inicial !== 'casa' && NOMBRES.includes(inicial)) ir(inicial, false);
+  else mostrar('casa', false);
 
   actualizarEstado(); cargarAnuncios(); cargarInfo();
   // ---------- Personas con la app abierta ahora ----------
@@ -313,6 +482,7 @@
       const n = Math.max(1, d.conectados);
       $('conectados-texto').textContent = n === 1 ? 'Eres la única persona en la app ahora' : `${n} personas en la app ahora`;
       $('conectados').hidden = false;
+      $('w-conect').textContent = n === 1 ? 'Eres la única persona en la app' : `${n} personas en la app`; $('w-conect').hidden = false;
     } catch (e) { /* sin conexión: el contador simplemente no aparece */ }
   }
   latido();

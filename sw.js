@@ -1,8 +1,10 @@
 // Guarda la app para que abra sin conexión. Siempre pide primero a internet (sin usar copias viejas del navegador)
 // y solo usa lo guardado cuando no hay conexión, así las versiones nuevas llegan a todos.
-const CACHE = 'antraxcraft-v10';
+const CACHE = 'antraxcraft-v11';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'memoria.js', 'minadatos.js', 'trofeos.js', 'config.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'img/logo-isla.webp', 'img/logo-taberna.webp', 'img/fondo-plaza.webp',
+  'img/mini/fondo-plaza.jpg', 'img/mini/fondo-cascadas.jpg', 'img/mini/fondo-portal.jpg', 'img/mini/fondo-castillo.jpg'];
 
 self.addEventListener('install', (e) => {
   // 'reload' evita que el caché HTTP del navegador (GitHub Pages guarda 10 minutos) meta archivos viejos.
