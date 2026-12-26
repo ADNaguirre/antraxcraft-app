@@ -40,12 +40,12 @@
     <section class="vista activa casa" id="v-casa" aria-label="Pantalla de inicio">
       <img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros">
 
-      <div class="widgets-fila">
-        <div class="widget w-reloj" aria-label="Hora y fecha">
+      <div id="widgets" class="widgets">
+        <div class="widget w-reloj" data-w="reloj" aria-label="Hora y fecha">
           <span class="w-hora"><span id="w-hora">--:--</span><small id="w-sufijo"></small></span>
           <span id="w-fecha" class="w-fecha"></span>
         </div>
-        <div class="widget w-servidor" id="w-servidor" data-estado="cargando">
+        <div class="widget w-servidor" id="w-servidor" data-w="servidor" data-estado="cargando">
           <button id="w-servidor-abrir" class="w-cuerpo" type="button" aria-label="Abrir Servidor">
             <span class="w-etq"><span class="w-punto" aria-hidden="true"></span><span id="w-servidor-txt">Consultando</span></span>
             <span class="w-jug"><b id="w-jug">–</b><small id="w-max"></small></span>
@@ -53,18 +53,20 @@
           </button>
           <button id="w-ip" class="w-ip" type="button" aria-label="Copiar la IP del servidor"><span id="w-ip-txt"></span></button>
         </div>
+        <button id="w-mensajes" class="widget w-mensajes" data-w="mensajes" type="button" aria-label="Abrir Mensajes">
+          <span class="w-trofeos-cab"><strong>Mensajes</strong><span id="w-msg-n" class="w-trofeos-n"></span></span>
+          <span id="w-msg-txt" class="w-trofeos-txt">Inicia sesión para chatear con tus amigos.</span>
+        </button>
+        <button id="w-trofeos" class="widget w-trofeos" data-w="trofeos" type="button" aria-label="Abrir Trofeos">
+          <span class="w-trofeos-cab"><strong>Trofeos</strong><span id="w-trofeos-n" class="w-trofeos-n">…</span></span>
+          <span class="tbarra" aria-hidden="true"><span id="w-trofeos-barra" style="width:0"></span></span>
+          <span id="w-trofeos-txt" class="w-trofeos-txt">Cumple retos y canjea premios en el servidor.</span>
+        </button>
+        <button id="w-nov" class="widget w-nov" data-w="novedades" type="button" aria-label="Abrir Novedades" hidden>
+          <span class="teaser-meta"><span id="w-nov-tipo" class="etiqueta"></span><span id="w-nov-fecha" class="fecha"></span></span>
+          <strong id="w-nov-titulo"></strong>
+        </button>
       </div>
-
-      <button id="w-trofeos" class="widget w-trofeos" type="button" aria-label="Abrir Trofeos">
-        <span class="w-trofeos-cab"><strong>Trofeos</strong><span id="w-trofeos-n" class="w-trofeos-n">…</span></span>
-        <span class="tbarra" aria-hidden="true"><span id="w-trofeos-barra" style="width:0"></span></span>
-        <span id="w-trofeos-txt" class="w-trofeos-txt">Cumple retos y canjea premios en el servidor.</span>
-      </button>
-
-      <button id="w-nov" class="widget w-nov" type="button" aria-label="Abrir Novedades" hidden>
-        <span class="teaser-meta"><span id="w-nov-tipo" class="etiqueta"></span><span id="w-nov-fecha" class="fecha"></span></span>
-        <strong id="w-nov-titulo"></strong>
-      </button>
 
       <div id="apps" class="apps" role="group" aria-label="Aplicaciones"></div>
     </section>
@@ -194,6 +196,24 @@
       </section>
 
     </section>
+    <!-- CUENTA -->
+    <section class="vista" id="v-cuenta" role="tabpanel" aria-label="Mi cuenta"><h2 class="vista-titulo">Mi cuenta</h2><div id="cuenta-contenido"></div></section>
+
+    <!-- CONTACTOS -->
+    <section class="vista" id="v-contactos" role="tabpanel" aria-label="Contactos"><h2 class="vista-titulo">Contactos</h2><div id="contactos-contenido"></div></section>
+
+    <!-- MENSAJES -->
+    <section class="vista" id="v-mensajes" role="tabpanel" aria-label="Mensajes"><h2 class="vista-titulo">Mensajes</h2><div id="mensajes-contenido"></div></section>
+
+    <!-- CHAT -->
+    <section class="vista" id="v-chat" role="tabpanel" aria-label="Chat">
+      <div id="chat-lista" class="chat-lista" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <textarea id="chat-texto" rows="1" maxlength="500" placeholder="Escribe un mensaje" enterkeyhint="send" aria-label="Mensaje"></textarea>
+        <button id="chat-enviar" class="btn-madera chico" type="submit">Enviar</button>
+      </form>
+    </section>
+
     <!-- AJUSTES -->
     <section class="vista" id="v-ajustes" role="tabpanel" aria-label="Ajustes">
       <h2 class="vista-titulo">Ajustes</h2>
@@ -203,6 +223,12 @@
         <p class="panel-sub">Elige el paisaje de tu celular de AntraxCraft. Se guarda en este dispositivo.</p>
         <div id="fondos" class="fondos" role="radiogroup" aria-label="Fondo de pantalla"></div>
         <input id="fondo-archivo" type="file" accept="image/*" hidden>
+      </section>
+
+      <section class="panel">
+        <h3>Pantalla de inicio</h3>
+        <p class="panel-sub">Elige qué widgets ver y en qué orden.</p>
+        <div id="lista-widgets" class="lista-widgets"></div>
       </section>
 
       <section class="panel">
@@ -240,6 +266,7 @@
   <script src="juegos.js"></script>
   <script src="memoria.js"></script>
   <script src="trofeos.js"></script>
+  <script src="social.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -45,7 +45,7 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', guia: 'Guía', ajustes: 'Ajustes' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', chat: '' };
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
   const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e' };
   const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo' };
@@ -67,6 +67,9 @@
     const apps = $('apps'), dock = $('dock');
     for (const j of Juegos.lista) apps.append(crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, juego: j.id, pixel: j.icono(), tono: TONO[j.id] }));
     apps.append(
+      crearApp({ id: 'mensajes', nombre: 'Mensajes', vista: 'mensajes', ico: 'mensajes', tono: '#4be08a', insignia: 'ins-mensajes' }),
+      crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
+      crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', ico: 'cuenta', tono: '#ffd36a' }),
       crearApp({ id: 'guia', nombre: 'Guía', vista: 'guia', ico: 'guia', tono: '#ffb347' }),
       crearApp({ id: 'discord', nombre: 'Discord', enlace: C.discord, ico: 'chat', tono: '#8f6bff' }),
       crearApp({ id: 'ajustes', nombre: 'Ajustes', vista: 'ajustes', ico: 'ajustes', tono: '#cdbb9c' })
@@ -84,26 +87,36 @@
     vistaActual = nombre;
     document.body.dataset.vista = nombre;
     document.querySelectorAll('.vista').forEach((v) => v.classList.toggle('activa', v.id === 'v-' + nombre));
-    $('barra-titulo').textContent = TITULOS[nombre] || '';
+    $('barra-titulo').textContent = nombre === 'chat' ? Nav.tituloChat : (TITULOS[nombre] || '');
     if (arriba) $('vistas').scrollTop = 0;
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
     if (nombre === 'casa') pintarCasa();
+    if (window.Social) Social.alMostrar(nombre);
   }
   // Cada aplicación abierta es una entrada del historial: el botón Atrás del teléfono vuelve al inicio.
   function ir(nombre, arriba = true) {
     if (!NOMBRES.includes(nombre)) nombre = 'casa';
     if (nombre === vistaActual) { if (arriba) $('vistas').scrollTop = 0; return; }
-    if (nombre === 'casa') { if (history.state && history.state.app) history.back(); else mostrar('casa'); return; }
-    if (vistaActual === 'casa') history.pushState({ app: nombre }, ''); else history.replaceState({ app: nombre }, '');
+    if (nombre === 'casa') {
+      if (history.state && history.state.app === 'chat') history.go(-2);          // el chat está una pantalla más adentro
+      else if (history.state && history.state.app) history.back();
+      else mostrar('casa');
+      return;
+    }
+    if (nombre === 'chat') history.pushState({ app: 'chat' }, '');
+    else if (vistaActual === 'casa') history.pushState({ app: nombre }, '');
+    else history.replaceState({ app: nombre }, '');
     mostrar(nombre, arriba);
   }
   window.addEventListener('popstate', (e) => {
     if (e.state && e.state.juego) return;
-    const destino = (e.state && e.state.app) || 'casa';
+    let destino = (e.state && e.state.app) || 'casa';
+    if (destino === 'chat' && !(window.Social && Social.chatActivo())) destino = 'mensajes';
     if (destino !== vistaActual && NOMBRES.includes(destino)) mostrar(destino, false);
   });
-  $('btn-atras').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
+  window.Nav = { ir: (n) => ir(n), actual: () => vistaActual, tituloChat: '' };
+  $('btn-atras').addEventListener('click', () => { AX.vibrar(6); if (vistaActual === 'chat') history.back(); else ir('casa'); });
   $('pill').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !Juegos.activo() && vistaActual !== 'casa') ir('casa'); });
 
@@ -133,7 +146,56 @@
     w.classList.toggle('listo', r.listos > 0);
     $('w-trofeos-txt').textContent = r.listos > 0 ? (r.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${r.listos} premios por reclamar`) : (r.logrados === r.total ? 'Los tienes todos' : 'Sigue jugando para completar más retos');
   }
-  function pintarCasa() { pintarWidgetTrofeos(); }
+  function pintarWidgetMensajes() {
+    const s = window.Social && Social.sesion(), est = window.Social ? Social.estado() : { noLeidos: 0, solicitudes: 0 };
+    const n = $('w-msg-n'), t = $('w-msg-txt'), w = $('w-mensajes');
+    w.classList.toggle('listo', !!s && est.noLeidos > 0);
+    if (!s) { n.textContent = ''; t.textContent = 'Inicia sesión para chatear con tus amigos.'; return; }
+    n.textContent = est.noLeidos ? (est.noLeidos === 1 ? '1 nuevo' : `${est.noLeidos} nuevos`) : '';
+    t.textContent = est.noLeidos ? 'Toca para leer tus mensajes' : (est.solicitudes ? (est.solicitudes === 1 ? 'Tienes 1 solicitud de contacto' : `Tienes ${est.solicitudes} solicitudes de contacto`) : `Hola, ${s.usuario}. No tienes mensajes nuevos.`);
+  }
+  function pintarCasa() { pintarWidgetTrofeos(); pintarWidgetMensajes(); }
+  window.addEventListener('social-cambio', pintarWidgetMensajes);
+  $('w-mensajes').addEventListener('click', () => { AX.vibrar(8); ir(window.Social && Social.sesion() ? 'mensajes' : 'cuenta'); });
+
+  // Widgets de la pantalla de inicio: se pueden ocultar y cambiar de orden (Ajustes > Pantalla de inicio).
+  const WIDGETS = [
+    { id: 'reloj', nombre: 'Hora y fecha' }, { id: 'servidor', nombre: 'Servidor' }, { id: 'mensajes', nombre: 'Mensajes' },
+    { id: 'trofeos', nombre: 'Trofeos' }, { id: 'novedades', nombre: 'Última novedad' }
+  ];
+  function configWidgets() {
+    const c = AX.leer('widgets', null) || {};
+    const ids = WIDGETS.map((w) => w.id);
+    const orden = (Array.isArray(c.orden) ? c.orden.filter((x) => ids.includes(x)) : []);
+    for (const i of ids) if (!orden.includes(i)) orden.push(i);
+    return { orden, ocultos: Array.isArray(c.ocultos) ? c.ocultos.filter((x) => ids.includes(x)) : [] };
+  }
+  function aplicarWidgets() {
+    const { orden, ocultos } = configWidgets();
+    document.querySelectorAll('#widgets [data-w]').forEach((w) => {
+      w.style.order = String(orden.indexOf(w.dataset.w)); w.classList.toggle('oculto', ocultos.includes(w.dataset.w));
+    });
+    const medios = ['reloj', 'servidor'].filter((i) => !ocultos.includes(i));
+    document.querySelectorAll('#widgets .w-reloj, #widgets .w-servidor').forEach((w) => w.classList.toggle('completo', medios.length === 1));
+  }
+  function pintarListaWidgets() {
+    const cont = $('lista-widgets'); cont.replaceChildren();
+    const { orden, ocultos } = configWidgets();
+    orden.forEach((id, i) => {
+      const def = WIDGETS.find((w) => w.id === id);
+      const f = el('div', 'widget-fila'); const on = !ocultos.includes(id);
+      f.append(el('strong', '', def.nombre));
+      const subir = el('button', 'icono-btn sube', ''); subir.type = 'button'; subir.setAttribute('aria-label', `Subir ${def.nombre}`); subir.append(icono('volver', 18)); subir.disabled = i === 0;
+      const baja = el('button', 'icono-btn baja', ''); baja.type = 'button'; baja.setAttribute('aria-label', `Bajar ${def.nombre}`); baja.append(icono('volver', 18)); baja.disabled = i === orden.length - 1;
+      const sw = el('button', 'interruptor'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-label', `Mostrar ${def.nombre}`);
+      const guardar = (nuevaOrden, nuevosOcultos) => { AX.guardar('widgets', { orden: nuevaOrden, ocultos: nuevosOcultos }); aplicarWidgets(); pintarListaWidgets(); };
+      subir.addEventListener('click', () => { AX.vibrar(6); const o = [...orden]; [o[i - 1], o[i]] = [o[i], o[i - 1]]; guardar(o, ocultos); });
+      baja.addEventListener('click', () => { AX.vibrar(6); const o = [...orden]; [o[i + 1], o[i]] = [o[i], o[i + 1]]; guardar(o, ocultos); });
+      sw.addEventListener('click', () => { AX.vibrar(8); guardar(orden, on ? [...ocultos, id] : ocultos.filter((x) => x !== id)); });
+      f.append(subir, baja, sw); cont.append(f);
+    });
+  }
+  aplicarWidgets(); pintarListaWidgets();
   window.addEventListener('trofeos-cambio', pintarWidgetTrofeos);
   $('w-servidor-abrir').addEventListener('click', () => { AX.vibrar(8); ir('inicio'); });
   $('w-trofeos').addEventListener('click', () => { AX.vibrar(8); ir('trofeos'); });
@@ -399,6 +461,7 @@
   }
   window.addEventListener('juego-cerrado', () => { pintarJuegos(); if (window.Trofeos) Trofeos.revisar(); });
   if (window.Trofeos) Trofeos.iniciar();
+  if (window.Social) Social.iniciar();
 
   // ---------- Ajustes ----------
   function pintarFondos() {
@@ -457,7 +520,10 @@
   pintarJuegos();
   pintarFondos();
   const inicial = location.hash.replace('#', '');
-  if (history.state && history.state.app && NOMBRES.includes(history.state.app)) mostrar(history.state.app, false);
+  if (history.state && history.state.app && NOMBRES.includes(history.state.app)) {
+    if (history.state.app === 'chat') history.replaceState({ app: 'mensajes' }, '');   // el chat no se puede reabrir solo
+    mostrar(history.state.app === 'chat' ? 'mensajes' : history.state.app, false);
+  }
   else if (inicial && inicial !== 'casa' && NOMBRES.includes(inicial)) ir(inicial, false);
   else mostrar('casa', false);
 

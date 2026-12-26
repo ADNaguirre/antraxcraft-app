@@ -1,6 +1,11 @@
-# AntraxCraft App v0.9.0
+# AntraxCraft App v0.10.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.10.0
+Cuentas, contactos y mensajes. Se crea una cuenta con el nombre de Minecraft y una contraseña (Perfil). En Contactos se busca a otros jugadores y se les manda una solicitud; solo los contactos aceptados pueden escribirse. En Mensajes hay chats de texto con aviso de no leídos. En Ajustes, "Pantalla de inicio" permite ocultar y reordenar los widgets. Hay un widget nuevo de Mensajes.
+
+Requiere actualizar el Worker de Cloudflare con el `worker.js` nuevo (las tablas se crean solas). Archivo nuevo en la app: `social.js`.
 
 ## Novedad de la 0.9.0
 La app ahora es un celular: pantalla de inicio con widgets (hora y fecha, servidor, trofeos, novedades), aplicaciones (los 4 juegos, Guía, Discord y Ajustes) y un dock con Servidor, Novedades, Juegos y Trofeos. Cada aplicación se abre a pantalla completa y se regresa con la flecha, la píldora de abajo o el botón Atrás del teléfono. Trae el arte de AntraxCraft: logo de la isla en la pantalla de carga y como ícono de la app, rótulo de la taberna en el inicio y 4 fondos de pantalla. En Ajustes se puede elegir fondo o subir una foto propia. En computadora el celular se muestra enmarcado.
