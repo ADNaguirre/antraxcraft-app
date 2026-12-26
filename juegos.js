@@ -396,11 +396,408 @@
     return { destruir() { vivo = false; cancelAnimationFrame(raf); }, _estado: () => est, _paso: paso, _empezar: empezar };
   }
 
+  // ---------- Filo de diamante: corta cabezas con la espada y esquiva la dinamita ----------
+  // Las criaturas son originales (cabeza cúbica, dibujada con pixeles). Mientras más puntos dan,
+  // menos salen y más difíciles son: más rápidas, más chicas o con dos de vida.
+  const MOBS = [
+    { id: 'mohoso', nombre: 'Mohoso', pts: 1, peso: 46, r: 22, hp: 1, h: [240, 380], vel: 1, color: '#5fb35a',
+      pal: { g: '#5fb35a', G: '#3f8a46', m: '#86d47a', e: '#16241a', d: '#1d3a22' },
+      mapa: ['gmggGggm', 'ggmggmgg', 'geeggeeg', 'geeggeeg', 'gggggggg', 'gdggggdg', 'gddddddg', 'GggmgggG'] },
+    { id: 'calavera', nombre: 'Calavera', pts: 2, peso: 26, r: 21, hp: 1, h: [250, 390], vel: 1.05, color: '#e8e6dc',
+      pal: { w: '#e8e6dc', s: '#bdb9a8', k: '#2a2a33' },
+      mapa: ['wwwwwwww', 'wswwwwsw', 'wkkwwkkw', 'wkkwwkkw', 'wwwkkwww', 'wwwwwwww', 'wkwkwkww', 'ssssssss'] },
+    { id: 'aranoso', nombre: 'Arañoso', pts: 3, peso: 14, r: 19, hp: 1, h: [270, 400], vel: 1.2, color: '#5b4482',
+      pal: { p: '#3b2a55', q: '#5b4482', r: '#ff4d5e', w: '#f2f0f8' },
+      mapa: ['ppqpppqp', 'pppppppp', 'prrpprrp', 'prrpprrp', 'ppprrppp', 'pqpppppq', 'pppppppp', 'pwpppwpp'] },
+    { id: 'brumoso', nombre: 'Brumoso', pts: 5, peso: 8, r: 20, hp: 1, h: [260, 380], vel: 1, flota: 46, color: '#8ccfe0',
+      pal: { c: '#bfeaf2', b: '#8ccfe0', k: '#1a2b3a' },
+      mapa: ['cccccccc', 'cbcccbcc', 'ckkcckkc', 'ckkcckkc', 'cccccccc', 'ccckkccc', 'ccckkccc', 'cbcbcbcb'] },
+    { id: 'chispin', nombre: 'Chispín', pts: 8, peso: 4, r: 15, hp: 1, h: [300, 420], vel: 1.45, zig: 75, color: '#ff8a2b',
+      pal: { o: '#ff8a2b', y: '#ffd23f', r: '#e5452e', k: '#2a1410' },
+      mapa: ['oyoyoyoy', 'oooyyooo', 'okkookko', 'oyooooyo', 'oooooooo', 'okokokok', 'oooooooo', 'rrrrrrrr'] },
+    { id: 'coloso', nombre: 'Coloso', pts: 15, peso: 2, r: 28, hp: 2, h: [200, 260], vel: 1.25, color: '#a06bff',
+      pal: { n: '#2a2140', N: '#3d2f5e', v: '#a06bff' },
+      mapa: ['NNNNNNNN', 'nNnnnnNn', 'nvvnnvvn', 'nvvnnvvn', 'nnnnnnnn', 'nnvnnvnn', 'nnnvvnnn', 'NnnNNnnN'] }
+  ];
+  const PODERES = [
+    { id: 'vida', nombre: 'Vida extra', color: '#ff6b5e', peso: 0.5 },
+    { id: 'doble', nombre: 'Puntos dobles', color: '#ffc83d', peso: 1.6, dur: 15 },
+    { id: 'horda', nombre: 'Horda', color: '#9be564', peso: 1.2, dur: 12 },
+    { id: 'calma', nombre: 'Sin dinamita', color: '#6fb8ff', peso: 1.2, dur: 15 },
+    { id: 'lento', nombre: 'Cámara lenta', color: '#c79bff', peso: 1.2, dur: 8 }
+  ];
+  const MAX_VIDAS = 5;
+  let spritesNinja = null;
+  function crearSprites() {
+    if (spritesNinja) return spritesNinja;
+    spritesNinja = {};
+    for (const m of MOBS) {
+      const c = document.createElement('canvas'); c.width = c.height = 72;
+      const x = c.getContext('2d');
+      x.fillStyle = '#14121c'; x.fillRect(0, 0, 72, 72);
+      m.mapa.forEach((fila, j) => [...fila].forEach((ch, i) => { x.fillStyle = m.pal[ch] || '#ff00ff'; x.fillRect(4 + i * 8, 4 + j * 8, 8, 8); }));
+      x.fillStyle = 'rgba(255,255,255,.2)'; x.fillRect(4, 4, 64, 3);
+      x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(4, 65, 64, 3);
+      spritesNinja[m.id] = c;
+    }
+    return spritesNinja;
+  }
+  function distSeg(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    let t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function juegoNinja(cuerpo, marco) {
+    const LW = 300, LH = 440, GRAV = 430;
+    const SP = crearSprites();
+    const cv = el('canvas', 'atrapa-cv'); cv.width = LW * 2; cv.height = LH * 2;
+    const g = cv.getContext('2d'); g.scale(2, 2);
+    const caja = el('div', 'atrapa'); caja.append(cv); cuerpo.append(caja);
+    const velo = el('div', 'atrapa-velo'); caja.append(velo);
+
+    const rr = AX.rng(Date.now() | 1);
+    const est = {};
+    function limpiar() {
+      Object.assign(est, { puntos: 0, vidas: 3, cabezas: 0, pend: 0, items: [], frag: [], chispas: [], textos: [], explos: [], estela: [],
+        efectos: { doble: 0, horda: 0, calma: 0, lento: 0 }, t: 0, spawn: 0.5, jugando: false, sacudida: 0, flash: 0,
+        cadena: { n: 0, t: 0, trazo: 0 }, ultPoder: -99, mejorCorte: 0, trazo: 0 });
+    }
+    limpiar(); est.rt = 0;
+    const polvo = Array.from({ length: 34 }, () => ({ x: rr() * LW, y: rr() * LH, v: 4 + rr() * 12, s: 1 + rr() * 1.5 }));
+    // Fondo fijo: se dibuja una sola vez.
+    const fondo = document.createElement('canvas'); fondo.width = LW; fondo.height = LH;
+    { const f = fondo.getContext('2d'); const gr = f.createLinearGradient(0, 0, 0, LH); gr.addColorStop(0, '#0a1722'); gr.addColorStop(0.6, '#142c3b'); gr.addColorStop(1, '#1d1a33');
+      f.fillStyle = gr; f.fillRect(0, 0, LW, LH);
+      f.fillStyle = 'rgba(120,200,230,.05)';
+      for (let i = 0; i < 4; i++) { f.beginPath(); f.moveTo(40 + i * 70, 0); f.lineTo(70 + i * 70, 0); f.lineTo(10 + i * 70, LH); f.lineTo(-30 + i * 70, LH); f.fill(); }
+      f.fillStyle = 'rgba(0,0,0,.25)'; for (let y = LH - 60; y < LH; y += 12) for (let x = ((y / 12) % 2) * 15; x < LW; x += 30) f.fillRect(x, y, 29, 11);
+      const v = f.createRadialGradient(LW / 2, LH / 2, 120, LW / 2, LH / 2, 280); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+      f.fillStyle = v; f.fillRect(0, 0, LW, LH); }
+    let ultimo = 0, raf = 0, vivo = true, abajo = false, px = 0, py = 0, congelado = false;
+
+    // ----- Pantallas de mensaje -----
+    function leyenda() {
+      const l = el('div', 'ninja-leyenda');
+      for (const m of MOBS) {
+        const c = el('div', 'ninja-ley'); const im = document.createElement('img'); im.src = SP[m.id].toDataURL(); im.alt = m.nombre; im.width = 30; im.height = 30;
+        c.append(im, el('b', '', `${m.pts}`)); l.append(c);
+      }
+      const d = el('div', 'ninja-ley malo'); const dc = document.createElement('canvas'); dc.width = dc.height = 60; dc.style.width = dc.style.height = '30px';
+      const gg = dc.getContext('2d'); gg.translate(30, 30); dinamita(gg, 20, 0, 0); d.append(dc, el('b', '', '-1 vida')); l.append(d);
+      return l;
+    }
+    function mensaje(titulo, texto, boton, alPulsar, ley) {
+      velo.replaceChildren();
+      const b = el('button', 'btn-madera chico', boton); b.type = 'button'; b.addEventListener('click', alPulsar);
+      velo.append(el('h3', '', titulo), el('p', '', texto));
+      if (ley) velo.append(leyenda());
+      velo.append(b); velo.hidden = false;
+    }
+    function empezar() {
+      limpiar(); est.jugando = true; velo.hidden = true; marco.info('0 puntos');
+    }
+
+    // ----- Lanzamiento de objetos -----
+    function elegirMob() {
+      let q = rr() * 100;
+      for (const m of MOBS) { q -= m.peso; if (q <= 0) return m; }
+      return MOBS[0];
+    }
+    function elegirPoder() {
+      const lista = PODERES.filter((p) => p.id !== 'vida' || est.vidas < MAX_VIDAS);
+      let q = rr() * lista.reduce((s, p) => s + p.peso, 0);
+      for (const p of lista) { q -= p.peso; if (q <= 0) return p; }
+      return lista[0];
+    }
+    function lanzar(it) {
+      it.x = 30 + rr() * (LW - 60); it.y = LH + it.r;
+      const h = it.h[0] + rr() * (it.h[1] - it.h[0]);
+      it.vy = -Math.sqrt(2 * GRAV * h);
+      const T = 2 * Math.abs(it.vy) / GRAV;
+      it.vx = (LW * 0.5 + (rr() - 0.5) * LW * 0.55 - it.x) / T;
+      it.rot = rr() * 6; it.spin = (rr() - 0.5) * 4; it.fase = rr() * 6; it.cd = 0; it.hecho = false;
+      est.items.push(it);
+    }
+    function nuevoObjeto() {
+      const pPoder = (est.t - est.ultPoder > 6) ? 0.057 : 0;
+      const pBomba = (est.efectos.calma > 0 || est.t < 6) ? 0 : Math.min(0.24, 0.07 + est.t * 0.0014);
+      const q = rr();
+      if (q < pPoder) {
+        const p = elegirPoder(); est.ultPoder = est.t;
+        lanzar({ k: 'poder', def: p, r: 17, hp: 1, h: [250, 340], vel: 1 });
+      } else if (q < pPoder + pBomba) {
+        lanzar({ k: 'bomba', r: 20, hp: 1, h: [240, 360], vel: 1 });
+      } else {
+        const m = elegirMob();
+        lanzar({ k: 'mob', def: m, r: m.r, hp: m.hp, h: m.h, vel: m.vel });
+      }
+    }
+    function oleada() {
+      let n = 1 + Math.floor(rr() * (1 + Math.min(3, est.t / 30)));
+      if (est.efectos.horda > 0) n += 2;
+      for (let i = 0; i < n; i++) nuevoObjeto();
+    }
+
+    // ----- Efectos visuales -----
+    function chips(x, y, color, n = 10) {
+      for (let i = 0; i < n; i++) est.chispas.push({ x, y, vx: (rr() - 0.5) * 220, vy: -rr() * 180 - 30, v: 0.7 + rr() * 0.3, color, s: 2 + rr() * 3 });
+    }
+    function texto(x, y, txt, col) { est.textos.push({ x: Math.max(30, Math.min(LW - 30, x)), y, txt, col, v: 1 }); }
+    function sumarPuntos(n) { est.puntos += n * (est.efectos.doble > 0 ? 2 : 1); marco.info(`${est.puntos} puntos`); }
+
+    // ----- Cadena de cortes (varias cabezas de un solo tajo) -----
+    function cerrarCadena() {
+      const c = est.cadena;
+      if (c.n >= 3) {
+        const bono = c.n * (est.efectos.doble > 0 ? 2 : 1);
+        est.puntos += bono; marco.info(`${est.puntos} puntos`);
+        texto(LW / 2, 120, `Combo x${c.n}  +${bono}`, '#ffd23f');
+        AX.vibrar([15, 20, 15]);
+      }
+      if (c.n > est.mejorCorte) est.mejorCorte = c.n;
+      if (c.n > 0 && c.n > AX.leer('mejor.corteNinja', 0)) AX.guardar('mejor.corteNinja', c.n);
+      c.n = 0;
+    }
+    function flush() { if (est.pend > 0) { AX.sumar('cabezasNinja', est.pend); est.pend = 0; return true; } return false; }
+
+    // ----- Cortes -----
+    function golpear(it, ang) {
+      it.cd = 0.25;
+      est.chispas.push({ x: it.x, y: it.y, vx: 0, vy: 0, v: 0.12, color: '#ffffff', s: 14, destello: true });
+      if (it.k === 'mob') {
+        it.hp--;
+        if (it.hp > 0) { it.tocado = true; it.vy -= 90; chips(it.x, it.y, it.def.color, 8); AX.vibrar(8); return; }
+        it.hecho = true;
+        const loc = ang - it.rot;
+        for (const lado of [1, -1]) {
+          est.frag.push({ id: it.def.id, r: it.r, x: it.x, y: it.y, rot: it.rot, spin: it.spin + lado * (1.5 + rr() * 2), loc, lado,
+            vx: it.vx * 0.5 + Math.cos(ang + Math.PI / 2) * lado * 70, vy: it.vy * 0.4 + Math.sin(ang + Math.PI / 2) * lado * 70 - 40, v: 1.6 });
+        }
+        chips(it.x, it.y, it.def.color, 12);
+        const mult = est.efectos.doble > 0 ? 2 : 1;
+        sumarPuntos(it.def.pts);
+        texto(it.x, it.y - 14, `+${it.def.pts * mult}`, mult > 1 ? '#ffc83d' : '#ffffff');
+        est.cabezas++; est.pend++;
+        if (est.pend >= 25) { flush(); if (window.Trofeos) Trofeos.revisar(); }
+        const c = est.cadena;
+        if (c.n > 0 && (c.trazo !== est.trazo || est.t - c.t > 0.35)) cerrarCadena();
+        c.n++; c.t = est.t; c.trazo = est.trazo;
+        AX.vibrar(10);
+      } else if (it.k === 'bomba') {
+        it.hecho = true; est.vidas--; est.sacudida = 0.4; est.flash = 0.45;
+        est.explos.push({ x: it.x, y: it.y, v: 0.5 }); chips(it.x, it.y, '#ff8a2b', 18); chips(it.x, it.y, '#ffd23f', 10);
+        texto(it.x, it.y - 14, '-1 vida', '#ff6b5e'); AX.vibrar([60, 30, 60]);
+        cerrarCadena();
+      } else {
+        it.hecho = true; const p = it.def;
+        if (p.id === 'vida') est.vidas = Math.min(MAX_VIDAS, est.vidas + 1); else est.efectos[p.id] = p.dur;
+        chips(it.x, it.y, p.color, 14); texto(it.x, it.y - 18, p.nombre, p.color); AX.vibrar([10, 20, 10]);
+      }
+    }
+    function cortar(x0, y0, x1, y1) {
+      if (!est.jugando || Math.hypot(x1 - x0, y1 - y0) < 2) return;
+      const ang = Math.atan2(y1 - y0, x1 - x0);
+      for (const it of est.items) {
+        if (it.hecho || it.cd > 0) continue;
+        if (distSeg(it.x, it.y, x0, y0, x1, y1) <= it.r * 0.92 + 3) golpear(it, ang);
+      }
+    }
+
+    function paso(dt) {
+      est.rt += dt;
+      for (const e of polvo) { e.y -= e.v * dt; if (e.y < 0) { e.y = LH; e.x = rr() * LW; } }
+      for (const c of est.chispas) { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 420 * dt; c.v -= dt; }
+      est.chispas = est.chispas.filter((c) => c.v > 0);
+      for (const f of est.frag) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 520 * dt; f.rot += f.spin * dt; f.v -= dt; }
+      est.frag = est.frag.filter((f) => f.v > 0 && f.y < LH + 60);
+      for (const t of est.textos) { t.y -= 30 * dt; t.v -= dt * 0.9; }
+      est.textos = est.textos.filter((t) => t.v > 0);
+      for (const x of est.explos) x.v -= dt; est.explos = est.explos.filter((x) => x.v > 0);
+      est.estela = est.estela.filter((p) => est.rt - p.t < 0.2);
+      est.sacudida = Math.max(0, est.sacudida - dt); est.flash = Math.max(0, est.flash - dt);
+      if (!est.jugando) {
+        // En la pantalla de inicio algunos objetos vuelan solos para que no se vea vacío.
+        const dj0 = dt;
+        for (const it of est.items) { it.vy += GRAV * dj0; it.y += it.vy * dj0; it.x += it.vx * dj0; it.rot += it.spin * dj0; }
+        est.items = est.items.filter((it) => it.y < LH + 60 || it.vy < 0);
+        est.spawn -= dt; if (est.spawn <= 0) { const m = MOBS[Math.floor(rr() * 3)]; lanzar({ k: 'mob', def: m, r: m.r, hp: 1, h: [240, 340], vel: 1 }); est.spawn = 1.2; }
+        return;
+      }
+      est.t += dt;
+      for (const k of Object.keys(est.efectos)) est.efectos[k] = Math.max(0, est.efectos[k] - dt);
+      const dj = dt * (est.efectos.lento > 0 ? 0.55 : 1);
+      est.spawn -= dj;
+      if (est.spawn <= 0) { oleada(); est.spawn = Math.max(0.7, 1.7 - est.t * 0.008) * (0.8 + rr() * 0.4) * (est.efectos.horda > 0 ? 0.5 : 1); }
+      for (const it of est.items) {
+        const d = dj * it.vel; it.cd -= dt;
+        it.vy += GRAV * d; it.y += it.vy * d; it.fase += d * 6; it.rot += it.spin * d;
+        const lat = it.k === 'mob' ? (it.def.zig ? Math.sin(it.fase) * it.def.zig : it.def.flota ? Math.sin(it.fase * 0.6) * it.def.flota : 0) : 0;
+        it.x += (it.vx + lat) * d;
+      }
+      est.items = est.items.filter((it) => !it.hecho && (it.y < LH + it.r + 40 || it.vy < 0));
+      const c = est.cadena; if (c.n > 0 && est.t - c.t > 0.35) cerrarCadena();
+      if (est.vidas <= 0) terminar();
+    }
+    function guardarRecord() {
+      const mejor = AX.leer('mejor.ninja', 0);
+      if (est.puntos > mejor) { AX.guardar('mejor.ninja', est.puntos); return true; }
+      return false;
+    }
+    function terminar() {
+      est.jugando = false; cerrarCadena(); flush();
+      const mejor = AX.leer('mejor.ninja', 0), record = guardarRecord();
+      if (window.Trofeos) setTimeout(() => Trofeos.revisar(), 0);
+      if (record) { const r = cv.getBoundingClientRect(); AX.confeti(r.left + r.width / 2, r.top + 80); }
+      mensaje(record ? 'Nuevo récord' : 'Se acabó',
+        `${est.puntos} puntos y ${est.cabezas} cabezas cortadas.${record ? '' : ` Tu récord es ${mejor}.`}`, 'Jugar de nuevo', empezar);
+    }
+
+    // ----- Dibujo -----
+    function corazon(x, y, s, color) {
+      const m = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
+      g.fillStyle = color; m.forEach((f, j) => [...f].forEach((ch, i) => { if (ch === '1') g.fillRect(x + i * s, y + j * s, s, s); }));
+    }
+    function dibujarPoder(it) {
+      const p = it.def, pul = 1 + Math.sin(it.fase * 1.4) * 0.06;
+      g.save(); g.translate(it.x, it.y); g.scale(pul, pul);
+      const rg = g.createRadialGradient(0, 0, 4, 0, 0, 26); rg.addColorStop(0, p.color + 'cc'); rg.addColorStop(1, p.color + '00');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 26, 0, 7); g.fill();
+      g.fillStyle = '#10202c'; g.beginPath(); g.arc(0, 0, 16, 0, 7); g.fill();
+      g.lineWidth = 3; g.strokeStyle = p.color; g.stroke();
+      g.fillStyle = p.color; g.strokeStyle = p.color;
+      if (p.id === 'vida') corazon(-7, -6, 2, p.color);
+      else if (p.id === 'doble') { g.font = '700 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('x2', 0, 1); }
+      else if (p.id === 'horda') { g.fillRect(-9, -8, 7, 7); g.fillRect(2, -8, 7, 7); g.fillRect(-3.5, 1, 7, 7); }
+      else if (p.id === 'calma') { g.fillStyle = '#e8f3ff'; g.beginPath(); g.arc(0, 1, 7, 0, 7); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#ff6b5e'; g.beginPath(); g.moveTo(-9, 9); g.lineTo(9, -9); g.stroke(); }
+      else { g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 8, 0, 7); g.stroke(); g.beginPath(); g.moveTo(0, -5); g.lineTo(0, 0); g.lineTo(4, 3); g.stroke(); }
+      g.restore();
+    }
+    function dinamita(c, r, rot, fase) {
+      c.save(); c.rotate(rot); const s = r / 20;
+      c.scale(s, s);
+      c.fillStyle = '#14121c'; c.fillRect(-17, -14, 34, 30);
+      const cols = ['#d8453a', '#e85a4a', '#c23a30'];
+      for (let i = 0; i < 3; i++) { c.fillStyle = cols[i]; c.fillRect(-15 + i * 10.5, -12, 9, 26); c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(-15 + i * 10.5, -12, 2.5, 26); }
+      c.fillStyle = '#e8d9a0'; c.fillRect(-17, -3, 34, 7); c.fillStyle = '#b8a76c'; c.fillRect(-17, 2, 34, 2);
+      c.strokeStyle = '#8a6a3c'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(0, -12); c.quadraticCurveTo(6, -22, 12, -20); c.stroke();
+      const f = Math.sin(fase * 3);
+      c.fillStyle = f > 0 ? '#ffd23f' : '#ffffff'; c.fillRect(10, -24, 5, 5);
+      c.fillStyle = '#ff8a2b'; c.fillRect(8 + f * 2, -26, 3, 3); c.fillRect(14, -22 - f * 2, 3, 3);
+      c.restore();
+    }
+    function mitad(f) {
+      g.save(); g.translate(f.x, f.y); g.rotate(f.rot);
+      g.save(); g.rotate(f.loc); g.beginPath(); g.rect(-60, f.lado > 0 ? 0 : -60, 120, 60); g.clip(); g.rotate(-f.loc);
+      g.imageSmoothingEnabled = false; g.drawImage(SP[f.id], -f.r, -f.r, f.r * 2, f.r * 2);
+      g.restore(); g.restore();
+    }
+    function espada(x, y, ang) {
+      g.save(); g.translate(x, y); g.rotate(ang);
+      g.fillStyle = '#14121c'; g.fillRect(-46, -3.5, 52, 7);
+      g.fillStyle = '#46d6e0'; g.fillRect(-30, -2.5, 34, 5);
+      g.fillStyle = '#c9faff'; g.fillRect(-30, -2.5, 34, 1.8);
+      g.beginPath(); g.moveTo(4, -2.5); g.lineTo(11, 0); g.lineTo(4, 2.5); g.fill();
+      g.fillStyle = '#c9a24a'; g.fillRect(-34, -8, 5, 16);
+      g.fillStyle = '#7a5232'; g.fillRect(-45, -2, 11, 4);
+      g.restore();
+    }
+    function dibujar() {
+      const sx = est.sacudida > 0 ? (rr() - 0.5) * 9 : 0, sy = est.sacudida > 0 ? (rr() - 0.5) * 9 : 0;
+      g.save(); g.translate(sx, sy);
+      g.drawImage(fondo, -10, -10, LW + 20, LH + 20);
+      g.fillStyle = 'rgba(180,230,255,.35)'; for (const e of polvo) g.fillRect(e.x, e.y, e.s, e.s);
+      for (const it of est.items) {
+        g.save(); g.translate(it.x, it.y);
+        if (it.k === 'mob') {
+          g.rotate(it.rot); g.imageSmoothingEnabled = false;
+          if (it.def.id === 'brumoso') g.globalAlpha = 0.62 + 0.3 * Math.sin(it.fase * 1.7);
+          g.drawImage(SP[it.def.id], -it.r, -it.r, it.r * 2, it.r * 2);
+          g.globalAlpha = 1;
+          if (it.tocado) { g.strokeStyle = '#c9faff'; g.lineWidth = 2; g.beginPath(); g.moveTo(-it.r * 0.7, it.r * 0.5); g.lineTo(it.r * 0.7, -it.r * 0.6); g.stroke(); }
+          g.restore();
+        } else if (it.k === 'bomba') { dinamita(g, it.r, Math.sin(it.rot) * 0.5, it.fase); g.restore(); }
+        else { g.restore(); dibujarPoder(it); }
+      }
+      for (const f of est.frag) { g.globalAlpha = Math.min(1, f.v * 1.4); mitad(f); }
+      g.globalAlpha = 1;
+      for (const x of est.explos) { const k = 1 - x.v / 0.5; const rg = g.createRadialGradient(x.x, x.y, 2, x.x, x.y, 14 + k * 70); rg.addColorStop(0, 'rgba(255,240,170,' + (1 - k) + ')'); rg.addColorStop(0.5, 'rgba(255,120,40,' + (0.8 * (1 - k)) + ')'); rg.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = rg; g.beginPath(); g.arc(x.x, x.y, 14 + k * 70, 0, 7); g.fill(); }
+      for (const c of est.chispas) {
+        if (c.destello) { g.globalAlpha = c.v / 0.12; g.fillStyle = '#e9fdff'; g.beginPath(); g.arc(c.x, c.y, c.s * (1.2 - c.v / 0.12 * 0.4), 0, 7); g.fill(); continue; }
+        g.globalAlpha = Math.min(1, c.v * 2); g.fillStyle = c.color; g.fillRect(c.x, c.y, c.s, c.s);
+      }
+      g.globalAlpha = 1;
+      // Estela de la espada
+      const e = est.estela;
+      if (e.length > 1) {
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        for (const [ancho, col, alfa] of [[9, '70,214,224', 0.28], [5, '150,240,250', 0.55], [2.2, '255,255,255', 0.95]]) {
+          for (let i = 1; i < e.length; i++) {
+            const k = 1 - (est.rt - e[i].t) / 0.2; if (k <= 0) continue;
+            g.strokeStyle = `rgba(${col},${alfa * k})`; g.lineWidth = ancho * (0.4 + 0.6 * k);
+            g.beginPath(); g.moveTo(e[i - 1].x, e[i - 1].y); g.lineTo(e[i].x, e[i].y); g.stroke();
+          }
+        }
+        const a = e[e.length - 2], b = e[e.length - 1];
+        if (est.rt - b.t < 0.12 && Math.hypot(b.x - a.x, b.y - a.y) > 0.5) espada(b.x, b.y, Math.atan2(b.y - a.y, b.x - a.x));
+      }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (const t of est.textos) { g.globalAlpha = Math.min(1, t.v * 1.5); g.font = '700 15px system-ui, sans-serif'; g.lineWidth = 3; g.strokeStyle = '#10161e'; g.strokeText(t.txt, t.x, t.y); g.fillStyle = t.col; g.fillText(t.txt, t.x, t.y); }
+      g.globalAlpha = 1;
+      if (est.flash > 0) { g.fillStyle = `rgba(255,90,60,${est.flash * 0.9})`; g.fillRect(-10, -10, LW + 20, LH + 20); }
+      g.restore();
+      // Marcador, vidas y efectos
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.font = '700 30px Georgia, serif'; g.lineWidth = 4; g.strokeStyle = '#0a1018'; g.strokeText(String(est.puntos), 12, 36); g.fillStyle = '#ffffff'; g.fillText(String(est.puntos), 12, 36);
+      for (let i = 0; i < MAX_VIDAS; i++) { if (i < est.vidas) corazon(LW - 12 - (MAX_VIDAS - i) * 18, 12, 2, '#ff6b5e'); else if (i < 3) corazon(LW - 12 - (MAX_VIDAS - i) * 18, 12, 2, 'rgba(255,255,255,.18)'); }
+      let yy = 50;
+      for (const p of PODERES) {
+        const v = est.efectos[p.id]; if (!(v > 0)) continue;
+        g.fillStyle = 'rgba(10,16,24,.7)'; g.fillRect(12, yy, 92, 14);
+        g.fillStyle = p.color; g.fillRect(14, yy + 2, 88 * v / p.dur, 10);
+        g.font = '700 9px system-ui, sans-serif'; g.fillStyle = '#10161e'; g.fillText(p.nombre, 18, yy + 10.5);
+        yy += 18;
+      }
+    }
+    function bucle(ahora) {
+      if (!vivo) return;
+      raf = requestAnimationFrame(bucle);
+      const dt = Math.min(0.05, ultimo ? (ahora - ultimo) / 1000 : 0.016); ultimo = ahora;
+      if (document.hidden) return;
+      if (!congelado) paso(dt);
+      dibujar();
+    }
+
+    // ----- Control: se corta deslizando el dedo o el mouse -----
+    const aLog = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (LW / r.width), (e.clientY - r.top) * (LH / r.height)]; };
+    cv.addEventListener('pointerdown', (e) => {
+      try { cv.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
+      abajo = true; est.trazo++; [px, py] = aLog(e); est.estela = [{ x: px, y: py, t: est.rt }];
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!abajo) return;
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      for (const ev of (evs.length ? evs : [e])) {
+        const [x, y] = aLog(ev); cortar(px, py, x, y); est.estela.push({ x, y, t: est.rt }); px = x; py = y;
+      }
+    });
+    const soltar = () => { abajo = false; };
+    cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+
+    mensaje('Filo de diamante', 'Desliza el dedo para cortar las cabezas. Cuanto más raras, más puntos. Cortar la dinamita te cuesta una vida.', 'Empezar', empezar, true);
+    raf = requestAnimationFrame(bucle);
+    return {
+      destruir() { vivo = false; cancelAnimationFrame(raf); if (est.jugando) { cerrarCadena(); guardarRecord(); } flush(); },
+      _estado: () => est, _paso: paso, _empezar: empezar, _cortar: cortar, _datos: { MOBS, PODERES }, _congelar: (v) => { congelado = v; }
+    };
+  }
+
   // ---------- Marco común ----------
   const LISTA = [
     { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe 29 bloques, de tierra a obsidiana, y mejora tu equipo. Es un juego largo.', crear: juegoMina, mejor: () => { const m = AX.leer('mina2', null); if (!m) return 'Sin jugar'; const d = Object.keys(m.rot || {}).filter((k) => m.rot[k] > 0).length; return `${d} de 29 bloques, ${AX.formato(m.total)} minerales`; }, icono: () => AX.roca(AX.hash('antrax-roca'), { h: 235, s: 14, l: 0, v: 'hsl(235 14% 78%)' }) },
     { id: 'memoria', nombre: 'Memoria de runas', desc: 'Encuentra las ocho parejas con la menor cantidad de movimientos.', crear: juegoMemoria, mejor: () => { const m = AX.leer('mejor.memoria', 0); return m ? `Récord: ${m} movimientos` : 'Sin récord'; }, icono: () => AX.runa(3 * 7919 + 13, '#a58bff') },
-    { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Atrapa gemas con la carreta y esquiva las rocas que caen.', crear: juegoAtrapa, mejor: () => { const m = AX.leer('mejor.atrapa', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.gema('#46d6e0') }
+    { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Atrapa gemas con la carreta y esquiva las rocas que caen.', crear: juegoAtrapa, mejor: () => { const m = AX.leer('mejor.atrapa', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.gema('#46d6e0') },
+    { id: 'ninja', nombre: 'Filo de diamante', desc: 'Corta cabezas con tu espada, esquiva la dinamita y atrapa bonus.', crear: juegoNinja, mejor: () => { const m = AX.leer('mejor.ninja', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.espada() }
   ];
 
   function abrir(id) {

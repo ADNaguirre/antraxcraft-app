@@ -1,6 +1,10 @@
-# AntraxCraft App v0.6.1
+# AntraxCraft App v0.7.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.7.0
+- Nuevo minijuego: Filo de diamante. Corta cabezas de criaturas con tu espada, esquiva la dinamita (3 vidas) y atrapa bonus: vida extra, puntos dobles, horda, sin dinamita y cámara lenta.
+- 7 trofeos nuevos con premio: puntos, cabezas cortadas en total y cortes de varias cabezas de un tajo.
 
 ## Novedad de la 0.6.1
 - Mina de Antrax: ya no se acumula nada con la app cerrada o en segundo plano. Al volver, los mineros reúnen la mitad de lo normal y como máximo 15 minutos.

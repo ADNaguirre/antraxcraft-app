@@ -165,6 +165,16 @@
       return s;
     },
     // Gema de píxeles (rombo con brillo).
+    espada() {
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', '0 0 11 11'); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
+      const px = (x, y, c, o = 1) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', 1); r.setAttribute('height', 1); r.setAttribute('fill', c); r.setAttribute('opacity', o); s.append(r); };
+      for (let i = 0; i < 7; i++) { px(9 - i, 1 + i, '#46d6e0'); if (i > 0 && i < 6) px(8 - i, 1 + i, '#c9faff'); }
+      px(10, 0, '#c9faff');
+      px(2, 6, '#c9a24a'); px(3, 7, '#c9a24a'); px(2, 8, '#c9a24a'); px(4, 5, '#c9a24a');
+      px(3, 8, '#7a5232'); px(2, 9, '#7a5232'); px(1, 10, '#7a5232');
+      return s;
+    },
     gema(color) {
       const s = document.createElementNS(NS, 'svg');
       s.setAttribute('viewBox', '0 0 9 9'); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');

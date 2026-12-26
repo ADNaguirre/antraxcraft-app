@@ -1,19 +1,242 @@
 {
-  "grupos": ["Mina de Antrax", "Memoria de runas", "Atrapagemas"],
+  "grupos": [
+    "Mina de Antrax",
+    "Memoria de runas",
+    "Atrapagemas",
+    "Filo de diamante"
+  ],
   "trofeos": [
-    { "id": "mina_toques_100",   "grupo": "Mina de Antrax", "nombre": "Primeros golpes",      "desc": "Pica 100 veces.",                         "stat": "toques",   "meta": 100,   "minMin": 2,   "nivel": 1, "premio": "16 panes" },
-    { "id": "mina_toques_1000",  "grupo": "Mina de Antrax", "nombre": "Brazo de minero",      "desc": "Pica 1.000 veces.",                       "stat": "toques",   "meta": 1000,  "minMin": 15,  "nivel": 2, "premio": "12 lingotes de hierro" },
-    { "id": "mina_toques_10000", "grupo": "Mina de Antrax", "nombre": "Manos de piedra",      "desc": "Pica 10.000 veces.",                      "stat": "toques",   "meta": 10000, "minMin": 120, "nivel": 3, "premio": "16 lingotes de oro" },
-    { "id": "mina_pico_10",      "grupo": "Mina de Antrax", "nombre": "Pico bien afilado",    "desc": "Lleva el pico reforzado al nivel 10.",    "stat": "nivelPico","meta": 10,    "minMin": 5,   "nivel": 1, "premio": "1 pico de hierro" },
-    { "id": "mina_pico_50",      "grupo": "Mina de Antrax", "nombre": "Herrero experto",      "desc": "Lleva el pico reforzado al nivel 50.",    "stat": "nivelPico","meta": 50,    "minMin": 90,  "nivel": 2, "premio": "1 pico de diamante" },
-    { "id": "mina_bloques_8",    "grupo": "Mina de Antrax", "nombre": "Coleccionista",        "desc": "Descubre 8 bloques distintos en la mina.","stat": "bloques",  "meta": 8,     "minMin": 30,  "nivel": 1, "premio": "32 antorchas" },
-    { "id": "mina_bloques_20",   "grupo": "Mina de Antrax", "nombre": "Geólogo",              "desc": "Descubre 20 bloques distintos.",          "stat": "bloques",  "meta": 20,    "minMin": 240, "nivel": 2, "premio": "8 manzanas doradas" },
-    { "id": "mina_obsidiana",    "grupo": "Mina de Antrax", "nombre": "Corazón de obsidiana", "desc": "Rompe tu primer bloque de obsidiana.",    "stat": "obsidiana","meta": 1,     "minMin": 480, "nivel": 3, "premio": "1 lingote de netherita" },
-    { "id": "memoria_1",         "grupo": "Memoria de runas", "nombre": "Buena memoria",      "desc": "Gana una partida.",                       "stat": "victoriasMemoria", "meta": 1,  "minMin": 1,  "nivel": 1, "premio": "8 zanahorias doradas" },
-    { "id": "memoria_10",        "grupo": "Memoria de runas", "nombre": "Cabeza de elefante", "desc": "Gana 10 partidas.",                       "stat": "victoriasMemoria", "meta": 10, "minMin": 20, "nivel": 2, "premio": "16 filetes cocidos" },
-    { "id": "memoria_rapida",    "grupo": "Memoria de runas", "nombre": "Sin errores",        "desc": "Gana en 12 movimientos o menos.",         "stat": "movimientosMemoria", "meta": 12, "menor": true, "minMin": 5, "nivel": 3, "premio": "10 niveles de experiencia" },
-    { "id": "atrapa_50",         "grupo": "Atrapagemas", "nombre": "Buenas manos",            "desc": "Llega a 50 puntos.",                      "stat": "puntosAtrapa", "meta": 50,  "minMin": 3,  "nivel": 1, "premio": "16 lingotes de cobre" },
-    { "id": "atrapa_150",        "grupo": "Atrapagemas", "nombre": "Ojo de halcón",           "desc": "Llega a 150 puntos.",                     "stat": "puntosAtrapa", "meta": 150, "minMin": 15, "nivel": 2, "premio": "3 diamantes" },
-    { "id": "atrapa_300",        "grupo": "Atrapagemas", "nombre": "Lluvia de gemas",         "desc": "Llega a 300 puntos.",                     "stat": "puntosAtrapa", "meta": 300, "minMin": 40, "nivel": 3, "premio": "16 esmeraldas" }
+    {
+      "id": "mina_toques_100",
+      "grupo": "Mina de Antrax",
+      "nombre": "Primeros golpes",
+      "desc": "Pica 100 veces.",
+      "stat": "toques",
+      "meta": 100,
+      "minMin": 2,
+      "nivel": 1,
+      "premio": "16 panes"
+    },
+    {
+      "id": "mina_toques_1000",
+      "grupo": "Mina de Antrax",
+      "nombre": "Brazo de minero",
+      "desc": "Pica 1.000 veces.",
+      "stat": "toques",
+      "meta": 1000,
+      "minMin": 15,
+      "nivel": 2,
+      "premio": "12 lingotes de hierro"
+    },
+    {
+      "id": "mina_toques_10000",
+      "grupo": "Mina de Antrax",
+      "nombre": "Manos de piedra",
+      "desc": "Pica 10.000 veces.",
+      "stat": "toques",
+      "meta": 10000,
+      "minMin": 120,
+      "nivel": 3,
+      "premio": "16 lingotes de oro"
+    },
+    {
+      "id": "mina_pico_10",
+      "grupo": "Mina de Antrax",
+      "nombre": "Pico bien afilado",
+      "desc": "Lleva el pico reforzado al nivel 10.",
+      "stat": "nivelPico",
+      "meta": 10,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "1 pico de hierro"
+    },
+    {
+      "id": "mina_pico_50",
+      "grupo": "Mina de Antrax",
+      "nombre": "Herrero experto",
+      "desc": "Lleva el pico reforzado al nivel 50.",
+      "stat": "nivelPico",
+      "meta": 50,
+      "minMin": 90,
+      "nivel": 2,
+      "premio": "1 pico de diamante"
+    },
+    {
+      "id": "mina_bloques_8",
+      "grupo": "Mina de Antrax",
+      "nombre": "Coleccionista",
+      "desc": "Descubre 8 bloques distintos en la mina.",
+      "stat": "bloques",
+      "meta": 8,
+      "minMin": 30,
+      "nivel": 1,
+      "premio": "32 antorchas"
+    },
+    {
+      "id": "mina_bloques_20",
+      "grupo": "Mina de Antrax",
+      "nombre": "Geólogo",
+      "desc": "Descubre 20 bloques distintos.",
+      "stat": "bloques",
+      "meta": 20,
+      "minMin": 240,
+      "nivel": 2,
+      "premio": "8 manzanas doradas"
+    },
+    {
+      "id": "mina_obsidiana",
+      "grupo": "Mina de Antrax",
+      "nombre": "Corazón de obsidiana",
+      "desc": "Rompe tu primer bloque de obsidiana.",
+      "stat": "obsidiana",
+      "meta": 1,
+      "minMin": 480,
+      "nivel": 3,
+      "premio": "1 lingote de netherita"
+    },
+    {
+      "id": "memoria_1",
+      "grupo": "Memoria de runas",
+      "nombre": "Buena memoria",
+      "desc": "Gana una partida.",
+      "stat": "victoriasMemoria",
+      "meta": 1,
+      "minMin": 1,
+      "nivel": 1,
+      "premio": "8 zanahorias doradas"
+    },
+    {
+      "id": "memoria_10",
+      "grupo": "Memoria de runas",
+      "nombre": "Cabeza de elefante",
+      "desc": "Gana 10 partidas.",
+      "stat": "victoriasMemoria",
+      "meta": 10,
+      "minMin": 20,
+      "nivel": 2,
+      "premio": "16 filetes cocidos"
+    },
+    {
+      "id": "memoria_rapida",
+      "grupo": "Memoria de runas",
+      "nombre": "Sin errores",
+      "desc": "Gana en 12 movimientos o menos.",
+      "stat": "movimientosMemoria",
+      "meta": 12,
+      "menor": true,
+      "minMin": 5,
+      "nivel": 3,
+      "premio": "10 niveles de experiencia"
+    },
+    {
+      "id": "atrapa_50",
+      "grupo": "Atrapagemas",
+      "nombre": "Buenas manos",
+      "desc": "Llega a 50 puntos.",
+      "stat": "puntosAtrapa",
+      "meta": 50,
+      "minMin": 3,
+      "nivel": 1,
+      "premio": "16 lingotes de cobre"
+    },
+    {
+      "id": "atrapa_150",
+      "grupo": "Atrapagemas",
+      "nombre": "Ojo de halcón",
+      "desc": "Llega a 150 puntos.",
+      "stat": "puntosAtrapa",
+      "meta": 150,
+      "minMin": 15,
+      "nivel": 2,
+      "premio": "3 diamantes"
+    },
+    {
+      "id": "atrapa_300",
+      "grupo": "Atrapagemas",
+      "nombre": "Lluvia de gemas",
+      "desc": "Llega a 300 puntos.",
+      "stat": "puntosAtrapa",
+      "meta": 300,
+      "minMin": 40,
+      "nivel": 3,
+      "premio": "16 esmeraldas"
+    },
+    {
+      "id": "ninja_puntos_30",
+      "grupo": "Filo de diamante",
+      "nombre": "Aprendiz del filo",
+      "desc": "Llega a 30 puntos.",
+      "stat": "puntosNinja",
+      "meta": 30,
+      "minMin": 3,
+      "nivel": 1,
+      "premio": "8 lingotes de hierro"
+    },
+    {
+      "id": "ninja_puntos_100",
+      "grupo": "Filo de diamante",
+      "nombre": "Filo afilado",
+      "desc": "Llega a 100 puntos.",
+      "stat": "puntosNinja",
+      "meta": 100,
+      "minMin": 15,
+      "nivel": 2,
+      "premio": "10 lingotes de oro"
+    },
+    {
+      "id": "ninja_puntos_250",
+      "grupo": "Filo de diamante",
+      "nombre": "Maestro del filo",
+      "desc": "Llega a 250 puntos.",
+      "stat": "puntosNinja",
+      "meta": 250,
+      "minMin": 40,
+      "nivel": 3,
+      "premio": "Espada de diamante"
+    },
+    {
+      "id": "ninja_cabezas_100",
+      "grupo": "Filo de diamante",
+      "nombre": "Primeros cortes",
+      "desc": "Corta 100 cabezas en total.",
+      "stat": "cabezasNinja",
+      "meta": 100,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "16 filetes asados"
+    },
+    {
+      "id": "ninja_cabezas_1000",
+      "grupo": "Filo de diamante",
+      "nombre": "Mil cortes",
+      "desc": "Corta 1.000 cabezas en total.",
+      "stat": "cabezasNinja",
+      "meta": 1000,
+      "minMin": 45,
+      "nivel": 2,
+      "premio": "1 manzana dorada"
+    },
+    {
+      "id": "ninja_corte_3",
+      "grupo": "Filo de diamante",
+      "nombre": "Corte triple",
+      "desc": "Corta 3 cabezas de un solo tajo.",
+      "stat": "corteNinja",
+      "meta": 3,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "32 flechas"
+    },
+    {
+      "id": "ninja_corte_5",
+      "grupo": "Filo de diamante",
+      "nombre": "Torbellino",
+      "desc": "Corta 5 cabezas de un solo tajo.",
+      "stat": "corteNinja",
+      "meta": 5,
+      "minMin": 20,
+      "nivel": 3,
+      "premio": "8 esmeraldas"
+    }
   ]
 }

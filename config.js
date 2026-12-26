@@ -8,6 +8,6 @@ window.ANTRAX = {
   descargaLauncher: 'https://github.com/ADNaguirre/antraxcraft-launcher/releases/latest',
   // Dirección del servicio de premios (Cloudflare). Déjala vacía hasta que lo publiques; la app funciona sin ella.
   apiPremios: 'https://antrax-premios.adrianeliaguirre.workers.dev',
-  version: '0.6.1',
+  version: '0.7.0',
   refrescoSegundos: 60
 };

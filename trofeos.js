@@ -20,7 +20,10 @@
       obsidiana: rot[28] > 0 ? 1 : 0,
       victoriasMemoria: s.victoriasMemoria || 0,
       movimientosMemoria: AX.leer('mejor.memoria', 0) || null,
-      puntosAtrapa: AX.leer('mejor.atrapa', 0) || 0
+      puntosAtrapa: AX.leer('mejor.atrapa', 0) || 0,
+      puntosNinja: AX.leer('mejor.ninja', 0) || 0,
+      cabezasNinja: s.cabezasNinja || 0,
+      corteNinja: AX.leer('mejor.corteNinja', 0) || 0
     };
   }
   function valorDe(t, st) { const v = st[t.stat]; return v == null ? 0 : v; }

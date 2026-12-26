@@ -291,3 +291,9 @@ body.sin-anim *,body.sin-anim *::before,body.sin-anim *::after{animation:none!im
 .modal h3{margin:0 0 8px;font:700 20px var(--serif);color:var(--oro)}
 .modal p{margin:0 0 16px;color:#e6d8bf}
 .modal-fila{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+.ninja-leyenda{display:grid;grid-template-columns:repeat(4,auto);gap:6px 12px;justify-content:center;margin:2px 0 6px}
+.ninja-ley{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--suave)}
+.ninja-ley img,.ninja-ley canvas{image-rendering:pixelated}
+.ninja-ley b{color:var(--oro);font-weight:700}
+.ninja-ley.malo b{color:#ff6b5e}
