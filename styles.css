@@ -167,8 +167,16 @@ button.bloque:active{filter:brightness(1.15) drop-shadow(0 4px 8px rgba(0,0,0,.6
 .mina-barra{width:min(260px,70%);height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 auto}
 .mina-barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambar),#ffd38a);transition:width .12s linear}
 .mina-sig{margin:8px 0 12px;font-size:13px;color:var(--suave);text-align:center}
-.mina-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
-.mena-chip{font:600 13px/1 var(--sans);padding:9px 12px;border-radius:999px;border:1.5px solid var(--vena,#888);background:rgba(255,255,255,.04);color:var(--pergamino)}
+.mina-chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -2px 14px;padding:2px 2px 8px;width:100%;scrollbar-width:thin}
+.mina-compra{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;font-size:14px;color:var(--suave)}
+.mina-compra span{margin-right:auto}
+.modo{font:700 14px/1 var(--sans);padding:9px 14px;border-radius:999px;border:1.5px solid var(--borde);background:transparent;color:var(--pergamino)}
+.modo.activo{background:var(--ambar);border-color:var(--ambar);color:#24160b}
+.chip-ic{display:inline-block;width:22px;height:22px;flex:none}.chip-ic svg{width:100%;height:100%;display:block}
+.chip-ic.sombra svg{filter:brightness(0) opacity(.45)}
+.mena-chip{display:flex;align-items:center;gap:8px;flex:none;scroll-snap-align:center;white-space:nowrap}
+.flota.bono{color:var(--oro,#ffd38a);font-weight:700}
+.mena-chip{font:600 13px/1 var(--sans);padding:8px 12px 8px 8px;border-radius:999px;border:1.5px solid var(--vena,#888);background:rgba(255,255,255,.04);color:var(--pergamino)}
 .mena-chip.activa{background:var(--vena,#888);color:#10091a}
 .mena-chip.bloqueada{border-color:rgba(255,255,255,.18);color:var(--suave);opacity:.6}
 .mina-roca.golpe{animation:golpe .16s ease-out}

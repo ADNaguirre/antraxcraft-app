@@ -1,6 +1,13 @@
-# AntraxCraft App v0.4.2
+# AntraxCraft App v0.5.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.5.0
+- Mina de Antrax rehecha como juego largo: 29 bloques de dureza creciente (de tierra a obsidiana), cada uno con su propio dibujo. Llegar a la obsidiana lleva unas 8 horas de juego o más.
+- Recompensas pequeñas: bono al romper cada bloque, premio por descubrir uno nuevo y un cofre sorpresa cada 12 bloques.
+- Seis mejoras (pico, ayudante, carreta, taladro, excavadora y veta de suerte) y compra x1, x10 o máximo.
+- La mina empieza de cero porque la economía cambió por completo. Los demás juegos conservan sus récords.
+- Los datos de dificultad están en `minadatos.js`.
 
 ## Novedad de la 0.4.2
 - Arreglo de actualizaciones: la app ahora pide siempre lo más nuevo a internet y se recarga sola cuando hay versión nueva. Botón "Actualizar la app" en la Guía para quien se quede con una versión vieja.

@@ -105,6 +105,43 @@
       }
       return s;
     },
+    // Bloque cúbico de 12x12 con distintos acabados (tierra, madera, ladrillo, cristal...).
+    cubo(semilla, p, patron) {
+      p = Object.assign({ h: 30, s: 30, l: 0, v: null }, p || {});
+      const r = AX.rng(semilla), L = 12;
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', `0 0 ${L} ${L}`); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
+      const base = 46 + p.l;
+      const col = (l, ds) => `hsl(${p.h} ${Math.max(0, Math.min(100, p.s + (ds || 0)))}% ${Math.max(5, Math.min(96, l))}%)`;
+      for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+        if ((x === 0 || x === L - 1) && (y === 0 || y === L - 1)) continue; // esquinas recortadas
+        let l = base + (r() - 0.5) * 9, fill = null;
+        if (patron === 'estratos') l += (y % 4 < 2 ? 5 : -5) + (r() - 0.5) * 3;
+        else if (patron === 'madera') { l += (x % 3 === 0 ? -9 : x % 3 === 1 ? 3 : 0) + (r() - 0.5) * 3; if (r() < 0.04) l -= 18; }
+        else if (patron === 'adoquin') {
+          const f = Math.floor(y / 4), dx = (f % 2) * 3 + (f === 1 ? 1 : 0);
+          if (y % 4 === 3 || (x + dx) % 5 === 4) l -= 22; else l += (r() - 0.5) * 6;
+        } else if (patron === 'ladrillo') {
+          const f = Math.floor(y / 3), dx = (f % 2) * 3;
+          if (y % 3 === 2 || (x + dx) % 6 === 5) fill = `hsl(30 12% ${70 + (r() - 0.5) * 6}%)`; else l += (r() - 0.5) * 8;
+        } else if (patron === 'cristal') {
+          l += 10 - (x + y) * 1.5 + (((x + y) % 5 === 0) ? 7 : 0) + (r() - 0.5) * 4;
+          if (p.v && r() < 0.08) fill = p.v;
+        } else if (p.v && r() < 0.05) fill = p.v;
+        // luz arriba a la izquierda, sombra abajo a la derecha
+        if (!fill) { if (x === 1 || y === 1) l += 5; if (x === L - 2 || y === L - 2) l -= 6; if (x === L - 1 || y === L - 1) l -= 10; if (x === 0 || y === 0) l += 3; }
+        const rc = document.createElementNS(NS, 'rect');
+        rc.setAttribute('x', x); rc.setAttribute('y', y); rc.setAttribute('width', 1); rc.setAttribute('height', 1);
+        rc.setAttribute('fill', fill || col(l));
+        s.append(rc);
+      }
+      return s;
+    },
+    // Dibuja un bloque de la mina según sus datos (roca irregular o cubo).
+    bloque(b, i) {
+      const sem = AX.hash('antrax-bloque-' + b.nombre + i);
+      return b.forma === 'cubo' ? AX.cubo(sem, b.pal, b.patron) : AX.roca(sem, b.pal);
+    },
     // Runa: un tallo central y trazos a los lados, como un glifo grabado.
     runa(semilla, color) {
       const r = AX.rng(semilla), L = 7, m = 3;

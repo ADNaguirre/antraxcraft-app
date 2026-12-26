@@ -5,43 +5,57 @@
   let activo = null;      // { id, instancia }
   let ui = null;          // referencias del marco del juego
 
-  // ---------- Mina de Antrax: pica, rompe rocas cada vez mejores y mejora tu equipo ----------
-  // Cada roca se rompe al acumular daño. Las mejores rinden más y piden un pico de cierto nivel.
-  const MENAS = [
-    { nombre: 'Piedra',    hp: 30,    x: 1,  req: 0,  pal: { h: 235, s: 14, l: 0,   v: 'hsl(235 14% 78%)' } },
-    { nombre: 'Carbón',    hp: 120,   x: 2,  req: 2,  pal: { h: 220, s: 6,  l: -16, v: 'hsl(220 10% 8%)' } },
-    { nombre: 'Cobre',     hp: 400,   x: 4,  req: 4,  pal: { h: 24,  s: 28, l: -2,  v: 'hsl(17 78% 55%)' } },
-    { nombre: 'Hierro',    hp: 1400,  x: 8,  req: 7,  pal: { h: 210, s: 8,  l: 4,   v: 'hsl(28 50% 68%)' } },
-    { nombre: 'Oro',       hp: 5000,  x: 16, req: 10, pal: { h: 42,  s: 22, l: -2,  v: 'hsl(46 96% 58%)' } },
-    { nombre: 'Diamante',  hp: 18000, x: 32, req: 14, pal: { h: 195, s: 26, l: 2,   v: 'hsl(181 92% 64%)' } },
-    { nombre: 'Obsidiana', hp: 65000, x: 64, req: 19, pal: { h: 268, s: 34, l: -20, v: 'hsl(278 88% 64%)' } }
-  ];
-
+  // ---------- Mina de Antrax: 29 bloques de dureza creciente, mejoras y recompensas ----------
+  // La economía (vida, valor y nivel de pico de cada bloque) está en minadatos.js y se calibró
+  // con una simulación: llegar a la obsidiana lleva unas 8 horas de juego o más.
   function juegoMina(cuerpo, marco) {
-    const base = { oro: 0, total: 0, nPico: 0, nAyud: 0, nCarr: 0, mena: 0, dano: 0, rotas: 0, fijo: false, t: Date.now() };
-    const est = Object.assign({}, base, AX.leer('mina', {}));
-    const costo = (b, f, n) => Math.floor(b * Math.pow(f, n));
-    const porToque = () => 1 + est.nPico;
-    const porSeg = () => est.nAyud + est.nCarr * 8;
-    const mejorDisp = () => MENAS.reduce((m, o, i) => (est.nPico >= o.req ? i : m), 0);
-    if (est.mena > mejorDisp() || !MENAS[est.mena]) est.mena = mejorDisp();
-    const MEJORAS = [
-      { clave: 'nPico', nombre: 'Pico reforzado', desc: () => { const s = MENAS.find((o) => o.req > est.nPico); return `+1 por toque (ahora ${porToque()})` + (s ? `. ${s.nombre} desde el nivel ${s.req}` : ''); }, costo: () => costo(15, 1.55, est.nPico) },
-      { clave: 'nAyud', nombre: 'Minero ayudante', desc: () => '+1 mineral por segundo', costo: () => costo(60, 1.6, est.nAyud) },
-      { clave: 'nCarr', nombre: 'Carreta de mina', desc: () => '+8 minerales por segundo', costo: () => costo(450, 1.7, est.nCarr) }
-    ];
+    const D = window.MinaDatos, B = D.bloques, N = B.length;
+    const base = { oro: 0, total: 0, nPico: 0, nAyud: 0, nCarr: 0, nTala: 0, nMaq: 0, nSuerte: 0, mena: 0, dano: 0, rotas: 0, rot: {}, cofreN: 0, fijo: false, compra: 1, t: Date.now() };
+    const est = Object.assign({}, base, AX.leer('mina2', {}));
+    if (!est.rot || typeof est.rot !== 'object') est.rot = {};
+    const toque = () => D.toque(est.nPico);
+    const auto = () => est.nAyud * D.mejoras.nAyud.aporte + est.nCarr * D.mejoras.nCarr.aporte + est.nTala * D.mejoras.nTala.aporte + est.nMaq * D.mejoras.nMaq.aporte;
+    const mult = () => 1 + est.nSuerte * D.mejoras.nSuerte.por;
+    const mejorDisp = () => { let m = 0; B.forEach((o, i) => { if (est.nPico >= o.req) m = i; }); return m; };
+    const descubiertos = () => Object.keys(est.rot).filter((k) => est.rot[k] > 0).length;
+    if (!B[est.mena] || est.mena > mejorDisp()) est.mena = mejorDisp();
+    const fmt = (n) => AX.formato(n);
+    const decimales = (n) => (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)).replace(/\.?0+$/, '');
 
-    // Avisa de lo que reunieron los mineros mientras no estabas (máximo 2 horas).
+    const MEJORAS = [
+      { clave: 'nPico', nombre: 'Pico reforzado', desc: () => { const s = B.find((o) => o.req > est.nPico); return `${fmt(toque())} de daño por toque` + (s ? `. ${s.nombre} desde el nivel ${s.req}` : ''); } },
+      { clave: 'nAyud', nombre: 'Minero ayudante', desc: () => `+${D.mejoras.nAyud.aporte} de daño por segundo` },
+      { clave: 'nCarr', nombre: 'Carreta de mina', desc: () => `+${D.mejoras.nCarr.aporte} de daño por segundo` },
+      { clave: 'nTala', nombre: 'Taladro', desc: () => `+${D.mejoras.nTala.aporte} de daño por segundo` },
+      { clave: 'nMaq', nombre: 'Excavadora', desc: () => `+${fmt(D.mejoras.nMaq.aporte)} de daño por segundo` },
+      { clave: 'nSuerte', nombre: 'Veta de suerte', desc: () => `+8% de minerales por nivel (ahora +${Math.round((mult() - 1) * 100)}%)` }
+    ];
+    const costoUno = (clave, n) => D.costo(D.mejoras[clave].base, D.mejoras[clave].f, n);
+    // Cuántos niveles compra y a qué precio según el modo (x1, x10 o máximo).
+    function plan(clave) {
+      const n0 = est[clave];
+      const quiere = est.compra === 'max' ? 1000 : est.compra;
+      let k = 0, total = 0;
+      while (k < quiere) {
+        const c = costoUno(clave, n0 + k);
+        if (est.compra === 'max' ? total + c > est.oro : false) break;
+        total += c; k++;
+      }
+      if (k === 0) { k = 1; total = costoUno(clave, n0); }
+      return { k, total };
+    }
+
+    // Lo que reunieron los mineros mientras no estabas: la mitad, hasta 2 horas.
     const seg = Math.min(7200, Math.max(0, (Date.now() - est.t) / 1000));
-    const ganado = Math.floor(seg * porSeg() * MENAS[est.mena].x);
-    if (ganado > 0) { est.oro += ganado; est.total += ganado; AX.toast(`Tus mineros reunieron ${AX.formato(ganado)} minerales`); }
+    const ganado = Math.floor(seg * auto() * B[est.mena].x * mult() * 0.5);
+    if (ganado > 0) { est.oro += ganado; est.total += ganado; AX.toast(`Tus mineros reunieron ${fmt(ganado)} minerales`); }
     est.t = Date.now();
 
     const panel = el('div', 'mina');
     const cuenta = el('p', 'mina-cuenta'); const tasa = el('p', 'mina-tasa');
     const nombreMena = el('p', 'mina-mena'); const sig = el('p', 'mina-sig');
     const zona = el('div', 'mina-zona');
-    const roca = el('button', 'mina-roca'); roca.type = 'button'; roca.setAttribute('aria-label', 'Picar la roca');
+    const roca = el('button', 'mina-roca'); roca.type = 'button'; roca.setAttribute('aria-label', 'Picar el bloque');
     const dibujo = el('span', 'mina-dibujo');
     const NS = 'http://www.w3.org/2000/svg';
     const grietas = document.createElementNS(NS, 'svg');
@@ -56,19 +70,26 @@
     barra.setAttribute('role', 'progressbar');
     zona.append(roca);
     const chips = el('div', 'mina-chips');
+    const compraFila = el('div', 'mina-compra');
+    compraFila.append(el('span', null, 'Comprar'));
+    const modos = [[1, 'x1'], [10, 'x10'], ['max', 'Máx']].map(([v, t]) => {
+      const b = el('button', 'modo', t); b.type = 'button';
+      b.addEventListener('click', () => { est.compra = v; pintar(); guardar(); });
+      compraFila.append(b); return { b, v };
+    });
     const lista = el('div', 'mina-mejoras');
     const botones = MEJORAS.map((m) => {
       const b = el('button', 'mejora'); b.type = 'button';
       const t = el('span', 'mejora-txt'); const n = el('strong'); const d = el('span', 'mejora-desc'); t.append(n, d);
       const c = el('span', 'mejora-costo'); b.append(t, c);
       b.addEventListener('click', () => {
-        const pr = m.costo();
-        if (est.oro < pr) { AX.toast('Te faltan minerales'); return; }
+        const { k, total } = plan(m.clave);
+        if (est.oro < total) { AX.toast('Te faltan minerales'); return; }
         const antes = mejorDisp();
-        est.oro -= pr; est[m.clave]++; AX.vibrar(15);
+        est.oro -= total; est[m.clave] += k; AX.vibrar(15);
         const ahora = mejorDisp();
         if (ahora > antes) {
-          AX.toast(`Con este pico ya puedes picar ${MENAS[ahora].nombre}`);
+          AX.toast(`Con este pico ya puedes picar ${B[ahora].nombre}`);
           if (est.mena === antes && !est.fijo) { est.mena = ahora; est.dano = 0; dibujar(); }
         }
         pintar(); guardar();
@@ -76,90 +97,123 @@
       lista.append(b);
       return { b, n, d, c, m };
     });
-    panel.append(cuenta, tasa, nombreMena, zona, barra, sig, chips, lista);
+    panel.append(cuenta, tasa, nombreMena, zona, barra, sig, chips, compraFila, lista);
     cuerpo.append(panel);
 
-    function dibujar() {
-      const o = MENAS[est.mena];
-      dibujo.replaceChildren(AX.roca(AX.hash('antrax-roca-' + o.nombre), o.pal));
-    }
+    function dibujar() { dibujo.replaceChildren(AX.bloque(B[est.mena], est.mena)); }
     function pintarChips() {
       chips.replaceChildren();
-      MENAS.forEach((o, i) => {
-        const ok = est.nPico >= o.req;
+      const disp = mejorDisp();
+      B.forEach((o, i) => {
+        const ok = est.nPico >= o.req, visto = (est.rot[i] || 0) > 0;
+        const proximo = !ok && B.findIndex((q) => est.nPico < q.req) === i;
         const c = el('button', 'mena-chip' + (i === est.mena ? ' activa' : '') + (ok ? '' : ' bloqueada')); c.type = 'button';
-        c.textContent = ok ? o.nombre : `${o.nombre}, pico ${o.req}`;
+        const ic = el('span', 'chip-ic'); ic.append(AX.bloque(o, i));
+        if (!ok) ic.classList.add('sombra');
+        c.append(ic, el('span', null, ok ? o.nombre : proximo ? `${o.nombre}, pico ${o.req}` : '???'));
         c.disabled = !ok;
-        c.style.setProperty('--vena', o.pal.v);
+        c.setAttribute('aria-label', ok ? o.nombre : proximo ? `${o.nombre}, bloqueado, necesita pico nivel ${o.req}` : 'Bloque bloqueado');
         c.addEventListener('click', () => { if (i === est.mena) return; est.mena = i; est.fijo = i < mejorDisp(); est.dano = 0; dibujar(); pintar(); guardar(); });
         chips.append(c);
       });
+      const act = chips.querySelector('.activa');
+      if (act) chips.scrollLeft = act.offsetLeft - chips.clientWidth / 2 + act.clientWidth / 2;
     }
     let chipsClave = '';
     function pintar() {
-      const o = MENAS[est.mena];
-      cuenta.textContent = `${AX.formato(est.oro)} minerales`;
-      tasa.textContent = `${porToque()} por toque, ${porSeg()} por segundo` + (o.x > 1 ? `, cada uno vale ${o.x}` : '');
+      const o = B[est.mena];
+      cuenta.textContent = `${fmt(est.oro)} minerales`;
+      tasa.textContent = `${fmt(toque())} por toque, ${fmt(auto())} por segundo, cada punto vale ${decimales(o.x * mult())}`;
       nombreMena.textContent = o.nombre;
       const pct = Math.min(100, (est.dano / o.hp) * 100);
       relleno.style.width = pct + '%'; barra.setAttribute('aria-valuenow', Math.round(pct));
       roca.dataset.grieta = pct >= 75 ? 3 : pct >= 50 ? 2 : pct >= 25 ? 1 : 0;
-      const s = MENAS[est.mena + 1];
-      sig.textContent = est.fijo ? 'Roca fijada. Elige la mejor para seguir avanzando' : !s ? 'Es la roca más dura de la mina' : est.nPico >= s.req ? `Sigue: ${s.nombre}` : `${s.nombre} necesita pico nivel ${s.req}`;
-      const clave = est.mena + ':' + mejorDisp();
+      const s = B[est.mena + 1];
+      const prox = B.find((q) => est.nPico < q.req);
+      sig.textContent = est.fijo ? 'Bloque fijado. Elige el mejor para seguir avanzando'
+        : !s ? 'Es el bloque más duro de la mina'
+        : est.nPico >= s.req ? `Sigue: ${s.nombre}`
+        : `${prox.nombre} necesita pico nivel ${prox.req} (te faltan ${prox.req - est.nPico})`;
+      const clave = est.mena + ':' + mejorDisp() + ':' + descubiertos();
       if (clave !== chipsClave) { chipsClave = clave; pintarChips(); }
+      for (const x of modos) x.b.classList.toggle('activo', x.v === est.compra);
       for (const x of botones) {
-        const pr = x.m.costo();
+        const { k, total } = plan(x.m.clave);
         x.n.textContent = `${x.m.nombre} (nivel ${est[x.m.clave]})`;
         x.d.textContent = x.m.desc();
-        x.c.textContent = AX.formato(pr);
-        x.b.classList.toggle('no-alcanza', est.oro < pr);
+        x.c.textContent = (k > 1 ? `${k} por ` : '') + fmt(total);
+        x.b.classList.toggle('no-alcanza', est.oro < total);
       }
-      marco.info(`Rocas rotas: ${AX.formato(est.rotas)}`);
+      marco.info(`Bloques: ${descubiertos()} de ${N}`);
     }
-    function guardar() { est.t = Date.now(); AX.guardar('mina', est); }
+    function guardar() { est.t = Date.now(); AX.guardar('mina2', est); }
 
-    // Suma daño a la roca; si se rompe, da un bono y pasa a la siguiente.
-    function picar(g) {
-      const o = MENAS[est.mena], ganancia = g * o.x;
-      est.oro += ganancia; est.total += ganancia; est.dano += g;
-      if (est.dano < o.hp) return false;
-      est.dano = 0; est.rotas++;
-      const bono = Math.floor(o.hp * o.x * 0.25);
-      est.oro += bono; est.total += bono;
-      AX.vibrar([20, 30, 20]);
-      roca.classList.remove('rompe'); void roca.offsetWidth; roca.classList.add('rompe');
-      flotante(null, null, `Roca rota +${AX.formato(bono)}`);
-      // Sin fijar una roca, al romperla pasas a la siguiente que tu pico permita.
-      if (!est.fijo && est.mena < mejorDisp()) est.mena++;
-      setTimeout(dibujar, 180);
-      guardar();
-      return true;
-    }
-
-    function flotante(x, y, txt) {
-      const f = el('span', 'flota', txt);
+    function flotante(x, y, txt, clase) {
+      const f = el('span', 'flota' + (clase ? ' ' + clase : ''), txt);
       const r = zona.getBoundingClientRect();
       f.style.left = (x == null ? r.width / 2 : x - r.left) + 'px'; f.style.top = (y == null ? r.height / 3 : y - r.top) + 'px';
       zona.append(f);
       f.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-70px)', opacity: 0 }], { duration: 800, easing: 'ease-out' }).onfinish = () => f.remove();
     }
+    // Junta los bonos de varios bloques rotos seguidos en un solo aviso para no llenar la pantalla.
+    let bonoPend = 0, rotosPend = 0, avisoT = 0, ultAnim = 0;
+    function avisarBono(b) {
+      bonoPend += b; rotosPend++;
+      if (avisoT) return;
+      avisoT = setTimeout(() => { avisoT = 0; flotante(null, null, (rotosPend > 1 ? `${rotosPend} bloques rotos` : 'Bloque roto') + ` +${fmt(bonoPend)}`, 'bono'); bonoPend = 0; rotosPend = 0; }, 350);
+    }
+
+    function romper(ev) {
+      const i = est.mena, o = B[i], m = mult();
+      est.dano = 0; est.rotas++;
+      const primera = !(est.rot[i] > 0);
+      est.rot[i] = (est.rot[i] || 0) + 1;
+      let bono = Math.floor(o.hp * o.x * m * D.bono);
+      est.oro += bono; est.total += bono;
+      avisarBono(bono);
+      if (primera) {
+        const extra = Math.floor(o.hp * o.x * m);
+        est.oro += extra; est.total += extra;
+        AX.toast(`Nuevo bloque descubierto: ${o.nombre} (+${fmt(extra)})`); AX.confeti();
+      }
+      est.cofreN++;
+      if (est.cofreN >= D.cadaCofre) {
+        est.cofreN = 0;
+        const premio = Math.floor((toque() * 3 + auto()) * o.x * m * (20 + Math.random() * 40));
+        est.oro += premio; est.total += premio;
+        AX.toast(`Cofre sorpresa: +${fmt(premio)} minerales`); AX.vibrar([20, 30, 20]);
+      }
+      const ahora = performance.now();
+      if (ahora - ultAnim > 350) { ultAnim = ahora; roca.classList.remove('rompe'); void roca.offsetWidth; roca.classList.add('rompe'); AX.vibrar(12); }
+      // Sin fijar un bloque, al romperlo pasas al siguiente que tu pico permita.
+      if (!est.fijo && est.mena < mejorDisp()) { est.mena++; setTimeout(dibujar, 180); }
+    }
+    // Suma daño; si el bloque se rompe, da recompensas y pasa al siguiente. Devuelve los minerales ganados.
+    function picar(g) {
+      let resto = g, guardia = 0, ganancia = 0;
+      while (resto > 0 && guardia++ < 25) {
+        const o = B[est.mena], util = Math.min(resto, o.hp - est.dano);
+        est.dano += util; resto -= util;
+        const gan = util * o.x * mult(); est.oro += gan; est.total += gan; ganancia += gan;
+        if (est.dano >= o.hp - 1e-9) romper(); else break;
+      }
+      return ganancia;
+    }
     roca.addEventListener('pointerdown', (e) => {
-      const g = porToque(), o = MENAS[est.mena];
+      const gan = picar(toque());
       AX.vibrar(8);
       roca.classList.remove('golpe'); void roca.offsetWidth; roca.classList.add('golpe');
-      flotante(e.clientX || roca.getBoundingClientRect().left + 60, e.clientY || roca.getBoundingClientRect().top + 40, `+${AX.formato(g * o.x)}`);
-      picar(g);
+      flotante(e.clientX || roca.getBoundingClientRect().left + 60, e.clientY || roca.getBoundingClientRect().top + 40, `+${fmt(gan)}`);
       pintar();
     });
     // Con teclado también se puede picar.
     roca.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); roca.dispatchEvent(new PointerEvent('pointerdown')); } });
 
-    // Los mineros también dañan la roca y cobran su valor.
-    const reloj = setInterval(() => { const g = porSeg() / 10; if (g) { picar(g); pintar(); } }, 100);
-    const auto = setInterval(guardar, 3000);
+    // Los mineros también dañan el bloque y cobran su valor.
+    const reloj = setInterval(() => { const g = auto() / 10; if (g) { picar(g); pintar(); } }, 100);
+    const auto2 = setInterval(guardar, 3000);
     dibujar(); pintar(); guardar();
-    return { destruir() { clearInterval(reloj); clearInterval(auto); guardar(); }, _estado: () => est, _menas: MENAS };
+    return { destruir() { clearInterval(reloj); clearInterval(auto2); clearTimeout(avisoT); guardar(); }, _estado: () => est, _datos: D };
   }
 
   // ---------- Memoria de runas: encuentra las parejas ----------
@@ -331,7 +385,7 @@
 
   // ---------- Marco común ----------
   const LISTA = [
-    { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe rocas cada vez más duras, de piedra a obsidiana, y mejora tu pico.', crear: juegoMina, mejor: () => { const m = AX.leer('mina', null); return m ? `${AX.formato(m.total)} minerales` + (m.rotas ? `, ${m.rotas} rocas rotas` : '') : 'Sin jugar'; }, icono: () => AX.roca(AX.hash('antrax-roca')) },
+    { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe 29 bloques, de tierra a obsidiana, y mejora tu equipo. Es un juego largo.', crear: juegoMina, mejor: () => { const m = AX.leer('mina2', null); if (!m) return 'Sin jugar'; const d = Object.keys(m.rot || {}).filter((k) => m.rot[k] > 0).length; return `${d} de 29 bloques, ${AX.formato(m.total)} minerales`; }, icono: () => AX.roca(AX.hash('antrax-roca'), { h: 235, s: 14, l: 0, v: 'hsl(235 14% 78%)' }) },
     { id: 'memoria', nombre: 'Memoria de runas', desc: 'Encuentra las ocho parejas con la menor cantidad de movimientos.', crear: juegoMemoria, mejor: () => { const m = AX.leer('mejor.memoria', 0); return m ? `Récord: ${m} movimientos` : 'Sin récord'; }, icono: () => AX.runa(3 * 7919 + 13, '#a58bff') },
     { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Atrapa gemas con la carreta y esquiva las rocas que caen.', crear: juegoAtrapa, mejor: () => { const m = AX.leer('mejor.atrapa', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.gema('#46d6e0') }
   ];
