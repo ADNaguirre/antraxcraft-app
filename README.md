@@ -1,6 +1,9 @@
-# AntraxCraft App v0.6.0
+# AntraxCraft App v0.6.1
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.6.1
+- Mina de Antrax: ya no se acumula nada con la app cerrada o en segundo plano. Al volver, los mineros reúnen la mitad de lo normal y como máximo 15 minutos.
 
 ## Novedad de la 0.6.0
 - Pestaña Trofeos: 14 retos de los minijuegos, con barra de progreso y premio.

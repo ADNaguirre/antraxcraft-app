@@ -303,7 +303,7 @@
     // Cuando una versión nueva toma el control, recarga una sola vez para mostrarla.
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (tuvoControl && !recargado) { recargado = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => undefined); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) (reg && reg.update ? reg.update() : Promise.resolve()).catch(() => undefined); });
     }).catch(() => undefined);
   }
   // Botón de rescate: borra lo guardado de la app (no toca tus récords ni tu progreso) y la vuelve a descargar.

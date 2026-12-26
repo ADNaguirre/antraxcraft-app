@@ -45,11 +45,16 @@
       return { k, total };
     }
 
-    // Lo que reunieron los mineros mientras no estabas: la mitad, hasta 2 horas.
-    const seg = Math.min(7200, Math.max(0, (Date.now() - est.t) / 1000));
-    const ganado = Math.floor(seg * auto() * B[est.mena].x * mult() * 0.5);
-    if (ganado > 0) { est.oro += ganado; est.total += ganado; AX.toast(`Tus mineros reunieron ${fmt(ganado)} minerales`); }
-    est.t = Date.now();
+    // Ausencia: los mineros solo trabajan con la app abierta. Fuera de ella reúnen
+    // la mitad de lo normal y como máximo durante 15 minutos.
+    const MAX_AUSENCIA = 900;
+    function ausencia() {
+      const seg = Math.min(MAX_AUSENCIA, Math.max(0, (Date.now() - est.t) / 1000));
+      const ganado = Math.floor(seg * auto() * B[est.mena].x * mult() * 0.5);
+      if (ganado > 0) { est.oro += ganado; est.total += ganado; if (seg >= 20) AX.toast(`Tus mineros reunieron ${fmt(ganado)} minerales`); }
+      est.t = Date.now();
+    }
+    ausencia();
 
     const panel = el('div', 'mina');
     const cuenta = el('p', 'mina-cuenta'); const tasa = el('p', 'mina-tasa');
@@ -211,10 +216,16 @@
     roca.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); roca.dispatchEvent(new PointerEvent('pointerdown')); } });
 
     // Los mineros también dañan el bloque y cobran su valor.
-    const reloj = setInterval(() => { const g = auto() / 10; if (g) { picar(g); pintar(); } }, 100);
-    const auto2 = setInterval(guardar, 3000);
+    // Con la app en segundo plano o la pantalla apagada no se acumula nada.
+    const reloj = setInterval(() => { if (document.hidden) return; const g = auto() / 10; if (g) { picar(g); pintar(); } }, 100);
+    const auto2 = setInterval(() => { if (!document.hidden) guardar(); }, 3000);
+    const visibilidad = () => {
+      if (document.hidden) { guardar(); }
+      else { ausencia(); pintar(); guardar(); }
+    };
+    document.addEventListener('visibilitychange', visibilidad);
     dibujar(); pintar(); guardar();
-    return { destruir() { clearInterval(reloj); clearInterval(auto2); clearTimeout(avisoT); guardar(); }, _estado: () => est, _datos: D };
+    return { destruir() { clearInterval(reloj); clearInterval(auto2); clearTimeout(avisoT); document.removeEventListener('visibilitychange', visibilidad); guardar(); }, _estado: () => est, _datos: D };
   }
 
   // ---------- Memoria de runas: encuentra las parejas ----------
