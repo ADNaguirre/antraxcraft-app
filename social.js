@@ -131,7 +131,7 @@
       });
       p.append(cambiar);
       const salir = el('button', 'btn-vidrio', 'Cerrar sesión'); salir.type = 'button';
-      salir.addEventListener('click', async () => { AX.vibrar(10); try { await api('/cuenta/salir'); } catch (e) { /* se cierra igual en este celular */ } cerrarLocal(); AX.toast('Sesión cerrada'); });
+      salir.addEventListener('click', async () => { AX.vibrar(10); try { await desactivarPush(true); await api('/cuenta/salir'); } catch (e) { /* se cierra igual en este celular */ } cerrarLocal(); AX.toast('Sesión cerrada'); });
       const sepa = el('div', 'separa'); sepa.append(salir); p.append(sepa);
       cont.append(p);
       const info = panel('Privacidad');
@@ -367,12 +367,64 @@
   window.addEventListener('trofeos-cambio', () => sincronizarProgreso());
 
   // ---------- Integración con la navegación ----------
+
+  // ---------- Notificaciones push ----------
+  const TIPOS_PUSH = [['mensaje', 'Mensajes nuevos'], ['contacto', 'Solicitudes de contacto'], ['noticia', 'Noticias del servidor'], ['trofeo', 'Trofeos cumplidos']];
+  const pushSoportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const esIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const enModoApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const aBytes = (b64) => { const r = b64.replace(/-/g, '+').replace(/_/g, '/'); const t = atob(r + '='.repeat((4 - r.length % 4) % 4)); return Uint8Array.from(t, (c) => c.charCodeAt(0)); };
+  async function suscripcionActual() {
+    if (!pushSoportado()) return null;
+    try {
+      const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 2500))]);   // sin service worker no se espera para siempre
+      return reg ? await reg.pushManager.getSubscription() : null;
+    } catch (e) { return null; }
+  }
+  async function activarPush(tipos) {
+    const permiso = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (permiso !== 'granted') throw new Error('No diste permiso. Puedes activarlo en los ajustes del navegador.');
+    const reg = await navigator.serviceWorker.ready;
+    const { clave } = await api('/push/clave', {}, false);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(clave) });
+    await api('/push/suscribir', { sub: sub.toJSON(), tipos });
+  }
+  async function desactivarPush(silencioso) {
+    if (!pushSoportado() || Notification.permission !== 'granted') return;   // nunca activó avisos: nada que dar de baja
+    const sub = await suscripcionActual(); if (!sub) return;
+    try { if (sesion) await api('/push/baja', { endpoint: sub.endpoint }); } catch (e) { if (!silencioso) throw e; }
+    try { await sub.unsubscribe(); } catch (e) { /* ya estaba */ }
+  }
+  async function pintarNotificaciones() {
+    const cont = $('notif-contenido'); if (!cont) return;
+    const nota = (t) => el('p', 'nota', t);
+    if (!pushSoportado()) { cont.replaceChildren(nota(esIos && !enModoApp() ? 'En iPhone las notificaciones solo funcionan con la app instalada: agrégala a tu pantalla de inicio (Compartir → Agregar a pantalla de inicio) y ábrela desde el ícono. Requiere iOS 16.4 o más nuevo.' : 'Este navegador no permite notificaciones.')); return; }
+    if (!sesion) { const b = el('button', 'btn-vidrio chico', 'Iniciar sesión'); b.type = 'button'; b.addEventListener('click', () => Nav.ir('cuenta')); cont.replaceChildren(nota('Necesitas una cuenta para recibir avisos de tus mensajes y contactos.'), b); return; }
+    if (Notification.permission === 'denied') { cont.replaceChildren(nota('Las notificaciones están bloqueadas para esta app. Actívalas en los ajustes de tu navegador o del sistema y vuelve aquí.')); return; }
+    const sub = await suscripcionActual();
+    let tipos = null;
+    if (sub) { try { tipos = (await api('/push/estado', { endpoint: sub.endpoint })).tipos; } catch (e) { /* sin conexión */ } }
+    const activa = !!(sub && tipos);
+    const fila = (titulo, sub2, on, alCambiar, etiqueta) => {
+      const f = el('div', 'ajuste'); const t = el('span'); t.append(el('strong', '', titulo)); if (sub2) t.append(el('small', '', sub2));
+      const sw = el('button', 'interruptor'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-label', etiqueta || titulo);
+      sw.addEventListener('click', async () => { sw.disabled = true; AX.vibrar(8); try { await alCambiar(sw.getAttribute('aria-checked') !== 'true'); } catch (e) { AX.toast(e.message || 'No se pudo cambiar'); } pintarNotificaciones(); });
+      f.append(t, sw); return f;
+    };
+    const filas = [fila('Avisos en este celular', activa ? 'Activados' : 'Apagados', activa, async (on) => { if (on) await activarPush(Object.fromEntries(TIPOS_PUSH.map(([k]) => [k, true]))); else await desactivarPush(false); })];
+    if (activa) for (const [k, nombre] of TIPOS_PUSH) filas.push(fila(nombre, '', tipos[k] !== false, async (on) => { await api('/push/suscribir', { sub: sub.toJSON(), tipos: { ...tipos, [k]: on } }); }));
+    cont.replaceChildren(...filas);
+  }
+  window.addEventListener('social-cambio', () => { if (Nav.actual() === 'ajustes') pintarNotificaciones(); });
+
   function alMostrar(nombre) {
     if (nombre !== 'chat') detenerChat();
     if (nombre === 'cuenta') pintarCuenta();
     else if (nombre === 'contactos') { pintarContactos(); cargarContactos(); }
     else if (nombre === 'mensajes') { pintarMensajes(); cargarContactos(); if (sesion) refrescar(true); }
     else if (nombre === 'chat') iniciarChat();
+    else if (nombre === 'ajustes') pintarNotificaciones();
   }
   function iniciar() {
     $('chat-form').addEventListener('submit', (e) => { e.preventDefault(); enviar(); });

@@ -480,6 +480,12 @@
     try { await navigator.clipboard.writeText(t); AX.toast(`Copiado: ${t}`); AX.vibrar(8); } catch { /* sin permiso para copiar */ }
   });
 
+  // Al tocar una notificación se abre directo en la sección que corresponde.
+  const destinoNotif = (d) => { if (d && Object.prototype.hasOwnProperty.call(TITULOS, d) && d !== 'chat') ir(d); };
+  destinoNotif0();
+  function destinoNotif0() { const d = new URLSearchParams(location.search).get('ir'); if (d) setTimeout(() => destinoNotif(d), 500); }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => destinoNotif(e.data && e.data.ir));
+
   // ---------- Juegos ----------
   function pintarJuegos() {
     const cont = $('lista-juegos'); cont.replaceChildren();

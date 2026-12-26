@@ -1,6 +1,11 @@
-# AntraxCraft App v0.11.1
+# AntraxCraft App v0.12.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.12.0
+Notificaciones: en Ajustes → Notificaciones se activan avisos en el celular (aunque la app esté cerrada) de mensajes nuevos, solicitudes de contacto, noticias y trofeos cumplidos, y se elige cuáles. Al tocar un aviso se abre la sección correspondiente. En el juego, los mismos avisos salen en el chat con sonido y botón [Abrir]. La guía explica todo.
+
+Requiere el `worker.js` nuevo, programar una tarea (Cron Trigger) en Cloudflare y el mod 1.2.0. Carpeta nueva: `pack/` (texturas del celular del juego, opcional).
 
 ## Novedad de la 0.11.1
 Tarjeta «Ponla en tu pantalla de inicio» en el inicio del celular: en Android con Chrome trae un botón que instala la app con un toque; en iPhone muestra los 3 pasos. No aparece en computadora, ni si ya abriste la app desde su ícono o ya la instalaste, y «Ahora no» la oculta 7 días. La Guía ahora explica qué hay en la app, cómo crear la cuenta y verificar el nombre, los comandos del juego (tocarlos los copia) y cómo usar el celular del juego. No requiere cambios en el Worker ni en el mod.

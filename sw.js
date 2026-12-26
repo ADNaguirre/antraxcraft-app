@@ -1,6 +1,6 @@
 // Guarda la app para que abra sin conexión. Siempre pide primero a internet (sin usar copias viejas del navegador)
 // y solo usa lo guardado cuando no hay conexión, así las versiones nuevas llegan a todos.
-const CACHE = 'antraxcraft-v14';
+const CACHE = 'antraxcraft-v16';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'memoria.js', 'minadatos.js', 'trofeos.js', 'social.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'img/logo-isla.webp', 'img/logo-taberna.webp', 'img/fondo-plaza.webp',
@@ -21,4 +21,26 @@ self.addEventListener('fetch', (e) => {
       .then((r) => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then((x) => x.put(req, c)); } return r; })
       .catch(() => caches.match(req).then((hit) => hit || caches.match('index.html')))
   );
+});
+
+// ---------- Notificaciones push ----------
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (er) { d = { titulo: 'AntraxCraft', texto: e.data ? e.data.text() : '' }; }
+  e.waitUntil((async () => {
+    const abiertas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (abiertas.some((c) => c.visibilityState === 'visible' && c.focused)) return;   // ya la está viendo: la app avisa por dentro
+    await self.registration.showNotification(d.titulo || 'AntraxCraft', {
+      body: d.texto || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, data: { ir: d.ir || '' }
+    });
+  })());
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const ir = (e.notification.data && e.notification.data.ir) || '';
+  e.waitUntil((async () => {
+    const abiertas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (abiertas.length) { const c = abiertas[0]; await c.focus(); if (ir) c.postMessage({ ir }); return; }
+    await self.clients.openWindow('./index.html' + (ir ? '?ir=' + encodeURIComponent(ir) : ''));
+  })());
 });
