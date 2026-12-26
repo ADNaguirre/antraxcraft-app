@@ -9,7 +9,7 @@
 
   let sesion = AX.leer('sesion', null);
   if (!sesion || !sesion.token || !sesion.usuario) sesion = null;
-  let estado = { solicitudes: 0, noLeidos: 0 };
+  let estado = { solicitudes: 0, noLeidos: 0, verificada: false };
   let datos = null;              // última respuesta de /contactos
   let chat = null;               // { usuario, ultimo, ids, timer, enviando }
   let refrescando = false;
@@ -30,11 +30,11 @@
   function guardarSesion(d) {
     sesion = { usuario: d.usuario, token: d.token };
     AX.guardar('sesion', sesion); AX.guardar('jugador', d.usuario);   // los trofeos usan el mismo nombre
-    estado = { solicitudes: 0, noLeidos: 0 }; datos = null; notificar();
-    refrescar(true);
+    estado = { solicitudes: 0, noLeidos: 0, verificada: false }; datos = null; ultimoProgreso = ''; notificar();
+    refrescar(true); sincronizarProgreso(0);
   }
   function cerrarLocal() {
-    sesion = null; AX.guardar('sesion', null); estado = { solicitudes: 0, noLeidos: 0 }; datos = null; detenerChat(); chat = null; notificar();
+    sesion = null; AX.guardar('sesion', null); estado = { solicitudes: 0, noLeidos: 0, verificada: false }; datos = null; detenerChat(); chat = null; notificar();
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
@@ -48,10 +48,11 @@
     refrescando = true;
     try {
       const d = await api('/yo');
-      const nuevos = d.noLeidos > estado.noLeidos;
-      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos };
+      const nuevos = d.noLeidos > estado.noLeidos, cambioVer = !!d.verificada !== estado.verificada;
+      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada };
       if (nuevos && Nav.actual() !== 'chat') { AX.toast('Tienes un mensaje nuevo'); AX.vibrar(20); }
       notificar();
+      if (cambioVer && Nav.actual() === 'cuenta') pintarCuenta();
       if (['contactos', 'mensajes'].includes(Nav.actual()) && nuevos) cargarContactos();
     } catch (e) { /* sin conexión: se intenta en el próximo ciclo */ }
     refrescando = false;
@@ -74,10 +75,14 @@
     if (d.toDateString() === h.toDateString()) return d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
     return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
   }
+  const verificado = (u) => !!((datos && datos.verificados) || []).includes(u) || (extraVerificados.includes(u));
+  let extraVerificados = [];
   function filaPersona(usuario, { sub, badge, enLinea, accion } = {}) {
     const f = el(accion ? 'button' : 'div', 'persona'); if (accion) { f.type = 'button'; f.addEventListener('click', accion); }
     const av = AX.avatar(usuario); if (enLinea !== undefined) av.classList.add(enLinea ? 'en-linea' : 'fuera');
-    const tx = el('span', 'persona-tx'); tx.append(el('strong', '', usuario)); if (sub) tx.append(el('small', '', sub));
+    const tx = el('span', 'persona-tx'); const nom = el('strong', '', usuario);
+    if (verificado(usuario)) { const v = el('span', 'verif'); v.title = 'Nombre verificado en el juego'; v.setAttribute('aria-label', 'Nombre verificado'); v.append(icono('check', 13)); nom.append(v); }
+    tx.append(nom); if (sub) tx.append(el('small', '', sub));
     f.append(av, tx);
     if (badge) f.append(el('span', 'insignia fila-ins', badge > 99 ? '99+' : String(badge)));
     return f;
@@ -91,6 +96,28 @@
       const cab = el('div', 'perfil-cab'); const av = AX.avatar(sesion.usuario); av.classList.add('grande');
       const t = el('div'); t.append(el('h3', '', sesion.usuario), el('p', 'panel-sub', 'Sesión iniciada en este celular'));
       cab.append(av, t); p.append(cab);
+      const ver = panel(estado.verificada ? 'Nombre verificado' : 'Nombre sin verificar', estado.verificada
+        ? 'Tu cuenta está ligada a tu jugador del servidor. Tus contactos ven una marca junto a tu nombre.'
+        : 'Conecta el celular del juego una vez para verificar que este nombre es tuyo.');
+      ver.classList.add('verificacion'); if (estado.verificada) ver.classList.add('ok');
+      p.append(ver);
+      const cel = el('div', 'celular-juego');
+      cel.append(el('h4', '', 'Celular del juego'), el('p', 'panel-sub', 'Abre tu celular dentro de Minecraft: mensajes, contactos y trofeos con premio directo. Necesitas estar conectado al servidor.'));
+      const pedir = el('button', 'btn-madera', 'Obtener código para el juego'); pedir.type = 'button';
+      const caja = el('div');
+      pedir.addEventListener('click', async () => {
+        pedir.disabled = true; caja.replaceChildren();
+        try {
+          const d = await api('/cuenta/vinculo');
+          const c1 = el('div', 'codigo-caja grande'); c1.append(el('span', 'codigo', d.codigo)); caja.append(c1);
+          const cuenta = el('p', 'nota'); caja.append(cuenta);
+          caja.append(el('p', 'panel-sub', 'En el juego escribe:'), el('p', 'comando', '/celular ' + d.codigo));
+          let resto = d.segundos; const pinta = () => { cuenta.textContent = resto > 0 ? `El código vale ${resto} segundos más.` : 'El código venció. Pide uno nuevo.'; };
+          pinta(); const iv = setInterval(() => { resto--; pinta(); if (resto <= 0 || !document.body.contains(caja)) { clearInterval(iv); pedir.disabled = false; } }, 1000);
+          setTimeout(() => refrescar(true), 20000);
+        } catch (er) { caja.append(mensajeForm(er.message, true)); pedir.disabled = false; }
+      });
+      cel.append(pedir, caja); p.append(cel);
       const cambiar = el('details', 'fila'); cambiar.append(el('summary', '', 'Cambiar contraseña'));
       const f = el('form', 'formulario'); f.noValidate = true;
       f.append(campo('cc-actual', 'Contraseña actual', 'password', { autocomplete: 'current-password' }), campo('cc-nueva', 'Contraseña nueva (6 a 64 caracteres)', 'password', { autocomplete: 'new-password', minLength: 6, maxLength: 64 }));
@@ -115,36 +142,42 @@
     let modo = 'entrar';
     const p = panel('Tu cuenta de AntraxCraft', 'Úsala para tener contactos y chatear con otros jugadores. Tu nombre de usuario es tu nombre de Minecraft.');
     const pest = el('div', 'pestanas', ''); pest.setAttribute('role', 'tablist');
-    const bE = el('button', 'chip', 'Entrar'), bC = el('button', 'chip', 'Crear cuenta');
-    for (const b of [bE, bC]) { b.type = 'button'; b.setAttribute('role', 'tab'); }
-    pest.append(bE, bC); p.append(pest);
+    const bE = el('button', 'chip', 'Entrar'), bC = el('button', 'chip', 'Crear cuenta'), bR = el('button', 'chip', 'Tengo un código');
+    for (const b of [bE, bC, bR]) { b.type = 'button'; b.setAttribute('role', 'tab'); }
+    pest.append(bE, bC, bR); p.append(pest);
     const f = el('form', 'formulario'); f.noValidate = true;
+    const codigoCampo = campo('cu-codigo', 'Código del juego (6 letras y números)', 'text', { maxLength: 6, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false });
     const nombre = campo('cu-usuario', 'Nombre de Minecraft', 'text', { autocomplete: 'username', maxLength: 16, autocapitalize: 'off', spellcheck: false, value: AX.leer('jugador', '') });
     const clave = campo('cu-clave', 'Contraseña', 'password', { autocomplete: 'current-password', maxLength: 64 });
     const clave2 = campo('cu-clave2', 'Repite la contraseña', 'password', { autocomplete: 'new-password', maxLength: 64 });
     const boton = el('button', 'btn-madera'); boton.type = 'submit';
     const msg = el('div'); const nota = el('p', 'nota');
-    f.append(nombre, clave, clave2, boton, msg, nota); p.append(f); cont.append(p);
+    f.append(codigoCampo, nombre, clave, clave2, boton, msg, nota); p.append(f); cont.append(p);
     function modoActual() {
-      const nueva = modo === 'crear';
-      bE.setAttribute('aria-pressed', String(!nueva)); bC.setAttribute('aria-pressed', String(nueva));
-      clave2.hidden = !nueva; $('cu-clave').autocomplete = nueva ? 'new-password' : 'current-password';
-      boton.textContent = nueva ? 'Crear cuenta' : 'Entrar';
-      nota.textContent = nueva ? 'Elige una contraseña que no uses en otros sitios (mínimo 6 caracteres). Cada nombre de Minecraft puede tener una sola cuenta. Si ves que alguien registró tu nombre, avisa en el Discord.' : '';
+      const nueva = modo === 'crear', rec = modo === 'recuperar';
+      bE.setAttribute('aria-pressed', String(modo === 'entrar')); bC.setAttribute('aria-pressed', String(nueva)); bR.setAttribute('aria-pressed', String(rec));
+      codigoCampo.hidden = !rec; nombre.hidden = rec; clave2.hidden = modo === 'entrar';
+      $('cu-clave').autocomplete = modo === 'entrar' ? 'current-password' : 'new-password';
+      clave.firstChild.textContent = rec ? 'Contraseña nueva' : 'Contraseña';
+      boton.textContent = rec ? 'Reclamar mi nombre' : (nueva ? 'Crear cuenta' : 'Entrar');
+      nota.textContent = rec ? 'En el juego escribe /app y copia el código. Sirve para reclamar tu nombre si otra persona lo registró primero, o para recuperar una contraseña olvidada. Vale 10 minutos.'
+        : (nueva ? 'Elige una contraseña que no uses en otros sitios (mínimo 6 caracteres). Después podrás verificar tu nombre conectando el celular del juego. Si alguien registró tu nombre, usa "Tengo un código".' : '');
       msg.replaceChildren();
     }
-    bE.addEventListener('click', () => { modo = 'entrar'; modoActual(); }); bC.addEventListener('click', () => { modo = 'crear'; modoActual(); });
+    bE.addEventListener('click', () => { modo = 'entrar'; modoActual(); }); bC.addEventListener('click', () => { modo = 'crear'; modoActual(); }); bR.addEventListener('click', () => { modo = 'recuperar'; modoActual(); });
     modoActual();
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); msg.replaceChildren();
       const u = $('cu-usuario').value.trim(), k = $('cu-clave').value;
-      if (!NOMBRE_OK.test(u)) { msg.append(mensajeForm('Escribe tu nombre de Minecraft: de 3 a 16 letras, números o guion bajo.', true)); return; }
+      if (modo !== 'recuperar' && !NOMBRE_OK.test(u)) { msg.append(mensajeForm('Escribe tu nombre de Minecraft: de 3 a 16 letras, números o guion bajo.', true)); return; }
       if (k.length < 6) { msg.append(mensajeForm('La contraseña debe tener al menos 6 caracteres.', true)); return; }
-      if (modo === 'crear' && k !== $('cu-clave2').value) { msg.append(mensajeForm('Las contraseñas no coinciden.', true)); return; }
+      if (modo !== 'entrar' && k !== $('cu-clave2').value) { msg.append(mensajeForm('Las contraseñas no coinciden.', true)); return; }
+      const cod = $('cu-codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (modo === 'recuperar' && cod.length !== 6) { msg.append(mensajeForm('El código del juego tiene 6 letras y números.', true)); return; }
       boton.disabled = true; boton.textContent = 'Un momento…';
       try {
-        const d = await api(modo === 'crear' ? '/cuenta/crear' : '/cuenta/entrar', { usuario: u, clave: k }, false);
-        guardarSesion(d); AX.toast(modo === 'crear' ? `Cuenta creada. Hola, ${d.usuario}` : `Hola, ${d.usuario}`); AX.vibrar(12); pintarCuenta();
+        const d = modo === 'recuperar' ? await api('/cuenta/recuperar', { codigo: cod, clave: k }, false) : await api(modo === 'crear' ? '/cuenta/crear' : '/cuenta/entrar', { usuario: u, clave: k }, false);
+        guardarSesion(d); AX.toast(modo === 'recuperar' ? `Listo. Tu nombre ${d.usuario} es tuyo` : (modo === 'crear' ? `Cuenta creada. Hola, ${d.usuario}` : `Hola, ${d.usuario}`)); AX.vibrar(12); pintarCuenta();
       } catch (er) { boton.disabled = false; modoActual(); msg.append(mensajeForm(er.message, true)); }
     });
   }
@@ -171,7 +204,7 @@
       const texto = q.value.trim().replace(/[^A-Za-z0-9_]/g, '');
       if (texto.length < 2) { res.append(mensajeForm('Escribe al menos 2 letras.', true)); return; }
       try {
-        const d = await api('/usuarios/buscar', { q: texto });
+        const d = await api('/usuarios/buscar', { q: texto }); extraVerificados = d.verificados || [];
         if (!d.usuarios.length) { res.append(el('p', 'vacio', 'No hay jugadores con esa cuenta. Pídele que cree la suya en la app.')); return; }
         for (const u of d.usuarios) {
           const ya = datos.amigos.some((x) => x.usuario === u) || datos.salientes.includes(u) || datos.entrantes.includes(u);
@@ -319,6 +352,20 @@
     c.enviando = false; $('chat-enviar').disabled = false; t.focus();
   }
 
+  // ---------- Progreso para el celular del juego ----------
+  let ultimoProgreso = '', tProg = 0;
+  function sincronizarProgreso(espera = 5000) {
+    if (!sesion || !window.Trofeos) return;
+    clearTimeout(tProg);
+    tProg = setTimeout(async () => {
+      if (!sesion) return;
+      const st = Trofeos.estadisticas(), j = JSON.stringify(st);
+      if (j === ultimoProgreso) return;
+      try { await api('/cuenta/progreso', { stats: st }); ultimoProgreso = j; } catch (e) { /* se reintenta en el próximo cambio */ }
+    }, espera);
+  }
+  window.addEventListener('trofeos-cambio', () => sincronizarProgreso());
+
   // ---------- Integración con la navegación ----------
   function alMostrar(nombre) {
     if (nombre !== 'chat') detenerChat();
@@ -332,9 +379,10 @@
     $('chat-texto').addEventListener('input', ajustarCaja);
     $('chat-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(); } });
     notificar();
-    refrescar(true);
+    refrescar(true); sincronizarProgreso(3000);
     setInterval(() => refrescar(false), 45000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { refrescar(true); if (chat && Nav.actual() === 'chat') leerChat(false); } });
+    setInterval(() => { if (!document.hidden) sincronizarProgreso(0); }, 120000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) sincronizarProgreso(0); if (!document.hidden) { refrescar(true); if (chat && Nav.actual() === 'chat') leerChat(false); } });
   }
   window.Social = {
     iniciar, alMostrar,

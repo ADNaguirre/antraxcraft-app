@@ -1,6 +1,11 @@
-# AntraxCraft App v0.10.0
+# AntraxCraft App v0.11.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.11.0
+Verificación del nombre y celular dentro del juego. En Perfil aparece si tu nombre está verificado y un botón "Obtener código para el juego": el código se escribe en Minecraft con `/celular CODIGO` y conecta tu cuenta con el celular del juego. Si alguien registró tu nombre antes que tú (o olvidaste tu contraseña), en el juego escribes `/app`, y en Perfil → "Tengo un código" reclamas tu nombre. Los nombres verificados llevan una palomita verde en las búsquedas y contactos. El progreso de trofeos se sincroniza con el servicio para poder reclamar premios desde el juego.
+
+Requiere el `worker.js` y el mod `antraxcanje` nuevos (ver sus instrucciones).
 
 ## Novedad de la 0.10.0
 Cuentas, contactos y mensajes. Se crea una cuenta con el nombre de Minecraft y una contraseña (Perfil). En Contactos se busca a otros jugadores y se les manda una solicitud; solo los contactos aceptados pueden escribirse. En Mensajes hay chats de texto con aviso de no leídos. En Ajustes, "Pantalla de inicio" permite ocultar y reordenar los widgets. Hay un widget nuevo de Mensajes.

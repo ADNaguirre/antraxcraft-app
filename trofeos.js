@@ -214,6 +214,7 @@
     revisar,
     mostrar() { pintar(); actualizarInsignia(); sincronizar(); if (!cargado) cargar(); },
     iniciar() { avisarPresencia(); cargar().then(sincronizar); },
+    estadisticas: () => estadisticas(),
     resumen() { const st = estadisticas(); return { cargado, total: lista.length, logrados: lista.filter((x) => cumplido(x, st)).length, listos: listosParaReclamar() }; },
     _estado: () => ({ lista, reclamos, estadisticas: estadisticas() })
   };

@@ -478,3 +478,15 @@ body[data-vista=chat] #vistas{overflow:hidden}
 .widget-fila .icono-btn{width:38px;height:38px}
 .widget-fila .icono-btn:disabled{opacity:.3}
 .icono-btn.sube .ico{transform:rotate(90deg)}.icono-btn.baja .ico{transform:rotate(-90deg)}
+
+.verif{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:6px;vertical-align:1px;border-radius:50%;background:var(--esmeralda);color:#0b2616}
+.verif .ico{stroke-width:3.4}
+.verificacion{background:rgba(255,179,71,.08);margin-top:10px}
+.verificacion.ok{background:rgba(75,224,138,.1);border-top-color:var(--esmeralda);border-bottom-color:var(--esmeralda)}
+.verificacion h3{font-size:17px}
+.celular-juego{margin-top:6px;padding-top:12px;border-top:1px solid var(--borde)}
+.celular-juego h4{margin:0 0 4px;font:700 17px var(--serif);color:var(--oro)}
+.codigo-caja.grande{justify-content:center;margin:12px 0 4px}
+.codigo-caja.grande .codigo{font-size:34px}
+.comando{margin:0 0 6px;padding:10px 12px;border-radius:6px;background:rgba(10,7,18,.8);border:1px solid var(--borde);font:700 17px ui-monospace,Menlo,Consolas,monospace;color:var(--esmeralda);word-break:break-all}
+.pestanas{flex-wrap:wrap}
