@@ -130,6 +130,69 @@
     }
   }
 
+  // ---------- Copiar IP ----------
+  async function copiarTexto(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; } catch { /* se prueba el método antiguo */ }
+    try {
+      const t = document.createElement('textarea');
+      t.value = texto; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.append(t); t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      return ok;
+    } catch { return false; }
+  }
+  let temporizadorCopia = 0;
+  $('btn-copiar').addEventListener('click', async () => {
+    const btn = $('btn-copiar');
+    const ok = await copiarTexto(direccion);
+    btn.textContent = ok ? '¡Copiada!' : 'Mantén pulsada la IP';
+    btn.classList.toggle('ok', ok);
+    clearTimeout(temporizadorCopia);
+    temporizadorCopia = setTimeout(() => { btn.textContent = 'Copiar IP'; btn.classList.remove('ok'); }, 2200);
+  });
+
+  // ---------- Cómo entrar, reglas y preguntas frecuentes (info.json) ----------
+  function llenarLista(id, items) {
+    const ol = $(id);
+    ol.replaceChildren();
+    for (const t of items) { const li = document.createElement('li'); li.textContent = String(t); ol.append(li); }
+  }
+  async function cargarInfo() {
+    let datos;
+    try {
+      const r = await fetch('info.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      datos = await r.json();
+    } catch { return; } // sin info.json, esas secciones simplemente no se muestran
+
+    const entrar = datos.entrar || {};
+    const pasos = Array.isArray(entrar.pasos) ? entrar.pasos.filter(Boolean) : [];
+    if (pasos.length) {
+      $('entrar-intro').textContent = String(entrar.intro || '');
+      llenarLista('entrar-pasos', pasos);
+      if (C.descargaLauncher) { $('btn-descargar').href = C.descargaLauncher; $('btn-descargar').hidden = false; }
+      $('sec-entrar').hidden = false;
+    }
+
+    const reglas = Array.isArray(datos.reglas) ? datos.reglas.filter(Boolean) : [];
+    if (reglas.length) { llenarLista('reglas', reglas); $('sec-reglas').hidden = false; }
+
+    const faq = Array.isArray(datos.faq) ? datos.faq.filter((f) => f && f.pregunta && f.respuesta) : [];
+    if (faq.length) {
+      const cont = $('faq');
+      cont.replaceChildren();
+      for (const f of faq) {
+        const d = document.createElement('details'); d.className = 'guia faq-item';
+        const sm = document.createElement('summary'); sm.textContent = String(f.pregunta);
+        const p = document.createElement('p'); p.textContent = String(f.respuesta);
+        d.append(sm, p); cont.append(d);
+      }
+      $('sec-faq').hidden = false;
+    }
+  }
+
   // ---------- Instalación en la pantalla de inicio ----------
   const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ua = navigator.userAgent;
@@ -162,7 +225,7 @@
   // ---------- Arranque ----------
   $('titulo').textContent = C.nombre;
   $('lema').textContent = C.lema;
-  $('direccion').textContent = 'IP: ' + direccion;
+  $('direccion').textContent = direccion;
   $('discord').href = C.discord;
   $('version').textContent = `${C.nombre} App v${C.version}`;
   $('btn-refrescar').addEventListener('click', () => { actualizarEstado(); cargarAnuncios(); });
@@ -170,6 +233,7 @@
   mostrarGuia();
   actualizarEstado();
   cargarAnuncios();
+  cargarInfo();
   setInterval(actualizarEstado, Math.max(30, C.refrescoSegundos) * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { actualizarEstado(); cargarAnuncios(); } });
 

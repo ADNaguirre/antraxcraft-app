@@ -1,0 +1,39 @@
+{
+  "entrar": {
+    "intro": "Para jugar necesitas una PC con Windows y el launcher de AntraxCraft, que instala el juego y los mods por ti.",
+    "pasos": [
+      "Descarga el launcher con el botón de abajo y ábrelo para instalarlo.",
+      "Inicia sesión con tu cuenta de Microsoft.",
+      "Pulsa JUGAR. La primera vez descarga el juego y los mods, y necesita unos 6 GB libres.",
+      "Cuando abra Minecraft, entra a Multijugador y elige AntraxCraft."
+    ]
+  },
+  "reglas": [
+    "Respeta a todos los jugadores y al equipo del servidor.",
+    "No se permiten hacks, trampas ni aprovechar errores del juego para sacar ventaja.",
+    "No destruyas ni robes construcciones de otros jugadores.",
+    "Si tienes dudas sobre una regla, pregunta en el Discord."
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Qué versión usa el servidor?",
+      "respuesta": "Minecraft Java 1.21.1 con NeoForge. El launcher la instala por ti, no tienes que hacer nada."
+    },
+    {
+      "pregunta": "¿Se puede jugar desde el celular?",
+      "respuesta": "Por ahora el servidor es de Minecraft Java y se juega en PC con Windows. Desde el celular puedes usar esta app para ver el estado y los anuncios."
+    },
+    {
+      "pregunta": "El juego dice que hay mods duplicados, ¿qué hago?",
+      "respuesta": "Abre Ajustes en el launcher y pulsa Reparar. No toca tus mundos ni tus ajustes."
+    },
+    {
+      "pregunta": "¿Cómo se actualiza el launcher?",
+      "respuesta": "Solo. Cuando hay una versión nueva aparece el aviso \"Actualizar ahora\" y, al abrirlo después, una ventana con las novedades."
+    },
+    {
+      "pregunta": "Tengo un problema, ¿cómo pido ayuda?",
+      "respuesta": "Entra al Discord. Si usas el launcher, en Ajustes pulsa Copiar informe y pégalo ahí para que podamos ver qué pasó."
+    }
+  ]
+}

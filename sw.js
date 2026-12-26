@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión. Los anuncios siempre se piden primero a internet.
-const CACHE = 'antraxcraft-v2';
+const CACHE = 'antraxcraft-v3';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -20,8 +20,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return; // las APIs de estado no se tocan
 
-  if (url.pathname.endsWith('/anuncios.json')) {
-    // Red primero; si no hay conexión, el último guardado.
+  if (url.pathname.endsWith('/anuncios.json') || url.pathname.endsWith('/info.json')) {
+    // Textos editables: red primero; si no hay conexión, el último guardado.
     e.respondWith(
       fetch(req).then((r) => {
         const copia = r.clone();

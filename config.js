@@ -5,6 +5,7 @@ window.ANTRAX = {
   host: 'ly06.astrolnodes.net',
   puerto: 25613,
   discord: 'https://discord.gg/Znj8DVereC',
-  version: '0.2.0',
+  version: '0.3.0',
+  descargaLauncher: 'https://github.com/ADNaguirre/antraxcraft-launcher/releases/latest',
   refrescoSegundos: 60
 };

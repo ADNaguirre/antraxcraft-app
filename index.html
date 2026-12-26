@@ -38,7 +38,10 @@
       </div>
       <p id="estado-detalle" class="detalle"></p>
       <ul id="jugadores" class="jugadores" hidden></ul>
-      <p class="direccion" id="direccion"></p>
+      <div class="ip-fila">
+        <span id="direccion" class="direccion"></span>
+        <button id="btn-copiar" class="mini-btn" type="button">Copiar IP</button>
+      </div>
       <p id="estado-hora" class="hora"></p>
     </section>
 
@@ -73,6 +76,23 @@
     <section class="placa" aria-labelledby="h-anuncios">
       <h2 id="h-anuncios">Anuncios y novedades</h2>
       <div id="anuncios" aria-live="polite"><p class="detalle">Cargando…</p></div>
+    </section>
+
+    <section class="placa" id="sec-entrar" hidden aria-labelledby="h-entrar">
+      <h2 id="h-entrar">Cómo entrar al servidor</h2>
+      <p id="entrar-intro" class="detalle"></p>
+      <ol id="entrar-pasos" class="pasos"></ol>
+      <a id="btn-descargar" class="mini-btn grande" href="#" target="_blank" rel="noopener noreferrer" hidden>Descargar el launcher</a>
+    </section>
+
+    <section class="placa" id="sec-reglas" hidden aria-labelledby="h-reglas">
+      <h2 id="h-reglas">Reglas del servidor</h2>
+      <ol id="reglas" class="pasos"></ol>
+    </section>
+
+    <section class="placa" id="sec-faq" hidden aria-labelledby="h-faq">
+      <h2 id="h-faq">Preguntas frecuentes</h2>
+      <div id="faq"></div>
     </section>
 
     <a id="discord" class="btn-madera" href="#" target="_blank" rel="noopener noreferrer">Unirse al Discord</a>
