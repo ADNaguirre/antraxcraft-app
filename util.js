@@ -84,7 +84,8 @@
       return s;
     },
     // Roca de mina: bloque irregular con luz arriba a la izquierda y vetas de mineral.
-    roca(semilla) {
+    roca(semilla, p) {
+      p = Object.assign({ h: 235, s: 14, l: 0, v: 'hsl(235 14% 76%)' }, p || {});
       const r = AX.rng(semilla), L = 12;
       const s = document.createElementNS(NS, 'svg');
       s.setAttribute('viewBox', `0 0 ${L} ${L}`); s.setAttribute('shape-rendering', 'crispEdges'); s.setAttribute('aria-hidden', 'true');
@@ -99,7 +100,7 @@
       for (const [x, y, l, veta] of celdas) {
         const rc = document.createElementNS(NS, 'rect');
         rc.setAttribute('x', x); rc.setAttribute('y', y); rc.setAttribute('width', 1); rc.setAttribute('height', 1);
-        rc.setAttribute('fill', veta ? `hsl(185 70% ${58 + (l - 40) * 0.4}%)` : `hsl(235 14% ${Math.max(18, Math.min(68, l))}%)`);
+        rc.setAttribute('fill', veta ? p.v : `hsl(${p.h} ${p.s}% ${Math.max(6, Math.min(68, l + p.l))}%)`);
         s.append(rc);
       }
       return s;

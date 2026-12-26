@@ -1,6 +1,9 @@
-# AntraxCraft App v0.4.0
+# AntraxCraft App v0.4.1
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.4.1
+- Mina de Antrax: siete rocas que evolucionan (Piedra, Carbón, Cobre, Hierro, Oro, Diamante y Obsidiana). Cada una se rompe con daño, da un bono y vale más minerales; las mejores piden pico de cierto nivel (2, 4, 7, 10, 14 y 19). Puedes fijar una roca para seguir picándola.
 
 ## Qué trae la 0.4.0
 - Diseño nuevo: pueblo nocturno animado de fondo con tres portales, esfera de estado del servidor, barra de pestañas abajo.

@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión. Los textos editables siempre se piden primero a internet.
-const CACHE = 'antraxcraft-v4';
+const CACHE = 'antraxcraft-v4-1';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

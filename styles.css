@@ -155,7 +155,22 @@ button.bloque:active{filter:brightness(1.15) drop-shadow(0 4px 8px rgba(0,0,0,.6
 .mina-tasa{margin:4px 0 0;font-size:14px;color:var(--suave)}
 .mina-zona{position:relative;width:100%;display:grid;place-items:center;padding:22px 0}
 .mina-roca{width:200px;height:200px;padding:0;border:0;background:none;touch-action:manipulation;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6));transition:transform .08s}
+.mina-roca{position:relative}
+.mina-dibujo{display:block;width:100%;height:100%}
 .mina-roca svg{width:100%;height:100%}
+.mina-grietas{position:absolute;inset:0;pointer-events:none}
+.mina-grietas polyline{stroke:#07050f;stroke-width:.2;stroke-linecap:square;opacity:0}
+.mina-roca[data-grieta="1"] polyline[data-g="1"],.mina-roca[data-grieta="2"] polyline[data-g="1"],.mina-roca[data-grieta="2"] polyline[data-g="2"],.mina-roca[data-grieta="3"] polyline{opacity:.85}
+.mina-roca.rompe{animation:rompe .34s ease-out}
+@keyframes rompe{0%{transform:scale(1);filter:brightness(1.8)}40%{transform:scale(1.14) rotate(2deg);opacity:.7}100%{transform:scale(.9);opacity:0}}
+.mina-mena{margin:6px 0 0;font:700 22px/1.1 var(--serif);color:var(--pergamino)}
+.mina-barra{width:min(260px,70%);height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 auto}
+.mina-barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambar),#ffd38a);transition:width .12s linear}
+.mina-sig{margin:8px 0 12px;font-size:13px;color:var(--suave);text-align:center}
+.mina-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+.mena-chip{font:600 13px/1 var(--sans);padding:9px 12px;border-radius:999px;border:1.5px solid var(--vena,#888);background:rgba(255,255,255,.04);color:var(--pergamino)}
+.mena-chip.activa{background:var(--vena,#888);color:#10091a}
+.mena-chip.bloqueada{border-color:rgba(255,255,255,.18);color:var(--suave);opacity:.6}
 .mina-roca.golpe{animation:golpe .16s ease-out}
 @keyframes golpe{0%{transform:scale(.88) rotate(-3deg)}60%{transform:scale(1.04) rotate(2deg)}100%{transform:scale(1)}}
 .flota{position:absolute;pointer-events:none;font:700 22px var(--serif);color:var(--oro);text-shadow:0 2px 6px #000}
