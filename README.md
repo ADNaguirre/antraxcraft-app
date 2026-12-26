@@ -1,6 +1,9 @@
-# AntraxCraft App v0.12.1
+# AntraxCraft App v0.12.2
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.12.2
+Enlace de instalación: `https://adnaguirre.github.io/antraxcraft-app/?i=1` abre una pantalla de bienvenida con el botón «Instalar AntraxCraft» (Android), los pasos (iPhone) o, si se abrió dentro de Facebook, Instagram, TikTok o Discord, la indicación de abrirlo en Chrome/Safari con botón para copiar el enlace. No aparece si la app ya está instalada.
 
 ## Novedad de la 0.12.1
 Los juegos de arcade (Atrapagemas y Filo de diamante) usan todo el alto de la pantalla: el campo crece según el celular.

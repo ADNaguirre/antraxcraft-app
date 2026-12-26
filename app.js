@@ -466,6 +466,35 @@
     if (r && r.outcome === 'accepted') { AX.guardar('instalada', true); $('instalar').hidden = true; $('casa-instalar').hidden = true; AX.toast('Instalando… búscala en tu pantalla de inicio'); }
     else pintarInstalar();
   }
+  // ----- Enlace de instalación (…/?i=1): pantalla de bienvenida pensada para redes sociales y Discord -----
+  const enNavegadorDeApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Snapchat|Line\/|MicroMessenger|Twitter|Discord|; wv\)/i.test(ua);
+  function enlaceInstalar() { return location.origin + location.pathname + '?i=1'; }
+  function pintarBienvenida() {
+    const caja = $('bienvenida');
+    if (caja.hidden) return;
+    const texto = $('bv-texto'), pasos = $('bv-pasos'), bI = $('bv-instalar'), bC = $('bv-chrome'), bK = $('bv-copiar');
+    for (const b of [bI, bC, bK]) b.hidden = true; pasos.replaceChildren(); pasos.hidden = true;
+    const lista = (items) => { for (const p of items) pasos.append(el('li', '', p)); pasos.hidden = false; };
+    if (enNavegadorDeApp) {
+      texto.textContent = 'Estás dentro de otra app. Para instalar AntraxCraft ábrelo en tu navegador.';
+      if (esAndroid) { bC.hidden = false; lista(['Toca «Abrir en Chrome».', 'Si no abre, copia el enlace y pégalo en Chrome.', 'En Chrome toca «Instalar AntraxCraft».']); }
+      else lista(['Toca «Copiar enlace».', 'Abre Safari y pega el enlace en la barra de direcciones.', 'Toca Compartir y elige «Agregar a pantalla de inicio».']);
+      bK.hidden = false; return;
+    }
+    if (eventoInstalar) { texto.textContent = 'Un toque y queda en tu pantalla de inicio, como cualquier app.'; bI.hidden = false; return; }
+    if (esIphone) { texto.textContent = 'Agrégala a tu pantalla de inicio en 3 pasos:'; lista(['Toca el botón Compartir, el cuadro con una flecha hacia arriba (abajo en Safari).', 'Desliza y elige «Agregar a pantalla de inicio».', 'Toca Agregar. Abre AntraxCraft desde el ícono nuevo.']); return; }
+    if (esAndroid) { texto.textContent = 'Agrégala a tu pantalla de inicio:'; lista(['Toca los tres puntos de Chrome, arriba a la derecha.', 'Elige «Instalar app» o «Agregar a pantalla de inicio».', 'Confirma con Instalar.']); return; }
+    texto.textContent = 'AntraxCraft es una app para celular. Abre este enlace en tu teléfono para instalarla.'; bK.hidden = false;
+  }
+  const quiereInstalar = new URLSearchParams(location.search).has('i') || location.hash === '#instalar';
+  if (quiereInstalar && !instalada) { $('bienvenida').hidden = false; document.body.classList.add('en-bienvenida'); pintarBienvenida(); }
+  const cerrarBienvenida = () => { $('bienvenida').hidden = true; document.body.classList.remove('en-bienvenida'); };
+  $('bv-entrar').addEventListener('click', cerrarBienvenida);
+  $('bv-instalar').addEventListener('click', async () => { await instalarAhora(); if (AX.leer('instalada', false)) cerrarBienvenida(); else pintarBienvenida(); });
+  $('bv-chrome').addEventListener('click', () => { location.href = `intent://${location.host}${location.pathname}?i=1#Intent;scheme=https;package=com.android.chrome;end`; });
+  $('bv-copiar').addEventListener('click', async () => { try { await navigator.clipboard.writeText(enlaceInstalar()); AX.toast('Enlace copiado'); } catch { AX.toast('Copia este enlace: ' + enlaceInstalar()); } });
+  window.addEventListener('beforeinstallprompt', pintarBienvenida);
+  window.addEventListener('appinstalled', cerrarBienvenida);
   $('btn-instalar').addEventListener('click', instalarAhora);
   $('ci-instalar').addEventListener('click', instalarAhora);
   $('ci-cerrar').addEventListener('click', () => { AX.guardar('instalarPospuesto', Date.now()); $('casa-instalar').hidden = true; });
