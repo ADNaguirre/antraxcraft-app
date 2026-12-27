@@ -157,9 +157,55 @@
     }
     p.append(msg); cont.append(p);
   }
+  // ----- Foto de perfil -----
+  function recortarCuadrado(imagen, lado, calidad, maxCaracteres) {
+    const m = Math.min(imagen.naturalWidth, imagen.naturalHeight), sx = (imagen.naturalWidth - m) / 2, sy = (imagen.naturalHeight - m) / 2;
+    let q = calidad, L = lado;
+    for (let i = 0; i < 8; i++) {
+      const cv = el('canvas'); cv.width = L; cv.height = L; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, L, L); g.drawImage(imagen, sx, sy, m, m, 0, 0, L, L);
+      const d = cv.toDataURL('image/jpeg', q);
+      if (d.length <= maxCaracteres) return d;
+      if (q > 0.5) q -= 0.1; else L = Math.round(L * 0.85);
+    }
+    return null;
+  }
+  function selectorFoto() {
+    const caja = el('div', 'foto-perfil'); const yo = Social.sesion().usuario;
+    const vista = el('div', 'foto-vista'); const msg = el('div', 'foto-msg');
+    const pintar = () => { vista.replaceChildren(); const av = AX.avatar(yo); av.classList.add('enorme'); vista.append(av); };
+    pintar();
+    const tx = el('div', 'foto-tx'); tx.append(el('strong', '', 'Foto de perfil'), el('small', '', 'La verán tú y quienes te tengan como contacto.'));
+    const fila = el('div', 'foto-botones');
+    const elegir = boton('Elegir foto', 'btn-vidrio chico', () => {
+      const arch = el('input'); arch.type = 'file'; arch.accept = 'image/*';
+      arch.addEventListener('change', () => {
+        const a = arch.files && arch.files[0]; if (!a || !/^image\//.test(a.type)) return;
+        const url = URL.createObjectURL(a), im = new Image();
+        im.onload = async () => {
+          URL.revokeObjectURL(url);
+          const d = recortarCuadrado(im, 144, 0.82, 15500);
+          if (!d) { AX.toast('No se pudo preparar esa imagen. Prueba con otra.'); return; }
+          elegir.disabled = true;
+          try { const r = await api('/foto/subir', { img: d }); const c = AX.leer('fotos', {}) || {}; c[yo.toLowerCase()] = { img: d, t: r.t }; AX.guardar('fotos', c); pintar(); AX.toast('Foto actualizada'); quitar.hidden = false; }
+          catch (e) { AX.toast(e.message); }
+          elegir.disabled = false;
+        };
+        im.onerror = () => { URL.revokeObjectURL(url); AX.toast('No se pudo abrir esa imagen.'); };
+        im.src = url;
+      });
+      arch.click();
+    });
+    const quitar = boton('Quitar', 'btn-vidrio chico', async () => {
+      try { await api('/foto/subir', { img: '' }); const c = AX.leer('fotos', {}) || {}; delete c[yo.toLowerCase()]; AX.guardar('fotos', c); pintar(); quitar.hidden = true; AX.toast('Foto quitada'); } catch (e) { AX.toast(e.message); }
+    });
+    quitar.hidden = !((AX.leer('fotos', {}) || {})[yo.toLowerCase()]);
+    fila.append(elegir, quitar); tx.append(fila); caja.append(vista, tx, msg);
+    return caja;
+  }
   function editorPerfil(d) {
     const p = panel('Tu tarjeta de jugador', 'Tus contactos y el ranking verán esta información.');
     const f = el('form', 'form-perfil'); f.noValidate = true;
+    f.append(selectorFoto());
     const l1 = el('label', 'campo-et'); l1.append(el('span', '', 'Frase (hasta 80 letras)'));
     const bio = el('input', 'campo'); bio.type = 'text'; bio.maxLength = 80; bio.value = d.bio || ''; bio.placeholder = 'Por ejemplo: Minero de corazón'; l1.append(bio);
     const l2 = el('label', 'campo-et'); l2.append(el('span', '', 'Juego favorito'));

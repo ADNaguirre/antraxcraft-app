@@ -34,7 +34,7 @@
     refrescar(true); sincronizarProgreso(0); if (window.Recompensas) Recompensas.recargar();
   }
   function cerrarLocal() {
-    sesion = null; AX.guardar('sesion', null); AX.guardar('statsServidor', {}); estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 }; datos = null; detenerChat(); chat = null; notificar();
+    sesion = null; AX.guardar('sesion', null); AX.guardar('statsServidor', {}); AX.guardar('fotos', {}); estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 }; datos = null; detenerChat(); chat = null; notificar();
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
@@ -190,6 +190,23 @@
     if (!sesion) { pintarContactos(); pintarMensajes(); return; }
     try { datos = await api('/contactos'); } catch (e) { if (!datos) { for (const id of ['contactos-contenido', 'mensajes-contenido']) { const c = $(id); c.replaceChildren(el('p', 'vacio', e.message)); } return; } }
     pintarContactos(); pintarMensajes();
+    sincronizarFotos();
+  }
+  // Fotos de perfil: solo se descargan las que cambiaron y se guardan en este celular.
+  let sincFotos = false;
+  async function sincronizarFotos() {
+    if (!sesion || sincFotos) return;
+    sincFotos = true;
+    try {
+      const cache = AX.leer('fotos', {}) || {}, nombres = [sesion.usuario, ...(datos ? datos.amigos.map((a) => a.usuario) : [])], conocidas = {};
+      for (const n of nombres) { const f = cache[n.toLowerCase()]; if (f) conocidas[n.toLowerCase()] = f.t; }
+      const r = await api('/foto/ver', { usuarios: nombres, conocidas });
+      let cambio = false;
+      for (const [k, f] of Object.entries(r.fotos || {})) { cache[k] = f; cambio = true; }
+      for (const k of r.quitadas || []) { delete cache[k]; cambio = true; }
+      if (cambio) { AX.guardar('fotos', cache); pintarContactos(); pintarMensajes(); window.dispatchEvent(new Event('fotos-cambio')); }
+    } catch (e) { /* sin conexión: se intenta la próxima vez */ }
+    sincFotos = false;
   }
   function pintarContactos() {
     const cont = $('contactos-contenido'); if (Nav.actual() !== 'contactos' && cont.childElementCount && !datos) return;
@@ -442,6 +459,6 @@
   window.Social = {
     iniciar, alMostrar, api,
     sesion: () => sesion, estado: () => ({ ...estado }),
-    chatActivo: () => !!chat, abrirChat, refrescarYo: () => refrescar(true)
+    chatActivo: () => !!chat, abrirChat, refrescarYo: () => refrescar(true), sincronizarFotos
   };
 })();

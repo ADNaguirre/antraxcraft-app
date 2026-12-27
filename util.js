@@ -223,6 +223,8 @@
       const h = AX.hash(nombre);
       const cont = AX.el('span', 'avatar');
       cont.style.background = `hsl(${h % 360} 38% 20%)`;
+      const f = (AX.leer('fotos', {}) || {})[String(nombre).toLowerCase()];
+      if (f && f.img) { cont.classList.add('con-foto'); const im = AX.el('img'); im.src = f.img; im.alt = ''; im.draggable = false; cont.append(im); return cont; }
       cont.append(AX.pixeles(h, 5, `hsl(${h % 360} 75% 66%)`, 0.55));
       return cont;
     },

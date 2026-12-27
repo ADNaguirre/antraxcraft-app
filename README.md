@@ -1,6 +1,9 @@
-# AntraxCraft App v0.15.0
+# AntraxCraft App v0.16.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.16.0
+**Foto de perfil**: en Perfil → Mi tarjeta de jugador eliges una foto (se recorta cuadrada y se hace muy ligera). La ven tú y quienes te tienen como contacto aceptado: en Contactos, Mensajes, chats, ranking y perfil. Quien no es tu contacto sigue viendo el avatar de pixeles. La app solo descarga las fotos que cambiaron. Requiere el Worker nuevo (tabla `fotos_perfil`, se crea sola).
 
 ## Novedad de la 0.15.0
 - **Ranking**: 13 tablas (semana, puntos, trofeos, racha y la mejor marca de cada juego). Toca a un jugador para ver su perfil.

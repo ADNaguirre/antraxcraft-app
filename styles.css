@@ -433,6 +433,7 @@ button.widget:active{filter:brightness(1.15)}
 .perfil-cab h3{margin:0}
 .perfil-cab .panel-sub{margin:2px 0 0}
 .avatar.grande{width:64px;height:64px;padding:12px}
+.avatar.grande.con-foto,.persona .avatar.con-foto,.rank-btn .avatar.con-foto{padding:0}
 .persona{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;padding:10px 2px;border:0;border-top:1px solid var(--borde);background:none;color:inherit;text-align:left}
 .panel>.persona:first-of-type,.panel>.persona-bloque:first-of-type .persona,.lista-chats>.persona:first-child{border-top:0}
 .persona .avatar{width:44px;height:44px;padding:9px;flex:none;position:relative}
@@ -818,3 +819,14 @@ body.sin-anim .forja-yunque.golpe .forja-lingote{animation:none}
 .forja-info{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
 .forja-info strong{font:700 15.5px var(--serif)}.forja-info small{font-size:12.5px;color:var(--suave)}.forja-info em{font-size:12.5px;color:var(--oro);font-style:normal}
 .forja-precio{flex:none;padding:6px 10px;border-radius:99px;background:rgba(255,179,71,.18);color:var(--oro);font:700 14px var(--sans)}
+
+/* Foto de perfil */
+.avatar.con-foto{padding:0;overflow:hidden;background:#0b0813!important}
+.avatar.con-foto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar.enorme{width:84px;height:84px;padding:0}
+.avatar.enorme:not(.con-foto){padding:16px}
+.foto-perfil{display:flex;align-items:center;gap:14px;padding:4px 0 8px}
+.foto-vista{flex:none}
+.foto-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.foto-tx small{color:var(--suave);font-size:13px}
+.foto-botones{display:flex;gap:8px;margin-top:6px}
