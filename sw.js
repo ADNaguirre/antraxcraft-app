@@ -1,6 +1,6 @@
 // Guarda la app para que abra sin conexión. Siempre pide primero a internet (sin usar copias viejas del navegador)
 // y solo usa lo guardado cuando no hay conexión, así las versiones nuevas llegan a todos.
-const CACHE = 'antraxcraft-v28';
+const CACHE = 'antraxcraft-v29';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'atrapagemas.js', 'candy.js', 'trivia_datos.js', 'trivia.js', 'memoria.js', 'defensa.js', 'corredor.js', 'forja.js', 'pesca.js', 'extras.js', 'cartas.js', 'staff.js', 'motor_cartas.js', 'cartas.json', 'modpack.json', 'comunidad.js', 'bloqueo.js', 'personal.js', 'comunidad.json', 'minadatos.js', 'trofeos.js', 'social.js', 'recompensas.js', 'premios_app.json', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'img/logo-isla.webp', 'img/logo-taberna.webp', 'img/fondo-plaza.webp',
