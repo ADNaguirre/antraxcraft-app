@@ -1078,3 +1078,8 @@ body:not(.es-staff) .app[data-app="staff"]{display:none!important}
 .st-fila-eq{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--borde)}.st-fila-eq>div{flex:1;min-width:0;display:grid}
 .st-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0;font-size:14px}.st-dl dt{color:var(--suave)}.st-dl dd{margin:0}
 .st-fila-eq .rol-pill{justify-self:start}
+
+/* ---------- 0.20: soporte ---------- */
+.sop-estado{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--borde);color:var(--suave)}
+.sop-estado.nueva{background:var(--ambar);border-color:var(--ambar);color:#1a1208}.sop-estado.espera{color:var(--ambar)}
+.sop-resp{display:grid;gap:4px;margin-top:4px;padding:8px 10px;border-left:3px solid var(--ambar);background:rgba(255,255,255,.05)}.sop-msg p{white-space:pre-wrap}

@@ -64,7 +64,7 @@
     }
     p.append(g); c.append(p);
     const n = panel('Qué puedes hacer'); const ul = el('ul', 'ct-lista');
-    const lista = [[can('soporte'), 'Responder los mensajes de soporte (la persona recibe un aviso).'], [can('galeria'), 'Ocultar, restaurar o borrar fotos de la galería.'], [can('silenciar'), 'Silenciar: la persona sigue jugando pero no puede publicar.'], [can('suspender'), 'Suspender la cuenta por un tiempo.'], [can('banear'), 'Bloquear una cuenta sin fecha de fin.'], [can('contenido'), 'Publicar noticias, banner, encuestas, sorteos y reglas.'], [can('equipo_mod'), 'Nombrar moderadores' + (can('equipo_admin') ? ' y administradores.' : '.')], [can('registro'), 'Ver el registro de lo que hace el equipo.']];
+    const lista = [[can('soporte'), 'Responder los mensajes de soporte (la respuesta llega a la app Soporte de la persona, con aviso).'], [can('galeria'), 'Ocultar, restaurar o borrar fotos de la galería.'], [can('silenciar'), 'Silenciar: la persona sigue jugando pero no puede publicar.'], [can('suspender'), 'Suspender la cuenta por un tiempo.'], [can('banear'), 'Bloquear una cuenta sin fecha de fin.'], [can('contenido'), 'Publicar noticias, banner, encuestas, sorteos y reglas.'], [can('equipo_mod'), 'Nombrar moderadores' + (can('equipo_admin') ? ' y administradores.' : '.')], [can('registro'), 'Ver el registro de lo que hace el equipo.']];
     for (const [ok, t] of lista) if (ok) ul.append(el('li', '', t)); n.append(ul); c.append(n);
   }
 
@@ -73,7 +73,7 @@
     const d = await api('/staff/soporte/lista'); const p = panel('Mensajes de soporte', d.soporte.length ? '' : 'No hay mensajes abiertos. Buen trabajo.'); c.append(p);
     for (const x of d.soporte) {
       const k = el('article', 'st-card'); const h = el('header'); h.append(el('strong', '', x.usuario), el('small', '', `${x.tema} · ${hace(x.t)}`)); k.append(h, el('p', '', x.texto));
-      const r = area('Escribe tu respuesta (la persona recibe un aviso)', 400); r.hidden = true;
+      const r = area('Escribe tu respuesta (la persona la verá en su app Soporte)', 400); r.hidden = true;
       const ac = el('div', 'st-acc');
       const enviar = boton('Enviar respuesta', 'btn-madera chico', () => { if (r.value.trim().length < 3) { AX.toast('Escribe la respuesta.'); return; } hacer('/staff/soporte/cerrar', { id: x.id, respuesta: r.value }, 'Respuesta enviada'); }); enviar.hidden = true;
       const resp = boton('Responder', 'btn-madera chico', () => { r.hidden = false; enviar.hidden = false; resp.hidden = true; r.focus(); });

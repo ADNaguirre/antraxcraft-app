@@ -9,8 +9,8 @@
 
   // ---------- Avisos ----------
   let remotos = [], remotosT = 0, cargando = false;
-  const IR = { mensajes: 'mensajes', contactos: 'contactos', trofeos: 'trofeos', novedades: 'novedades', comunidad: 'comunidad', servidor: 'inicio', recompensas: 'recompensas' };
-  const ICO = { mensaje: 'mensajes', contacto: 'contactos', noticia: 'novedades', trofeo: 'trofeos', conexion: 'cuenta', comunidad: 'comunidad' };
+  const IR = { mensajes: 'mensajes', contactos: 'contactos', trofeos: 'trofeos', novedades: 'novedades', comunidad: 'comunidad', servidor: 'inicio', recompensas: 'recompensas', soporte: 'soporte' };
+  const ICO = { mensaje: 'mensajes', contacto: 'contactos', noticia: 'novedades', trofeo: 'trofeos', conexion: 'cuenta', comunidad: 'comunidad', soporte: 'soporte' };
   async function cargarRemotos(forzar) {
     const s = window.Social && Social.sesion();
     if (!s) { remotos = []; return; }

@@ -1,4 +1,9 @@
-# AntraxCraft App v0.19.2
+# AntraxCraft App v0.20.0
+
+## Novedad de la 0.20.0
+- **Soporte** es una app propia: cada persona ve sus mensajes, si están en espera y la respuesta completa del equipo. Lleva insignia, aviso dentro de la app, en el celular y en el chat del juego.
+- Antes la respuesta solo salía como un aviso cortado que desaparecía. El worker recupera las recientes al actualizarse.
+- Requiere el `worker.js` nuevo (agrega solo las columnas a la tabla `soporte`). Publica primero el worker.
 
 ## Novedad de la 0.19.2
 - «Descargar el launcher» baja directamente el instalador 0.7.7. Para cambiar de versión, edita `descargaLauncher` en `config.js`.

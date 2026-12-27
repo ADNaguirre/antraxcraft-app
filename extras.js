@@ -338,6 +338,51 @@
   }
   function botonDuelo(d) { return boton('Retar a un duelo', 'btn-vidrio', () => { Comunidad.irTab('duelos'); Nav.ir('comunidad'); }); }
 
+  // ---------- Soporte: escribir al equipo y leer sus respuestas ----------
+  const TEMAS = [['error', 'Algo no funciona'], ['sugerencia', 'Una sugerencia'], ['jugador', 'Reportar a un jugador'], ['otro', 'Otro tema']];
+  const fechaHora = (t) => new Date(t).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  let sopDe = null, sopAvisadas = 0;
+  async function cargarSoporte() {
+    const c = $('sop-lista'); if (!c) return;
+    let d; try { d = await api('/soporte/mis'); } catch (e) { if (!c.querySelector('.sop-msg')) c.replaceChildren(msg(e.message, true)); return; }
+    sopAvisadas = 0;
+    c.replaceChildren(...(d.mensajes.length ? [] : [el('p', 'vacio', 'Aún no has escrito al equipo.')]));
+    for (const x of d.mensajes) {
+      const k = el('article', 'st-card sop-msg'), h = el('header');
+      const est = x.respuesta ? (x.nueva ? 'Respuesta nueva' : 'Respondido') : x.estado === 'abierto' ? 'En espera' : 'Cerrado';
+      h.append(el('strong', '', (TEMAS.find((q) => q[0] === x.tema) || TEMAS[3])[1]), el('span', 'sop-estado' + (x.nueva ? ' nueva' : x.estado === 'abierto' ? ' espera' : ''), est));
+      k.append(h, el('p', '', x.texto), el('small', '', fechaHora(x.t)));
+      if (x.respuesta) { const r = el('div', 'sop-resp'); r.append(el('strong', '', 'Equipo de AntraxCraft'), el('p', '', x.respuesta), el('small', '', fechaHora(x.tResp))); k.append(r); }
+      c.append(k);
+    }
+    if (d.mensajes.some((x) => x.nueva)) Social.refrescarYo();
+  }
+  function pintarSoporte() {
+    const v = $('soporte-contenido'); if (!v) return;
+    const s = sesion(), yo = s ? s.usuario : '';
+    if (sopDe === yo && v.firstChild) { if (yo) cargarSoporte(); return; }   // no se redibuja: así no se borra lo que se está escribiendo
+    sopDe = yo; v.replaceChildren();
+    if (!yo) { v.append(pedirSesion('Para escribir al equipo y ver sus respuestas necesitas una cuenta.')); return; }
+    const p = panel('Escribe al equipo', 'Cuéntanos si algo falla, tienes una idea o quieres reportar a un jugador.');
+    const f = el('form', 'form-perfil'), sel = el('select', 'campo'); sel.setAttribute('aria-label', 'Tema');
+    for (const [id, n] of TEMAS) sel.append(new Option(n, id));
+    const t = el('textarea', 'campo'); t.rows = 4; t.maxLength = 500; t.placeholder = 'Escribe aquí (mínimo 10 letras)'; t.setAttribute('aria-label', 'Mensaje');
+    const m = el('div'), b = el('button', 'btn-madera', 'Enviar al equipo'); b.type = 'submit'; f.append(sel, t, b, m);
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); b.disabled = true; m.replaceChildren();
+      try { await api('/soporte/enviar', { tema: sel.value, texto: t.value }); t.value = ''; m.append(msg('Enviado. La respuesta aparecerá aquí abajo.')); cargarSoporte(); } catch (er) { m.append(msg(er.message, true)); }
+      b.disabled = false;
+    });
+    p.append(f);
+    const q = panel('Tus mensajes'), l = el('div'); l.id = 'sop-lista'; l.append(cargando()); q.append(l);
+    v.append(p, q); cargarSoporte();
+  }
+  window.addEventListener('social-cambio', () => {
+    if (window.Nav && Nav.actual() !== 'soporte') return;
+    const n = estado().soporte || 0, s = sesion();
+    if ((s ? s.usuario : '') !== sopDe) pintarSoporte(); else if (n > sopAvisadas) { sopAvisadas = n; cargarSoporte(); }
+  });
+
   // ---------- Guía: soporte, reglas y mods ----------
   async function json(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('no'); return r.json(); }
   function construirGuia() {
@@ -349,19 +394,8 @@
       if (nov.length) { mc.append(el('h4', 'subtit', 'Novedades del modpack')); for (const n of nov) { const f = el('div', 'mod-fila'); f.append(el('strong', '', n.titulo || ''), el('small', '', n.fecha || ''), el('p', '', n.texto || '')); mc.append(f); } }
       if (ml.length) { mc.append(el('h4', 'subtit', 'Mods instalados')); for (const m of ml) { const f = el('div', 'mod-fila'); f.append(el('strong', '', m.nombre || ''), el('small', '', m.version || ''), el('p', '', m.descripcion || '')); mc.append(f); } }
     }).catch(() => mc.append(el('p', 'vacio', 'No se pudo cargar la información del modpack.')));
-    const sop = el('section', 'panel'); sop.id = 'sec-soporte'; sop.append(el('h3', '', 'Soporte'), el('p', 'panel-sub', 'Cuéntale al equipo si algo falla, tienes una idea o quieres reportar a un jugador.'));
-    const sc = el('div'); sop.append(sc);
-    const pintarSoporte = () => {
-      sc.replaceChildren();
-      if (!sesion()) { sc.append(boton('Iniciar sesión', 'btn-vidrio chico', () => Nav.ir('cuenta'))); return; }
-      const f = el('form', 'form-perfil'); const sel = el('select', 'campo'); sel.setAttribute('aria-label', 'Tema');
-      for (const [id, n] of [['error', 'Algo no funciona'], ['sugerencia', 'Una sugerencia'], ['jugador', 'Reportar a un jugador'], ['otro', 'Otro tema']]) sel.append(new Option(n, id));
-      const t = el('textarea', 'campo'); t.rows = 4; t.maxLength = 500; t.placeholder = 'Escribe aquí (mínimo 10 letras)'; t.setAttribute('aria-label', 'Mensaje');
-      const m = el('div'), b = el('button', 'btn-madera', 'Enviar al equipo'); b.type = 'submit'; f.append(sel, t, b, m);
-      f.addEventListener('submit', async (e) => { e.preventDefault(); b.disabled = true; m.replaceChildren(); try { await api('/soporte/enviar', { tema: sel.value, texto: t.value }); t.value = ''; m.append(msg('Enviado. Gracias por avisarnos.')); } catch (er) { m.append(msg(er.message, true)); } b.disabled = false; });
-      sc.append(f);
-    };
-    pintarSoporte(); window.addEventListener('social-cambio', pintarSoporte);
+    const sop = panel('Soporte', 'Cuéntale al equipo si algo falla, tienes una idea o quieres reportar a un jugador. Sus respuestas también llegan ahí.'); sop.id = 'sec-soporte';
+    sop.append(boton('Abrir Soporte', 'btn-vidrio chico', () => Nav.ir('soporte')));
     const faq = $('sec-faq'); for (const s of [mods, sop]) { if (faq && faq.parentNode === v) v.insertBefore(s, faq); else v.append(s); }
   }
 
@@ -369,6 +403,7 @@
   function alMostrar(n) {
     if (n === 'misiones') pintarMisiones();
     else if (n === 'tienda') pintarTienda();
+    else if (n === 'soporte') pintarSoporte();
     else if (n === 'chat') iniciarChat();
     if (n === 'casa' || n === 'guia') { construirGuia(); }
   }

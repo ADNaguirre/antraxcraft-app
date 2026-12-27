@@ -9,7 +9,7 @@
 
   let sesion = AX.leer('sesion', null);
   if (!sesion || !sesion.token || !sesion.usuario) sesion = null;
-  let estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 };
+  let estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0, soporte: 0 };
   let datos = null;              // última respuesta de /contactos
   let chat = null;               // { usuario, ultimo, ids, timer, enviando }
   let refrescando = false;
@@ -30,15 +30,15 @@
   function guardarSesion(d) {
     sesion = { usuario: d.usuario, token: d.token };
     AX.guardar('sesion', sesion); AX.guardar('jugador', d.usuario);   // los trofeos usan el mismo nombre
-    estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 }; datos = null; ultimoProgreso = ''; notificar();
+    estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0, soporte: 0 }; datos = null; ultimoProgreso = ''; notificar();
     refrescar(true); sincronizarProgreso(0); if (window.Recompensas) Recompensas.recargar();
   }
   function cerrarLocal() {
-    sesion = null; AX.guardar('sesion', null); AX.guardar('statsServidor', {}); AX.guardar('fotos', {}); estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 }; datos = null; detenerChat(); chat = null; notificar();
+    sesion = null; AX.guardar('sesion', null); AX.guardar('statsServidor', {}); AX.guardar('fotos', {}); estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0, soporte: 0 }; datos = null; detenerChat(); chat = null; notificar();
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
-    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', estado.comunidad || 0]]) {
+    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', estado.comunidad || 0], ['ins-soporte', estado.soporte || 0]]) {
       const b = $(id); if (!b) continue; b.textContent = n > 99 ? '99+' : String(n); b.hidden = n === 0;
     }
     window.dispatchEvent(new Event('social-cambio'));
@@ -48,13 +48,14 @@
     refrescando = true;
     try {
       const d = await api('/yo');
-      const nuevos = d.noLeidos > estado.noLeidos, cambioVer = !!d.verificada !== estado.verificada;
-      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, sancion: d.sancion || null, rol: d.rol || '' };
+      const nuevos = d.noLeidos > estado.noLeidos, respondido = (d.soporte || 0) > (estado.soporte || 0), cambioVer = !!d.verificada !== estado.verificada;
+      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
       if (JSON.stringify(d.equipo || {}) !== JSON.stringify(AX.leer('equipo', {}))) AX.guardar('equipo', d.equipo || {});
       pintarSancion();
       const sv = JSON.stringify(d.servidor || {});
       if (sv !== JSON.stringify(AX.leer('statsServidor', {}))) { AX.guardar('statsServidor', d.servidor || {}); window.dispatchEvent(new Event('trofeos-cambio')); }
       if (nuevos && Nav.actual() !== 'chat') { AX.toast('Tienes un mensaje nuevo'); AX.vibrar(20); }
+      if (respondido) { AX.toast('El equipo respondió tu mensaje de soporte'); AX.vibrar(20); }
       notificar();
       if (cambioVer && Nav.actual() === 'cuenta') pintarCuenta();
       if (['contactos', 'mensajes'].includes(Nav.actual()) && nuevos) cargarContactos();
@@ -68,7 +69,7 @@
     const s = estado.sancion; b.hidden = !s; if (!s) return;
     const que = { silencio: 'Cuenta silenciada', suspension: 'Cuenta suspendida', ban: 'Cuenta bloqueada' }[s.tipo];
     const hasta = s.hasta ? ' hasta el ' + new Date(s.hasta).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-    b.replaceChildren(el('strong', '', que + hasta), el('span', '', s.motivo + (s.tipo === 'silencio' ? ' · Puedes jugar, pero no publicar.' : ' · Si crees que es un error, escríbenos en Guía > Soporte.')));
+    b.replaceChildren(el('strong', '', que + hasta), el('span', '', s.motivo + (s.tipo === 'silencio' ? ' · Puedes jugar, pero no publicar.' : ' · Si crees que es un error, escríbenos en la app Soporte.')));
   }
   // ---------- Piezas de interfaz ----------
   function panel(titulo, sub) { const p = el('section', 'panel'); if (titulo) p.append(el('h3', '', titulo)); if (sub) p.append(el('p', 'panel-sub', sub)); return p; }
