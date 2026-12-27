@@ -82,6 +82,7 @@
   function filaPersona(usuario, { sub, badge, enLinea, accion } = {}) {
     const f = el(accion ? 'button' : 'div', 'persona'); if (accion) { f.type = 'button'; f.addEventListener('click', accion); }
     const av = AX.avatar(usuario); if (enLinea !== undefined) av.classList.add(enLinea ? 'en-linea' : 'fuera');
+    if (window.Comunidad && Comunidad.verPerfil) { av.classList.add('abre-perfil'); av.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); Comunidad.verPerfil(usuario); }); }
     const tx = el('span', 'persona-tx'); const nom = el('strong', '', usuario);
     if (verificado(usuario)) { const v = el('span', 'verif'); v.title = 'Nombre verificado en el juego'; v.setAttribute('aria-label', 'Nombre verificado'); v.append(icono('check', 13)); nom.append(v); }
     tx.append(nom); if (sub) tx.append(el('small', '', sub));
@@ -258,11 +259,12 @@
       const principal = filaPersona(a.usuario, { sub: a.enJuego ? 'Jugando en el servidor' : a.enLinea ? 'En la app ahora' : 'Fuera de la app', enLinea: a.enLinea || a.enJuego, badge: a.noLeidos, accion: () => abrirChat(a.usuario) });
       const mas = el('button', 'icono-btn mas', ''); mas.type = 'button'; mas.setAttribute('aria-label', 'Más opciones de ' + a.usuario); mas.append(icono('mas', 20));
       const menu = el('div', 'persona-menu'); menu.hidden = true;
+      const verP = el('button', 'btn-vidrio chico', 'Ver perfil'); verP.type = 'button'; verP.addEventListener('click', () => { if (window.Comunidad) Comunidad.verPerfil(a.usuario); });
       const quitar = el('button', 'btn-vidrio chico', 'Quitar contacto'), bloq = el('button', 'btn-vidrio chico peligro', 'Bloquear');
       quitar.type = bloq.type = 'button';
       quitar.addEventListener('click', async () => { if (!confirm(`¿Quitar a ${a.usuario} de tus contactos?`)) return; try { await api('/contactos/quitar', { usuario: a.usuario }); await cargarContactos(); } catch (er) { AX.toast(er.message); } });
       bloq.addEventListener('click', async () => { if (!confirm(`¿Bloquear a ${a.usuario}? Dejarán de ser contactos y no podrá escribirte.`)) return; try { await api('/contactos/bloquear', { usuario: a.usuario }); AX.toast(`${a.usuario} bloqueado`); await cargarContactos(); } catch (er) { AX.toast(er.message); } });
-      menu.append(quitar, bloq);
+      menu.append(verP, quitar, bloq);
       mas.addEventListener('click', () => { menu.hidden = !menu.hidden; });
       const linea = el('div', 'persona-linea'); linea.append(principal, mas);
       fila.append(linea, menu); pc.append(fila);

@@ -123,7 +123,7 @@
     const d = perfilDatos; if (!d) { cont.append(el('p', 'vacio', 'Cargando…')); return; }
     const esYo = d.amistad === 'yo';
     const p = panel(); p.classList.add('perfil-tarjeta');
-    const cab = el('div', 'perfil-cab'); const av = AX.avatar(d.usuario); av.classList.add('grande'); if (!esYo) av.classList.add(d.enLinea ? 'en-linea' : 'fuera');
+    const cab = el('div', 'perfil-cab'); const av = AX.avatar(d.usuario); av.classList.add('grande'); if (av.classList.contains('con-foto')) { av.tabIndex = 0; av.setAttribute('role', 'button'); av.setAttribute('aria-label', 'Ver la foto de ' + d.usuario); av.addEventListener('click', () => { const im = el('img', 'foto-grande'); im.src = av.querySelector('img').src; im.alt = 'Foto de ' + d.usuario; const cerrar = boton('Cerrar', 'btn-vidrio chico', () => m.cerrar()); const m = modal('Foto de perfil', [im, cerrar]); }); } if (!esYo) av.classList.add(d.enLinea ? 'en-linea' : 'fuera');
     const t = el('div'); const h = el('h3', '', d.usuario); if (d.verificada) h.append(marcaVerificado());
     t.append(h, el('p', 'panel-sub', `En AntraxCraft desde ${mesAnio(d.desde)}`)); cab.append(av, t); p.append(cab);
     if (d.privado) { p.append(el('p', 'nota', 'Este jugador mantiene su perfil privado.')); cont.append(p); acciones(cont, d); return; }
@@ -228,7 +228,7 @@
   }
 
   // ---------- Comunidad: pestañas ----------
-  let tab = AX.leer('comunidadTab', 'galeria'); if (!['galeria', 'encuestas', 'sorteos'].includes(tab)) tab = 'galeria';
+  let tab = AX.leer('comunidadTab', 'galeria'); if (!['galeria', 'encuestas', 'sorteos', 'jugadores'].includes(tab)) tab = 'galeria';
   let com = null, comError = '';
   let galOrden = 'nuevas', galFotos = [], galPagina = 0, galHayMas = false, galVerificados = [], galCargando = false, galError = '';
 
@@ -245,17 +245,48 @@
     const pendE = com ? com.encuestas.filter((e) => !e.cerrada && e.voto === null).length : 0;
     const pendS = com ? com.sorteos.filter((s) => !s.cerrado && !s.participo).length : 0;
     const chips = el('div', 'filtros'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Secciones de la comunidad');
-    for (const [id, nombre, n] of [['galeria', 'Galería', 0], ['encuestas', 'Encuestas', pendE], ['sorteos', 'Sorteos', pendS]]) {
+    for (const [id, nombre, n] of [['galeria', 'Galería', 0], ['encuestas', 'Encuestas', pendE], ['sorteos', 'Sorteos', pendS], ['jugadores', 'Jugadores', 0]]) {
       const b = boton(nombre, 'chip', () => { AX.vibrar(5); tab = id; AX.guardar('comunidadTab', id); pintarComunidad(); if (id === 'galeria') cargarGaleria(true); });
       b.setAttribute('aria-pressed', String(id === tab)); if (n) b.append(el('span', 'chip-n', String(n))); chips.append(b);
     }
     cont.append(chips);
     if (comError) cont.append(mensaje(comError, true));
     if (!estado().verificada) cont.append(pedirVerificar());
+    if (tab === 'jugadores') { pintarJugadores(cont); return; }
     if (tab === 'galeria') pintarGaleria(cont);
     else if (!com) cont.append(el('p', 'vacio', 'Cargando…'));
     else if (tab === 'encuestas') pintarEncuestas(cont);
     else pintarSorteos(cont);
+  }
+
+  // ----- Jugadores: buscar a cualquiera y abrir su perfil -----
+  let jugContactos = null, jugBusqueda = [], jugVerificados = [], jugTexto = '';
+  function filaJugador(u, sub, verificados) {
+    const f = el('button', 'persona'); f.type = 'button'; f.setAttribute('aria-label', `Ver el perfil de ${u}`);
+    const tx = el('span', 'persona-tx'); tx.append(nombreConMarca(u, verificados)); if (sub) tx.append(el('small', '', sub));
+    f.append(AX.avatar(u), tx); f.addEventListener('click', () => verPerfil(u)); return f;
+  }
+  async function pintarJugadores(cont) {
+    const caja = panel('Buscar jugadores', 'Escribe al menos 2 letras y toca un nombre para ver su perfil y sus estadísticas.');
+    const f = el('form', 'buscar-form'); f.noValidate = true;
+    const q = el('input', 'campo'); q.type = 'search'; q.placeholder = 'Nombre del jugador'; q.value = jugTexto; q.maxLength = 16; q.setAttribute('aria-label', 'Nombre del jugador');
+    const b = el('button', 'btn-vidrio chico', 'Buscar'); b.type = 'submit'; f.append(q, b);
+    const res = el('div', 'resultados'); caja.append(f, res); cont.append(caja);
+    const pintarRes = () => { res.replaceChildren(); for (const u of jugBusqueda) res.append(filaJugador(u, '', jugVerificados)); };
+    pintarRes();
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); res.replaceChildren(); jugTexto = q.value.trim().replace(/[^A-Za-z0-9_]/g, '');
+      if (jugTexto.length < 2) { res.append(mensaje('Escribe al menos 2 letras.', true)); return; }
+      try { const d = await api('/usuarios/buscar', { q: jugTexto }); jugBusqueda = d.usuarios || []; jugVerificados = d.verificados || []; if (!jugBusqueda.length) res.append(el('p', 'vacio', 'No hay jugadores con ese nombre.')); else pintarRes(); }
+      catch (er) { res.append(mensaje(er.message, true)); }
+    });
+    const mis = panel('Tus contactos'); cont.append(mis);
+    const pintarMis = () => {
+      mis.querySelectorAll('.persona,.vacio').forEach((x) => x.remove());
+      if (!jugContactos.amigos.length) mis.append(el('p', 'vacio', 'Aún no tienes contactos. Búscalos arriba y agrégalos desde su perfil.'));
+      for (const a of jugContactos.amigos) mis.append(filaJugador(a.usuario, a.enJuego ? 'Jugando en el servidor' : a.enLinea ? 'En la app ahora' : '', jugContactos.verificados));
+    };
+    if (jugContactos) pintarMis(); else { mis.append(el('p', 'vacio', 'Cargando…')); try { jugContactos = await api('/contactos'); if (tab === 'jugadores' && mis.isConnected) { pintarMis(); } } catch (er) { mis.replaceChildren(mensaje(er.message, true)); } }
   }
 
   // ----- Galería -----

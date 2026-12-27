@@ -5,6 +5,9 @@ App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos e
 ## Novedad de la 0.16.0
 **Foto de perfil**: en Perfil → Mi tarjeta de jugador eliges una foto (se recorta cuadrada y se hace muy ligera). La ven tú y quienes te tienen como contacto aceptado: en Contactos, Mensajes, chats, ranking y perfil. Quien no es tu contacto sigue viendo el avatar de pixeles. La app solo descarga las fotos que cambiaron. Requiere el Worker nuevo (tabla `fotos_perfil`, se crea sola).
 
+### También en la 0.16.0
+Perfiles de tus contactos: toca la foto o el nombre en Contactos (o «Ver perfil» en el menú ⋯) para ver su tarjeta con las mismas estadísticas que ves en la tuya. En Comunidad hay una pestaña **Jugadores** para buscar a cualquiera y abrir su perfil. Al tocar la foto en un perfil se ve más grande.
+
 ## Novedad de la 0.15.0
 - **Ranking**: 13 tablas (semana, puntos, trofeos, racha y la mejor marca de cada juego). Toca a un jugador para ver su perfil.
 - **Perfil de jugador**: frase, juego favorito, puntos, trofeos, posición, racha y mejores marcas. Se puede ocultar del ranking.

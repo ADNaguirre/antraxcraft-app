@@ -821,7 +821,8 @@ body.sin-anim .forja-yunque.golpe .forja-lingote{animation:none}
 .forja-precio{flex:none;padding:6px 10px;border-radius:99px;background:rgba(255,179,71,.18);color:var(--oro);font:700 14px var(--sans)}
 
 /* Foto de perfil */
-.avatar.con-foto{padding:0;overflow:hidden;background:#0b0813!important}
+.avatar{position:relative}
+.avatar.con-foto{padding:0;background:transparent!important}
 .avatar.con-foto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .avatar.enorme{width:84px;height:84px;padding:0}
 .avatar.enorme:not(.con-foto){padding:16px}
@@ -830,3 +831,7 @@ body.sin-anim .forja-yunque.golpe .forja-lingote{animation:none}
 .foto-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .foto-tx small{color:var(--suave);font-size:13px}
 .foto-botones{display:flex;gap:8px;margin-top:6px}
+.avatar.abre-perfil{cursor:pointer}
+.avatar.grande.con-foto{cursor:zoom-in}
+.foto-grande{display:block;width:min(78vw,320px);height:min(78vw,320px);object-fit:cover;border-radius:50%;margin:0 auto}
+.buscar-form{display:flex;gap:8px;margin:6px 0 10px}.buscar-form .campo{flex:1;min-width:0}
