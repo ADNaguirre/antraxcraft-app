@@ -1,4 +1,8 @@
-# AntraxCraft App v0.18.0
+# AntraxCraft App v0.18.1
+
+## Novedad de la 0.18.1
+- El marco arcoíris vuelve a ser un anillo redondo de colores que gira.
+- Se quitó la IP de toda la app: la tarjeta «Dirección del servidor», el botón «Copiar IP» del widget y el atajo del centro de control.
 
 ## Novedad de la 0.18.0: Cartas de Antrax
 - 150 cartas coleccionables (114 criaturas y 36 hechizos) de 5 elementos y neutrales: Tierra, Fuego, Agua, Redstone y Ender. Cinco rarezas: común, poco común, rara, épica y legendaria.

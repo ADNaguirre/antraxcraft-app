@@ -121,7 +121,6 @@
     { id: 'animaciones', nombre: 'Animaciones', on: () => !AX.reducido(), ico: () => 'animacion', alternar: () => aplicarAnimaciones(AX.reducido()) },
     { id: 'bloqueo', nombre: 'Bloqueo al abrir', on: () => AX.leer('bloqueo', true), ico: () => 'bloqueo', alternar: () => { const v = !AX.leer('bloqueo', true); AX.guardar('bloqueo', v); const sw = $('sw-bloqueo'); if (sw) sw.setAttribute('aria-checked', String(v)); } },
     { id: 'bloquear', nombre: 'Bloquear ahora', accion: true, ico: () => 'bloqueo', alternar: () => { cerrarCentro(); setTimeout(bloquear, 120); } },
-    { id: 'ip', nombre: 'Copiar IP', accion: true, ico: () => 'copiar', alternar: async () => { const t = `${C.host}:${C.puerto}`; try { await navigator.clipboard.writeText(t); AX.toast('IP copiada. Pégala en Multijugador.'); } catch (e) { AX.toast('La IP es ' + t); } } },
     { id: 'discord', nombre: 'Discord', accion: true, ico: () => 'chat', alternar: () => { window.open(C.discord, '_blank', 'noopener,noreferrer'); } },
     { id: 'facebook', nombre: 'Facebook', accion: true, ico: () => 'facebook', alternar: () => { window.open(C.facebook, '_blank', 'noopener,noreferrer'); } }
   ];

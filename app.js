@@ -40,7 +40,6 @@
 
   // Íconos
   $('btn-refrescar').append(icono('refrescar', 20));
-  $('ip-accion').append(icono('copiar', 22));
   $('banner-cerrar').append(icono('cerrar', 18)); $('ci-cerrar').append(icono('cerrar', 18));
   $('btn-atras').append(icono('volver', 22));
 
@@ -321,39 +320,6 @@
   }
   $('btn-refrescar').addEventListener('click', () => { AX.vibrar(8); actualizarEstado(); cargarAnuncios(); });
 
-  // ---------- Copiar IP ----------
-  async function copiarTexto(texto) {
-    try { await navigator.clipboard.writeText(texto); return true; } catch { /* método antiguo */ }
-    try {
-      const t = el('textarea'); t.value = texto; t.setAttribute('readonly', '');
-      t.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.append(t); t.select();
-      const ok = document.execCommand('copy'); t.remove(); return ok;
-    } catch { return false; }
-  }
-  let tCopia = 0;
-  $('btn-copiar').addEventListener('click', async () => {
-    const ok = await copiarTexto(direccion);
-    const b = $('btn-copiar'), acc = $('ip-accion');
-    AX.vibrar(12);
-    if (ok) {
-      AX.toast('IP copiada. Pégala en Multijugador.');
-      b.classList.add('copiada'); acc.replaceChildren(icono('check', 22));
-    } else { AX.toast(`No se pudo copiar. La IP es ${direccion}`); }
-    clearTimeout(tCopia);
-    tCopia = setTimeout(() => { b.classList.remove('copiada'); acc.replaceChildren(icono('copiar', 22)); }, 2200);
-  });
-
-  $('w-ip-txt').textContent = 'Copiar IP';
-  let tCopiaW = 0;
-  $('w-ip').addEventListener('click', async () => {
-    const ok = await copiarTexto(direccion), b = $('w-ip');
-    AX.vibrar(12);
-    if (ok) { AX.toast('IP copiada. Pégala en Multijugador.'); b.classList.add('copiada'); $('w-ip-txt').textContent = 'IP copiada'; }
-    else AX.toast(`No se pudo copiar. La IP es ${direccion}`);
-    clearTimeout(tCopiaW);
-    tCopiaW = setTimeout(() => { b.classList.remove('copiada'); $('w-ip-txt').textContent = 'Copiar IP'; }, 2200);
-  });
-
   // ---------- Novedades ----------
   const TIPOS = { aviso: 'Aviso', evento: 'Evento', mantenimiento: 'Mantenimiento', novedad: 'Novedad' };
   const PLURAL = { aviso: 'Avisos', evento: 'Eventos', mantenimiento: 'Mantenimiento', novedad: 'Novedades' };
@@ -623,7 +589,7 @@
 
   // ---------- Arranque ----------
   $('titulo').textContent = C.nombre; $('lema').textContent = C.lema;
-  $('direccion').textContent = direccion; $('discord').href = C.discord; $('facebook').href = C.facebook;
+  $('discord').href = C.discord; $('facebook').href = C.facebook;
   $('version').textContent = `${C.nombre}, versión ${C.version}`;
   pintarJuegos();
   pintarFondos();
