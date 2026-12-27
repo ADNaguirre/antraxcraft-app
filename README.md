@@ -1,6 +1,9 @@
-# AntraxCraft App v0.14.0
+# AntraxCraft App v0.14.1
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.14.1
+Trofeos: selector **Lista / Cuadrícula**. La cuadrícula muestra 3 trofeos por fila (ícono, nombre y progreso); al tocar uno se abre el detalle con el botón de reclamar. Cada grupo muestra cuántos llevas. La vista elegida se recuerda.
 
 ## Novedad de la 0.14.0
 - **Gemas de Antrax** (estilo tres en línea): 60 niveles con objetivos de puntos, de juntar un color o de romper telarañas; gemas especiales (línea, bomba, arcoíris) y sus combinaciones; cascadas, estrellas por nivel, pistas y barajado automático. Archivo `candy.js`.

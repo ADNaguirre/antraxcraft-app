@@ -69,7 +69,7 @@
   const formatoCodigo = (c) => (c && c.length === 7 ? c.slice(0, 3) + '-' + c.slice(3) : c || '');
 
   function medalla(t, listo) {
-    const m = el('span', `medalla n${t.nivel || 1}` + (listo ? ' lograda' : ''));
+    const nv = t.nivel || 1, m = el('span', `medalla n${nv <= 2 ? 1 : nv <= 4 ? 2 : 3}` + (listo ? ' lograda' : ''));
     m.append(icono('trofeos', 24));
     return m;
   }
@@ -105,14 +105,54 @@
     cont.append(resumen);
     if (!API) cont.append(el('p', 'aviso-premios', 'Los códigos de premio se activarán pronto. Mientras tanto, tu progreso se va guardando.'));
 
+    // Selector de vista: lista o cuadrícula de 3 por fila
+    const sel = el('div', 'vista-sel'); sel.setAttribute('role', 'group'); sel.setAttribute('aria-label', 'Vista de trofeos');
+    for (const [id, nom] of [['lista', 'Lista'], ['cuadricula', 'Cuadrícula']]) {
+      const b = el('button', 'vista-op' + (vistaModo() === id ? ' activa' : ''), nom); b.type = 'button'; b.setAttribute('aria-pressed', String(vistaModo() === id));
+      b.addEventListener('click', () => { if (vistaModo() !== id) { AX.guardar('trofeosVista', id); AX.vibrar(6); pintar(); } });
+      sel.append(b);
+    }
+    cont.append(sel);
     for (const g of grupos) {
       const ts = lista.filter((t) => t.grupo === g);
       if (!ts.length) continue;
-      cont.append(el('h3', 'grupo-titulo', g));
-      const col = el('div', 'lista-trofeos');
-      for (const t of ts) col.append(tarjeta(t, st));
-      cont.append(col);
+      const logrados = ts.filter((t) => cumplido(t, st)).length;
+      const tit = el('h3', 'grupo-titulo', g); tit.append(el('small', 'grupo-cuenta', `${logrados}/${ts.length}`)); cont.append(tit);
+      if (vistaModo() === 'cuadricula') {
+        const rej = el('div', 'rejilla-trofeos');
+        for (const t of ts) rej.append(mosaico(t, st));
+        cont.append(rej);
+      } else {
+        const col = el('div', 'lista-trofeos');
+        for (const t of ts) col.append(tarjeta(t, st));
+        cont.append(col);
+      }
     }
+    if (detalleId) { const t = lista.find((x) => x.id === detalleId); if (t) mostrarDetalle(t); else cerrarDetalle(); }
+  }
+  const vistaModo = () => (AX.leer('trofeosVista', 'lista') === 'cuadricula' ? 'cuadricula' : 'lista');
+  let detalleId = '';
+
+  // Mosaico compacto de la cuadrícula: toca para ver el detalle
+  function mosaico(t, st) {
+    const listo = cumplido(t, st), rec = reclamos[clave(t.id)];
+    const b = el('button', 'mosaico' + (listo ? ' listo' : '') + (rec ? ' reclamado' : '')); b.type = 'button';
+    b.setAttribute('aria-label', `${t.nombre}. ${rec ? (rec.estado === 'canjeado' ? 'Canjeado' : 'Código listo') : listo ? 'Listo para reclamar' : Math.round(progreso(t, st) * 100) + '%'}`);
+    b.append(medalla(t, listo), el('span', 'mosaico-n', t.nombre));
+    if (rec) b.append(el('span', 'mosaico-e', rec.estado === 'canjeado' ? 'Canjeado' : 'Con código'));
+    else if (listo) b.append(el('span', 'mosaico-e', 'Reclamar'));
+    else { const bar = el('span', 'tbarra'); const r = el('span'); r.style.width = Math.round(progreso(t, st) * 100) + '%'; bar.append(r); b.append(bar); }
+    b.addEventListener('click', () => { AX.vibrar(6); detalleId = t.id; mostrarDetalle(t); });
+    return b;
+  }
+  function cerrarDetalle() { detalleId = ''; document.querySelectorAll('.trofeo-detalle').forEach((v) => v.remove()); }
+  function mostrarDetalle(t) {
+    document.querySelectorAll('.trofeo-detalle').forEach((v) => v.remove());
+    const velo = el('div', 'modal-velo trofeo-detalle'); const caja = el('div', 'modal bloque trofeo-modal'); caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', t.nombre);
+    caja.append(el('p', 'trofeo-grupo', t.grupo), tarjeta(t, estadisticas()));
+    const x = el('button', 'btn-vidrio chico', 'Cerrar'); x.type = 'button'; x.addEventListener('click', cerrarDetalle); caja.append(x);
+    velo.append(caja); velo.addEventListener('click', (e) => { if (e.target === velo) cerrarDetalle(); });
+    document.body.append(velo);
   }
 
   function tarjeta(t, st) {

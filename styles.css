@@ -630,3 +630,20 @@ code.comando{display:inline-block;padding:2px 8px;border-radius:7px;background:#
 .trv-fb.ok{border-color:var(--esmeralda);background:rgba(75,224,138,.1)}.trv-fb.mal{border-color:var(--brasa);background:rgba(255,107,94,.1)}
 .trv-fb strong{font:700 17px var(--serif)}.trv-fb p{margin:0;font-size:14px;color:var(--pergamino)}
 .trv-dato{color:var(--suave)!important;font-size:13px!important}.trv-ronda{color:var(--oro)!important;font-weight:700}
+
+/* ---------- Trofeos: lista o cuadrícula ---------- */
+.vista-sel{display:flex;gap:0;margin:0 0 4px;border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:rgba(20,14,28,.8)}
+.vista-op{flex:1;padding:10px 8px;border:0;background:transparent;color:var(--suave);font:600 14px var(--sans);cursor:pointer}
+.vista-op.activa{background:rgba(255,179,71,.18);color:var(--oro)}
+.grupo-cuenta{margin-left:10px;font:600 13px var(--sans);color:var(--suave)}
+.rejilla-trofeos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mosaico{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;min-height:128px;border:2px solid var(--borde);border-radius:8px;background:var(--relleno);color:var(--pergamino);font:inherit;cursor:pointer;text-align:center}
+.mosaico .medalla{width:50px;height:50px}
+.mosaico-n{font:700 12.5px/1.2 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mosaico-e{font-size:11px;color:var(--ambar);font-weight:700}
+.mosaico .tbarra{width:80%;height:5px;margin-top:auto}
+.mosaico.listo{border-color:var(--ambar);box-shadow:0 0 12px rgba(255,179,71,.3)}
+.mosaico.reclamado{border-color:#7ed99a}.mosaico.reclamado .mosaico-e{color:#7ed99a}
+.mosaico:not(.listo):not(.reclamado) .medalla{opacity:.45}
+.trofeo-modal{max-height:86vh;overflow-y:auto;display:grid;gap:10px}
+.trofeo-modal .trofeo{border-left-width:4px}.trofeo-grupo{margin:0!important;font-size:12.5px;color:var(--ambar)!important}
