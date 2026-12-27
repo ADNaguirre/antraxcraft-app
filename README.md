@@ -1,4 +1,12 @@
-# AntraxCraft App v0.18.1
+# AntraxCraft App v0.19.0
+
+## Novedad de la 0.19.0: equipo, panel de staff y sanciones
+- Roles: Dueño (los nombres de la variable STAFF de Cloudflare), Administrador y Moderador. Admin y moderadores se nombran desde la app (Staff > Equipo).
+- Panel nuevo en la app Staff, con pestañas según el rol: Resumen, Soporte (responder avisa a la persona), Fotos (ver completa, restaurar, ocultar, borrar), Jugadores (ficha, sanciones y limpieza de perfil), Contenido, Equipo y Registro.
+- Sanciones: silenciar (puede jugar pero no publicar), suspender y bloquear. La persona ve una franja roja con el motivo y la fecha de fin, y puede escribir a Soporte para apelar.
+- Contenido editable desde la app: noticias (con aviso a todos si se quiere), banner en la pantalla de inicio, encuestas, sorteos, reglas y clanes. Sin tocar GitHub.
+- Insignia en el avatar y nombre de color para el equipo, y pastilla de rol en el perfil.
+- Registro de todo lo que hace el equipo.
 
 ## Novedad de la 0.18.1
 - El marco arcoíris vuelve a ser un anillo redondo de colores que gira.

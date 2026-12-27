@@ -125,6 +125,7 @@
     if (window.Comunidad) Comunidad.alMostrar(nombre);
     if (window.Extras) Extras.alMostrar(nombre);
     if (window.Cartas) Cartas.alMostrar(nombre);
+    if (window.Staff) Staff.alMostrar(nombre);
     if (window.Personal && anterior !== nombre) Personal.animar(nombre === 'casa' ? 'volver' : anterior === 'casa' ? 'abrir' : '');
   }
   // Cada aplicación abierta es una entrada del historial: el botón Atrás del teléfono vuelve al inicio.
@@ -380,12 +381,30 @@
     w.hidden = false;
   }
   $('teaser').addEventListener('click', () => ir('novedades'));
+  // Noticias, banner y reglas que el equipo edita desde la app (si el servicio no responde, se usa lo que hay en los archivos).
+  let contenidoProm = null;
+  function cargarContenido() {
+    const base = (C.apiPremios || '').replace(/\/+$/, '');
+    if (!base) return Promise.resolve(null);
+    return fetch(base + '/contenido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}', cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
+  function pintarAvisoEquipo(b) {
+    const caja = $('aviso-equipo'); if (!caja) return;
+    caja.hidden = !b; caja.className = 'aviso-equipo' + (b && b.tipo && b.tipo !== 'aviso' ? ' ' + b.tipo : ''); caja.replaceChildren();
+    if (!b) return;
+    const t = el('div'); t.append(el('b', '', { mantenimiento: 'Mantenimiento', evento: 'Evento', aviso: 'Aviso del equipo' }[b.tipo] || 'Aviso del equipo'), el('span', '', String(b.texto || '')));
+    caja.append(t);
+  }
   async function cargarAnuncios() {
+    contenidoProm = cargarContenido();
     try {
       const r = await fetch('anuncios.json', { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const datos = await r.json();
       anuncios = Array.isArray(datos.anuncios) ? datos.anuncios : [];
+      const extra = await contenidoProm;
+      if (extra && Array.isArray(extra.noticias)) anuncios = [...extra.noticias.map((n) => ({ tipo: n.tipo, fecha: n.fecha, titulo: n.titulo, texto: n.texto })), ...anuncios];
+      pintarAvisoEquipo(extra && extra.banner);
     } catch { $('anuncios').replaceChildren(el('p', 'vacio', 'No se pudieron cargar las novedades. Revisa tu conexión.')); return; }
     const vistos = new Set(AX.leer('vistos', []));
     const primera = AX.leer('vistos', null) === null;
@@ -411,7 +430,8 @@
       if (C.descargaLauncher) { $('btn-descargar').href = C.descargaLauncher; $('btn-descargar').hidden = false; }
       $('sec-entrar').hidden = false;
     }
-    const reglas = Array.isArray(datos.reglas) ? datos.reglas.filter(Boolean) : [];
+    let reglas = Array.isArray(datos.reglas) ? datos.reglas.filter(Boolean) : [];
+    try { const extra = await (contenidoProm || cargarContenido()); if (extra && Array.isArray(extra.reglas) && extra.reglas.length) reglas = extra.reglas; } catch { /* se queda con las del archivo */ }
     if (reglas.length) { llenarLista('reglas', reglas); $('sec-reglas').hidden = false; }
     const faq = Array.isArray(datos.faq) ? datos.faq.filter((f) => f && f.pregunta && f.respuesta) : [];
     if (faq.length) {

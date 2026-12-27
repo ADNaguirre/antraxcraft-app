@@ -326,6 +326,7 @@
     if (d.marco) { const av = cab.querySelector('.avatar'); aplicarMarco(av, d.marco); }
     const h = cab.querySelector('h3');
     if (h && d.titulo) h.after(el('span', 'titulo-perfil', d.titulo));
+    if (h && d.rol) { h.classList.add('n-staff', 'n-' + d.rol); h.after(el('span', 'rol-pill rol-' + d.rol, AX.ROLES[d.rol])); }
     if (d.clan) tarjeta.append(el('p', 'perfil-clan', `Clan: [${d.clan.etiqueta}] ${d.clan.nombre}`));
     if (d.estado) tarjeta.append(el('p', 'perfil-estado', '💬 ' + d.estado));
     const p = d.podios || {}; if ((p.oro || 0) + (p.plata || 0) + (p.bronce || 0)) { const f = el('div', 'medallas'); f.append(el('span', 'nota', 'Podios de la liga:')); if (p.oro) f.append(medalla(p.oro, '#ffd36a')); if (p.plata) f.append(medalla(p.plata, '#cfd6e0')); if (p.bronce) f.append(medalla(p.bronce, '#d08a4a')); tarjeta.append(f); }
@@ -364,51 +365,14 @@
     const faq = $('sec-faq'); for (const s of [mods, sop]) { if (faq && faq.parentNode === v) v.insertBefore(s, faq); else v.append(s); }
   }
 
-  // ---------- Panel del staff ----------
-  let esStaff = false;
-  async function revisarStaff() {
-    if (!sesion()) { esStaff = false; document.body.classList.remove('es-staff'); return; }
-    try { esStaff = (await api('/staff/estado')).staff; } catch (e) { esStaff = false; }
-    document.body.classList.toggle('es-staff', esStaff);
-  }
-  function pintarStaff() {
-    vista('staff-contenido', async () => { if (!esStaff) throw new Error('Esta sección es solo para el equipo.'); return api('/staff/panel'); }, (cont, d) => {
-      const recargar = () => pintarStaff(), act = async (ruta, cuerpo, ok) => { try { await api(ruta, cuerpo); if (ok) AX.toast(ok); recargar(); } catch (e) { AX.toast(e.message); } };
-      const s = panel('Mensajes de soporte', d.soporte.length ? '' : 'No hay mensajes abiertos.');
-      for (const x of d.soporte) { const f = el('div', 'staff-fila'); const tx = el('div'); tx.append(el('strong', '', `${x.usuario} · ${x.tema}`), el('p', '', x.texto), el('small', '', new Date(x.t).toLocaleString('es-MX'))); f.append(tx, boton('Resolver', 'btn-madera chico', () => act('/staff/soporte/cerrar', { id: x.id }, 'Cerrado'))); s.append(f); }
-      cont.append(s);
-      const g = panel('Fotos reportadas u ocultas', d.fotos.length ? '' : 'No hay fotos que revisar.');
-      for (const x of d.fotos) {
-        const f = el('div', 'staff-fila'); const im = el('img', 'staff-mini'); im.src = x.mini; im.alt = x.titulo; const tx = el('div'); tx.append(el('strong', '', x.titulo), el('small', '', `${x.usuario} · ${x.reportes} reportes · ${x.estado === 'ok' ? 'visible' : 'oculta'}`));
-        const ac = el('div', 'staff-ac'); if (x.estado === 'ok') ac.append(boton('Ocultar', 'btn-vidrio chico', () => act('/staff/galeria', { id: x.id, accion: 'ocultar' }, 'Oculta'))); else ac.append(boton('Mostrar', 'btn-vidrio chico', () => act('/staff/galeria', { id: x.id, accion: 'mostrar' }, 'Visible')));
-        ac.append(boton('Borrar', 'btn-vidrio chico', () => { if (confirm('¿Borrar la foto para siempre?')) act('/staff/galeria', { id: x.id, accion: 'borrar' }, 'Borrada'); })); f.append(im, tx, ac); g.append(f);
-      }
-      cont.append(g);
-      const e = panel('Nueva encuesta', 'Aparece en Comunidad. Una opción por línea (de 2 a 8).');
-      const pr = el('input', 'campo'); pr.type = 'text'; pr.maxLength = 140; pr.placeholder = 'Pregunta'; const op = el('textarea', 'campo'); op.rows = 3; op.placeholder = 'Opción 1\nOpción 2'; const di = el('input', 'campo'); di.type = 'number'; di.min = 1; di.max = 60; di.value = 7; di.setAttribute('aria-label', 'Días abierta');
-      e.append(pr, op, el('small', 'nota', 'Días que estará abierta:'), di, boton('Publicar encuesta', 'btn-madera', () => act('/staff/encuesta/crear', { pregunta: pr.value, opciones: op.value.split('\n'), dias: Number(di.value) }, 'Encuesta publicada'))); cont.append(e);
-      const so = panel('Nuevo sorteo', 'Se sortea solo al cerrar; los ganadores reciben aviso.');
-      const tt = el('input', 'campo'); tt.type = 'text'; tt.maxLength = 80; tt.placeholder = 'Título'; const pm = el('input', 'campo'); pm.type = 'text'; pm.maxLength = 120; pm.placeholder = 'Premio'; const d2 = el('input', 'campo'); d2.type = 'number'; d2.min = 1; d2.max = 60; d2.value = 7; d2.setAttribute('aria-label', 'Días abierto'); const gn = el('input', 'campo'); gn.type = 'number'; gn.min = 1; gn.max = 10; gn.value = 1; gn.setAttribute('aria-label', 'Ganadores');
-      so.append(tt, pm, el('small', 'nota', 'Días abierto y número de ganadores:'), d2, gn, boton('Publicar sorteo', 'btn-madera', () => act('/staff/sorteo/crear', { titulo: tt.value, premio: pm.value, dias: Number(d2.value), ganadores: Number(gn.value) }, 'Sorteo publicado'))); cont.append(so);
-      const ex = panel('Publicados desde aquí', d.encuestas.length + d.sorteos.length ? '' : 'Todavía no hay nada publicado desde este panel.');
-      for (const x of d.encuestas) { const f = el('div', 'staff-fila'); f.append(el('span', '', 'Encuesta: ' + x.pregunta), boton('Quitar', 'btn-vidrio chico', () => { if (confirm('¿Quitar la encuesta y sus votos?')) act('/staff/extra/borrar', { tipo: 'encuesta', id: x.id }, 'Quitada'); })); ex.append(f); }
-      for (const x of d.sorteos) { const f = el('div', 'staff-fila'); f.append(el('span', '', 'Sorteo: ' + x.titulo), boton('Quitar', 'btn-vidrio chico', () => { if (confirm('¿Quitar el sorteo y sus participantes?')) act('/staff/extra/borrar', { tipo: 'sorteo', id: x.id }, 'Quitado'); })); ex.append(f); }
-      cont.append(ex);
-      const cl = panel('Clanes', d.clanes.length ? '' : 'No hay clanes.');
-      for (const x of d.clanes) { const f = el('div', 'staff-fila'); f.append(el('span', '', `[${x.etiqueta}] ${x.nombre} · ${x.n} miembros · líder ${x.dueno}`), boton('Borrar', 'btn-vidrio chico', () => { if (confirm('¿Borrar este clan?')) act('/staff/clan/borrar', { id: x.id }, 'Clan borrado'); })); cl.append(f); }
-      cont.append(cl);
-    });
-  }
 
   function alMostrar(n) {
     if (n === 'misiones') pintarMisiones();
     else if (n === 'tienda') pintarTienda();
-    else if (n === 'staff') pintarStaff();
     else if (n === 'chat') iniciarChat();
     if (n === 'casa' || n === 'guia') { construirGuia(); }
   }
-  window.addEventListener('social-cambio', revisarStaff);
-  setTimeout(() => { construirGuia(); revisarStaff(); }, 0);
+  setTimeout(() => { construirGuia(); }, 0);
 
   window.Extras = { alMostrar, TABS, galeriaSocial, contenidoMensaje, aplicarMarco, colorChat, adornosPerfil, campoEstado, botonDuelo, retoTrivia, cosDe };
 })();

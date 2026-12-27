@@ -46,10 +46,12 @@
     <h2 id="barra-titulo" class="barra-titulo"></h2>
   </header>
 
+  <div id="sancion" class="sancion" role="alert" hidden></div>
   <main id="vistas">
     <!-- PANTALLA DE INICIO -->
     <section class="vista activa casa" id="v-casa" aria-label="Pantalla de inicio">
       <img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros">
+      <div id="aviso-equipo" class="aviso-equipo" hidden role="status"></div>
 
       <section id="casa-instalar" class="casa-instalar" aria-label="Instalar la app" hidden>
         <div class="ci-cab">
@@ -449,6 +451,7 @@
   <script src="pesca.js"></script>
   <script src="motor_cartas.js"></script>
   <script src="cartas.js"></script>
+  <script src="staff.js"></script>
   <script src="trofeos.js"></script>
   <script src="social.js"></script>
   <script src="recompensas.js"></script>

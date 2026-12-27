@@ -25,7 +25,7 @@
     const v = el('span', 'verif'); v.title = 'Nombre verificado en el juego'; v.setAttribute('aria-label', 'Nombre verificado'); v.append(icono('check', 13)); return v;
   }
   function nombreConMarca(usuario, verificados) {
-    const n = el('strong', '', usuario);
+    const n = AX.marcaRol(el('strong', '', usuario), usuario);
     if ((verificados || []).includes(usuario)) n.append(marcaVerificado());
     return n;
   }

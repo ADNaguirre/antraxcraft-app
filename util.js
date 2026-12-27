@@ -223,6 +223,10 @@
       });
       return s;
     },
+    ROLES: { dueno: 'Dueño', admin: 'Administrador', mod: 'Moderador' },
+    rolDe(nombre) { return (AX.leer('equipo', {}) || {})[String(nombre).toLowerCase()] || ''; },
+    // Pinta el nombre con el color de su rol, si es del equipo.
+    marcaRol(elNombre, nombre) { const r = AX.rolDe(nombre); if (r) elNombre.classList.add('n-staff', 'n-' + r); return elNombre; },
     avatar(nombre) {
       const h = AX.hash(nombre);
       const cont = AX.el('span', 'avatar');
@@ -230,8 +234,10 @@
       const cos = (AX.leer('cos', {}) || {})[String(nombre).toLowerCase()];
       if (cos && cos.marco) { cont.classList.add('con-marco'); if (cos.marco === 'arcoiris') cont.classList.add('arcoiris'); else cont.style.setProperty('--marco', cos.marco); }
       const f = (AX.leer('fotos', {}) || {})[String(nombre).toLowerCase()];
-      if (f && f.img) { cont.classList.add('con-foto'); const im = AX.el('img'); im.src = f.img; im.alt = ''; im.draggable = false; cont.append(im); return cont; }
-      cont.append(AX.pixeles(h, 5, `hsl(${h % 360} 75% 66%)`, 0.55));
+      if (f && f.img) { cont.classList.add('con-foto'); const im = AX.el('img'); im.src = f.img; im.alt = ''; im.draggable = false; cont.append(im); }
+      else cont.append(AX.pixeles(h, 5, `hsl(${h % 360} 75% 66%)`, 0.55));
+      const rol = AX.rolDe(nombre);
+      if (rol) { const ins = AX.el('i', 'rol-ins rol-' + rol); ins.title = AX.ROLES[rol]; ins.setAttribute('aria-hidden', 'true'); cont.append(ins); }
       return cont;
     },
     toast(texto) {

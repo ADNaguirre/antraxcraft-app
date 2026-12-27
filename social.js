@@ -49,7 +49,9 @@
     try {
       const d = await api('/yo');
       const nuevos = d.noLeidos > estado.noLeidos, cambioVer = !!d.verificada !== estado.verificada;
-      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0 };
+      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, sancion: d.sancion || null, rol: d.rol || '' };
+      if (JSON.stringify(d.equipo || {}) !== JSON.stringify(AX.leer('equipo', {}))) AX.guardar('equipo', d.equipo || {});
+      pintarSancion();
       const sv = JSON.stringify(d.servidor || {});
       if (sv !== JSON.stringify(AX.leer('statsServidor', {}))) { AX.guardar('statsServidor', d.servidor || {}); window.dispatchEvent(new Event('trofeos-cambio')); }
       if (nuevos && Nav.actual() !== 'chat') { AX.toast('Tienes un mensaje nuevo'); AX.vibrar(20); }
@@ -60,6 +62,14 @@
     refrescando = false;
   }
 
+  // Franja visible en toda la app cuando la cuenta tiene una sanción.
+  function pintarSancion() {
+    const b = $('sancion'); if (!b) return;
+    const s = estado.sancion; b.hidden = !s; if (!s) return;
+    const que = { silencio: 'Cuenta silenciada', suspension: 'Cuenta suspendida', ban: 'Cuenta bloqueada' }[s.tipo];
+    const hasta = s.hasta ? ' hasta el ' + new Date(s.hasta).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    b.replaceChildren(el('strong', '', que + hasta), el('span', '', s.motivo + (s.tipo === 'silencio' ? ' · Puedes jugar, pero no publicar.' : ' · Si crees que es un error, escríbenos en Guía > Soporte.')));
+  }
   // ---------- Piezas de interfaz ----------
   function panel(titulo, sub) { const p = el('section', 'panel'); if (titulo) p.append(el('h3', '', titulo)); if (sub) p.append(el('p', 'panel-sub', sub)); return p; }
   function avisoSesion(texto) {
@@ -83,7 +93,7 @@
     const f = el(accion ? 'button' : 'div', 'persona'); if (accion) { f.type = 'button'; f.addEventListener('click', accion); }
     const av = AX.avatar(usuario); if (enLinea !== undefined) av.classList.add(enLinea ? 'en-linea' : 'fuera');
     if (window.Comunidad && Comunidad.verPerfil) { av.classList.add('abre-perfil'); av.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); Comunidad.verPerfil(usuario); }); }
-    const tx = el('span', 'persona-tx'); const nom = el('strong', '', usuario);
+    const tx = el('span', 'persona-tx'); const nom = AX.marcaRol(el('strong', '', usuario), usuario);
     if (verificado(usuario)) { const v = el('span', 'verif'); v.title = 'Nombre verificado en el juego'; v.setAttribute('aria-label', 'Nombre verificado'); v.append(icono('check', 13)); nom.append(v); }
     tx.append(nom); if (sub) tx.append(el('small', '', sub));
     f.append(av, tx);
