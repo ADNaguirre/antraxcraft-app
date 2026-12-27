@@ -3,7 +3,8 @@
     "Mina de Antrax",
     "Memoria de Antrax",
     "Atrapagemas",
-    "Filo de diamante"
+    "Filo de diamante",
+    "Constancia"
   ],
   "trofeos": [
     {
@@ -205,6 +206,72 @@
       "premio": "16 esmeraldas"
     },
     {
+      "id": "atrapa_gemas_500",
+      "grupo": "Atrapagemas",
+      "nombre": "Coleccionista",
+      "desc": "Atrapa 500 gemas en total.",
+      "stat": "gemasAtrapa",
+      "meta": 500,
+      "minMin": 25,
+      "nivel": 4,
+      "premio": "8 lingotes de oro"
+    },
+    {
+      "id": "atrapa_gemas_3000",
+      "grupo": "Atrapagemas",
+      "nombre": "Dragón de tesoros",
+      "desc": "Atrapa 3000 gemas en total.",
+      "stat": "gemasAtrapa",
+      "meta": 3000,
+      "minMin": 120,
+      "nivel": 5,
+      "premio": "5 diamantes"
+    },
+    {
+      "id": "atrapa_combo_30",
+      "grupo": "Atrapagemas",
+      "nombre": "Mano caliente",
+      "desc": "Encadena 30 gemas seguidas sin fallar.",
+      "stat": "comboAtrapa",
+      "meta": 30,
+      "minMin": 15,
+      "nivel": 6,
+      "premio": "12 esmeraldas"
+    },
+    {
+      "id": "atrapa_jefe_1",
+      "grupo": "Atrapagemas",
+      "nombre": "Rompepiedras",
+      "desc": "Vence a un jefe de Atrapagemas.",
+      "stat": "jefesAtrapa",
+      "meta": 1,
+      "minMin": 10,
+      "nivel": 7,
+      "premio": "4 manzanas doradas"
+    },
+    {
+      "id": "atrapa_jefe_5",
+      "grupo": "Atrapagemas",
+      "nombre": "Cazajefes",
+      "desc": "Vence a 5 jefes de Atrapagemas.",
+      "stat": "jefesAtrapa",
+      "meta": 5,
+      "minMin": 60,
+      "nivel": 8,
+      "premio": "8 diamantes"
+    },
+    {
+      "id": "atrapa_mundos_4",
+      "grupo": "Atrapagemas",
+      "nombre": "Viajero del vacío",
+      "desc": "Desbloquea los 4 mundos de Atrapagemas.",
+      "stat": "mundosAtrapa",
+      "meta": 4,
+      "minMin": 90,
+      "nivel": 9,
+      "premio": "1 bloque de diamante"
+    },
+    {
       "id": "ninja_puntos_30",
       "grupo": "Filo de diamante",
       "nombre": "Aprendiz del filo",
@@ -280,6 +347,72 @@
       "minMin": 20,
       "nivel": 3,
       "premio": "8 esmeraldas"
+    },
+    {
+      "id": "racha_3",
+      "grupo": "Constancia",
+      "nombre": "Tres días seguidos",
+      "desc": "Entra a la app 3 días seguidos.",
+      "stat": "racha_mejor",
+      "meta": 3,
+      "minMin": 0,
+      "nivel": 1,
+      "premio": "8 lingotes de hierro"
+    },
+    {
+      "id": "racha_7",
+      "grupo": "Constancia",
+      "nombre": "Una semana entera",
+      "desc": "Entra a la app 7 días seguidos.",
+      "stat": "racha_mejor",
+      "meta": 7,
+      "minMin": 0,
+      "nivel": 2,
+      "premio": "6 lingotes de oro"
+    },
+    {
+      "id": "racha_14",
+      "grupo": "Constancia",
+      "nombre": "Quincena fiel",
+      "desc": "Entra a la app 14 días seguidos.",
+      "stat": "racha_mejor",
+      "meta": 14,
+      "minMin": 0,
+      "nivel": 3,
+      "premio": "5 esmeraldas"
+    },
+    {
+      "id": "racha_30",
+      "grupo": "Constancia",
+      "nombre": "Un mes de aventuras",
+      "desc": "Entra a la app 30 días seguidos.",
+      "stat": "racha_mejor",
+      "meta": 30,
+      "minMin": 0,
+      "nivel": 4,
+      "premio": "2 diamantes"
+    },
+    {
+      "id": "racha_60",
+      "grupo": "Constancia",
+      "nombre": "Leyenda constante",
+      "desc": "Entra a la app 60 días seguidos.",
+      "stat": "racha_mejor",
+      "meta": 60,
+      "minMin": 0,
+      "nivel": 5,
+      "premio": "6 diamantes"
+    },
+    {
+      "id": "racha_100",
+      "grupo": "Constancia",
+      "nombre": "Cien días de gloria",
+      "desc": "Entra a la app 100 días seguidos.",
+      "stat": "racha_mejor",
+      "meta": 100,
+      "minMin": 0,
+      "nivel": 6,
+      "premio": "1 lingote de netherita"
     }
   ]
 }

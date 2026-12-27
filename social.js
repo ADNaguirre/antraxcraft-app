@@ -31,7 +31,7 @@
     sesion = { usuario: d.usuario, token: d.token };
     AX.guardar('sesion', sesion); AX.guardar('jugador', d.usuario);   // los trofeos usan el mismo nombre
     estado = { solicitudes: 0, noLeidos: 0, verificada: false }; datos = null; ultimoProgreso = ''; notificar();
-    refrescar(true); sincronizarProgreso(0);
+    refrescar(true); sincronizarProgreso(0); if (window.Recompensas) Recompensas.recargar();
   }
   function cerrarLocal() {
     sesion = null; AX.guardar('sesion', null); estado = { solicitudes: 0, noLeidos: 0, verificada: false }; datos = null; detenerChat(); chat = null; notificar();
@@ -359,7 +359,7 @@
     clearTimeout(tProg);
     tProg = setTimeout(async () => {
       if (!sesion) return;
-      const st = Trofeos.estadisticas(), j = JSON.stringify(st);
+      const st = Trofeos.estadisticas(); delete st.racha_mejor; if (AX.leer('abiertaComoApp', false)) st.instalada = 1; const j = JSON.stringify(st);
       if (j === ultimoProgreso) return;
       try { await api('/cuenta/progreso', { stats: st }); ultimoProgreso = j; } catch (e) { /* se reintenta en el próximo cambio */ }
     }, espera);
@@ -437,7 +437,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) sincronizarProgreso(0); if (!document.hidden) { refrescar(true); if (chat && Nav.actual() === 'chat') leerChat(false); } });
   }
   window.Social = {
-    iniciar, alMostrar,
+    iniciar, alMostrar, api,
     sesion: () => sesion, estado: () => ({ ...estado }),
     chatActivo: () => !!chat
   };

@@ -1,6 +1,11 @@
-# AntraxCraft App v0.12.2
+# AntraxCraft App v0.13.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.13.0
+- **Recompensas**: racha diaria (calendario de 7 días que se repite), premios exclusivos por usar la app (verificar nombre, abrirla como app instalada, activar avisos, tener un contacto) y trofeos de constancia (3, 7, 14, 30, 60 y 100 días). Los premios se recogen en el juego con `/celular` → Recompensas (mod 1.3.0). La racha la guarda el servicio: no se puede falsear desde la app. El día cambia a medianoche de Ciudad de México.
+- **Atrapagemas nuevo**: 4 mundos (Pradera, Mina de cristal, Tierra de brasas, Vacío de Antrax), un jefe por mundo que abre el siguiente, combos, patrones de gemas, bonus (imán, escudo, x2, cámara lenta, corazón), peligros propios de cada mundo, 7 mejoras permanentes que se compran con las gemas que ganas, estrellas por mundo y sonido generado en el momento (botón para silenciar).
+- 6 trofeos nuevos de Atrapagemas y 6 de Constancia. Nuevos archivos: `recompensas.js`, `atrapagemas.js`, `premios_app.json`. Nuevo arte del celular del juego (pack): hay que actualizar el SHA-1.
 
 ## Novedad de la 0.12.2
 Enlace de instalación: `https://adnaguirre.github.io/antraxcraft-app/?i=1` abre una pantalla de bienvenida con el botón «Instalar AntraxCraft» (Android), los pasos (iPhone) o, si se abrió dentro de Facebook, Instagram, TikTok o Discord, la indicación de abrirlo en Chrome/Safari con botón para copiar el enlace. No aparece si la app ya está instalada.

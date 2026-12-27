@@ -45,7 +45,7 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', chat: '' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', chat: '' };
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
   const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e' };
   const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo' };
@@ -67,6 +67,7 @@
     const apps = $('apps'), dock = $('dock');
     for (const j of Juegos.lista) apps.append(crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, juego: j.id, pixel: j.icono(), tono: TONO[j.id] }));
     apps.append(
+      crearApp({ id: 'recompensas', nombre: 'Recompensas', vista: 'recompensas', ico: 'regalo', tono: '#ff9ad5', insignia: 'ins-recompensas' }),
       crearApp({ id: 'mensajes', nombre: 'Mensajes', vista: 'mensajes', ico: 'mensajes', tono: '#4be08a', insignia: 'ins-mensajes' }),
       crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
       crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', ico: 'cuenta', tono: '#ffd36a' }),
@@ -91,6 +92,7 @@
     if (arriba) $('vistas').scrollTop = 0;
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
+    if (nombre === 'recompensas' && window.Recompensas) Recompensas.mostrar();
     if (nombre === 'casa') pintarCasa();
     if (window.Social) Social.alMostrar(nombre);
   }
@@ -154,14 +156,14 @@
     n.textContent = est.noLeidos ? (est.noLeidos === 1 ? '1 nuevo' : `${est.noLeidos} nuevos`) : '';
     t.textContent = est.noLeidos ? 'Toca para leer tus mensajes' : (est.solicitudes ? (est.solicitudes === 1 ? 'Tienes 1 solicitud de contacto' : `Tienes ${est.solicitudes} solicitudes de contacto`) : `Hola, ${s.usuario}. No tienes mensajes nuevos.`);
   }
-  function pintarCasa() { pintarWidgetTrofeos(); pintarWidgetMensajes(); }
+  function pintarCasa() { pintarWidgetTrofeos(); pintarWidgetMensajes(); if (window.Recompensas) Recompensas.pintarWidget(); }
   window.addEventListener('social-cambio', pintarWidgetMensajes);
   $('w-mensajes').addEventListener('click', () => { AX.vibrar(8); ir(window.Social && Social.sesion() ? 'mensajes' : 'cuenta'); });
 
   // Widgets de la pantalla de inicio: se pueden ocultar y cambiar de orden (Ajustes > Pantalla de inicio).
   const WIDGETS = [
     { id: 'reloj', nombre: 'Hora y fecha' }, { id: 'servidor', nombre: 'Servidor' }, { id: 'mensajes', nombre: 'Mensajes' },
-    { id: 'trofeos', nombre: 'Trofeos' }, { id: 'novedades', nombre: 'Última novedad' }
+    { id: 'recompensas', nombre: 'Recompensas' }, { id: 'trofeos', nombre: 'Trofeos' }, { id: 'novedades', nombre: 'Última novedad' }
   ];
   function configWidgets() {
     const c = AX.leer('widgets', null) || {};
@@ -199,6 +201,7 @@
   window.addEventListener('trofeos-cambio', pintarWidgetTrofeos);
   $('w-servidor-abrir').addEventListener('click', () => { AX.vibrar(8); ir('inicio'); });
   $('w-trofeos').addEventListener('click', () => { AX.vibrar(8); ir('trofeos'); });
+  $('w-recompensas').addEventListener('click', () => { AX.vibrar(8); ir('recompensas'); });
   $('w-nov').addEventListener('click', () => { AX.vibrar(8); ir('novedades'); });
 
   // ---------- Estado del servidor ----------
@@ -426,7 +429,7 @@
   // ---------- Instalación ----------
   const modoApp = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches
     || window.matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
-  if (modoApp) AX.guardar('instalada', true);          // ya la abrió como app: no se le vuelve a ofrecer
+  if (modoApp) { AX.guardar('instalada', true); AX.guardar('abiertaComoApp', true); }          // ya la abrió como app: no se le vuelve a ofrecer
   const instalada = modoApp || AX.leer('instalada', false);
   const ua = navigator.userAgent;
   const esIphone = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

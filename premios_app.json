@@ -1,0 +1,76 @@
+{
+  "diarias": [
+    {
+      "id": "dia_1",
+      "nombre": "Día 1",
+      "desc": "Raciones para el camino.",
+      "premio": "8 panes"
+    },
+    {
+      "id": "dia_2",
+      "nombre": "Día 2",
+      "desc": "Hierro de la mina.",
+      "premio": "6 lingotes de hierro"
+    },
+    {
+      "id": "dia_3",
+      "nombre": "Día 3",
+      "desc": "Luz para las cuevas.",
+      "premio": "32 antorchas"
+    },
+    {
+      "id": "dia_4",
+      "nombre": "Día 4",
+      "desc": "Un poco de oro.",
+      "premio": "8 lingotes de oro"
+    },
+    {
+      "id": "dia_5",
+      "nombre": "Día 5",
+      "desc": "Brillo verde.",
+      "premio": "4 esmeraldas"
+    },
+    {
+      "id": "dia_6",
+      "nombre": "Día 6",
+      "desc": "Sabiduría de aventurero.",
+      "premio": "15 niveles de experiencia"
+    },
+    {
+      "id": "dia_7",
+      "nombre": "Día 7",
+      "desc": "El gran premio de la semana.",
+      "premio": "3 diamantes"
+    }
+  ],
+  "unicos": [
+    {
+      "id": "bienvenida",
+      "nombre": "Ciudadano verificado",
+      "desc": "Verifica tu nombre con /celular CODIGO.",
+      "cond": "verificada",
+      "premio": "3 diamantes"
+    },
+    {
+      "id": "instalada",
+      "nombre": "Aventurero móvil",
+      "desc": "Abre la app desde el ícono de tu pantalla de inicio.",
+      "cond": "instalada",
+      "premio": "16 esmeraldas"
+    },
+    {
+      "id": "avisos",
+      "nombre": "Siempre al día",
+      "desc": "Activa las notificaciones en Ajustes.",
+      "cond": "avisos",
+      "premio": "4 manzanas doradas"
+    },
+    {
+      "id": "amigo",
+      "nombre": "Nunca solo",
+      "desc": "Consigue tu primer contacto.",
+      "cond": "amigo",
+      "premio": "1 bloque de oro"
+    }
+  ]
+}

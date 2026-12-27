@@ -78,6 +78,10 @@
           <span class="w-trofeos-cab"><strong>Mensajes</strong><span id="w-msg-n" class="w-trofeos-n"></span></span>
           <span id="w-msg-txt" class="w-trofeos-txt">Inicia sesión para chatear con tus amigos.</span>
         </button>
+        <button id="w-recompensas" class="widget w-trofeos w-recompensas" data-w="recompensas" type="button" aria-label="Abrir Recompensas">
+          <span class="w-trofeos-cab"><strong>Recompensas</strong><span id="w-rec-n" class="w-trofeos-n"></span></span>
+          <span id="w-rec-txt" class="w-trofeos-txt">Entra cada día y gana premios en el servidor.</span>
+        </button>
         <button id="w-trofeos" class="widget w-trofeos" data-w="trofeos" type="button" aria-label="Abrir Trofeos">
           <span class="w-trofeos-cab"><strong>Trofeos</strong><span id="w-trofeos-n" class="w-trofeos-n">…</span></span>
           <span class="tbarra" aria-hidden="true"><span id="w-trofeos-barra" style="width:0"></span></span>
@@ -169,6 +173,13 @@
       <div id="trofeos-contenido"></div>
     </section>
 
+    <!-- RECOMPENSAS -->
+    <section class="vista" id="v-recompensas" role="tabpanel" aria-label="Recompensas">
+      <h2 class="vista-titulo">Recompensas</h2>
+      <p class="vista-sub">Entra cada día para mantener tu racha. Los premios los recoges en el servidor.</p>
+      <div id="recompensas-contenido"></div>
+    </section>
+
     <!-- GUÍA -->
     <section class="vista" id="v-guia" role="tabpanel" aria-label="Guía">
       <h2 class="vista-titulo">Guía</h2>
@@ -214,6 +225,7 @@
           <dt>Novedades</dt><dd>Avisos y cambios del servidor.</dd>
           <dt>Juegos</dt><dd>Minijuegos que dan progreso para los trofeos.</dd>
           <dt>Trofeos</dt><dd>Retos con premio. Al cumplir uno obtienes un código para canjear en el juego.</dd>
+          <dt>Recompensas</dt><dd>Entra cada día para subir tu racha y ganar premios. Hay premios exclusivos por usar la app. Los recoges en el servidor con /celular → Recompensas.</dd>
           <dt>Mensajes y Contactos</dt><dd>Chats con tus amigos y solicitudes. Necesitas una cuenta.</dd>
           <dt>Mi cuenta</dt><dd>Tu perfil, la verificación del nombre y la conexión con el celular del juego.</dd>
           <dt>Ajustes</dt><dd>Fondo de pantalla (o una foto tuya), widgets y vibración.</dd>
@@ -259,10 +271,11 @@
       <section id="g-celular" class="panel">
         <h3>Cómo usar el celular del juego</h3>
         <ol class="camino">
-          <li>Escribe <code class="comando">/celular</code>. Se abre un menú con tres apps.</li>
+          <li>Escribe <code class="comando">/celular</code>. Se abre un menú con cuatro apps.</li>
           <li><b>Mensajes:</b> toca un amigo para ver el chat. Con <b>Escribir mensaje</b> se cierra el menú: escribe tu mensaje en el chat y se envía solo a esa persona. Escribe «cancelar» para salir.</li>
           <li><b>Contactos:</b> clic izquierdo acepta una solicitud y clic derecho la rechaza. <b>Agregar contacto</b> pide el nombre de Minecraft de tu amigo.</li>
           <li><b>Trofeos:</b> los trofeos con brillo dorado están listos. Tócalos para recibir el premio al instante.</li>
+          <li><b>Recompensas:</b> aquí aparecen los premios de tu racha diaria y los exclusivos de la app. Tócalos para recibirlos.</li>
         </ol>
         <p class="panel-sub">La conexión dura hasta que salgas del servidor. Si se desconecta, vuelve a usar <code class="comando">/celular CODIGO</code>.</p>
       </section>
@@ -352,9 +365,11 @@
   <script src="escena.js"></script>
   <script src="minadatos.js"></script>
   <script src="juegos.js"></script>
+  <script src="atrapagemas.js"></script>
   <script src="memoria.js"></script>
   <script src="trofeos.js"></script>
   <script src="social.js"></script>
+  <script src="recompensas.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

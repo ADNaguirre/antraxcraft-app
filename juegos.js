@@ -245,7 +245,9 @@
     if (w > 0 && h > 0) caja.style.width = Math.floor(Math.min(w, h * LW / LH)) + 'px';
   }
 
-  // ---------- Atrapagemas: atrapa gemas y esquiva rocas ----------
+  AX.alturaLogica = alturaLogica; AX.ajustarCaja = ajustarCaja;
+
+  // ---------- Atrapagemas (versión anterior, ya no se usa: ver atrapagemas.js) ----------
   function juegoAtrapa(cuerpo, marco) {
     const LW = 300, LH = alturaLogica(cuerpo, 300), K = Math.sqrt(LH / 440);
     const cv = el('canvas', 'atrapa-cv'); cv.width = LW * 2; cv.height = LH * 2;
@@ -755,7 +757,7 @@
   const LISTA = [
     { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe 29 bloques, de tierra a obsidiana, y mejora tu equipo. Es un juego largo.', crear: juegoMina, mejor: () => { const m = AX.leer('mina2', null); if (!m) return 'Sin jugar'; const d = Object.keys(m.rot || {}).filter((k) => m.rot[k] > 0).length; return `${d} de 29 bloques, ${AX.formato(m.total)} minerales`; }, icono: () => AX.roca(AX.hash('antrax-roca'), { h: 235, s: 14, l: 0, v: 'hsl(235 14% 78%)' }) },
     { id: 'memoria', nombre: 'Memoria de Antrax', desc: 'Encuentra las parejas en 12 niveles. Cada uno trae más cartas y menos margen de error.', crear: (c, m) => MemoriaAntrax.crear(c, m), mejor: () => { const p = MemoriaAntrax.progreso(); return p.sup ? `Nivel ${p.sup} superado, ${MemoriaAntrax.totalEstrellas()} estrellas` : 'Sin jugar'; }, icono: () => AX.runa(3 * 7919 + 13, '#a58bff') },
-    { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Atrapa gemas con la carreta y esquiva las rocas que caen.', crear: juegoAtrapa, mejor: () => { const m = AX.leer('mejor.atrapa', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.gema('#46d6e0') },
+    { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Cuatro mundos, jefes, combos y mejoras permanentes. Atrapa gemas, esquiva peligros y abre cada mundo.', crear: (c, m) => Atrapagemas.crear(c, m), mejor: () => Atrapagemas.mejor(), icono: () => AX.gema('#46d6e0') },
     { id: 'ninja', nombre: 'Filo de diamante', desc: 'Corta cabezas con tu espada, esquiva la dinamita y atrapa bonus.', crear: juegoNinja, mejor: () => { const m = AX.leer('mejor.ninja', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; }, icono: () => AX.espada() }
   ];
 
