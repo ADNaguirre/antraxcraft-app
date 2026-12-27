@@ -1,6 +1,11 @@
-# AntraxCraft App v0.13.0
+# AntraxCraft App v0.14.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.14.0
+- **Gemas de Antrax** (estilo tres en línea): 60 niveles con objetivos de puntos, de juntar un color o de romper telarañas; gemas especiales (línea, bomba, arcoíris) y sus combinaciones; cascadas, estrellas por nivel, pistas y barajado automático. Archivo `candy.js`.
+- **Trivia de Antrax**: 168 preguntas de Minecraft (opciones, verdadero/falso, cifras y recetas con varias cifras), 3 errores permitidos, tiempo por pregunta, tres rondas de dificultad creciente y modo experto, comodines (50/50, +10 s, saltar) que se ganan con rachas, rangos y progreso por categoría. Archivos `trivia.js` y `trivia_datos.js` (ahí se agregan preguntas nuevas).
+- 13 trofeos nuevos (6 de Gemas de Antrax y 7 de Trivia): 50 en total. Mod 1.3.1 trae sus premios por defecto.
 
 ## Novedad de la 0.13.0
 - **Recompensas**: racha diaria (calendario de 7 días que se repite), premios exclusivos por usar la app (verificar nombre, abrirla como app instalada, activar avisos, tener un contacto) y trofeos de constancia (3, 7, 14, 30, 60 y 100 días). Los premios se recogen en el juego con `/celular` → Recompensas (mod 1.3.0). La racha la guarda el servicio: no se puede falsear desde la app. El día cambia a medianoche de Ciudad de México.

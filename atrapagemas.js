@@ -59,7 +59,7 @@
       o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
     }
     return {
-      mudo: () => mudo, alternar() { mudo = !mudo; AX.guardar('atrapa.mudo', mudo); return mudo; }, abrir: asegurar,
+      tono, mudo: () => mudo, alternar() { mudo = !mudo; AX.guardar('atrapa.mudo', mudo); return mudo; }, abrir: asegurar,
       gema(m) { tono(520 * Math.pow(1.06, Math.min(m, 12)), 0.09, 'triangle', 0.06); },
       rara() { tono(880, 0.1, 'triangle', 0.06); tono(1320, 0.14, 'triangle', 0.05, 0, 0.07); },
       diamante() { [1046, 1318, 1568, 2093].forEach((f, i) => tono(f, 0.16, 'triangle', 0.05, 0, i * 0.06)); },
@@ -535,5 +535,5 @@
     };
   }
 
-  window.Atrapagemas = { crear, resumen, MUNDOS, MEJORAS, mejor: () => { const m = AX.leer('mejor.atrapa', 0); const r = resumen(); return m ? `Récord: ${m} · ${r.mundosAtrapa} de 4 mundos` : 'Sin récord'; } };
+  window.Atrapagemas = { crear, resumen, Son, MUNDOS, MEJORAS, mejor: () => { const m = AX.leer('mejor.atrapa', 0); const r = resumen(); return m ? `Récord: ${m} · ${r.mundosAtrapa} de 4 mundos` : 'Sin récord'; } };
 })();

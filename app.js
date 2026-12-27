@@ -47,8 +47,8 @@
   // ---------- Celular: aplicaciones, dock y navegación ----------
   const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', chat: '' };
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
-  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e' };
-  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo' };
+  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347' };
+  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo', candy: 'Combina', trivia: 'Trivia' };
   let vistaActual = 'casa';
 
   function crearApp(def) {

@@ -4,7 +4,9 @@
     "Memoria de Antrax",
     "Atrapagemas",
     "Filo de diamante",
-    "Constancia"
+    "Constancia",
+    "Gemas de Antrax",
+    "Trivia de Antrax"
   ],
   "trofeos": [
     {
@@ -413,6 +415,149 @@
       "minMin": 0,
       "nivel": 6,
       "premio": "1 lingote de netherita"
+    },
+    {
+      "id": "candy_nivel_5",
+      "grupo": "Gemas de Antrax",
+      "nombre": "Aprendiz de gemas",
+      "desc": "Supera el nivel 5.",
+      "stat": "nivelCandy",
+      "meta": 5,
+      "minMin": 10,
+      "nivel": 1,
+      "premio": "16 lingotes de hierro"
+    },
+    {
+      "id": "candy_nivel_15",
+      "grupo": "Gemas de Antrax",
+      "nombre": "Joyero experto",
+      "desc": "Supera el nivel 15.",
+      "stat": "nivelCandy",
+      "meta": 15,
+      "minMin": 40,
+      "nivel": 2,
+      "premio": "4 diamantes"
+    },
+    {
+      "id": "candy_nivel_30",
+      "grupo": "Gemas de Antrax",
+      "nombre": "Maestro de gemas",
+      "desc": "Supera el nivel 30.",
+      "stat": "nivelCandy",
+      "meta": 30,
+      "minMin": 120,
+      "nivel": 3,
+      "premio": "1 bloque de esmeralda"
+    },
+    {
+      "id": "candy_estrellas_30",
+      "grupo": "Gemas de Antrax",
+      "nombre": "Cielo estrellado",
+      "desc": "Consigue 30 estrellas en total.",
+      "stat": "estrellasCandy",
+      "meta": 30,
+      "minMin": 60,
+      "nivel": 4,
+      "premio": "10 esmeraldas"
+    },
+    {
+      "id": "candy_especiales_25",
+      "grupo": "Gemas de Antrax",
+      "nombre": "Artificiero",
+      "desc": "Crea 25 gemas especiales.",
+      "stat": "especialesCandy",
+      "meta": 25,
+      "minMin": 30,
+      "nivel": 5,
+      "premio": "1 manzana dorada encantada"
+    },
+    {
+      "id": "candy_cascada_5",
+      "grupo": "Gemas de Antrax",
+      "nombre": "Efecto dominó",
+      "desc": "Encadena 5 cascadas en una jugada.",
+      "stat": "cascadaCandy",
+      "meta": 5,
+      "minMin": 20,
+      "nivel": 6,
+      "premio": "6 lingotes de oro"
+    },
+    {
+      "id": "trivia_puntos_1500",
+      "grupo": "Trivia de Antrax",
+      "nombre": "Cerebro minero",
+      "desc": "Llega a 1500 puntos en una partida de Trivia.",
+      "stat": "puntosTrivia",
+      "meta": 1500,
+      "minMin": 10,
+      "nivel": 1,
+      "premio": "8 lingotes de hierro"
+    },
+    {
+      "id": "trivia_puntos_5000",
+      "grupo": "Trivia de Antrax",
+      "nombre": "Sabelotodo",
+      "desc": "Llega a 5000 puntos en una partida de Trivia.",
+      "stat": "puntosTrivia",
+      "meta": 5000,
+      "minMin": 60,
+      "nivel": 2,
+      "premio": "4 diamantes"
+    },
+    {
+      "id": "trivia_correctas_100",
+      "grupo": "Trivia de Antrax",
+      "nombre": "Estudioso",
+      "desc": "Acierta 100 preguntas en total.",
+      "stat": "correctasTrivia",
+      "meta": 100,
+      "minMin": 40,
+      "nivel": 3,
+      "premio": "12 esmeraldas"
+    },
+    {
+      "id": "trivia_correctas_500",
+      "grupo": "Trivia de Antrax",
+      "nombre": "Enciclopedia andante",
+      "desc": "Acierta 500 preguntas en total.",
+      "stat": "correctasTrivia",
+      "meta": 500,
+      "minMin": 200,
+      "nivel": 4,
+      "premio": "8 diamantes"
+    },
+    {
+      "id": "trivia_racha_12",
+      "grupo": "Trivia de Antrax",
+      "nombre": "En racha",
+      "desc": "Acierta 12 preguntas seguidas.",
+      "stat": "rachaTrivia",
+      "meta": 12,
+      "minMin": 20,
+      "nivel": 5,
+      "premio": "6 lingotes de oro"
+    },
+    {
+      "id": "trivia_perfecto_1",
+      "grupo": "Trivia de Antrax",
+      "nombre": "Ronda perfecta",
+      "desc": "Responde 15 preguntas seguidas sin errores.",
+      "stat": "perfectosTrivia",
+      "meta": 1,
+      "minMin": 30,
+      "nivel": 6,
+      "premio": "3 diamantes"
+    },
+    {
+      "id": "trivia_dominadas_100",
+      "grupo": "Trivia de Antrax",
+      "nombre": "Maestro de Minecraft",
+      "desc": "Domina 100 preguntas distintas.",
+      "stat": "dominadasTrivia",
+      "meta": 100,
+      "minMin": 120,
+      "nivel": 7,
+      "premio": "1 bloque de diamante"
     }
   ]
 }

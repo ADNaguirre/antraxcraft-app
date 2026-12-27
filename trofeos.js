@@ -26,6 +26,8 @@
       cabezasNinja: s.cabezasNinja || 0,
       corteNinja: AX.leer('mejor.corteNinja', 0) || 0,
       ...(window.Atrapagemas ? Atrapagemas.resumen() : {}),
+      ...(window.GemasAntrax ? GemasAntrax.resumen() : {}),
+      ...(window.TriviaAntrax ? TriviaAntrax.resumen() : {}),
       racha_mejor: AX.leer('racha.mejor', 0) || 0      // la fija el servicio; aquí solo se muestra
     };
   }
