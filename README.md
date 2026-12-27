@@ -1,6 +1,26 @@
-# AntraxCraft App v0.14.1
+# AntraxCraft App v0.15.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.15.0
+- **Ranking**: 13 tablas (semana, puntos, trofeos, racha y la mejor marca de cada juego). Toca a un jugador para ver su perfil.
+- **Perfil de jugador**: frase, juego favorito, puntos, trofeos, posición, racha y mejores marcas. Se puede ocultar del ranking.
+- **Comunidad**: galería de fotos con votos y reportes (hace falta nombre verificado), encuestas y sorteos. Las encuestas y sorteos se escriben en `comunidad.json` (ejemplo abajo).
+- **Redes**: botón de Facebook en Servidor, en el celular y en el centro de control.
+- **Pantalla de bloqueo** con hora, fecha y avisos; **centro de control** (deslizar desde arriba) con sonido, vibración, animaciones, brillo y accesos rápidos.
+- **Personalizar**: color de acento, forma de los íconos, orden y visibilidad de las apps, animación al abrir y cerrar apps.
+- **Guía** con buscador. Los juegos viven en una **carpeta** en el inicio.
+- **3 juegos nuevos**: Defensa de la Taberna, Carrera de Antrax y Forja de Antrax (sigue produciendo con la app cerrada). 24 trofeos nuevos: 74 en total.
+- Avisos nuevos: «un amigo entró al servidor» (apagado por defecto) y «comunidad». En el juego: el celular tiene Ranking, Mi perfil, Comunidad y Redes (mod 1.4.0 y paquete de texturas nuevo).
+
+### Formato de `comunidad.json`
+```json
+{
+  "encuestas": [{ "id": "evento-enero", "pregunta": "¿Qué evento quieres?", "opciones": ["Carrera de barcos", "Construcción"], "cierra": "2027-01-15T20:00:00-06:00" }],
+  "sorteos": [{ "id": "sorteo-enero", "titulo": "Rango VIP", "premio": "Rango VIP por un mes", "cierra": "2027-01-20T20:00:00-06:00", "ganadores": 1 }]
+}
+```
+Cada `id` debe ser único y no repetirse nunca. Los ganadores se eligen solos al cierre; el premio se entrega a mano por Discord.
 
 ## Novedad de la 0.14.1
 Trofeos: selector **Lista / Cuadrícula**. La cuadrícula muestra 3 trofeos por fila (ícono, nombre y progreso); al tocar uno se abre el detalle con el botón de reclamar. Cada grupo muestra cuántos llevas. La vista elegida se recuerda.

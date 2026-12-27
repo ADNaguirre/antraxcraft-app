@@ -91,7 +91,8 @@
 
   function mostrar() { pintar(); cargar(true); }
   function recargar() { datos = null; cargar(true); }
-  window.Recompensas = { mostrar, pintar, pintarWidget, recargar };
+  window.Recompensas = {
+    pendienteHoy: () => !!(datos && window.Social && Social.sesion() && !datos.hoyReclamado), racha: () => (datos && datos.racha) || 0, mostrar, pintar, pintarWidget, recargar };
   window.addEventListener('social-cambio', () => { if (!(window.Social && Social.sesion())) { datos = null; } else if (!datos) cargar(); pintarWidget(); });
   window.addEventListener('load', () => setTimeout(() => cargar(), 1200));
 })();

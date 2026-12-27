@@ -5,9 +5,10 @@ window.ANTRAX = {
   host: 'ly06.astrolnodes.net',
   puerto: 25613,
   discord: 'https://discord.gg/Znj8DVereC',
+  facebook: 'https://www.facebook.com/AntraxCraftOficial/',
   descargaLauncher: 'https://github.com/ADNaguirre/antraxcraft-launcher/releases/latest',
   // Dirección del servicio de premios (Cloudflare). Déjala vacía hasta que lo publiques; la app funciona sin ella.
   apiPremios: 'https://antrax-premios.adrianeliaguirre.workers.dev',
-  version: '0.14.1',
+  version: '0.15.0',
   refrescoSegundos: 60
 };

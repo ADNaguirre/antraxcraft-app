@@ -647,3 +647,174 @@ code.comando{display:inline-block;padding:2px 8px;border-radius:7px;background:#
 .mosaico:not(.listo):not(.reclamado) .medalla{opacity:.45}
 .trofeo-modal{max-height:86vh;overflow-y:auto;display:grid;gap:10px}
 .trofeo-modal .trofeo{border-left-width:4px}.trofeo-grupo{margin:0!important;font-size:12.5px;color:var(--ambar)!important}
+
+/* ===================== 0.15: comunidad, ranking, perfil, bloqueo, centro de control ===================== */
+.acciones-ancha{grid-column:1/-1}
+.sep{margin-top:12px}
+.subtit{margin:16px 0 8px;font:700 14px var(--sans);color:var(--suave);letter-spacing:.02em}
+.chip{position:relative}
+.chip-n{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:7px;padding:0 5px;border-radius:99px;background:var(--brasa);color:#fff;font:700 11px/1 var(--sans)}
+.buscador-guia{position:relative;display:block;margin:0 0 16px}
+.buscador-guia .campo{width:100%;padding-left:42px}
+.buscador-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--suave);display:grid}
+.filtrada{display:none!important}
+
+/* Personalizar */
+.acentos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acento{display:flex;align-items:center;gap:9px;padding:9px 10px;border:2px solid var(--borde);border-radius:12px;background:rgba(10,7,18,.55);font-size:13.5px;color:var(--pergamino);text-align:left}
+.acento::before{content:'';flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+.acento[aria-checked=true]{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.formas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.forma{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:2px solid var(--borde);border-radius:12px;background:rgba(10,7,18,.55);font-size:13.5px;color:var(--pergamino)}
+.forma i{display:block;width:34px;height:34px;background:linear-gradient(160deg,#30244a,#150f24);border:2px solid var(--borde)}
+.forma[data-id=redondeado] i{border-radius:10px}.forma[data-id=circulo] i{border-radius:50%}.forma[data-id=cuadrado] i{border-radius:3px}
+.forma[aria-checked=true]{border-color:var(--ambar);box-shadow:0 0 0 2px rgba(255,179,71,.3)}
+.fija{font-size:12.5px;color:var(--tenue);padding:0 6px}
+body[data-icono=circulo] .app-ico{border-radius:50%}
+body[data-icono=cuadrado] .app-ico{border-radius:6px}
+body[data-icono=circulo] .dock{border-radius:34px}
+#apps>.app.oculto{display:none}
+
+/* Carpeta de juegos */
+.carpeta-ico{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:7px!important}
+.mini-juego{display:grid;place-items:center;border-radius:6px;background:rgba(0,0,0,.28);overflow:hidden}
+.mini-juego svg,.mini-juego canvas,.mini-juego img{width:100%!important;height:100%!important;padding:2px;display:block}
+.carpeta-velo{z-index:70;align-items:end;padding-bottom:calc(24px + var(--seguro))}
+.carpeta-hoja{width:min(100%,460px);margin:0 auto;padding:20px 16px 16px;animation:sube-hoja .26s ease-out}
+.carpeta-hoja h3{margin:0 0 14px;font:700 22px var(--serif);color:var(--oro);text-align:center}
+.carpeta-rej{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin-bottom:16px}
+@keyframes sube-hoja{from{transform:translateY(30px);opacity:0}}
+body.sin-anim .carpeta-hoja{animation:none}
+.carpeta-hoja .btn-vidrio{width:100%}
+
+/* Animación al abrir y cerrar aplicaciones */
+#vistas.anim-abrir{transform-origin:var(--ox,50%) var(--oy,60%);animation:abrir-app .34s cubic-bezier(.2,.8,.2,1)}
+#vistas.anim-volver{transform-origin:50% 60%;animation:volver-casa .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes abrir-app{from{transform:scale(.22);opacity:0;border-radius:44px}60%{opacity:1}to{transform:none}}
+@keyframes volver-casa{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
+body.sin-anim #vistas{animation:none!important}
+
+/* Ranking */
+.rank-mia{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--ambar);background:rgba(255,179,71,.1);font-size:14.5px}
+.rank-lista{list-style:none;margin:0;padding:0}
+.rank-fila{border-top:1px solid var(--borde)}.rank-fila:first-child{border-top:0}
+.rank-btn{display:flex;align-items:center;gap:12px;width:100%;padding:9px 4px;border:0;background:none;color:inherit;text-align:left}
+.rank-btn .avatar{width:40px;height:40px;padding:8px;flex:none}
+.rank-pos{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);font:700 14px var(--serif);color:var(--suave)}
+.podio.p1 .rank-pos{background:linear-gradient(160deg,#ffe28a,#c98d1e);color:#3b2506}
+.podio.p2 .rank-pos{background:linear-gradient(160deg,#eef2f7,#9aa4b2);color:#26303b}
+.podio.p3 .rank-pos{background:linear-gradient(160deg,#f0b38a,#a2602f);color:#3a1d0a}
+.rank-fila.yo{background:rgba(255,179,71,.1);border-radius:10px}
+.rank-val{flex:none;font:700 14.5px var(--serif);color:var(--oro)}
+
+/* Perfil de jugador */
+.perfil-tarjeta{border:2px solid var(--borde);border-radius:18px}
+.perfil-bio{margin:4px 0 8px;font-style:italic;color:var(--pergamino)}
+.perfil-fav{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--suave);font-size:14px}
+.fav-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:rgba(0,0,0,.3)}
+.fav-ic svg,.fav-ic canvas{width:20px;height:20px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.dato{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.05)}
+.dato b{font:700 20px var(--serif);color:var(--oro)}.dato small{font-size:12px;color:var(--suave)}
+.perfil-juegos{margin-top:8px}
+.perfil-juego{display:flex;justify-content:space-between;padding:7px 2px;border-top:1px solid var(--borde);font-size:14.5px}
+.perfil-juego b{color:var(--oro);font-family:var(--serif)}
+.form-perfil{display:grid;gap:12px}
+
+/* Comunidad: galería */
+.gal-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.gal-barra .filtros{padding:0;margin:0}
+.gal-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal-foto{overflow:hidden;border:2px solid var(--borde);border-radius:14px;background:rgba(18,13,28,.8)}
+.gal-img{display:block;width:100%;padding:0;border:0;background:#0b0813}
+.gal-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal-pie{display:flex;align-items:center;gap:8px;padding:8px 9px}
+.gal-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.gal-tit{font:700 14px/1.25 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gal-autor{padding:0;border:0;background:none;color:var(--suave);font-size:12.5px;text-align:left;text-decoration:underline;text-decoration-color:transparent}
+.gal-autor:hover,.gal-autor:focus-visible{text-decoration-color:currentColor}
+.gal-voto{display:inline-flex;align-items:center;gap:5px;flex:none;padding:7px 10px;border:2px solid var(--borde);border-radius:99px;background:rgba(10,7,18,.6);color:var(--suave);font:700 13px var(--sans)}
+.gal-voto.si{border-color:var(--brasa);color:var(--brasa)}.gal-voto.si svg{fill:var(--brasa)}
+.gal-voto:disabled{opacity:.8}
+.com-caja{max-height:88vh;overflow-y:auto;display:grid;gap:12px}
+.gal-grande{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:10px;background:#0b0813}
+.com-caja h3{margin:0}.com-caja .nota{margin:0}.com-caja .campo{width:100%;flex:none}
+/* Encuestas y sorteos */
+.opcion-encuesta{display:block;width:100%;margin-top:8px;padding:13px 14px;border:2px solid var(--borde);border-radius:10px;background:rgba(10,7,18,.55);color:var(--pergamino);font:600 15.5px var(--sans);text-align:left}
+.opcion-encuesta:active{border-color:var(--ambar)}
+.resultado{position:relative;display:flex;align-items:center;gap:8px;margin-top:8px;padding:11px 12px;border:2px solid var(--borde);border-radius:10px;overflow:hidden;background:rgba(10,7,18,.55)}
+.resultado.mio{border-color:var(--ambar)}
+.resultado-barra{position:absolute;inset:0 auto 0 0;background:rgba(255,179,71,.2)}
+.resultado-txt{position:relative;flex:1;font-size:15px}.resultado-pc{position:relative;font-family:var(--serif);color:var(--oro)}
+.resultado .ico{position:relative;color:var(--ambar)}
+.sorteo.gane{border-color:var(--ambar);box-shadow:0 0 22px rgba(255,179,71,.35)}
+.sorteo-cierra{margin:6px 0 10px;font-weight:700;color:var(--ambar)}
+.ganadores .persona{border-top:1px solid var(--borde)}
+
+/* Pantalla de bloqueo */
+.bloqueo{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;padding:calc(var(--arriba) + 46px) 22px calc(22px + var(--seguro));
+  background:linear-gradient(rgba(9,6,16,.38),rgba(9,6,16,.62) 60%,rgba(9,6,16,.84));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);touch-action:none;user-select:none;-webkit-user-select:none}
+.bq-reloj{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:26px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.bq-hora{font:700 92px/1 var(--serif);letter-spacing:-.02em;color:var(--pergamino)}
+.bq-fecha{font:600 18px var(--sans);color:var(--oro)}
+.bq-avisos{width:min(100%,420px);display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.bq-vacio,.bq-mas{margin:0;text-align:center;color:var(--suave);font-size:14px}
+.bq-entrar{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 18px;border:0;background:none;color:var(--pergamino);font:600 14px var(--sans);opacity:.85;animation:sube-aviso 2.2s ease-in-out infinite}
+.bq-flecha{display:grid}
+@keyframes sube-aviso{50%{transform:translateY(-7px)}}
+body.sin-anim .bq-entrar{animation:none}
+body.bloqueado .tirador,body.bloqueado .dock,body.bloqueado .toast{display:none}
+.aviso-tarjeta{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(24,17,34,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--pergamino);text-align:left}
+.aviso-ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,179,71,.16);color:var(--ambar)}
+.aviso-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.aviso-tx strong{font:700 14px var(--sans)}.aviso-tx span{font-size:13.5px;color:var(--suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aviso-tarjeta small{flex:none;align-self:flex-start;font-size:11.5px;color:var(--tenue)}
+
+/* Centro de control */
+.tirador{position:absolute;top:0;left:50%;z-index:46;transform:translateX(-50%);width:110px;height:22px;padding:0;border:0;background:none;display:grid;place-items:center}
+.tirador i{display:block;width:46px;height:4px;border-radius:3px;background:rgba(243,230,207,.5);box-shadow:0 1px 5px #000a}
+.tirador.nuevo i{background:var(--brasa);box-shadow:0 0 8px var(--brasa)}
+body.en-juego .tirador{display:none}
+#centro{position:absolute;inset:0;z-index:85;background:rgba(5,3,10,0);transition:background .25s}
+#centro.abierto{background:rgba(5,3,10,.58)}
+.centro-hoja{position:relative;max-height:88%;overflow-y:auto;padding:calc(var(--arriba) + 14px) 16px 34px;border-radius:0 0 30px 30px;background:rgba(20,14,30,.96);border-bottom:3px solid var(--borde);
+  box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(-102%);transition:transform .26s cubic-bezier(.3,.8,.3,1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#centro.abierto .centro-hoja{transform:none}
+body.sin-anim .centro-hoja,body.sin-anim #centro{transition:none}
+.centro-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;padding:8px 4px;border:2px solid var(--borde);border-radius:16px;background:rgba(10,7,18,.6);color:var(--suave);font-size:11.5px;line-height:1.15;text-align:center}
+.tile.on{background:rgba(255,179,71,.18);border-color:var(--ambar);color:var(--oro)}
+.tile.accion{color:var(--pergamino)}
+.centro-brillo{display:flex;align-items:center;gap:12px;margin:14px 2px 4px;color:var(--oro)}
+.centro-sol{display:grid}
+.centro-brillo input{flex:1;accent-color:var(--ambar);height:30px}
+.centro-tit{margin:16px 0 8px;font:700 16px var(--serif);color:var(--oro)}
+.centro-avisos{display:flex;flex-direction:column;gap:8px}
+.centro-cerrar{display:grid;place-items:center;width:100%;height:26px;margin-top:14px;padding:0;border:0;background:none}
+.centro-cerrar i{display:block;width:46px;height:4px;border-radius:3px;background:rgba(243,230,207,.5)}
+.atenuador{position:absolute;inset:0;z-index:150;pointer-events:none}
+
+/* Forja de Antrax */
+.forja{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.forja-cab{text-align:center}
+.forja-cant{font:700 30px var(--serif);color:var(--oro)}
+.forja-tasa{font-size:13.5px;color:var(--suave)}
+.forja-yunque{position:relative;align-self:center;width:210px;height:150px;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.forja-base{position:absolute;left:10px;right:10px;bottom:0;height:64px;background:linear-gradient(#5c6068,#2b2d33);border-radius:6px 6px 14px 14px;box-shadow:0 8px 0 #1a1b1f,0 0 30px rgba(255,122,61,.25)}
+.forja-base::before{content:'';position:absolute;left:-12px;right:-12px;top:-18px;height:26px;background:linear-gradient(#8a909a,#4a4e56);border-radius:4px 14px 4px 4px}
+.forja-lingote{position:absolute;left:62px;top:14px;width:86px;height:34px;background:linear-gradient(#ffb36b,#ff6a2a);border-radius:5px;box-shadow:0 0 22px rgba(255,122,61,.8);transition:transform .08s}
+.forja-yunque.golpe .forja-lingote{animation:forja-golpe .18s ease-out}
+@keyframes forja-golpe{40%{transform:scale(1.18,.7)}}
+body.sin-anim .forja-yunque.golpe .forja-lingote{animation:none}
+.forja-flotantes{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.forja-flot{position:absolute;transform:translate(-50%,-50%);font:700 18px var(--serif);color:var(--oro);text-shadow:0 2px 6px #000;animation:forja-sube .8s ease-out forwards}
+@keyframes forja-sube{to{transform:translate(-50%,-70px);opacity:0}}
+.forja-aviso{text-align:center;margin:0}
+.forja-lista{display:flex;flex-direction:column;gap:8px}
+.forja-tit{margin:10px 0 0;font:700 15px var(--serif);color:var(--oro)}
+.forja-fila{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:2px solid var(--borde);border-left:5px solid var(--ambar);border-radius:6px;background:rgba(36,26,44,.85);color:var(--pergamino);text-align:left}
+.forja-fila.mejora{border-left-color:var(--esmeralda)}
+.forja-fila:disabled{opacity:.5}
+.forja-info{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
+.forja-info strong{font:700 15.5px var(--serif)}.forja-info small{font-size:12.5px;color:var(--suave)}.forja-info em{font-size:12.5px;color:var(--oro);font-style:normal}
+.forja-precio{flex:none;padding:6px 10px;border-radius:99px;background:rgba(255,179,71,.18);color:var(--oro);font:700 14px var(--sans)}

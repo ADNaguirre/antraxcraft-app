@@ -6,7 +6,11 @@
     "Filo de diamante",
     "Constancia",
     "Gemas de Antrax",
-    "Trivia de Antrax"
+    "Trivia de Antrax",
+    "Defensa de la Taberna",
+    "Carrera de Antrax",
+    "Forja de Antrax",
+    "Comunidad"
   ],
   "trofeos": [
     {
@@ -558,6 +562,270 @@
       "minMin": 120,
       "nivel": 7,
       "premio": "1 bloque de diamante"
+    },
+    {
+      "id": "defensa_oleada_5",
+      "grupo": "Defensa de la Taberna",
+      "nombre": "Primera guardia",
+      "desc": "Sobrevive 5 oleadas.",
+      "stat": "oleadaDefensa",
+      "meta": 5,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "16 panes"
+    },
+    {
+      "id": "defensa_oleada_10",
+      "grupo": "Defensa de la Taberna",
+      "nombre": "Muralla viva",
+      "desc": "Sobrevive 10 oleadas.",
+      "stat": "oleadaDefensa",
+      "meta": 10,
+      "minMin": 15,
+      "nivel": 2,
+      "premio": "12 lingotes de hierro"
+    },
+    {
+      "id": "defensa_oleada_20",
+      "grupo": "Defensa de la Taberna",
+      "nombre": "Defensor de Antrax",
+      "desc": "Sobrevive 20 oleadas.",
+      "stat": "oleadaDefensa",
+      "meta": 20,
+      "minMin": 40,
+      "nivel": 4,
+      "premio": "4 diamantes"
+    },
+    {
+      "id": "defensa_oleada_30",
+      "grupo": "Defensa de la Taberna",
+      "nombre": "Leyenda de la taberna",
+      "desc": "Sobrevive 30 oleadas.",
+      "stat": "oleadaDefensa",
+      "meta": 30,
+      "minMin": 90,
+      "nivel": 6,
+      "premio": "8 diamantes"
+    },
+    {
+      "id": "defensa_bajas_100",
+      "grupo": "Defensa de la Taberna",
+      "nombre": "Cazamonstruos",
+      "desc": "Derrota 100 monstruos en total.",
+      "stat": "bajasDefensa",
+      "meta": 100,
+      "minMin": 20,
+      "nivel": 2,
+      "premio": "10 lingotes de oro"
+    },
+    {
+      "id": "defensa_bajas_1000",
+      "grupo": "Defensa de la Taberna",
+      "nombre": "Azote de las hordas",
+      "desc": "Derrota 1000 monstruos en total.",
+      "stat": "bajasDefensa",
+      "meta": 1000,
+      "minMin": 120,
+      "nivel": 5,
+      "premio": "1 bloque de diamante"
+    },
+    {
+      "id": "corredor_300",
+      "grupo": "Carrera de Antrax",
+      "nombre": "Calentamiento",
+      "desc": "Corre 300 metros en una carrera.",
+      "stat": "metrosCorredor",
+      "meta": 300,
+      "minMin": 3,
+      "nivel": 1,
+      "premio": "16 zanahorias doradas"
+    },
+    {
+      "id": "corredor_1000",
+      "grupo": "Carrera de Antrax",
+      "nombre": "Corredor veloz",
+      "desc": "Corre 1000 metros en una carrera.",
+      "stat": "metrosCorredor",
+      "meta": 1000,
+      "minMin": 15,
+      "nivel": 2,
+      "premio": "12 lingotes de hierro"
+    },
+    {
+      "id": "corredor_3000",
+      "grupo": "Carrera de Antrax",
+      "nombre": "Maratón minero",
+      "desc": "Corre 3000 metros en una carrera.",
+      "stat": "metrosCorredor",
+      "meta": 3000,
+      "minMin": 45,
+      "nivel": 4,
+      "premio": "4 diamantes"
+    },
+    {
+      "id": "corredor_6000",
+      "grupo": "Carrera de Antrax",
+      "nombre": "Sin frenos",
+      "desc": "Corre 6000 metros en una carrera.",
+      "stat": "metrosCorredor",
+      "meta": 6000,
+      "minMin": 100,
+      "nivel": 6,
+      "premio": "8 esmeraldas"
+    },
+    {
+      "id": "corredor_monedas_200",
+      "grupo": "Carrera de Antrax",
+      "nombre": "Bolsillos llenos",
+      "desc": "Junta 200 monedas en total.",
+      "stat": "monedasCorredor",
+      "meta": 200,
+      "minMin": 20,
+      "nivel": 3,
+      "premio": "10 lingotes de oro"
+    },
+    {
+      "id": "forja_100",
+      "grupo": "Forja de Antrax",
+      "nombre": "Aprendiz de herrero",
+      "desc": "Forja 100 lingotes en total.",
+      "stat": "lingotesForja",
+      "meta": 100,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "16 lingotes de cobre"
+    },
+    {
+      "id": "forja_1000",
+      "grupo": "Forja de Antrax",
+      "nombre": "Herrero",
+      "desc": "Forja 1000 lingotes en total.",
+      "stat": "lingotesForja",
+      "meta": 1000,
+      "minMin": 25,
+      "nivel": 2,
+      "premio": "12 lingotes de hierro"
+    },
+    {
+      "id": "forja_10000",
+      "grupo": "Forja de Antrax",
+      "nombre": "Maestro herrero",
+      "desc": "Forja 10000 lingotes en total.",
+      "stat": "lingotesForja",
+      "meta": 10000,
+      "minMin": 90,
+      "nivel": 4,
+      "premio": "5 diamantes"
+    },
+    {
+      "id": "forja_100000",
+      "grupo": "Forja de Antrax",
+      "nombre": "Señor de la forja",
+      "desc": "Forja 100000 lingotes en total.",
+      "stat": "lingotesForja",
+      "meta": 100000,
+      "minMin": 240,
+      "nivel": 6,
+      "premio": "1 lingote de netherita"
+    },
+    {
+      "id": "forja_mejoras_10",
+      "grupo": "Forja de Antrax",
+      "nombre": "Taller completo",
+      "desc": "Compra 10 mejoras de la forja.",
+      "stat": "mejorasForja",
+      "meta": 10,
+      "minMin": 30,
+      "nivel": 3,
+      "premio": "8 esmeraldas"
+    },
+    {
+      "id": "com_perfil",
+      "grupo": "Comunidad",
+      "nombre": "Tarjeta de presentación",
+      "desc": "Completa tu perfil: escribe una frase y elige tu juego favorito.",
+      "stat": "perfil_ok",
+      "meta": 1,
+      "minMin": 3,
+      "nivel": 1,
+      "premio": "8 panes"
+    },
+    {
+      "id": "com_foto_1",
+      "grupo": "Comunidad",
+      "nombre": "Fotógrafo",
+      "desc": "Publica tu primera foto en la galería.",
+      "stat": "fotos",
+      "meta": 1,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "8 lingotes de hierro"
+    },
+    {
+      "id": "com_foto_5",
+      "grupo": "Comunidad",
+      "nombre": "Galería propia",
+      "desc": "Publica 5 fotos en la galería.",
+      "stat": "fotos",
+      "meta": 5,
+      "minMin": 20,
+      "nivel": 3,
+      "premio": "4 esmeraldas"
+    },
+    {
+      "id": "com_votante_10",
+      "grupo": "Comunidad",
+      "nombre": "Buen público",
+      "desc": "Vota 10 fotos de otros jugadores.",
+      "stat": "votos_dados",
+      "meta": 10,
+      "minMin": 10,
+      "nivel": 2,
+      "premio": "6 lingotes de oro"
+    },
+    {
+      "id": "com_votos_10",
+      "grupo": "Comunidad",
+      "nombre": "Querido por todos",
+      "desc": "Recibe 10 votos en tus fotos.",
+      "stat": "votos_recibidos",
+      "meta": 10,
+      "minMin": 30,
+      "nivel": 3,
+      "premio": "3 diamantes"
+    },
+    {
+      "id": "com_votos_50",
+      "grupo": "Comunidad",
+      "nombre": "Estrella de la comunidad",
+      "desc": "Recibe 50 votos en tus fotos.",
+      "stat": "votos_recibidos",
+      "meta": 50,
+      "minMin": 60,
+      "nivel": 5,
+      "premio": "8 esmeraldas"
+    },
+    {
+      "id": "com_encuestas_3",
+      "grupo": "Comunidad",
+      "nombre": "Voz del pueblo",
+      "desc": "Vota en 3 encuestas.",
+      "stat": "encuestas",
+      "meta": 3,
+      "minMin": 10,
+      "nivel": 2,
+      "premio": "6 lingotes de hierro"
+    },
+    {
+      "id": "com_sorteo_1",
+      "grupo": "Comunidad",
+      "nombre": "Con suerte",
+      "desc": "Participa en un sorteo.",
+      "stat": "sorteos",
+      "meta": 1,
+      "minMin": 5,
+      "nivel": 1,
+      "premio": "4 manzanas doradas"
     }
   ]
 }

@@ -28,6 +28,10 @@
       ...(window.Atrapagemas ? Atrapagemas.resumen() : {}),
       ...(window.GemasAntrax ? GemasAntrax.resumen() : {}),
       ...(window.TriviaAntrax ? TriviaAntrax.resumen() : {}),
+      ...(window.DefensaTaberna ? DefensaTaberna.resumen() : {}),
+      ...(window.CarreraAntrax ? CarreraAntrax.resumen() : {}),
+      ...(window.ForjaAntrax ? ForjaAntrax.resumen() : {}),
+      ...AX.leer('statsServidor', {}),              // cifras que fija el servicio (fotos, votos, encuestas...)
       racha_mejor: AX.leer('racha.mejor', 0) || 0      // la fija el servicio; aquí solo se muestra
     };
   }

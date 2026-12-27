@@ -135,6 +135,7 @@
       <div class="acciones">
         <button id="btn-jugar" class="btn-madera" type="button">Cómo jugar</button>
         <a id="discord" class="btn-vidrio" href="#" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a id="facebook" class="btn-vidrio acciones-ancha" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
 
       <div id="banner-instalar" class="bloque banner" hidden>
@@ -180,9 +181,30 @@
       <div id="recompensas-contenido"></div>
     </section>
 
+    <!-- RANKING -->
+    <section class="vista" id="v-ranking" role="tabpanel" aria-label="Ranking">
+      <h2 class="vista-titulo">Ranking</h2>
+      <p class="vista-sub">Compite con los demás jugadores. Los puntos salen de tus trofeos y se actualizan al jugar.</p>
+      <div id="ranking-contenido"></div>
+    </section>
+
+    <!-- COMUNIDAD -->
+    <section class="vista" id="v-comunidad" role="tabpanel" aria-label="Comunidad">
+      <h2 class="vista-titulo">Comunidad</h2>
+      <div id="comunidad-contenido"></div>
+    </section>
+
+    <!-- PERFIL DE JUGADOR -->
+    <section class="vista" id="v-perfil" role="tabpanel" aria-label="Perfil de jugador">
+      <h2 class="vista-titulo">Perfil</h2>
+      <div id="perfil-contenido"></div>
+    </section>
+
     <!-- GUÍA -->
     <section class="vista" id="v-guia" role="tabpanel" aria-label="Guía">
       <h2 class="vista-titulo">Guía</h2>
+      <label class="buscador-guia"><span class="buscador-ic" id="buscador-ic"></span><input id="guia-buscar" class="campo" type="search" placeholder="Buscar en la guía" aria-label="Buscar en la guía" autocomplete="off"></label>
+      <p id="guia-vacia" class="vacio" hidden>No encontré nada con esa búsqueda. Prueba con otra palabra, por ejemplo «celular» o «trofeo».</p>
 
       <section id="sec-entrar" class="panel" hidden>
         <h3>Cómo entrar al servidor</h3>
@@ -226,9 +248,12 @@
           <dt>Juegos</dt><dd>Minijuegos que dan progreso para los trofeos.</dd>
           <dt>Trofeos</dt><dd>Retos con premio. Al cumplir uno obtienes un código para canjear en el juego.</dd>
           <dt>Recompensas</dt><dd>Entra cada día para subir tu racha y ganar premios. Hay premios exclusivos por usar la app. Los recoges en el servidor con /celular → Recompensas.</dd>
+          <dt>Ranking</dt><dd>Los mejores jugadores de la semana y de siempre, por trofeos, racha y cada minijuego.</dd>
+          <dt>Comunidad</dt><dd>Galería de fotos con votos, encuestas del equipo y sorteos con premio.</dd>
           <dt>Mensajes y Contactos</dt><dd>Chats con tus amigos y solicitudes. Necesitas una cuenta.</dd>
-          <dt>Mi cuenta</dt><dd>Tu perfil, la verificación del nombre y la conexión con el celular del juego.</dd>
-          <dt>Ajustes</dt><dd>Fondo de pantalla (o una foto tuya), widgets y vibración.</dd>
+          <dt>Perfil</dt><dd>Tu tarjeta de jugador, la verificación del nombre y la conexión con el celular del juego.</dd>
+          <dt>Ajustes</dt><dd>Fondo de pantalla, colores, orden de las apps, pantalla de bloqueo y avisos.</dd>
+          <dt>Centro de control</dt><dd>Desliza hacia abajo desde el borde de arriba: brillo, sonido, vibración y tus avisos recientes.</dd>
         </dl>
       </section>
 
@@ -260,6 +285,16 @@
         </dl>
       </section>
 
+      <section id="g-comunidad" class="panel">
+        <h3>Comunidad: galería, encuestas y sorteos</h3>
+        <ol class="camino">
+          <li>Para publicar, votar o participar necesitas tener tu <b>nombre verificado</b> (palomita verde en Perfil).</li>
+          <li><b>Galería:</b> sube capturas de tus construcciones (hasta 3 por día). Toca el corazón para votar. Si una foto no cumple las reglas, usa el botón Reportar.</li>
+          <li><b>Encuestas:</b> eliges una opción una sola vez; los resultados aparecen al votar.</li>
+          <li><b>Sorteos:</b> toca Participar antes de que cierre. Al cierre se eligen los ganadores al azar y se muestran en la app.</li>
+        </ol>
+      </section>
+
       <section id="g-avisos" class="panel">
         <h3>Avisos y notificaciones</h3>
         <ol class="camino">
@@ -271,11 +306,15 @@
       <section id="g-celular" class="panel">
         <h3>Cómo usar el celular del juego</h3>
         <ol class="camino">
-          <li>Escribe <code class="comando">/celular</code>. Se abre un menú con cuatro apps.</li>
+          <li>Escribe <code class="comando">/celular</code>. Se abre un menú con ocho apps en dos filas.</li>
           <li><b>Mensajes:</b> toca un amigo para ver el chat. Con <b>Escribir mensaje</b> se cierra el menú: escribe tu mensaje en el chat y se envía solo a esa persona. Escribe «cancelar» para salir.</li>
           <li><b>Contactos:</b> clic izquierdo acepta una solicitud y clic derecho la rechaza. <b>Agregar contacto</b> pide el nombre de Minecraft de tu amigo.</li>
           <li><b>Trofeos:</b> los trofeos con brillo dorado están listos. Tócalos para recibir el premio al instante.</li>
           <li><b>Recompensas:</b> aquí aparecen los premios de tu racha diaria y los exclusivos de la app. Tócalos para recibirlos.</li>
+          <li><b>Ranking:</b> la tabla de los mejores. Con un clic cambias de categoría y con otro ves el perfil de un jugador.</li>
+          <li><b>Perfil:</b> tu tarjeta con trofeos, puntos, racha y posición.</li>
+          <li><b>Comunidad:</b> vota las encuestas y participa en los sorteos sin salir del juego.</li>
+          <li><b>Redes:</b> toca Discord, Facebook o la app y te llega el enlace al chat para abrirlo.</li>
         </ol>
         <p class="panel-sub">La conexión dura hasta que salgas del servidor. Si se desconecta, vuelve a usar <code class="comando">/celular CODIGO</code>.</p>
       </section>
@@ -326,6 +365,17 @@
         <div id="lista-widgets" class="lista-widgets"></div>
       </section>
 
+      <section class="panel" id="panel-personal">
+        <h3>Personalizar</h3>
+        <p class="panel-sub">Color de la app, forma de los íconos y qué aplicaciones mostrar.</p>
+        <h4 class="subtit">Color</h4>
+        <div id="acentos" class="acentos" role="radiogroup" aria-label="Color de la app"></div>
+        <h4 class="subtit">Forma de los íconos</h4>
+        <div id="formas" class="formas" role="radiogroup" aria-label="Forma de los íconos"></div>
+        <h4 class="subtit">Aplicaciones</h4>
+        <div id="lista-apps" class="lista-widgets"></div>
+      </section>
+
       <section class="panel" id="panel-notif">
         <h3>Notificaciones</h3>
         <p class="panel-sub">Recibe un aviso en tu celular aunque la app esté cerrada.</p>
@@ -343,6 +393,14 @@
           <button id="sw-vib" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Vibración"></button>
         </div>
         <div class="ajuste">
+          <span><strong>Sonido de los juegos</strong><small>Efectos y música de los minijuegos.</small></span>
+          <button id="sw-son" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Sonido de los juegos"></button>
+        </div>
+        <div class="ajuste">
+          <span><strong>Pantalla de bloqueo</strong><small>Al abrir la app verás la hora y tus avisos. Desliza hacia arriba para entrar.</small></span>
+          <button id="sw-bloqueo" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Pantalla de bloqueo"></button>
+        </div>
+        <div class="ajuste">
           <span><strong>Actualizar la app</strong><small>Si ves una versión vieja, pulsa aquí. Tus récords y progreso se conservan.</small></span>
           <button id="btn-actualizar" class="btn-vidrio chico" type="button">Actualizar</button>
         </div>
@@ -354,6 +412,24 @@
 
   <nav id="dock" class="dock" aria-label="Aplicaciones principales"></nav>
   <button id="pill" class="pill" type="button" aria-label="Volver al inicio"><i></i></button>
+
+  <button id="tirador" class="tirador" type="button" aria-label="Abrir el centro de control"><i></i></button>
+
+  <section id="centro" class="centro" aria-label="Centro de control" hidden>
+    <div class="centro-hoja">
+      <div id="centro-tiles" class="centro-tiles"></div>
+      <label class="centro-brillo"><span id="centro-sol" class="centro-sol"></span><input id="centro-rango" type="range" min="0" max="60" value="0" aria-label="Brillo"></label>
+      <h3 class="centro-tit">Avisos recientes</h3>
+      <div id="centro-avisos" class="centro-avisos"></div>
+      <button id="centro-cerrar" class="centro-cerrar" type="button" aria-label="Cerrar"><i></i></button>
+    </div>
+  </section>
+
+  <section id="bloqueo" class="bloqueo" aria-label="Pantalla de bloqueo" hidden>
+    <div class="bq-reloj"><span id="bq-hora" class="bq-hora"></span><span id="bq-fecha" class="bq-fecha"></span></div>
+    <div id="bq-avisos" class="bq-avisos" aria-live="polite"></div>
+    <button id="bq-entrar" class="bq-entrar" type="button"><span id="bq-flecha" class="bq-flecha"></span><span>Desliza hacia arriba para entrar</span></button>
+  </section>
 
   <div id="juego" class="juego" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -370,9 +446,15 @@
   <script src="trivia_datos.js"></script>
   <script src="trivia.js"></script>
   <script src="memoria.js"></script>
+  <script src="defensa.js"></script>
+  <script src="corredor.js"></script>
+  <script src="forja.js"></script>
   <script src="trofeos.js"></script>
   <script src="social.js"></script>
   <script src="recompensas.js"></script>
+  <script src="comunidad.js"></script>
+  <script src="bloqueo.js"></script>
+  <script src="personal.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

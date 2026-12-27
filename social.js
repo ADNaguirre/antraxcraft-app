@@ -9,7 +9,7 @@
 
   let sesion = AX.leer('sesion', null);
   if (!sesion || !sesion.token || !sesion.usuario) sesion = null;
-  let estado = { solicitudes: 0, noLeidos: 0, verificada: false };
+  let estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 };
   let datos = null;              // última respuesta de /contactos
   let chat = null;               // { usuario, ultimo, ids, timer, enviando }
   let refrescando = false;
@@ -30,15 +30,15 @@
   function guardarSesion(d) {
     sesion = { usuario: d.usuario, token: d.token };
     AX.guardar('sesion', sesion); AX.guardar('jugador', d.usuario);   // los trofeos usan el mismo nombre
-    estado = { solicitudes: 0, noLeidos: 0, verificada: false }; datos = null; ultimoProgreso = ''; notificar();
+    estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 }; datos = null; ultimoProgreso = ''; notificar();
     refrescar(true); sincronizarProgreso(0); if (window.Recompensas) Recompensas.recargar();
   }
   function cerrarLocal() {
-    sesion = null; AX.guardar('sesion', null); estado = { solicitudes: 0, noLeidos: 0, verificada: false }; datos = null; detenerChat(); chat = null; notificar();
+    sesion = null; AX.guardar('sesion', null); AX.guardar('statsServidor', {}); estado = { solicitudes: 0, noLeidos: 0, verificada: false, comunidad: 0 }; datos = null; detenerChat(); chat = null; notificar();
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
-    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes]]) {
+    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', estado.comunidad || 0]]) {
       const b = $(id); if (!b) continue; b.textContent = n > 99 ? '99+' : String(n); b.hidden = n === 0;
     }
     window.dispatchEvent(new Event('social-cambio'));
@@ -49,7 +49,9 @@
     try {
       const d = await api('/yo');
       const nuevos = d.noLeidos > estado.noLeidos, cambioVer = !!d.verificada !== estado.verificada;
-      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada };
+      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0 };
+      const sv = JSON.stringify(d.servidor || {});
+      if (sv !== JSON.stringify(AX.leer('statsServidor', {}))) { AX.guardar('statsServidor', d.servidor || {}); window.dispatchEvent(new Event('trofeos-cambio')); }
       if (nuevos && Nav.actual() !== 'chat') { AX.toast('Tienes un mensaje nuevo'); AX.vibrar(20); }
       notificar();
       if (cambioVer && Nav.actual() === 'cuenta') pintarCuenta();
@@ -101,6 +103,7 @@
         : 'Conecta el celular del juego una vez para verificar que este nombre es tuyo.');
       ver.classList.add('verificacion'); if (estado.verificada) ver.classList.add('ok');
       p.append(ver);
+      const tj = el('button', 'btn-vidrio sep', 'Mi tarjeta de jugador'); tj.type = 'button'; tj.addEventListener('click', () => { if (window.Comunidad) Comunidad.verPerfil(sesion.usuario); }); p.append(tj);
       const cel = el('div', 'celular-juego');
       cel.append(el('h4', '', 'Celular del juego'), el('p', 'panel-sub', 'Abre tu celular dentro de Minecraft: mensajes, contactos y trofeos con premio directo. Necesitas estar conectado al servidor.'));
       const pedir = el('button', 'btn-madera', 'Obtener código para el juego'); pedir.type = 'button';
@@ -235,7 +238,7 @@
     if (!datos.amigos.length) pc.append(el('p', 'vacio', 'Aún no tienes contactos. Busca a un amigo arriba y envíale una solicitud.'));
     for (const a of datos.amigos) {
       const fila = el('div', 'persona-bloque');
-      const principal = filaPersona(a.usuario, { sub: a.enLinea ? 'En la app ahora' : 'Fuera de la app', enLinea: a.enLinea, badge: a.noLeidos, accion: () => abrirChat(a.usuario) });
+      const principal = filaPersona(a.usuario, { sub: a.enJuego ? 'Jugando en el servidor' : a.enLinea ? 'En la app ahora' : 'Fuera de la app', enLinea: a.enLinea || a.enJuego, badge: a.noLeidos, accion: () => abrirChat(a.usuario) });
       const mas = el('button', 'icono-btn mas', ''); mas.type = 'button'; mas.setAttribute('aria-label', 'Más opciones de ' + a.usuario); mas.append(icono('mas', 20));
       const menu = el('div', 'persona-menu'); menu.hidden = true;
       const quitar = el('button', 'btn-vidrio chico', 'Quitar contacto'), bloq = el('button', 'btn-vidrio chico peligro', 'Bloquear');
@@ -359,7 +362,7 @@
     clearTimeout(tProg);
     tProg = setTimeout(async () => {
       if (!sesion) return;
-      const st = Trofeos.estadisticas(); delete st.racha_mejor; if (AX.leer('abiertaComoApp', false)) st.instalada = 1; const j = JSON.stringify(st);
+      const st = Trofeos.estadisticas(); for (const k of ['racha_mejor', 'fotos', 'votos_recibidos', 'votos_dados', 'encuestas', 'sorteos', 'perfil_ok']) delete st[k]; if (AX.leer('abiertaComoApp', false)) st.instalada = 1; const j = JSON.stringify(st);
       if (j === ultimoProgreso) return;
       try { await api('/cuenta/progreso', { stats: st }); ultimoProgreso = j; } catch (e) { /* se reintenta en el próximo cambio */ }
     }, espera);
@@ -369,7 +372,7 @@
   // ---------- Integración con la navegación ----------
 
   // ---------- Notificaciones push ----------
-  const TIPOS_PUSH = [['mensaje', 'Mensajes nuevos'], ['contacto', 'Solicitudes de contacto'], ['noticia', 'Noticias del servidor'], ['trofeo', 'Trofeos cumplidos']];
+  const TIPOS_PUSH = [['mensaje', 'Mensajes nuevos'], ['contacto', 'Solicitudes de contacto'], ['noticia', 'Noticias del servidor'], ['trofeo', 'Trofeos cumplidos'], ['comunidad', 'Sorteos y comunidad'], ['conexion', 'Cuando un contacto entra al servidor']];
   const pushSoportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const esIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const enModoApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -412,8 +415,8 @@
       sw.addEventListener('click', async () => { sw.disabled = true; AX.vibrar(8); try { await alCambiar(sw.getAttribute('aria-checked') !== 'true'); } catch (e) { AX.toast(e.message || 'No se pudo cambiar'); } pintarNotificaciones(); });
       f.append(t, sw); return f;
     };
-    const filas = [fila('Avisos en este celular', activa ? 'Activados' : 'Apagados', activa, async (on) => { if (on) await activarPush(Object.fromEntries(TIPOS_PUSH.map(([k]) => [k, true]))); else await desactivarPush(false); })];
-    if (activa) for (const [k, nombre] of TIPOS_PUSH) filas.push(fila(nombre, '', tipos[k] !== false, async (on) => { await api('/push/suscribir', { sub: sub.toJSON(), tipos: { ...tipos, [k]: on } }); }));
+    const filas = [fila('Avisos en este celular', activa ? 'Activados' : 'Apagados', activa, async (on) => { if (on) await activarPush(Object.fromEntries(TIPOS_PUSH.map(([k]) => [k, k !== 'conexion']))); else await desactivarPush(false); })];
+    if (activa) for (const [k, nombre] of TIPOS_PUSH) filas.push(fila(nombre, '', k === 'conexion' ? tipos[k] === true : tipos[k] !== false, async (on) => { await api('/push/suscribir', { sub: sub.toJSON(), tipos: { ...tipos, [k]: on } }); }));
     cont.replaceChildren(...filas);
   }
   window.addEventListener('social-cambio', () => { if (Nav.actual() === 'ajustes') pintarNotificaciones(); });
@@ -439,6 +442,6 @@
   window.Social = {
     iniciar, alMostrar, api,
     sesion: () => sesion, estado: () => ({ ...estado }),
-    chatActivo: () => !!chat
+    chatActivo: () => !!chat, abrirChat, refrescarYo: () => refrescar(true)
   };
 })();
