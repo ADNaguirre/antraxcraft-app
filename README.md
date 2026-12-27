@@ -1,4 +1,8 @@
-# AntraxCraft App v0.19.0
+# AntraxCraft App v0.19.1
+
+## Novedad de la 0.19.1
+- 11 trofeos cambian de premio para que los más difíciles valgan más. Los textos de `trofeos.json` van junto con `config/antraxcanje.json` del servidor.
+- Worker: las cuentas del equipo no se recuperan con `/app`, un moderador no puede reemplazar un ban, Contactos funciona con más de 100 personas y al borrar una cuenta también se borra su rol.
 
 ## Novedad de la 0.19.0: equipo, panel de staff y sanciones
 - Roles: Dueño (los nombres de la variable STAFF de Cloudflare), Administrador y Moderador. Admin y moderadores se nombran desde la app (Staff > Equipo).

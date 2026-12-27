@@ -211,7 +211,7 @@
    "meta": 300,
    "minMin": 40,
    "nivel": 3,
-   "premio": "16 esmeraldas"
+   "premio": "6 diamantes"
   },
   {
    "id": "atrapa_gemas_500",
@@ -332,7 +332,7 @@
    "meta": 1000,
    "minMin": 45,
    "nivel": 2,
-   "premio": "1 manzana dorada"
+   "premio": "4 manzanas doradas"
   },
   {
    "id": "ninja_corte_3",
@@ -387,7 +387,7 @@
    "meta": 14,
    "minMin": 0,
    "nivel": 3,
-   "premio": "5 esmeraldas"
+   "premio": "3 diamantes"
   },
   {
    "id": "racha_30",
@@ -398,7 +398,7 @@
    "meta": 30,
    "minMin": 0,
    "nivel": 4,
-   "premio": "2 diamantes"
+   "premio": "6 diamantes"
   },
   {
    "id": "racha_60",
@@ -409,7 +409,7 @@
    "meta": 60,
    "minMin": 0,
    "nivel": 5,
-   "premio": "6 diamantes"
+   "premio": "1 bloque de diamante"
   },
   {
    "id": "racha_100",
@@ -453,7 +453,7 @@
    "meta": 30,
    "minMin": 120,
    "nivel": 3,
-   "premio": "1 bloque de esmeralda"
+   "premio": "8 diamantes"
   },
   {
    "id": "candy_estrellas_30",
@@ -475,7 +475,7 @@
    "meta": 25,
    "minMin": 30,
    "nivel": 5,
-   "premio": "1 manzana dorada encantada"
+   "premio": "6 manzanas doradas"
   },
   {
    "id": "candy_cascada_5",
@@ -673,7 +673,7 @@
    "meta": 6000,
    "minMin": 100,
    "nivel": 6,
-   "premio": "8 esmeraldas"
+   "premio": "8 diamantes"
   },
   {
    "id": "corredor_monedas_200",
@@ -860,7 +860,7 @@
    "meta": 50,
    "minMin": 60,
    "nivel": 5,
-   "premio": "8 esmeraldas"
+   "premio": "6 diamantes"
   },
   {
    "id": "com_encuestas_3",
@@ -970,7 +970,7 @@
    "meta": 150,
    "minMin": 5,
    "nivel": 4,
-   "premio": "1 diamante"
+   "premio": "1 lingote de netherita"
   },
   {
    "id": "sobres_10",
@@ -1014,7 +1014,7 @@
    "meta": 10,
    "minMin": 5,
    "nivel": 4,
-   "premio": "3 diamantes"
+   "premio": "6 diamantes"
   },
   {
    "id": "cartaspvp_5",
