@@ -1,4 +1,13 @@
-# AntraxCraft App v0.17.0
+# AntraxCraft App v0.18.0
+
+## Novedad de la 0.18.0: Cartas de Antrax
+- 150 cartas coleccionables (114 criaturas y 36 hechizos) de 5 elementos y neutrales: Tierra, Fuego, Agua, Redstone y Ender. Cinco rarezas: común, poco común, rara, épica y legendaria.
+- Arte generado por código: cada carta tiene un sprite de pixeles propio, siempre el mismo.
+- Sobres de 5 cartas (50 puntos) y cajas de 5 sobres (225 puntos). El servidor abre los sobres; hay garantía de épica cada 12 sobres y de legendaria cada 40.
+- Polvo: las copias que sobran se reciclan y con el polvo se fabrican las cartas que faltan.
+- 3 mazos de 20 cartas, campaña de 10 rivales contra la IA (el servidor repite cada partida para comprobarla) y duelos de mazos contra tus contactos con repetición.
+- Premios: bono diario por ganar a la IA, premio por cada rival nuevo, sobres gratis y puntos por ganar duelos. 9 trofeos nuevos.
+- Archivos nuevos: `cartas.js`, `motor_cartas.js` (reglas, compartidas con el Worker) y `cartas.json` (catálogo). El Worker lleva el mismo motor; hay que volver a publicarlo.
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
 

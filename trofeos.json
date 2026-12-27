@@ -11,6 +11,7 @@
   "Carrera de Antrax",
   "Forja de Antrax",
   "Pesca de Antrax",
+  "Cartas de Antrax",
   "Comunidad"
  ],
  "trofeos": [
@@ -937,6 +938,105 @@
    "minMin": 5,
    "nivel": 1,
    "premio": "6 zanahorias doradas"
+  },
+  {
+   "id": "cartas_25",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Coleccionista",
+   "desc": "Reúne 25 cartas distintas.",
+   "stat": "cartas_unicas",
+   "meta": 25,
+   "minMin": 5,
+   "nivel": 1,
+   "premio": "6 panes"
+  },
+  {
+   "id": "cartas_75",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Archivista",
+   "desc": "Reúne 75 cartas distintas.",
+   "stat": "cartas_unicas",
+   "meta": 75,
+   "minMin": 5,
+   "nivel": 2,
+   "premio": "3 esmeraldas"
+  },
+  {
+   "id": "cartas_150",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Álbum completo",
+   "desc": "Reúne las 150 cartas distintas.",
+   "stat": "cartas_unicas",
+   "meta": 150,
+   "minMin": 5,
+   "nivel": 4,
+   "premio": "1 diamante"
+  },
+  {
+   "id": "sobres_10",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Primeros sobres",
+   "desc": "Abre 10 sobres de cartas.",
+   "stat": "cartas_sobres",
+   "meta": 10,
+   "minMin": 5,
+   "nivel": 1,
+   "premio": "4 manzanas doradas"
+  },
+  {
+   "id": "sobres_50",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Fanático de los sobres",
+   "desc": "Abre 50 sobres de cartas.",
+   "stat": "cartas_sobres",
+   "meta": 50,
+   "minMin": 5,
+   "nivel": 3,
+   "premio": "2 diamantes"
+  },
+  {
+   "id": "cartasia_10",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Estratega",
+   "desc": "Gana 10 partidas contra la IA en Cartas.",
+   "stat": "cartas_ia",
+   "meta": 10,
+   "minMin": 5,
+   "nivel": 2,
+   "premio": "4 esmeraldas"
+  },
+  {
+   "id": "campana_10",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Rey del servidor",
+   "desc": "Vence a los 10 rivales de la campaña de Cartas.",
+   "stat": "cartas_campana",
+   "meta": 10,
+   "minMin": 5,
+   "nivel": 4,
+   "premio": "3 diamantes"
+  },
+  {
+   "id": "cartaspvp_5",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Duelista de mazos",
+   "desc": "Gana 5 duelos de mazos contra contactos.",
+   "stat": "cartas_pvp",
+   "meta": 5,
+   "minMin": 5,
+   "nivel": 3,
+   "premio": "3 esmeraldas"
+  },
+  {
+   "id": "cartasleg_1",
+   "grupo": "Cartas de Antrax",
+   "nombre": "Carta dorada",
+   "desc": "Consigue una carta legendaria.",
+   "stat": "cartas_leg",
+   "meta": 1,
+   "minMin": 5,
+   "nivel": 3,
+   "premio": "1 diamante"
   }
  ]
 }
