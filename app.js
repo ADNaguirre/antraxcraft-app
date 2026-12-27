@@ -45,11 +45,11 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', chat: '' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', staff: 'Staff', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', chat: '' };
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
-  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d' };
-  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo', candy: 'Combina', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja' };
+  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff' };
+  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo', candy: 'Combina', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca' };
   let vistaActual = 'casa';
 
   function crearApp(def) {
@@ -92,6 +92,9 @@
       crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
       crearApp({ id: 'ranking', nombre: 'Ranking', vista: 'ranking', ico: 'ranking', tono: '#ffd36a' }),
       crearApp({ id: 'comunidad', nombre: 'Comunidad', vista: 'comunidad', ico: 'comunidad', tono: '#ff9ad5', insignia: 'ins-comunidad' }),
+      crearApp({ id: 'misiones', nombre: 'Misiones', vista: 'misiones', ico: 'mision', tono: '#4be08a' }),
+      crearApp({ id: 'tienda', nombre: 'Tienda', vista: 'tienda', ico: 'tienda', tono: '#ffb347' }),
+      crearApp({ id: 'staff', nombre: 'Staff', vista: 'staff', ico: 'staff', tono: '#ff6b5e' }),
       crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', ico: 'cuenta', tono: '#ffd36a' }),
       crearApp({ id: 'guia', nombre: 'Guía', vista: 'guia', ico: 'guia', tono: '#ffb347' }),
       crearApp({ id: 'discord', nombre: 'Discord', enlace: C.discord, ico: 'chat', tono: '#8f6bff' }),
@@ -120,6 +123,7 @@
     if (nombre === 'casa') pintarCasa();
     if (window.Social) Social.alMostrar(nombre);
     if (window.Comunidad) Comunidad.alMostrar(nombre);
+    if (window.Extras) Extras.alMostrar(nombre);
     if (window.Personal && anterior !== nombre) Personal.animar(nombre === 'casa' ? 'volver' : anterior === 'casa' ? 'abrir' : '');
   }
   // Cada aplicación abierta es una entrada del historial: el botón Atrás del teléfono vuelve al inicio.

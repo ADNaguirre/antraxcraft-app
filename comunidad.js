@@ -51,7 +51,7 @@
   const TIPOS = [
     ['puntos_semana', 'Semana', 'pts'], ['puntos', 'Puntos', 'pts'], ['trofeos', 'Trofeos', 'trofeos'], ['racha', 'Racha', 'días'],
     ['mina', 'Mina', 'bloques'], ['memoria', 'Memoria', 'niveles'], ['atrapa', 'Atrapagemas', 'pts'], ['candy', 'Gemas', 'niveles'],
-    ['trivia', 'Trivia', 'pts'], ['ninja', 'Filo', 'pts'], ['defensa', 'Defensa', 'oleadas'], ['corredor', 'Carrera', 'm'], ['forja', 'Forja', 'lingotes']
+    ['trivia', 'Trivia', 'pts'], ['ninja', 'Filo', 'pts'], ['defensa', 'Defensa', 'oleadas'], ['corredor', 'Carrera', 'm'], ['forja', 'Forja', 'lingotes'], ['pesca', 'Pesca', 'especies']
   ];
   const TEXTO_TIPO = {
     puntos_semana: 'Puntos ganados desde el lunes. Se reinician cada semana.',
@@ -126,6 +126,7 @@
     const cab = el('div', 'perfil-cab'); const av = AX.avatar(d.usuario); av.classList.add('grande'); if (av.classList.contains('con-foto')) { av.tabIndex = 0; av.setAttribute('role', 'button'); av.setAttribute('aria-label', 'Ver la foto de ' + d.usuario); av.addEventListener('click', () => { const im = el('img', 'foto-grande'); im.src = av.querySelector('img').src; im.alt = 'Foto de ' + d.usuario; const cerrar = boton('Cerrar', 'btn-vidrio chico', () => m.cerrar()); const m = modal('Foto de perfil', [im, cerrar]); }); } if (!esYo) av.classList.add(d.enLinea ? 'en-linea' : 'fuera');
     const t = el('div'); const h = el('h3', '', d.usuario); if (d.verificada) h.append(marcaVerificado());
     t.append(h, el('p', 'panel-sub', `En AntraxCraft desde ${mesAnio(d.desde)}`)); cab.append(av, t); p.append(cab);
+    if (window.Extras) Extras.adornosPerfil(d, p, cab);
     if (d.privado) { p.append(el('p', 'nota', 'Este jugador mantiene su perfil privado.')); cont.append(p); acciones(cont, d); return; }
     if (d.bio) p.append(el('p', 'perfil-bio', d.bio));
     if (d.favorito) { const fv = el('p', 'perfil-fav'); const ic = iconoJuego(d.favorito); if (ic) { const s = el('span', 'fav-ic'); s.append(ic); fv.append(s); } fv.append(document.createTextNode(`Juego favorito: ${nombreJuego(d.favorito)}`)); p.append(fv); }
@@ -145,7 +146,7 @@
   function acciones(cont, d) {
     if (d.amistad === 'yo') { cont.append(editorPerfil(d)); return; }
     const p = panel(); const msg = el('div');
-    if (d.amistad === 'amigos') p.append(boton('Enviar mensaje', 'btn-madera', () => { if (Social.abrirChat) Social.abrirChat(d.usuario); }));
+    if (d.amistad === 'amigos') { p.append(boton('Enviar mensaje', 'btn-madera', () => { if (Social.abrirChat) Social.abrirChat(d.usuario); })); if (window.Extras) p.append(Extras.botonDuelo(d)); }
     else if (d.amistad === 'pendiente') p.append(el('p', 'nota', 'Ya hay una solicitud de contacto pendiente.'));
     else {
       const b = boton('Agregar a contactos', 'btn-madera', async () => {
@@ -214,11 +215,12 @@
     const oc = el('div', 'ajuste'); const tx = el('span'); tx.append(el('strong', '', 'Ocultarme del ranking'), el('small', '', 'Tu perfil se vuelve privado y no apareces en las tablas.'));
     const sw = el('button', 'interruptor'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(!!d.oculto)); sw.setAttribute('aria-label', 'Ocultarme del ranking');
     sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')); AX.vibrar(8); }); oc.append(tx, sw);
+    const est = window.Extras ? Extras.campoEstado(d) : null;
     const msg = el('div'); const b = el('button', 'btn-madera', 'Guardar tarjeta'); b.type = 'submit';
-    f.append(l1, l2, oc, b, msg);
+    f.append(l1); if (est) f.append(est.etiqueta); f.append(l2, oc, b, msg);
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); b.disabled = true; msg.replaceChildren();
-      try { await api('/perfil/editar', { bio: bio.value, favorito: sel.value, oculto: sw.getAttribute('aria-checked') === 'true' }); msg.append(mensaje('Tarjeta guardada.')); AX.vibrar(12); cargarPerfil(); }
+      try { await api('/perfil/editar', { bio: bio.value, favorito: sel.value, oculto: sw.getAttribute('aria-checked') === 'true' }); if (est) await est.guardar(); msg.append(mensaje('Tarjeta guardada.')); AX.vibrar(12); cargarPerfil(); }
       catch (er) { msg.append(mensaje(er.message, true)); }
       b.disabled = false;
     });
@@ -228,7 +230,7 @@
   }
 
   // ---------- Comunidad: pestañas ----------
-  let tab = AX.leer('comunidadTab', 'galeria'); if (!['galeria', 'encuestas', 'sorteos', 'jugadores'].includes(tab)) tab = 'galeria';
+  let tab = AX.leer('comunidadTab', 'galeria'); if (!['galeria', 'encuestas', 'sorteos', 'jugadores', 'clanes', 'duelos', 'torneo'].includes(tab)) tab = 'galeria';
   let com = null, comError = '';
   let galOrden = 'nuevas', galFotos = [], galPagina = 0, galHayMas = false, galVerificados = [], galCargando = false, galError = '';
 
@@ -245,7 +247,7 @@
     const pendE = com ? com.encuestas.filter((e) => !e.cerrada && e.voto === null).length : 0;
     const pendS = com ? com.sorteos.filter((s) => !s.cerrado && !s.participo).length : 0;
     const chips = el('div', 'filtros'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Secciones de la comunidad');
-    for (const [id, nombre, n] of [['galeria', 'Galería', 0], ['encuestas', 'Encuestas', pendE], ['sorteos', 'Sorteos', pendS], ['jugadores', 'Jugadores', 0]]) {
+    for (const [id, nombre, n] of [['galeria', 'Galería', 0], ['encuestas', 'Encuestas', pendE], ['sorteos', 'Sorteos', pendS], ['jugadores', 'Jugadores', 0], ['clanes', 'Clanes', 0], ['duelos', 'Duelos', 0], ['torneo', 'Torneo', 0]]) {
       const b = boton(nombre, 'chip', () => { AX.vibrar(5); tab = id; AX.guardar('comunidadTab', id); pintarComunidad(); if (id === 'galeria') cargarGaleria(true); });
       b.setAttribute('aria-pressed', String(id === tab)); if (n) b.append(el('span', 'chip-n', String(n))); chips.append(b);
     }
@@ -253,6 +255,8 @@
     if (comError) cont.append(mensaje(comError, true));
     if (!estado().verificada) cont.append(pedirVerificar());
     if (tab === 'jugadores') { pintarJugadores(cont); return; }
+    const ext = window.Extras && Extras.TABS.find((x) => x[0] === tab);
+    if (ext) { const caja = el('div'); cont.append(caja); ext[2](caja); return; }
     if (tab === 'galeria') pintarGaleria(cont);
     else if (!com) cont.append(el('p', 'vacio', 'Cargando…'));
     else if (tab === 'encuestas') pintarEncuestas(cont);
@@ -348,7 +352,8 @@
       try { await api('/galeria/reportar', { id: f.id }); AX.toast('Gracias. El equipo la revisará.'); } catch (e) { AX.toast(e.message); }
     }));
     fila2.append(boton('Cerrar', 'btn-vidrio chico', () => m.cerrar()));
-    const m = modal(f.titulo, [img, tit, au, fila2]);
+    const soc = document.createElement('div'); const m = modal(f.titulo, [img, tit, au, fila2, soc]);
+    if (window.Extras) Extras.galeriaSocial(f).then((x) => soc.replaceWith(x));
     try { const r = await api('/galeria/ver', { id: f.id }); if (document.body.contains(img)) img.src = r.img; } catch (e) { /* se queda la miniatura */ }
   }
   // Reduce la foto en el celular antes de subirla: una versión grande y una miniatura.
@@ -463,5 +468,5 @@
   setInterval(() => { if (!document.hidden && Nav.actual() === 'ranking') cargarRanking(); }, 60000);
   setInterval(() => { if (!document.hidden && Nav.actual() === 'comunidad' && tab === 'sorteos') pintarComunidad(); }, 30000);
 
-  window.Comunidad = { alMostrar, verPerfil, perfilActivo: () => !!perfilUsuario || !!sesion() };
+  window.Comunidad = { irTab: (id) => { tab = id; AX.guardar('comunidadTab', id); }, repintar: () => pintarComunidad(), alMostrar, verPerfil, perfilActivo: () => !!perfilUsuario || !!sesion() };
 })();

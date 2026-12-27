@@ -20,7 +20,9 @@
     if (AX.ajustarCaja) AX.ajustarCaja(caja, cv, cuerpo, LW, LH);
     const velo = el('div', 'atrapa-velo ag-velo'); caja.append(velo);
     const bSon = el('button', 'ag-mini cd-son', Son && Son.mudo() ? '♪̸' : '♪'); bSon.type = 'button'; bSon.hidden = true; caja.append(bSon);
-    const rr = AX.rng(Date.now() | 1);
+    const DU = window.AX_DUELO && window.AX_DUELO.juego === 'corredor' ? window.AX_DUELO : null;   // modo duelo: misma semilla para los dos, una sola carrera
+    if (DU) window.AX_DUELO = null;
+    const rr = AX.rng(DU ? DU.semilla : Date.now() | 1);
 
     let vivo = true, raf = 0, ultimo = 0, G = null, datos = leer();
     const limpiarVelo = () => { velo.replaceChildren(); velo.hidden = false; };
@@ -84,6 +86,7 @@
       setTimeout(() => {
         if (!vivo) return;
         limpiarVelo(); marco.info(`${m} m`);
+        if (DU) { const c2 = el('div', 'ag-menu ag-fin'); c2.append(el('h3', '', 'Duelo enviado'), el('div', 'ag-puntos', `${m} m`), el('p', 'ag-sub', 'Tu resultado quedó guardado. Mira quién ganó en Comunidad › Duelos.'), boton('Listo', 'btn-madera', () => history.back())); velo.append(c2); DU.fin(Math.min(m, 20000)); return; }
         const caj = el('div', 'ag-menu ag-fin');
         const nuevo = m >= datos.mejor && m > 0;
         caj.append(el('h3', '', nuevo ? '¡Nueva marca!' : 'Te alcanzaron'), el('div', 'ag-puntos', `${m} m`), el('p', 'ag-sub', `Monedas esta carrera: ${G.monedas} · Mejor marca: ${datos.mejor} m`));
@@ -172,7 +175,8 @@
     window.addEventListener('keydown', tecla);
     bSon.addEventListener('click', () => { if (Son) { const m = Son.alternar(); bSon.textContent = m ? '♪̸' : '♪'; } });
 
-    menu(); raf = requestAnimationFrame(bucle);
+    if (DU) { menu(); empezar(); } else menu();
+    raf = requestAnimationFrame(bucle);
     return {
       destruir() { vivo = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); if (G && !G.fin) { const m = Math.floor(G.dist); if (m > datos.mejor) datos.mejor = m; const { _sucio, ...d } = datos; guardar(d); } },
       _estado: () => G, _empezar: empezar, _paso: paso, _cambiar: cambiar, _saltar: saltar, _menu: menu, _datos: () => datos, _generar: generar, _dibujar: dibujar, _yj: YJ

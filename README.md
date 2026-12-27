@@ -1,6 +1,16 @@
-# AntraxCraft App v0.16.0
+# AntraxCraft App v0.17.0
 
 App instalable (PWA) del servidor AntraxCraft. Sin compilar nada: son archivos estáticos para GitHub Pages.
+
+## Novedad de la 0.17.0
+
+Misiones semanales y liga, tienda de cosméticos, clanes, duelos y torneo diario, comentarios y reacciones en la galería, chat con emojis y fotos, estado en el perfil, Pesca de Antrax, soporte, panel del staff y guía de mods.
+
+- **Panel del staff:** en el Worker crea la variable `STAFF` (por ejemplo `AdrianAntrax,Otro`), con los nombres de jugador separados por comas. Solo cuentas verificadas con ese nombre ven la aplicación Staff. Desde ahí se publican encuestas y sorteos sin editar archivos, se moderan fotos y se leen los mensajes de soporte.
+- **Soporte a Discord (opcional):** crea la variable secreta `DISCORD_WEBHOOK` con la URL de un webhook y cada mensaje de soporte llegará también a tu canal.
+- **Reglas:** siguen saliendo de `info.json` (lista `reglas`).
+- **Mods y novedades del modpack:** edita `modpack.json`. Formato: `{"novedades":[{"titulo":"","fecha":"","texto":""}],"mods":[{"nombre":"","version":"","descripcion":""}]}`. Mientras las listas estén vacías la app muestra un aviso.
+- **Mod del servidor 1.5.0:** trae premios por defecto para los 10 trofeos nuevos (pesca y comunidad).
 
 ## Novedad de la 0.16.0
 **Foto de perfil**: en Perfil → Mi tarjeta de jugador eliges una foto (se recorta cuadrada y se hace muy ligera). La ven tú y quienes te tienen como contacto aceptado: en Contactos, Mensajes, chats, ranking y perfil. Quien no es tu contacto sigue viendo el avatar de pixeles. La app solo descarga las fotos que cambiaron. Requiere el Worker nuevo (tabla `fotos_perfil`, se crea sola).

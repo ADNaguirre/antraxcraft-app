@@ -17,6 +17,7 @@
   const APPS = [
     { id: 'carpeta', nombre: 'Carpeta de juegos' }, { id: 'recompensas', nombre: 'Recompensas' }, { id: 'mensajes', nombre: 'Mensajes' },
     { id: 'contactos', nombre: 'Contactos' }, { id: 'ranking', nombre: 'Ranking' }, { id: 'comunidad', nombre: 'Comunidad' },
+    { id: 'misiones', nombre: 'Misiones' }, { id: 'tienda', nombre: 'Tienda' }, { id: 'staff', nombre: 'Staff (solo equipo)' },
     { id: 'cuenta', nombre: 'Perfil' }, { id: 'guia', nombre: 'Guía' }, { id: 'discord', nombre: 'Discord' }, { id: 'facebook', nombre: 'Facebook' },
     { id: 'ajustes', nombre: 'Ajustes', fija: true }
   ];

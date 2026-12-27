@@ -205,6 +205,7 @@
       let cambio = false;
       for (const [k, f] of Object.entries(r.fotos || {})) { cache[k] = f; cambio = true; }
       for (const k of r.quitadas || []) { delete cache[k]; cambio = true; }
+      const cosNuevo = JSON.stringify(r.cosmeticos || {}); if (cosNuevo !== JSON.stringify(AX.leer('cos', {}) || {})) { AX.guardar('cos', r.cosmeticos || {}); cambio = true; }
       if (cambio) { AX.guardar('fotos', cache); pintarContactos(); pintarMensajes(); window.dispatchEvent(new Event('fotos-cambio')); }
     } catch (e) { /* sin conexión: se intenta la próxima vez */ }
     sincFotos = false;
@@ -323,7 +324,8 @@
     const d = dia(m.t); if (d !== ultimoDia) { lista.append(el('p', 'chat-dia', d)); ultimoDia = d; }
     const mio = m.de.toLowerCase() === sesion.usuario.toLowerCase();
     const b = el('div', 'burbuja ' + (mio ? 'mio' : 'suyo') + (pendiente ? ' pendiente' : ''));
-    b.append(el('p', '', m.texto), el('time', '', new Date(m.t).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })));
+    const col = window.Extras ? Extras.colorChat(m.de) : ''; if (col) { b.style.background = col; b.style.color = '#fff'; }
+    b.append(window.Extras ? Extras.contenidoMensaje(m) : el('p', '', m.texto), el('time', '', new Date(m.t).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })));
     lista.append(b); return b;
   }
   function alFondo(forzar) {
@@ -461,6 +463,6 @@
   window.Social = {
     iniciar, alMostrar, api,
     sesion: () => sesion, estado: () => ({ ...estado }),
-    chatActivo: () => !!chat, abrirChat, refrescarYo: () => refrescar(true), sincronizarFotos
+    chatActivo: () => !!chat, abrirChat, refrescarYo: () => refrescar(true), sincronizarFotos: () => sincronizarFotos(), chatUsuario: () => (chat ? chat.usuario : ''), recargarChat: () => leerChat(false)
   };
 })();
