@@ -77,22 +77,15 @@
   }
 
   function pintarWidget() {
-    const n = document.getElementById('w-rec-n'), t = document.getElementById('w-rec-txt'), w = document.getElementById('w-recompensas');
-    if (!n || !t || !w) return;
-    const s = window.Social && Social.sesion();
-    const ins = document.getElementById('ins-recompensas');
-    if (!s || !datos) { n.textContent = ''; t.textContent = s ? 'Reclama tu recompensa del día.' : 'Entra cada día y gana premios en el servidor.'; w.classList.remove('listo'); if (ins) ins.hidden = true; return; }
-    const d = datos, listo = !d.hoyReclamado;
-    n.textContent = d.racha ? `Racha ${d.racha}` : '';
-    t.textContent = listo ? (d.racha ? 'Reclama hoy para mantener tu racha' : 'Reclama tu primera recompensa') : (d.pendientes ? `Recoge ${d.pendientes} ${d.pendientes === 1 ? 'premio' : 'premios'} en el servidor` : 'Hoy ya reclamaste. ¡Vuelve mañana!');
-    w.classList.toggle('listo', listo);
-    if (ins) { const k = (listo ? 1 : 0); ins.hidden = !k; ins.textContent = k ? '!' : ''; }
+    const ins = document.getElementById('ins-recompensas'), listo = !!(window.Social && Social.sesion() && datos && !datos.hoyReclamado);
+    if (ins) { ins.hidden = !listo; ins.textContent = listo ? '!' : ''; }
+    if (window.Widgets) Widgets.pintar('recompensas');
   }
 
   function mostrar() { pintar(); cargar(true); }
   function recargar() { datos = null; cargar(true); }
   window.Recompensas = {
-    pendienteHoy: () => !!(datos && window.Social && Social.sesion() && !datos.hoyReclamado), racha: () => (datos && datos.racha) || 0, mostrar, pintar, pintarWidget, recargar };
+    datos: () => (window.Social && Social.sesion() ? datos : null), pendienteHoy: () => !!(datos && window.Social && Social.sesion() && !datos.hoyReclamado), racha: () => (datos && datos.racha) || 0, mostrar, pintar, pintarWidget, recargar };
   window.addEventListener('social-cambio', () => { if (!(window.Social && Social.sesion())) { datos = null; } else if (!datos) cargar(); pintarWidget(); });
   window.addEventListener('load', () => setTimeout(() => cargar(), 1200));
 })();

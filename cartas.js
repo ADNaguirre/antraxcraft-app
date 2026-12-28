@@ -160,7 +160,7 @@
         const sobre = el('button', 'ct-sobre-cerrado'); sobre.type = 'button'; sobre.setAttribute('aria-label', 'Romper el sobre'); sobre.append(el('span', 'sb-arte'), el('b', '', 'Toca para abrir'));
         caja.append(sobre);
         sobre.addEventListener('click', () => {
-          AX.vibrar(25); sobre.remove();
+          AX.vibrar(25); if (window.FX) FX.desde(sobre, { n: 60, fuerza: 420, vida: 1, colores: ['#b9a7ff', '#ffd36a', '#ffffff', '#8f6bff'] }); sobre.remove();
           const fila = el('div', 'ct-reveal'); let giradas = 0;
           const info = el('p', 'nota', 'Toca cada carta para darle la vuelta.');
           const sig = boton(k < sobres.length - 1 ? 'Siguiente sobre' : 'Listo', 'btn-madera', () => { if (k < sobres.length - 1) { k++; mostrar(); } else cerrar(); }); sig.hidden = true;
@@ -169,8 +169,8 @@
             const nueva = nuevas.has(c.i) && !yaVistas.has(c.i);
             const g = el('button', 'ct-giro'); g.type = 'button'; g.setAttribute('aria-label', `Carta ${i + 1} sin revelar`);
             const dorso = el('div', 'ct-dorso'), cara = cartaEl(c, { nueva, peq: true }); const dentro = el('div', 'ct-dentro'); dentro.append(dorso, cara); g.append(dentro);
-            g.style.setProperty('--ret', (i * 70) + 'ms');
-            g.addEventListener('click', () => { if (g.classList.contains('girada')) return; g.classList.add('girada'); g.setAttribute('aria-label', `${c.n}, ${RAREZA[c.r].toLowerCase()}`); AX.vibrar(c.r === 'L' ? [30, 40, 60] : c.r === 'E' ? 30 : 8); yaVistas.add(c.i); if (++giradas === cartas.length) { sig.hidden = false; todas.hidden = true; info.textContent = cartas.some((x) => nuevas.has(x.i) && !x._v) ? 'Las marcadas como «Nueva» ya están en tu álbum.' : 'Estas cartas ya están en tu álbum.'; } });
+            g.style.setProperty('--ret', (i * 70) + 'ms'); g.dataset.r = c.r;
+            g.addEventListener('click', () => { if (g.classList.contains('girada')) return; g.classList.add('girada'); if (window.FX && 'REL'.includes(c.r)) setTimeout(() => FX.desde(g, { n: { R: 20, E: 44, L: 90 }[c.r], fuerza: { R: 240, E: 330, L: 460 }[c.r], vida: { R: .7, E: 1, L: 1.5 }[c.r], colores: { R: ['#5cb8ff', '#ffffff'], E: ['#c77dff', '#ff9aff', '#ffffff'], L: ['#ffd36a', '#fff2b0', '#ff9a3c'] }[c.r] }), 260); g.setAttribute('aria-label', `${c.n}, ${RAREZA[c.r].toLowerCase()}`); AX.vibrar(c.r === 'L' ? [30, 40, 60] : c.r === 'E' ? 30 : 8); yaVistas.add(c.i); if (++giradas === cartas.length) { sig.hidden = false; todas.hidden = true; info.textContent = cartas.some((x) => nuevas.has(x.i) && !x._v) ? 'Las marcadas como «Nueva» ya están en tu álbum.' : 'Estas cartas ya están en tu álbum.'; } });
             fila.append(g);
           });
           caja.append(fila, info, el('div', 'ct-acc-fila'));
@@ -220,7 +220,7 @@
     const cerrar = () => { velo.remove(); document.removeEventListener('keydown', tecla); }; const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
     velo.addEventListener('click', (e) => { if (e.target === velo) cerrar(); }); document.addEventListener('keydown', tecla);
     const n = E.col[c.i] || 0, guardar = c.r === 'L' ? 1 : 2, enMazo = Math.max(0, ...E.mazos.map((m) => m.cartas.filter((x) => x === c.i).length)), libres = Math.max(0, n - Math.max(guardar, enMazo));
-    const grande = cartaEl(c, { cant: 0 }); grande.classList.add('grande'); if (!n) grande.classList.add('hueco');
+    const grande = cartaEl(c, { cant: 0 }); grande.classList.add('grande'); if (!n) grande.classList.add('hueco'); else if (window.FX) FX.inclinar(grande, 24);
     const msg = el('p', 'nota', `${RAREZA[c.r]} · tienes ${n}.` + (n ? '' : ' Aún no la tienes.'));
     const acc = el('div', 'ct-acc-fila');
     const rec = boton(`Reciclar ${libres} sobrante${libres === 1 ? '' : 's'} (+${libres * E.polvoDar[c.r]} polvo)`, 'btn-vidrio chico', async (e) => { e.currentTarget.disabled = true; try { const r = await api('/cartas/reciclar', { carta: c.i, n: libres }); E = r.estado; AX.toast(`+${r.ganado} de polvo`); cerrar(); marco(); } catch (er) { AX.toast(er.message); e.currentTarget.disabled = false; } });

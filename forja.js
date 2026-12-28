@@ -45,7 +45,7 @@
     const cab = el('div', 'forja-cab'), cantidad = el('div', 'forja-cant'), tasa = el('div', 'forja-tasa');
     cab.append(cantidad, tasa);
     const yunque = el('button', 'forja-yunque'); yunque.type = 'button'; yunque.setAttribute('aria-label', 'Golpear el yunque');
-    yunque.innerHTML = '<span class="forja-lingote"></span><span class="forja-base"></span>';
+    yunque.innerHTML = '<span class="forja-fragua"></span><span class="forja-martillo"></span><span class="forja-lingote"></span><span class="forja-base"></span>';
     const flotantes = el('div', 'forja-flotantes'); yunque.append(flotantes);
     const lista = el('div', 'forja-lista');
     raiz.append(cab, yunque, el('p', 'ag-sub forja-aviso', ''), lista);
@@ -57,6 +57,7 @@
       const v = porGolpe(d); d.lingotes += v; d.total += v; d.golpes++;
       sfx(200 + Math.random() * 90, 0.06, 'square', 0.04, 110); yunque.classList.remove('golpe'); void yunque.offsetWidth; yunque.classList.add('golpe');
       const t = el('span', 'forja-flot', `+${corto(v)}`); t.style.left = `${x}px`; t.style.top = `${y}px`; flotantes.append(t); setTimeout(() => t.remove(), 800);
+      if (window.FX) { const r = yunque.querySelector('.forja-lingote').getBoundingClientRect(); FX.chispas(r.left + r.width * .6, r.top + 4, { n: 9, arriba: true, fuerza: 300, tam: 5, vida: .55, colores: d.mej.llama ? ['#8fd8ff', '#46a0ff', '#ffffff'] : ['#ffd36a', '#ff8a2e', '#fff2b0'] }); }
       if (AX.vibrar) AX.vibrar(6);
       pintar();
     }

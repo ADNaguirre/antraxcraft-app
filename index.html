@@ -13,12 +13,15 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="aero.css">
 </head>
 <body class="cargando">
 <div id="telefono" class="telefono">
   <div class="fondo-img" aria-hidden="true"></div>
   <canvas id="escena" aria-hidden="true"></canvas>
+  <canvas id="fondo-gl" aria-hidden="true"></canvas>
   <div class="velo" aria-hidden="true"></div>
 
   <div id="splash" class="splash" aria-hidden="true">
@@ -50,6 +53,8 @@
   <main id="vistas">
     <!-- PANTALLA DE INICIO -->
     <section class="vista activa casa" id="v-casa" aria-label="Pantalla de inicio">
+      <div id="paginas" class="paginas">
+      <div class="pagina" data-pag="1">
       <img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros">
       <div id="aviso-equipo" class="aviso-equipo" hidden role="status"></div>
 
@@ -63,38 +68,14 @@
         <ol id="ci-pasos" class="ci-pasos" hidden></ol>
       </section>
 
-      <div id="widgets" class="widgets">
-        <div class="widget w-reloj" data-w="reloj" aria-label="Hora y fecha">
-          <span class="w-hora"><span id="w-hora">--:--</span><small id="w-sufijo"></small></span>
-          <span id="w-fecha" class="w-fecha"></span>
-        </div>
-        <div class="widget w-servidor" id="w-servidor" data-w="servidor" data-estado="cargando">
-          <button id="w-servidor-abrir" class="w-cuerpo" type="button" aria-label="Abrir Servidor">
-            <span class="w-etq"><span class="w-punto" aria-hidden="true"></span><span id="w-servidor-txt">Consultando</span></span>
-            <span class="w-jug"><b id="w-jug">–</b><small id="w-max"></small></span>
-            <span id="w-conect" class="w-conect" hidden></span>
-          </button>
-        </div>
-        <button id="w-mensajes" class="widget w-mensajes" data-w="mensajes" type="button" aria-label="Abrir Mensajes">
-          <span class="w-trofeos-cab"><strong>Mensajes</strong><span id="w-msg-n" class="w-trofeos-n"></span></span>
-          <span id="w-msg-txt" class="w-trofeos-txt">Inicia sesión para chatear con tus amigos.</span>
-        </button>
-        <button id="w-recompensas" class="widget w-trofeos w-recompensas" data-w="recompensas" type="button" aria-label="Abrir Recompensas">
-          <span class="w-trofeos-cab"><strong>Recompensas</strong><span id="w-rec-n" class="w-trofeos-n"></span></span>
-          <span id="w-rec-txt" class="w-trofeos-txt">Entra cada día y gana premios en el servidor.</span>
-        </button>
-        <button id="w-trofeos" class="widget w-trofeos" data-w="trofeos" type="button" aria-label="Abrir Trofeos">
-          <span class="w-trofeos-cab"><strong>Trofeos</strong><span id="w-trofeos-n" class="w-trofeos-n">…</span></span>
-          <span class="tbarra" aria-hidden="true"><span id="w-trofeos-barra" style="width:0"></span></span>
-          <span id="w-trofeos-txt" class="w-trofeos-txt">Cumple retos y canjea premios en el servidor.</span>
-        </button>
-        <button id="w-nov" class="widget w-nov" data-w="novedades" type="button" aria-label="Abrir Novedades" hidden>
-          <span class="teaser-meta"><span id="w-nov-tipo" class="etiqueta"></span><span id="w-nov-fecha" class="fecha"></span></span>
-          <strong id="w-nov-titulo"></strong>
-        </button>
-      </div>
-
+      <div id="widgets-1" class="gadgets" data-pag="1"></div>
       <div id="apps" class="apps" role="group" aria-label="Aplicaciones"></div>
+      </div>
+      <div class="pagina" data-pag="2">
+        <div id="widgets-2" class="gadgets" data-pag="2"></div>
+        <button id="btn-editar-casa" class="btn-vidrio chico editar-casa" type="button">Personalizar inicio</button>
+      </div>
+      </div>
     </section>
 
     <!-- INICIO -->
@@ -157,7 +138,7 @@
     <!-- JUEGOS -->
     <section class="vista" id="v-juegos" role="tabpanel" aria-label="Juegos">
       <h2 class="vista-titulo">Juegos</h2>
-      <p class="vista-sub">Para pasar el rato mientras el servidor despierta. Tus récords se guardan en este celular.</p>
+      <p class="vista-sub">Juega, suma marcas y cumple trofeos con premio en el servidor.</p>
       <div id="lista-juegos" class="lista-juegos"></div>
     </section>
 
@@ -344,7 +325,7 @@
       <div id="chat-lista" class="chat-lista" aria-live="polite"></div>
       <form id="chat-form" class="chat-form" autocomplete="off">
         <textarea id="chat-texto" rows="1" maxlength="500" placeholder="Escribe un mensaje" enterkeyhint="send" aria-label="Mensaje"></textarea>
-        <button id="chat-enviar" class="btn-madera chico" type="submit">Enviar</button>
+        <button id="chat-enviar" class="btn-madera chico" type="submit" aria-label="Enviar"></button>
       </form>
     </section>
 
@@ -352,26 +333,39 @@
     <section class="vista" id="v-ajustes" role="tabpanel" aria-label="Ajustes">
       <h2 class="vista-titulo">Ajustes</h2>
 
+      <section class="panel" id="panel-temas">
+        <h3>Temas</h3>
+        <p class="panel-sub">Cambian de un toque el fondo, el color y los iconos.</p>
+        <div id="temas" class="temas" role="radiogroup" aria-label="Tema"></div>
+      </section>
+
       <section class="panel">
         <h3>Fondo de pantalla</h3>
-        <p class="panel-sub">Elige el paisaje de tu celular de AntraxCraft. Se guarda en este dispositivo.</p>
+        <p class="panel-sub">Los paisajes se mueven: parpadean los faroles, corre el agua y la profundidad sigue a tu celular.</p>
         <div id="fondos" class="fondos" role="radiogroup" aria-label="Fondo de pantalla"></div>
         <input id="fondo-archivo" type="file" accept="image/*" hidden>
       </section>
 
-      <section class="panel">
-        <h3>Pantalla de inicio</h3>
-        <p class="panel-sub">Elige qué widgets ver y en qué orden.</p>
-        <div id="lista-widgets" class="lista-widgets"></div>
+      <section class="panel" id="panel-personal">
+        <h3>Color e iconos</h3>
+        <div id="acentos" class="acentos" role="radiogroup" aria-label="Color de la app"></div>
+        <button id="btn-color-fondo" class="btn-vidrio chico" type="button">Usar el color de mi fondo</button>
+        <h4 class="subtit">Estilo de los iconos</h4>
+        <div id="packs" class="formas" role="radiogroup" aria-label="Estilo de los iconos"></div>
+        <h4 class="subtit">Forma</h4>
+        <div id="formas" class="formas" role="radiogroup" aria-label="Forma de los íconos"></div>
+        <label class="ajuste-rango"><span><strong>Transparencia del cristal</strong></span><input id="rango-cristal" type="range" min="20" max="90" step="5" aria-label="Transparencia del cristal"></label>
       </section>
 
-      <section class="panel" id="panel-personal">
-        <h3>Personalizar</h3>
-        <p class="panel-sub">Color de la app, forma de los íconos y qué aplicaciones mostrar.</p>
-        <h4 class="subtit">Color</h4>
-        <div id="acentos" class="acentos" role="radiogroup" aria-label="Color de la app"></div>
-        <h4 class="subtit">Forma de los íconos</h4>
-        <div id="formas" class="formas" role="radiogroup" aria-label="Forma de los íconos"></div>
+      <section class="panel">
+        <h3>Reloj de la pantalla de bloqueo</h3>
+        <div id="relojes-bq" class="relojes-bq" role="radiogroup" aria-label="Estilo del reloj"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Pantalla de inicio</h3>
+        <p class="panel-sub">Mantén pulsado un widget o un icono para moverlo con el dedo, cambiar su tamaño o añadir otros. También puedes ocultar aplicaciones aquí.</p>
+        <button id="btn-editar-ajustes" class="btn-madera chico" type="button">Editar la pantalla de inicio</button>
         <h4 class="subtit">Aplicaciones</h4>
         <div id="lista-apps" class="lista-widgets"></div>
       </section>
@@ -387,6 +381,18 @@
         <div class="ajuste">
           <span><strong>Animaciones</strong><small>Desactívalas si tu celular va lento o quieres ahorrar batería.</small></span>
           <button id="sw-anim" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Animaciones"></button>
+        </div>
+        <div class="ajuste">
+          <span><strong>Calidad visual</strong><small id="calidad-nota">Automática: la app elige según tu celular.</small></span>
+          <select id="sel-calidad" class="campo chico" aria-label="Calidad visual"><option value="auto">Automática</option><option value="3">Alta</option><option value="2">Media</option><option value="1">Ahorro</option></select>
+        </div>
+        <div class="ajuste">
+          <span><strong>Profundidad con el giro</strong><small>El fondo se mueve al inclinar el celular.</small></span>
+          <button id="sw-giro" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Profundidad con el giro"></button>
+        </div>
+        <div class="ajuste">
+          <span><strong>Sonidos del sistema</strong><small>Campanillas al desbloquear, abrir y cerrar.</small></span>
+          <button id="sw-sis" class="interruptor" type="button" role="switch" aria-checked="false" aria-label="Sonidos del sistema"></button>
         </div>
         <div class="ajuste">
           <span><strong>Vibración</strong><small>Un pequeño toque al jugar y al pulsar botones.</small></span>
@@ -410,6 +416,7 @@
     </section>
   </main>
 
+  <div id="puntos" class="puntos" role="group" aria-label="Páginas del inicio"></div>
   <nav id="dock" class="dock" aria-label="Aplicaciones principales"></nav>
   <button id="pill" class="pill" type="button" aria-label="Volver al inicio"><i></i></button>
 
@@ -439,6 +446,8 @@
   <script src="config.js"></script>
   <script src="util.js"></script>
   <script src="escena.js"></script>
+  <script src="fondo.js"></script>
+  <script src="efectos.js"></script>
   <script src="minadatos.js"></script>
   <script src="juegos.js"></script>
   <script src="atrapagemas.js"></script>
@@ -460,6 +469,8 @@
   <script src="extras.js"></script>
   <script src="bloqueo.js"></script>
   <script src="personal.js"></script>
+  <script src="aero.js"></script>
+  <script src="widgets.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

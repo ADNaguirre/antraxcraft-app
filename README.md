@@ -1,4 +1,13 @@
-# AntraxCraft App v0.20.0
+# AntraxCraft App v0.30.0
+
+## Novedad de la 0.30.0: «Aero de taberna»
+- Fondos vivos con WebGL (`fondo.js`): profundidad, faroles, agua y portal, más Aurora, Nether y El vacío. Al abrir una app el paisaje se desenfoca.
+- Sistema visual nuevo (`aero.css`, `aero.js`): cristal, iconos con brillo, apertura desde el icono, cambio de apps en 3D, temas de un toque, relojes de bloqueo y sonidos del sistema.
+- Inicio de dos páginas y 12 widgets (`widgets.js`). Mantén pulsado para mover, cambiar de tamaño, quitar o añadir.
+- Efectos de los juegos (`efectos.js`): portadas, partículas y agua. La Carrera se ve en perspectiva y la Defensa tiene terreno, torres y monstruos nuevos. Las reglas y los récords no cambian.
+- Calidad automática: baja sola si el teléfono va lento. También se elige en Ajustes. Respeta «Animaciones» apagado y la preferencia de movimiento reducido del sistema.
+- Tipografías Grenze y Figtree incluidas en `fonts/` (licencia OFL).
+- No requiere cambios en el worker, la base de datos ni el mod.
 
 ## Novedad de la 0.20.0
 - **Soporte** es una app propia: cada persona ve sus mensajes, si están en espera y la respuesta completa del equipo. Lleva insignia, aviso dentro de la app, en el celular y en el chat del juego.

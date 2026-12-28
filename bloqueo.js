@@ -55,7 +55,7 @@
   let bloqueado = false, relojT = 0;
   function pintarReloj() {
     const d = new Date(), h = d.getHours();
-    $('bq-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
+    if (window.Aero) Aero.pintarReloj($('bq-hora'), d); else $('bq-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
     const f = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
     $('bq-fecha').textContent = f.charAt(0).toUpperCase() + f.slice(1);
   }
@@ -78,7 +78,7 @@
   }
   function desbloquear(destino) {
     if (!bloqueado) return;
-    bloqueado = false; clearInterval(relojT);
+    bloqueado = false; clearInterval(relojT); if (window.Aero) Aero.sonar('desbloquear');
     const fin = () => { bq.hidden = true; bq.style.transform = ''; bq.style.transition = ''; document.body.classList.remove('bloqueado'); if (destino && window.Nav) Nav.ir(destino); };
     if (AX.reducido()) { fin(); return; }
     bq.style.transition = 'transform .32s cubic-bezier(.3,.8,.3,1), opacity .32s'; bq.style.transform = 'translateY(-100%)'; bq.style.opacity = '0';
@@ -112,7 +112,7 @@
   const centro = $('centro');
   let abierto = false;
   const Son = () => (window.Atrapagemas && Atrapagemas.Son) || null;
-  function aplicarAnimaciones(on) { AX.guardar('animaciones', on); document.body.classList.toggle('sin-anim', !on); if (window.Escena) Escena.animar(on); const sw = $('sw-anim'); if (sw) sw.setAttribute('aria-checked', String(on)); }
+  function aplicarAnimaciones(on) { AX.guardar('animaciones', on); document.body.classList.toggle('sin-anim', !on); if (window.Fondo && window.Aero) { Fondo.calidad(Aero.nivel()); FondoApp.repintar(); } else if (window.Escena) Escena.animar(on); const sw = $('sw-anim'); if (sw) sw.setAttribute('aria-checked', String(on)); }
   function aplicarSonido(mudo) { const s = Son(); if (s && s.mudo() !== mudo) s.alternar(); const sw = $('sw-son'); if (sw) sw.setAttribute('aria-checked', String(!mudo)); }
   function aplicarVibracion(on) { AX.guardar('vibracion', on); const sw = $('sw-vib'); if (sw) sw.setAttribute('aria-checked', String(on)); }
   const TILES = [
@@ -121,6 +121,7 @@
     { id: 'animaciones', nombre: 'Animaciones', on: () => !AX.reducido(), ico: () => 'animacion', alternar: () => aplicarAnimaciones(AX.reducido()) },
     { id: 'bloqueo', nombre: 'Bloqueo al abrir', on: () => AX.leer('bloqueo', true), ico: () => 'bloqueo', alternar: () => { const v = !AX.leer('bloqueo', true); AX.guardar('bloqueo', v); const sw = $('sw-bloqueo'); if (sw) sw.setAttribute('aria-checked', String(v)); } },
     { id: 'bloquear', nombre: 'Bloquear ahora', accion: true, ico: () => 'bloqueo', alternar: () => { cerrarCentro(); setTimeout(bloquear, 120); } },
+    { id: 'abiertas', nombre: 'Apps abiertas', accion: true, ico: () => 'capas', alternar: () => { cerrarCentro(); setTimeout(() => window.Aero && Aero.abrirFlip(), 200); } },
     { id: 'discord', nombre: 'Discord', accion: true, ico: () => 'chat', alternar: () => { window.open(C.discord, '_blank', 'noopener,noreferrer'); } },
     { id: 'facebook', nombre: 'Facebook', accion: true, ico: () => 'facebook', alternar: () => { window.open(C.facebook, '_blank', 'noopener,noreferrer'); } }
   ];

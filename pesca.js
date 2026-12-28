@@ -41,8 +41,8 @@
     const cab = el('div', 'pz-cab'), cuenta = el('span', 'pz-cuenta'), tabs = el('div', 'pz-tabs');
     const bPescar = el('button', 'chip', 'Pescar'), bColeccion = el('button', 'chip', 'Colección');
     for (const b of [bPescar, bColeccion]) b.type = 'button'; tabs.append(bPescar, bColeccion); cab.append(cuenta, tabs);
-    const agua = el('div', 'pz-agua'), flotador = el('span', 'pz-flotador'), olas = el('div', 'pz-olas');
-    const texto = el('p', 'pz-texto', ''); agua.append(olas, flotador);
+    const agua = el('div', 'pz-agua'), flotador = el('span', 'pz-flotador'), olas = el('canvas', 'pz-escena'); const pararAgua = window.FX ? FX.agua(olas, () => fase) : () => undefined;
+    const texto = el('p', 'pz-texto', ''); agua.append(olas);
     const barra = el('div', 'pz-barra'), zonaEl = el('span', 'pz-zona'), cursor = el('span', 'pz-cursor'); barra.append(zonaEl, cursor); barra.hidden = true;
     const accion = el('button', 'btn-madera pz-accion', 'Lanzar la caña'); accion.type = 'button';
     const resultado = el('div', 'pz-resultado'); resultado.hidden = true;
@@ -82,7 +82,7 @@
       sfx(660, 0.2, 'triangle', 0.06, 990); AX.vibrar && AX.vibrar([20, 40, 20]);
       estado('fin', '', 'Seguir pescando'); resultado.replaceChildren();
       resultado.append(forma(pez.color, true), el('h3', '', nuevo ? `¡Nueva especie: ${pez.nombre}!` : pez.nombre), el('p', 'ag-sub', `${pez.rareza} · ${largo} cm${nuevo ? '' : ' · ya tenías ' + (d.vistos[pez.id] - 1)}`));
-      texto.textContent = '¡Lo atrapaste!';
+      texto.textContent = '¡Lo atrapaste!'; if (window.FX) FX.desde(agua, { n: pez.peso < 4 ? 70 : pez.peso < 10 ? 40 : 22, colores: [pez.color, '#d8f4ff', '#ffffff'], arriba: true, fuerza: 340, vida: 1 });
     }
     function perder(msg) {
       d = leer(); d.perdidos = (d.perdidos || 0) + 1; guardar(d);
@@ -120,7 +120,7 @@
     bPescar.addEventListener('click', () => pestana(false)); bColeccion.addEventListener('click', () => pestana(true));
     pintarCuenta(); reiniciar(); pestana(false); raf = requestAnimationFrame(bucle);
     return {
-      destruir() { vivo = false; clearTimeout(timer); cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); window.dispatchEvent(new Event('trofeos-cambio')); },
+      destruir() { vivo = false; pararAgua(); clearTimeout(timer); cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); window.dispatchEvent(new Event('trofeos-cambio')); },
       _fase: () => fase, _lanzar: () => accion.click(), _forzar: (id) => { pez = PECES.find((p) => p.id === id); }, _pos: (v) => { pos = v; }, _datos: () => leer()
     };
   }

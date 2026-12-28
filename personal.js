@@ -10,7 +10,8 @@
     { id: 'cian', nombre: 'Diamante', a: '#46d6e0', o: '#b5f4f8' },
     { id: 'portal', nombre: 'Portal', a: '#9d7dff', o: '#d2c4ff' },
     { id: 'brasa', nombre: 'Brasa', a: '#ff6b5e', o: '#ffb3ab' },
-    { id: 'rosa', nombre: 'Rosa', a: '#ff9ad5', o: '#ffd0ec' }
+    { id: 'rosa', nombre: 'Rosa', a: '#ff9ad5', o: '#ffd0ec' },
+    { id: 'cielo', nombre: 'Cielo', a: '#58bdff', o: '#c4e8ff' }
   ];
   const FORMAS = [{ id: 'redondeado', nombre: 'Redondeado' }, { id: 'circulo', nombre: 'Círculo' }, { id: 'cuadrado', nombre: 'Cuadrado' }];
   // Aplicaciones de la pantalla de inicio que se pueden ordenar. Ajustes nunca se oculta, para poder deshacer cambios.
@@ -22,12 +23,26 @@
     { id: 'ajustes', nombre: 'Ajustes', fija: true }
   ];
 
+  const propio = () => { const c = AX.leer('acentoPropio', null); return c && /^#[0-9a-f]{6}$/i.test(c.a) ? { id: 'propio', nombre: 'De mi fondo', a: c.a, o: c.o } : null; };
   function aplicarAcento(id) {
-    const a = ACENTOS.find((x) => x.id === id) || ACENTOS[0], r = document.documentElement.style;
+    const a = (id === 'propio' && propio()) || ACENTOS.find((x) => x.id === id) || ACENTOS[0], r = document.documentElement.style;
     if (a.id === 'ambar') { r.removeProperty('--ambar'); r.removeProperty('--oro'); } else { r.setProperty('--ambar', a.a); r.setProperty('--oro', a.o); }
+    if (window.Fondo) Fondo.acento(a.a);
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#0e0b1a';
     document.querySelectorAll('#acentos .acento').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === a.id)));
   }
+  // Saca del fondo elegido su color más vivo y lo usa como acento, siempre lo bastante claro para leerse.
+  function colorDeFondo() {
+    const src = window.FondoApp ? FondoApp.imagen() : ''; if (!src) { AX.toast('Este fondo no tiene imagen de la que sacar el color.'); return; }
+    const im = new Image(); im.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, 48, 48); const d = g.getImageData(0, 0, 48, 48).data, cubos = Array.from({ length: 24 }, () => 0);
+      for (let i = 0; i < d.length; i += 4) { const [h, s, l] = hsl(d[i], d[i + 1], d[i + 2]); if (l > .12 && l < .92) cubos[Math.floor(h * 24) % 24] += s * s * (1 - Math.abs(l - .55)); }
+      const i = cubos.indexOf(Math.max(...cubos)), h = Math.round((i + .5) * 15); AX.guardar('acentoPropio', { a: hex(h, .88, .66), o: hex(h, .9, .85) }); AX.guardar('acento', 'propio'); construirAjustes(); if (window.Aero) Aero.construir(); AX.toast('Color sacado de tu fondo');
+    }; im.src = src;
+  }
+  function hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l]; const h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h / 6, d / (1 - Math.abs(2 * l - 1)), l]; }
+  function hex(h, s, l) { const f = (n) => { const k = (n + h / 30) % 12, c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); }
+  const aplicarPack = (id) => { document.body.dataset.pack = ['aero', 'cristal', 'bloque'].includes(id) ? id : 'aero'; };
   function aplicarForma(id) {
     if (!FORMAS.some((f) => f.id === id)) id = 'redondeado';
     document.body.dataset.icono = id;
@@ -63,26 +78,14 @@
     });
   }
   function construirAjustes() {
-    const ac = $('acentos'); if (ac) { ac.replaceChildren(); for (const a of ACENTOS) { const b = el('button', 'acento'); b.type = 'button'; b.dataset.id = a.id; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', a.nombre); b.style.setProperty('--c', a.a); b.append(el('span', '', a.nombre)); b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('acento', a.id); aplicarAcento(a.id); }); ac.append(b); } }
+    const ac = $('acentos'); if (ac) { ac.replaceChildren(); for (const a of [...ACENTOS, ...(propio() ? [propio()] : [])]) { const b = el('button', 'acento'); b.type = 'button'; b.dataset.id = a.id; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', a.nombre); b.style.setProperty('--c', a.a); b.append(el('span', '', a.nombre)); b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('acento', a.id); aplicarAcento(a.id); }); ac.append(b); } }
     const fo = $('formas'); if (fo) { fo.replaceChildren(); for (const f of FORMAS) { const b = el('button', 'forma'); b.type = 'button'; b.dataset.id = f.id; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', 'Íconos ' + f.nombre.toLowerCase()); b.append(el('i'), el('span', '', f.nombre)); b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('forma', f.id); aplicarForma(f.id); }); fo.append(b); } }
     aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); pintarApps();
   }
-  // Animación al abrir una app: crece desde el ícono que tocaste. Al volver al inicio, se acerca.
-  let origen = null;
-  document.addEventListener('pointerdown', (e) => {
-    const a = e.target.closest && e.target.closest('.app, .carpeta'); if (!a) return;
-    const r = (a.querySelector('.app-ico, .carpeta-ico') || a).getBoundingClientRect(), t = $('telefono').getBoundingClientRect();
-    origen = { x: r.left + r.width / 2 - t.left, y: r.top + r.height / 2 - t.top, t: Date.now() };
-  }, true);
-  function animar(tipo) {
-    if (AX.reducido()) return;
-    const v = $('vistas'); v.classList.remove('anim-abrir', 'anim-volver');
-    if (tipo === 'abrir' && origen && Date.now() - origen.t < 1500) { v.style.setProperty('--ox', origen.x + 'px'); v.style.setProperty('--oy', origen.y + 'px'); }
-    else v.style.setProperty('--ox', '50%'), v.style.setProperty('--oy', '60%');
-    void v.offsetWidth; v.classList.add(tipo === 'abrir' ? 'anim-abrir' : 'anim-volver');
-    setTimeout(() => v.classList.remove('anim-abrir', 'anim-volver'), 420);
-  }
-
-  window.Personal = { aplicar() { aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); aplicarApps(); }, construirAjustes, aplicarApps, animar };
-  aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado'));
+  window.Personal = {
+    aplicar() { aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); aplicarPack(AX.leer('pack', 'aero')); aplicarApps(); }, construirAjustes, aplicarApps, colorDeFondo, animar() { /* lo pone aero.js */ },
+    color: (id) => (ACENTOS.find((x) => x.id === id) || ACENTOS[0]).a,
+    guardarOrden(orden) { const { ocultos } = configApps(), todas = configApps().orden; AX.guardar('apps', { orden: [...orden, ...todas.filter((x) => !orden.includes(x))], ocultos }); aplicarApps(); pintarApps(); }
+  };
+  aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); aplicarPack(AX.leer('pack', 'aero'));
 })();

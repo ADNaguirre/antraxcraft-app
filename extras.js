@@ -307,6 +307,7 @@
         try { const img = await reducirFoto(arch); const quien = window.Social.chatUsuario(); if (!quien) return; AX.toast('Enviando foto…'); await api('/mensajes/enviar_img', { para: quien, img }); window.Social.recargarChat(); } catch (e) { AX.toast(e.message); }
       }); a.click();
     });
+    if (!$('chat-enviar').firstChild) $('chat-enviar').append(icono('arriba', 22));
     form.prepend(bE, bF); form.parentNode.insertBefore(bandeja, form);
     texto.addEventListener('focus', () => { bandeja.hidden = true; });
   }

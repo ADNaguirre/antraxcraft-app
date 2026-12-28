@@ -17,22 +17,32 @@
     { id: 'cascadas', nombre: 'Cascadas', archivo: 'img/fondo-cascadas.webp', mini: 'img/mini/fondo-cascadas.jpg' },
     { id: 'portal', nombre: 'El portal', archivo: 'img/fondo-portal.webp', mini: 'img/mini/fondo-portal.jpg' },
     { id: 'castillo', nombre: 'El castillo', archivo: 'img/fondo-castillo.webp', mini: 'img/mini/fondo-castillo.jpg' },
-    { id: 'noche', nombre: 'Noche' }
+    { id: 'aurora', nombre: 'Aurora', vivo: true }, { id: 'nether', nombre: 'Nether', vivo: true }, { id: 'vacio', nombre: 'El vacío', vivo: true }
   ];
   const FONDO_INICIAL = 'plaza';
-  function urlFondo(id) {
-    if (id === 'foto') return AX.leer('fondoFoto', '') || null;
-    const f = FONDOS.find((x) => x.id === id);
-    return f && f.archivo ? f.archivo : null;
+  const hayGL = !!(window.Fondo && Fondo.iniciar($('fondo-gl')));
+  const minis = {};
+  function miniDe(id) {
+    const f = FONDOS.find((x) => x.id === id); if (!f) return ''; if (f.mini) return f.mini;
+    if (!hayGL) return ''; return minis[id] || (minis[id] = Fondo.miniatura(id, 180, 280));
   }
   function aplicarFondo(id) {
-    let url = urlFondo(id);
-    if (!url && id !== 'noche') { id = FONDO_INICIAL; url = urlFondo(id); }
-    if (url) { capaFondo.style.backgroundImage = `url("${url}")`; document.body.classList.add('con-fondo'); Escena.soloParticulas(true); }
-    else { capaFondo.style.backgroundImage = ''; document.body.classList.remove('con-fondo'); Escena.soloParticulas(false); }
+    if (id === 'noche') id = 'aurora';                       // el fondo "Noche" de versiones anteriores
+    const f = FONDOS.find((x) => x.id === id), foto = id === 'foto' ? AX.leer('fondoFoto', '') : '';
+    if (!f && !foto) return aplicarFondo(FONDO_INICIAL);
+    const url = foto || (f && f.archivo) || '';
+    // Imagen fija de respaldo: se ve mientras carga el fondo vivo, o siempre en modo ahorro.
+    const fija = url || (hayGL ? Fondo.miniatura(id, 360, 780) : '');
+    capaFondo.style.backgroundImage = fija ? `url("${fija}")` : ''; document.body.classList.toggle('con-fondo', !!fija); Escena.soloParticulas(!!fija);
+    if (hayGL) Fondo.poner(url || id);
     document.body.dataset.fondo = id;
     document.querySelectorAll('.fondo-op').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === id)));
   }
+  window.FondoApp = {
+    poner(id) { AX.guardar('fondo', id); aplicarFondo(id); }, mini: miniDe, actual: () => document.body.dataset.fondo,
+    repintar() { const v = hayGL && Aero.nivel() > 1; Escena.animar(!v && !AX.reducido()); },
+    imagen: () => { const id = document.body.dataset.fondo; return id === 'foto' ? AX.leer('fondoFoto', '') : miniDe(id); }
+  };
   aplicarFondo(AX.leer('fondo', FONDO_INICIAL));
   const logo = $('logo');
   logo.addEventListener('load', () => { logo.hidden = false; $('marca').hidden = true; });
@@ -56,7 +66,7 @@
     if (def.enlace) { b.href = def.enlace; b.target = '_blank'; b.rel = 'noopener noreferrer'; } else b.type = 'button';
     b.dataset.app = def.id; b.setAttribute('aria-label', def.nombre);
     const ic = el('span', 'app-ico' + (def.pixel ? ' pixel' : ''));
-    if (def.tono) ic.style.setProperty('--tono', def.tono);
+    const tono = (window.Aero && def.vista && Aero.TONOS[def.vista]) || def.tono; if (tono) ic.style.setProperty('--tono', tono);
     ic.append(def.pixel || icono(def.ico, 30));
     b.append(ic, el('span', 'app-nom', def.corto || def.nombre));
     if (def.insignia) { const i = el('span', 'insignia'); i.id = def.insignia; i.hidden = true; b.append(i); }
@@ -113,6 +123,8 @@
 
   function mostrar(nombre, arriba = true) {
     const anterior = vistaActual;
+    if (window.Aero) { if (anterior !== nombre) Aero.recordar(anterior, TITULOS[anterior] || ''); Aero.alMostrar(nombre); }
+    if (window.Widgets && nombre !== 'casa') Widgets.alSalir();
     vistaActual = nombre;
     document.body.dataset.vista = nombre;
     document.querySelectorAll('.vista').forEach((v) => v.classList.toggle('activa', v.id === 'v-' + nombre));
@@ -159,10 +171,6 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   function relojes() {
     const d = new Date(), h = d.getHours();
-    $('w-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
-    $('w-sufijo').textContent = h < 12 ? 'a. m.' : 'p. m.';
-    const f = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
-    $('w-fecha').textContent = f.charAt(0).toUpperCase() + f.slice(1);
     $('eb-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
   }
   relojes(); setInterval(relojes, 15000);
@@ -172,70 +180,9 @@
       p(); b.addEventListener('levelchange', p);
     }).catch(() => undefined);
   }
-  function pintarWidgetTrofeos() {
-    if (!window.Trofeos) return;
-    const r = Trofeos.resumen(), w = $('w-trofeos');
-    if (!r.cargado || !r.total) return;
-    $('w-trofeos-n').textContent = `${r.logrados} de ${r.total}`;
-    $('w-trofeos-barra').style.width = Math.round((r.logrados / r.total) * 100) + '%';
-    w.classList.toggle('listo', r.listos > 0);
-    $('w-trofeos-txt').textContent = r.listos > 0 ? (r.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${r.listos} premios por reclamar`) : (r.logrados === r.total ? 'Los tienes todos' : 'Sigue jugando para completar más retos');
-  }
-  function pintarWidgetMensajes() {
-    const s = window.Social && Social.sesion(), est = window.Social ? Social.estado() : { noLeidos: 0, solicitudes: 0 };
-    const n = $('w-msg-n'), t = $('w-msg-txt'), w = $('w-mensajes');
-    w.classList.toggle('listo', !!s && est.noLeidos > 0);
-    if (!s) { n.textContent = ''; t.textContent = 'Inicia sesión para chatear con tus amigos.'; return; }
-    n.textContent = est.noLeidos ? (est.noLeidos === 1 ? '1 nuevo' : `${est.noLeidos} nuevos`) : '';
-    t.textContent = est.noLeidos ? 'Toca para leer tus mensajes' : (est.solicitudes ? (est.solicitudes === 1 ? 'Tienes 1 solicitud de contacto' : `Tienes ${est.solicitudes} solicitudes de contacto`) : `Hola, ${s.usuario}. No tienes mensajes nuevos.`);
-  }
-  function pintarCasa() { pintarWidgetTrofeos(); pintarWidgetMensajes(); if (window.Recompensas) Recompensas.pintarWidget(); }
-  window.addEventListener('social-cambio', pintarWidgetMensajes);
-  $('w-mensajes').addEventListener('click', () => { AX.vibrar(8); ir(window.Social && Social.sesion() ? 'mensajes' : 'cuenta'); });
-
-  // Widgets de la pantalla de inicio: se pueden ocultar y cambiar de orden (Ajustes > Pantalla de inicio).
-  const WIDGETS = [
-    { id: 'reloj', nombre: 'Hora y fecha' }, { id: 'servidor', nombre: 'Servidor' }, { id: 'mensajes', nombre: 'Mensajes' },
-    { id: 'recompensas', nombre: 'Recompensas' }, { id: 'trofeos', nombre: 'Trofeos' }, { id: 'novedades', nombre: 'Última novedad' }
-  ];
-  function configWidgets() {
-    const c = AX.leer('widgets', null) || {};
-    const ids = WIDGETS.map((w) => w.id);
-    const orden = (Array.isArray(c.orden) ? c.orden.filter((x) => ids.includes(x)) : []);
-    for (const i of ids) if (!orden.includes(i)) orden.push(i);
-    return { orden, ocultos: Array.isArray(c.ocultos) ? c.ocultos.filter((x) => ids.includes(x)) : [] };
-  }
-  function aplicarWidgets() {
-    const { orden, ocultos } = configWidgets();
-    document.querySelectorAll('#widgets [data-w]').forEach((w) => {
-      w.style.order = String(orden.indexOf(w.dataset.w)); w.classList.toggle('oculto', ocultos.includes(w.dataset.w));
-    });
-    const medios = ['reloj', 'servidor'].filter((i) => !ocultos.includes(i));
-    document.querySelectorAll('#widgets .w-reloj, #widgets .w-servidor').forEach((w) => w.classList.toggle('completo', medios.length === 1));
-  }
-  function pintarListaWidgets() {
-    const cont = $('lista-widgets'); cont.replaceChildren();
-    const { orden, ocultos } = configWidgets();
-    orden.forEach((id, i) => {
-      const def = WIDGETS.find((w) => w.id === id);
-      const f = el('div', 'widget-fila'); const on = !ocultos.includes(id);
-      f.append(el('strong', '', def.nombre));
-      const subir = el('button', 'icono-btn sube', ''); subir.type = 'button'; subir.setAttribute('aria-label', `Subir ${def.nombre}`); subir.append(icono('volver', 18)); subir.disabled = i === 0;
-      const baja = el('button', 'icono-btn baja', ''); baja.type = 'button'; baja.setAttribute('aria-label', `Bajar ${def.nombre}`); baja.append(icono('volver', 18)); baja.disabled = i === orden.length - 1;
-      const sw = el('button', 'interruptor'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-label', `Mostrar ${def.nombre}`);
-      const guardar = (nuevaOrden, nuevosOcultos) => { AX.guardar('widgets', { orden: nuevaOrden, ocultos: nuevosOcultos }); aplicarWidgets(); pintarListaWidgets(); };
-      subir.addEventListener('click', () => { AX.vibrar(6); const o = [...orden]; [o[i - 1], o[i]] = [o[i], o[i - 1]]; guardar(o, ocultos); });
-      baja.addEventListener('click', () => { AX.vibrar(6); const o = [...orden]; [o[i + 1], o[i]] = [o[i], o[i + 1]]; guardar(o, ocultos); });
-      sw.addEventListener('click', () => { AX.vibrar(8); guardar(orden, on ? [...ocultos, id] : ocultos.filter((x) => x !== id)); });
-      f.append(subir, baja, sw); cont.append(f);
-    });
-  }
-  aplicarWidgets(); pintarListaWidgets();
-  window.addEventListener('trofeos-cambio', pintarWidgetTrofeos);
-  $('w-servidor-abrir').addEventListener('click', () => { AX.vibrar(8); ir('inicio'); });
-  $('w-trofeos').addEventListener('click', () => { AX.vibrar(8); ir('trofeos'); });
-  $('w-recompensas').addEventListener('click', () => { AX.vibrar(8); ir('recompensas'); });
-  $('w-nov').addEventListener('click', () => { AX.vibrar(8); ir('novedades'); });
+  // Los widgets viven en widgets.js; aquí solo se avisa de que algo cambió.
+  const pintarW = (id) => { if (window.Widgets) Widgets.pintar(id); };
+  function pintarCasa() { if (window.Widgets) Widgets.alVolver(); }
 
   // ---------- Estado del servidor ----------
   const proveedores = [
@@ -281,17 +228,8 @@
   }
 
   function pintarWidgetServidor(e) {
-    const w = $('w-servidor'), eb = $('eb-servidor');
-    if (!e) {
-      w.dataset.estado = 'error'; $('w-servidor-txt').textContent = 'Sin datos'; $('w-jug').textContent = '–'; $('w-max').textContent = '';
-      eb.className = 'eb-punto';
-    } else if (e.enLinea) {
-      w.dataset.estado = 'on'; $('w-servidor-txt').textContent = 'En línea'; $('w-jug').textContent = String(e.jugadores);
-      $('w-max').textContent = e.max ? `/ ${e.max} jugando` : 'jugando'; eb.className = 'eb-punto on';
-    } else {
-      w.dataset.estado = 'off'; $('w-servidor-txt').textContent = 'Apagado'; $('w-jug').textContent = '0'; $('w-max').textContent = '';
-      eb.className = 'eb-punto off';
-    }
+    $('eb-servidor').className = 'eb-punto' + (e ? (e.enLinea ? ' on' : ' off') : '');
+    if (window.Widgets) Widgets.dato('servidor', e || { error: true });
   }
   let consultando = false;
   async function actualizarEstado() {
@@ -374,12 +312,8 @@
     t.hidden = false;
   }
   function pintarWidgetNovedades() {
-    const a = anuncios[0], w = $('w-nov');
-    if (!a) { w.hidden = true; return; }
-    const tipo = TIPOS[a.tipo] ? a.tipo : 'aviso';
-    $('w-nov-tipo').className = 'etiqueta ' + tipo; $('w-nov-tipo').textContent = TIPOS[tipo];
-    $('w-nov-fecha').textContent = fechaLegible(a.fecha); $('w-nov-titulo').textContent = String(a.titulo ?? '');
-    w.hidden = false;
+    const a = anuncios[0]; if (!window.Widgets) return; const tipo = a && TIPOS[a.tipo] ? a.tipo : 'aviso';
+    Widgets.dato('novedades', a ? { etiqueta: TIPOS[tipo], fecha: fechaLegible(a.fecha), titulo: String(a.titulo ?? ''), texto: String(a.texto ?? '') } : null);
   }
   $('teaser').addEventListener('click', () => ir('novedades'));
   // Noticias, banner y reglas que el equipo edita desde la app (si el servicio no responde, se usa lo que hay en los archivos).
@@ -539,15 +473,13 @@
 
   // ---------- Juegos ----------
   function pintarJuegos() {
-    const cont = $('lista-juegos'); cont.replaceChildren();
-    for (const j of Juegos.lista) {
-      const b = el('button', 'bloque juego-tarjeta'); b.type = 'button';
-      const ic = el('span', 'juego-icono'); ic.append(j.icono());
-      const tx = el('span'); tx.append(el('h3', '', j.nombre), el('p', '', j.desc), el('span', 'juego-record', j.mejor()));
-      b.append(ic, tx);
-      b.addEventListener('click', () => { AX.vibrar(10); Juegos.abrir(j.id); });
-      cont.append(b);
-    }
+    const cont = $('lista-juegos'); cont.replaceChildren(); const ult = AX.leer('ultimoJuego', ''), orden = [...Juegos.lista].sort((a, b) => (b.id === ult) - (a.id === ult));
+    orden.forEach((j, i) => {
+      const b = el('button', 'juego-poster' + (i ? '' : ' primero')); b.type = 'button'; b.style.setProperty('--tv', FX.TONO[j.id]); b.setAttribute('aria-label', `${j.nombre}. ${j.desc} ${j.mejor()}`);
+      const im = el('img'); im.src = FX.portada(j.id); im.alt = ''; const tx = el('span', 'jp-tx'); tx.append(el('b', '', j.nombre)); if (!i) tx.append(el('span', 'jp-desc', j.desc)); tx.append(el('small', '', j.mejor()));
+      b.append(im, tx); if (!i) b.append(el('span', 'g-boton', ult ? 'Seguir' : 'Jugar'));
+      b.addEventListener('click', () => { AX.vibrar(10); Juegos.abrir(j.id); }); cont.append(b);
+    });
   }
   window.addEventListener('juego-cerrado', () => { pintarJuegos(); if (window.Trofeos) Trofeos.revisar(); });
   if (window.Trofeos) Trofeos.iniciar();
@@ -561,10 +493,10 @@
     for (const f of opciones) {
       const b = el('button', 'fondo-op' + (f.id === 'noche' ? ' noche' : '')); b.type = 'button'; b.dataset.id = f.id;
       b.setAttribute('role', 'radio'); b.setAttribute('aria-label', 'Fondo ' + f.nombre);
-      if (f.mini) b.style.backgroundImage = `url("${f.mini}")`;
+      const mi = miniDe(f.id); if (mi) b.style.backgroundImage = `url("${mi}")`; if (f.vivo) b.classList.add('vivo');
       if (f.id === 'foto') b.style.backgroundImage = `url("${AX.leer('fondoFoto', '')}")`;
       b.append(el('span', '', f.nombre));
-      b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('fondo', f.id); aplicarFondo(f.id); });
+      b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('fondo', f.id); aplicarFondo(f.id); if (window.Aero) Aero.construir(); });
       cont.append(b);
     }
     const sub = el('button', 'fondo-op noche'); sub.type = 'button'; sub.setAttribute('aria-label', 'Usar una foto mía');
@@ -599,7 +531,7 @@
       if (alCambiar) alCambiar(nuevo);
     });
   }
-  interruptor('sw-anim', 'animaciones', (on) => { document.body.classList.toggle('sin-anim', !on); Escena.animar(on); });
+  interruptor('sw-anim', 'animaciones', (on) => { document.body.classList.toggle('sin-anim', !on); if (window.Fondo) Fondo.calidad(Aero.nivel()); FondoApp.repintar(); });
   interruptor('sw-vib', 'vibracion');
   if (!quiereAnim) $('sw-anim').setAttribute('aria-checked', 'false');
   // Sonido de los juegos y pantalla de bloqueo
@@ -627,6 +559,8 @@
     $('guia-vacia').hidden = !q || hay;
   });
   if (window.Personal) { Personal.construirAjustes(); Personal.aplicar(); }
+  if (window.Widgets) Widgets.iniciar();
+  if (window.Aero) Aero.iniciar();
   const inicial = location.hash.replace('#', '');
   if (history.state && history.state.app && NOMBRES.includes(history.state.app)) {
     const respaldo = { chat: 'mensajes', perfil: 'ranking' }[history.state.app];   // el chat y los perfiles no se pueden reabrir solos
@@ -657,7 +591,7 @@
       const n = Math.max(1, d.conectados);
       $('conectados-texto').textContent = n === 1 ? 'Eres la única persona en la app ahora' : `${n} personas en la app ahora`;
       $('conectados').hidden = false;
-      $('w-conect').textContent = n === 1 ? 'Eres la única persona en la app' : `${n} personas en la app`; $('w-conect').hidden = false;
+      if (window.Widgets) Widgets.dato('enApp', n);
     } catch (e) { /* sin conexión: el contador simplemente no aparece */ }
   }
   latido();

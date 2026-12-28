@@ -92,7 +92,12 @@
     if (!d.top.length) { p.append(el('p', 'vacio', 'Todavía nadie en esta tabla. ¡Sé el primero!')); return; }
     const lista = el('ol', 'rank-lista');
     const yo = sesion().usuario.toLowerCase();
-    for (const x of d.top) {
+    if (d.top.length > 2) {
+      const po = el('div', 'podio-grande');
+      for (const i of [1, 0, 2]) { const x = d.top[i], b = el('button', 'pg p' + (i + 1)); b.type = 'button'; b.setAttribute('aria-label', `Puesto ${i + 1}: ${x.usuario}. Ver perfil`); b.append(AX.avatar(x.usuario), el('b', '', x.usuario), el('small', '', `${AX.formato(x.valor)} ${info[2]}`), el('i', '', String(i + 1))); b.addEventListener('click', () => { AX.vibrar(6); verPerfil(x.usuario); }); po.append(b); }
+      p.append(po);
+    }
+    for (const x of d.top.length > 2 ? d.top.slice(3) : d.top) {
       const li = el('li', 'rank-fila' + (x.usuario.toLowerCase() === yo ? ' yo' : '') + (x.pos <= 3 ? ' podio p' + x.pos : ''));
       const f = el('button', 'rank-btn'); f.type = 'button'; f.setAttribute('aria-label', `Puesto ${x.pos}: ${x.usuario}, ${x.valor} ${info[2]}. Ver perfil`);
       f.append(el('span', 'rank-pos', String(x.pos)), AX.avatar(x.usuario));
@@ -122,7 +127,7 @@
     if (perfilError) { cont.append(panel('No se pudo abrir', perfilError)); return; }
     const d = perfilDatos; if (!d) { cont.append(el('p', 'vacio', 'Cargando…')); return; }
     const esYo = d.amistad === 'yo';
-    const p = panel(); p.classList.add('perfil-tarjeta');
+    const p = panel(); p.classList.add('perfil-tarjeta'); const fav = d.favorito && FX.TONO[d.favorito] ? d.favorito : 'mina'; p.style.setProperty('--portada', `url("${FX.portada(fav)}")`); p.append(el('span', 'perfil-banda')); FX.inclinar(p, 7);
     const cab = el('div', 'perfil-cab'); const av = AX.avatar(d.usuario); av.classList.add('grande'); if (av.classList.contains('con-foto')) { av.tabIndex = 0; av.setAttribute('role', 'button'); av.setAttribute('aria-label', 'Ver la foto de ' + d.usuario); av.addEventListener('click', () => { const im = el('img', 'foto-grande'); im.src = av.querySelector('img').src; im.alt = 'Foto de ' + d.usuario; const cerrar = boton('Cerrar', 'btn-vidrio chico', () => m.cerrar()); const m = modal('Foto de perfil', [im, cerrar]); }); } if (!esYo) av.classList.add(d.enLinea ? 'en-linea' : 'fuera');
     const t = el('div'); const h = el('h3', '', d.usuario); if (d.verificada) h.append(marcaVerificado());
     t.append(h, el('p', 'panel-sub', `En AntraxCraft desde ${mesAnio(d.desde)}`)); cab.append(av, t); p.append(cab);
@@ -137,7 +142,7 @@
     const ids = Object.keys(d.juegos || {});
     if (ids.length) {
       const l = el('div', 'perfil-juegos'); l.append(el('h4', 'subtit', 'Mejores marcas'));
-      for (const id of ids) { const f = el('div', 'perfil-juego'); f.append(el('span', '', nombreJuego(id)), el('b', '', AX.formato(d.juegos[id]))); l.append(f); }
+      const g2 = el('div', 'marcas'); for (const id of ids) { const f = el('div', 'marca-j'); const im = el('img'); im.src = FX.portada(id); im.alt = ''; f.append(im, el('span', '', nombreJuego(id).replace(/ de Antrax$| de la Taberna$/, '')), el('b', '', AX.formato(d.juegos[id]))); g2.append(f); } l.append(g2);
       p.append(l);
     }
     cont.append(p);

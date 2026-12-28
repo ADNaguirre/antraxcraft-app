@@ -186,65 +186,113 @@
     }
 
     // ---------- Dibujo ----------
+    // El terreno no cambia durante la partida, así que se pinta una sola vez con todo su detalle.
+    const terreno = (() => {
+      const c = document.createElement('canvas'); c.width = LW * 2; c.height = LH * 2; const k = c.getContext('2d'); k.scale(2, 2); const r = AX.rng(4711), P = 5;
+      const cam = (f, c2) => c2 >= 0 && c2 < COLS && f >= 0 && f < FILAS && esCamino.has(f * COLS + c2);
+      k.fillStyle = '#2c5531'; k.fillRect(0, 0, LW, LH);
+      const V = ['#3c7a3c', '#418443', '#377038', '#468c47'], T = ['#a57f54', '#9b764c', '#b08a5e', '#94704a'];
+      for (let y = 0; y < LH; y += P) for (let x = 0; x < LW; x += P) { const f = Math.floor((y - GY) / CEL), c2 = Math.floor(x / CEL), t = cam(f, c2); k.fillStyle = (t ? T : V)[Math.floor(r() * 4)]; k.fillRect(x, y, P, P); }
+      for (let f = 0; f < FILAS; f++) for (let c2 = 0; c2 < COLS; c2++) {
+        const x = c2 * CEL, y = GY + f * CEL;
+        if (cam(f, c2)) {                                                     // camino hundido: sombra arriba, borde de pasto irregular
+          if (!cam(f - 1, c2)) { k.fillStyle = 'rgba(30,14,6,.42)'; k.fillRect(x, y, CEL, 7); k.fillStyle = 'rgba(30,14,6,.18)'; k.fillRect(x, y + 7, CEL, 5); }
+          if (!cam(f, c2 - 1)) { k.fillStyle = 'rgba(30,14,6,.3)'; k.fillRect(x, y, 5, CEL); }
+          for (const [df, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) if (!cam(f + df, c2 + dc)) for (let q = 0; q < CEL; q += P) if (r() < 0.5) { k.fillStyle = V[Math.floor(r() * 4)]; k.fillRect(dc < 0 ? x : dc > 0 ? x + CEL - P : x + q, df < 0 ? y : df > 0 ? y + CEL - P : y + q, P, P); }
+          for (let q = 0; q < 3; q++) { const a = x + 8 + r() * 32, b = y + 14 + r() * 26; k.fillStyle = 'rgba(40,22,10,.35)'; k.fillRect(a, b + 2, 7, 4); k.fillStyle = '#c9a77b'; k.fillRect(a, b, 7, 4); }
+        } else { k.strokeStyle = 'rgba(255,255,255,.09)'; k.lineWidth = 1; k.strokeRect(x + 5.5, y + 5.5, CEL - 11, CEL - 11); for (let q = 0; q < 4; q++) { const a = x + 5 + r() * 38, b = y + 6 + r() * 34; k.fillStyle = '#5fae58'; k.fillRect(a, b, 2, 5); k.fillRect(a + 3, b + 2, 2, 3); } }
+      }
+      const v = k.createRadialGradient(LW / 2, LH * 0.45, LW * 0.35, LW / 2, LH * 0.45, LH * 0.66); v.addColorStop(0, 'rgba(255,190,110,.12)'); v.addColorStop(1, 'rgba(18,6,44,.6)'); k.fillStyle = v; k.fillRect(0, 0, LW, LH);
+      return c;
+    })();
+    function brillo(x, y, r, c, a) { const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, c); h.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = h; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+    const caja3 = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(x, y, w, Math.max(1.5, h * 0.14)); g.fillStyle = 'rgba(0,0,0,.24)'; g.fillRect(x + w * 0.8, y, w * 0.2, h); };
+    function detalle(a) {
+      const x = a.c * CEL + CEL / 2, y = GY + a.f * CEL + CEL / 2; g.fillStyle = 'rgba(0,0,0,.25)';
+      if (a.t === 0) { g.fillRect(x - 11, y + 5, 24, 5); caja3(x - 11, y - 7, 22, 14, '#2f7a3b'); g.fillStyle = '#ff7a9c'; g.fillRect(x - 6, y - 3, 3, 3); g.fillRect(x + 3, y + 1, 3, 3); }
+      else if (a.t === 1) { g.fillRect(x - 9, y + 6, 21, 4); caja3(x - 9, y - 4, 18, 11, '#8b8f99'); }
+      else if (a.t === 2) for (const [q, w, c] of [[-9, 3, '#ffd84f'], [0, -4, '#ff8bb3'], [8, 4, '#9fd2ff']]) { g.fillStyle = '#2f7a3b'; g.fillRect(x + q, y + w, 2, 8); g.fillStyle = c; g.fillRect(x + q - 2, y + w - 4, 6, 5); }
+    }
     function enemigo(e) {
-      const d = ENEMIGOS[e.id], [x, y] = posEn(e.s), t = d.tam, bal = Math.sin(e.andar) * 1.5;
-      g.save(); g.translate(x, y + bal);
-      g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(0, t * 0.9, t * 0.9, t * 0.3, 0, 0, 7); g.fill();
-      g.fillStyle = e.destello > 0 ? '#fff' : d.color; g.fillRect(-t / 2, -t / 2, t, t * 1.3);
-      g.fillStyle = e.destello > 0 ? '#fff' : (e.id === 'esqueleto' ? '#aaa' : d.color); g.fillRect(-t / 2 - 1, -t * 0.9, t + 2, t * 0.55);
-      g.fillStyle = d.ojo; g.fillRect(-t / 3, -t * 0.75, 2, 2); g.fillRect(t / 3 - 2, -t * 0.75, 2, 2);
-      if (e.id === 'arana') { g.strokeStyle = d.color; g.lineWidth = 1.5; for (let i = -1; i <= 1; i += 2) for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(i * t / 2, 0); g.lineTo(i * (t + 5), -3 + k * 4 + bal); g.stroke(); } }
-      if (e.id === 'creeper') { g.fillStyle = '#0e300c'; g.fillRect(-2, -t * 0.5, 4, 5); }
-      if (e.lento > 0) { g.strokeStyle = '#7fe3ff'; g.lineWidth = 2; g.strokeRect(-t / 2 - 2, -t - 1, t + 4, t * 1.9); }
+      const d = ENEMIGOS[e.id], [x, y] = posEn(e.s), t = d.tam * 1.25, z = Math.sin(e.andar), f = e.destello > 0, K = (c) => (f ? '#fff' : c);
+      g.fillStyle = 'rgba(0,0,0,.38)'; g.beginPath(); g.ellipse(x, y + t * 0.95, t * 0.95, t * 0.32, 0, 0, 7); g.fill();
+      if (e.lento > 0) brillo(x, y, t * 2, '#7fe3ff', 0.55);
+      g.save(); g.translate(x, y - Math.abs(z) * 1.6);
+      if (e.id === 'arana') {
+        g.strokeStyle = K('#2b2130'); g.lineWidth = 2.2; for (const i of [-1, 1]) for (let k = 0; k < 4; k++) { const m = Math.sin(e.andar + k * 1.6) * 3; g.beginPath(); g.moveTo(i * t * 0.4, 1); g.lineTo(i * t * 1.0, -7 + k * 3 + m); g.lineTo(i * t * 1.35, 5 + k * 3 + m); g.stroke(); }
+        caja3(-t * 0.6, -t * 0.55, t * 1.2, t * 0.95, K('#4a3b52')); caja3(-t * 0.42, t * 0.05, t * 0.84, t * 0.6, K('#5d4b67')); g.fillStyle = '#ff4a4a'; for (const q of [-0.3, -0.1, 0.12, 0.3]) g.fillRect(q * t - 1, t * 0.25, 2.4, 2.4);
+      } else {
+        const J = e.id === 'golem', W = t * (J ? 1.15 : 0.95);
+        g.fillStyle = K(e.id === 'zombi' ? '#34406f' : e.id === 'creeper' ? '#3f8f36' : e.id === 'golem' ? '#a9aeb3' : '#bdbdb4'); g.fillRect(-W * 0.42, t * 0.3, W * 0.36, t * 0.6 - Math.max(0, z) * 3); g.fillRect(W * 0.06, t * 0.3, W * 0.36, t * 0.6 - Math.max(0, -z) * 3);
+        caja3(-W / 2, -t * 0.35, W, t * 0.75, K(e.id === 'zombi' ? '#2f8f97' : e.id === 'esqueleto' ? '#c9c9c0' : d.color));
+        if (e.id === 'esqueleto') { g.fillStyle = K('#7f7f78'); for (let k = 0; k < 3; k++) g.fillRect(-W * 0.32, -t * 0.2 + k * t * 0.2, W * 0.64, 1.6); }
+        if (e.id !== 'creeper') { g.fillStyle = K(e.id === 'zombi' ? '#4f9a4a' : d.color); const bz = e.id === 'zombi' ? 4 : 0; g.fillRect(-W / 2 - t * 0.26, -t * 0.3 + z * 2, t * 0.26, t * (J ? 0.95 : 0.62) - bz); g.fillRect(W / 2, -t * 0.3 - z * 2, t * 0.26, t * (J ? 0.95 : 0.62) - bz); }
+        caja3(-t * 0.46, -t * 1.15, t * 0.92, t * 0.82, K(d.color)); g.fillStyle = d.ojo;
+        if (e.id === 'creeper') { g.fillRect(-t * 0.3, -t * 0.9, t * 0.2, t * 0.2); g.fillRect(t * 0.1, -t * 0.9, t * 0.2, t * 0.2); g.fillRect(-t * 0.1, -t * 0.72, t * 0.2, t * 0.28); g.fillRect(-t * 0.2, -t * 0.62, t * 0.4, t * 0.15); }
+        else { g.fillRect(-t * 0.28, -t * 0.82, t * 0.18, t * 0.14); g.fillRect(t * 0.1, -t * 0.82, t * 0.18, t * 0.14); }
+        if (J) { g.fillStyle = '#7a8a5a'; g.fillRect(-W * 0.3, -t * 0.2, 3, t * 0.45); g.fillStyle = '#c99a80'; g.fillRect(-2, -t * 0.74, 4, t * 0.3); }
+      }
+      if (e.lento > 0) { g.fillStyle = 'rgba(150,230,255,.42)'; g.fillRect(-t * 0.6, -t * 1.15, t * 1.2, t * 2.05); }
       g.restore();
-      const w = Math.max(14, t * 1.6); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x - w / 2, y - t - 7, w, 3); g.fillStyle = e.hp / e.max > 0.4 ? '#7dffa8' : '#ff6b5e'; g.fillRect(x - w / 2, y - t - 7, w * Math.max(0, e.hp) / e.max, 3);
+      const w = Math.max(18, t * 1.5), p = Math.max(0, e.hp) / e.max, by = y - t * 1.15 - 9; g.fillStyle = 'rgba(10,5,24,.8)'; g.fillRect(x - w / 2 - 1, by - 1, w + 2, 5); g.fillStyle = p > 0.5 ? '#6ff09a' : p > 0.25 ? '#ffc04d' : '#ff6b5e'; g.fillRect(x - w / 2, by, w * p, 3);
+    }
+    // Cada torre es distinta: ballesta, cañón, cristal de hielo y pararrayos.
+    function figura(id, nv, ang, T0) {
+      const L = nv >= 3 ? '#8f95a3' : '#8d6b4a';
+      if (id !== 'demo') { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-17, 8, 40, 9); caja3(-17, -5, 34, 20, L); g.fillStyle = 'rgba(0,0,0,.2)'; for (const [a, b] of [[-13, 3], [-2, 7], [7, 2]]) g.fillRect(a, b, 7, 2); g.fillStyle = L; for (const a of [-17, -5, 8]) g.fillRect(a, -10, 9, 6); g.fillStyle = 'rgba(255,255,255,.3)'; for (const a of [-17, -5, 8]) g.fillRect(a, -10, 9, 2); }
+      g.save(); g.translate(0, -12);
+      if (id === 'arquero') { g.rotate(ang); g.fillStyle = '#6d4424'; g.fillRect(-9, -3, 22, 6); g.strokeStyle = '#b7d96a'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(2, -13); g.quadraticCurveTo(14, 0, 2, 13); g.stroke(); g.strokeStyle = '#f3ecd8'; g.lineWidth = 1; g.beginPath(); g.moveTo(2, -13); g.lineTo(-6, 0); g.lineTo(2, 13); g.stroke(); g.fillStyle = '#f3ecd8'; g.fillRect(-6, -1, 24, 2); }
+      else if (id === 'tnt') { g.rotate(ang); g.fillStyle = '#2c2a35'; g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill(); g.fillStyle = '#4b4858'; g.fillRect(-2, -7, 22, 14); g.fillStyle = '#6d697d'; g.fillRect(-2, -7, 22, 3); g.fillStyle = '#ff6b5e'; g.fillRect(15, -8, 5, 16); g.fillStyle = '#ff6b5e'; g.fillRect(-7, -4, 6, 8); }
+      else if (id === 'hielo') { const s = Math.sin(T0 * 2.4) * 2; brillo(0, -4 + s, 24, '#59cfff', 0.6); g.fillStyle = '#7fe3ff'; g.beginPath(); g.moveTo(0, -20 + s); g.lineTo(9, -5 + s); g.lineTo(0, 9 + s); g.lineTo(-9, -5 + s); g.closePath(); g.fill(); g.fillStyle = '#d9f8ff'; g.beginPath(); g.moveTo(0, -20 + s); g.lineTo(-9, -5 + s); g.lineTo(-1, -4 + s); g.closePath(); g.fill(); g.fillStyle = '#3fa8d8'; g.beginPath(); g.moveTo(0, 9 + s); g.lineTo(9, -5 + s); g.lineTo(0, -4 + s); g.closePath(); g.fill(); }
+      else { g.fillStyle = '#b8742f'; g.fillRect(-3, -12, 6, 20); g.fillStyle = '#e29a4c'; for (const a of [-1, -6, -11]) g.fillRect(-7, a, 14, 3); brillo(0, -17, 20, '#ffe066', 0.5 + Math.sin(T0 * 9) * 0.22); g.fillStyle = '#fff3a8'; g.fillRect(-5, -22, 10, 10); if (Math.sin(T0 * 13) > 0.72) { g.strokeStyle = '#fff'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(4, -18); g.lineTo(11, -23); g.lineTo(9, -14); g.lineTo(17, -17); g.stroke(); } }
+      g.restore();
     }
     function torre(t, sel) {
-      const def = TORRES.find((x) => x.id === t.id);
-      g.save(); g.translate(t.x, t.y);
-      g.fillStyle = '#5b4a38'; g.fillRect(-15, -4, 30, 18); g.fillStyle = '#7a6550'; g.fillRect(-15, -4, 30, 4);
-      g.fillStyle = def.color; g.fillRect(-9, -15, 18, 14); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-9, -15, 18, 3);
-      g.rotate(t.ang); g.fillStyle = '#2a1c14'; g.fillRect(2, -2, 12, 4); g.restore();
-      for (let i = 0; i < t.nv; i++) { g.fillStyle = '#ffd36a'; g.fillRect(t.x - 12 + i * 7, t.y + 11, 5, 3); }
-      if (sel) { g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5; g.setLineDash([4, 4]); g.beginPath(); g.arc(t.x, t.y, alcance(t), 0, 7); g.stroke(); g.setLineDash([]); g.strokeStyle = '#ffd36a'; g.strokeRect(t.x - 20, t.y - 20, 40, 40); }
+      if (sel) { const R = alcance(t), h = g.createRadialGradient(t.x, t.y, R * 0.3, t.x, t.y, R); h.addColorStop(0, 'rgba(255,211,106,.04)'); h.addColorStop(1, 'rgba(255,211,106,.26)'); g.fillStyle = h; g.beginPath(); g.arc(t.x, t.y, R, 0, 7); g.fill(); g.strokeStyle = '#ffd36a'; g.lineWidth = 1.6; g.stroke(); }
+      g.save(); g.translate(t.x, t.y + 3); figura(t.id, t.nv, t.ang, G.t); g.restore();
+      for (let i = 0; i < t.nv; i++) { g.fillStyle = 'rgba(30,14,6,.7)'; g.fillRect(t.x - 15 + i * 8, t.y + 12, 6, 5); g.fillStyle = '#ffd36a'; g.fillRect(t.x - 14 + i * 8, t.y + 13, 4, 3); }
     }
     function dibujar() {
-      g.fillStyle = '#1b2a1c'; g.fillRect(0, 0, LW, LH);
-      const sx = G && G.sacudida > 0 ? (rr() - 0.5) * 5 : 0; g.save(); g.translate(sx, 0);
-      for (let f = 0; f < FILAS; f++) for (let c = 0; c < COLS; c++) {
-        const x = c * CEL, y = GY + f * CEL, cam = esCamino.has(f * COLS + c);
-        g.fillStyle = cam ? '#7a6244' : ((f + c) % 2 ? '#2a4a2b' : '#305331'); g.fillRect(x, y, CEL, CEL);
-        if (cam) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x + 4, y + 4, 8, 6); g.fillRect(x + 30, y + 28, 10, 6); }
-      }
-      for (const a of adorno) { const x = a.c * CEL + CEL / 2, y = GY + a.f * CEL + CEL / 2; if (G && G.torres.some((t) => t.f === a.f && t.c === a.c)) continue; if (a.t === 0) { g.fillStyle = '#1f3a20'; g.fillRect(x - 6, y - 4, 12, 9); g.fillStyle = '#3f7a40'; g.fillRect(x - 5, y - 6, 4, 4); } else if (a.t === 1) { g.fillStyle = '#6b6b6b'; g.fillRect(x - 5, y, 10, 6); } else if (a.t === 2 && a.r > 0.5) { g.fillStyle = '#ff6b8a'; g.fillRect(x - 1, y - 2, 3, 3); g.fillStyle = '#3f7a40'; g.fillRect(x, y + 1, 1, 5); } }
-      // taberna (meta)
-      const [mx, my] = ruta[ruta.length - 2]; g.fillStyle = '#4a2f1f'; g.fillRect(mx - 20, my - 8, 40, 26); g.fillStyle = '#c0392b'; g.beginPath(); g.moveTo(mx - 24, my - 8); g.lineTo(mx, my - 26); g.lineTo(mx + 24, my - 8); g.fill(); g.fillStyle = '#ffd36a'; g.fillRect(mx - 4, my + 2, 8, 16);
+      const T0 = G ? G.t : 0; g.fillStyle = '#1b2a1c'; g.fillRect(0, 0, LW, LH);
+      const sx = G && G.sacudida > 0 && !AX.reducido() ? (Math.random() - 0.5) * 5 : 0; g.save(); g.translate(sx, 0);
+      g.drawImage(terreno, 0, 0, LW, LH);
+      for (const a of adorno) if (!G || !G.torres.some((t) => t.f === a.f && t.c === a.c)) detalle(a);
+      // Taberna (meta), con las ventanas encendidas
+      const [mx, my] = ruta[ruta.length - 2], my2 = my + 4; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(mx - 21, my2 + 15, 48, 6);
+      caja3(mx - 20, my2 - 10, 40, 28, '#8a5a34'); g.fillStyle = '#5b3820'; g.fillRect(mx - 20, my2 + 2, 40, 2.5); g.fillRect(mx - 20, my2 - 10, 3, 28); g.fillRect(mx + 17, my2 - 10, 3, 28);
+      for (let k = 0; k < 5; k++) { g.fillStyle = k % 2 ? '#a83232' : '#c74038'; g.fillRect(mx - 26 + k * 5, my2 - 14 - k * 5, 52 - k * 10, 5.5); }
+      g.fillStyle = '#3a2216'; g.fillRect(mx - 5, my2 + 4, 10, 14); g.fillStyle = '#ffdf8c'; g.fillRect(mx - 15, my2 - 6, 7, 7); g.fillRect(mx + 8, my2 - 6, 7, 7); brillo(mx, my2, 46, '#ff9a3c', 0.42 + Math.sin(T0 * 7) * 0.05);
       if (G) {
-        const sel = G.torre;
-        for (const t of G.torres) torre(t, t === sel);
-        for (const e of G.enemigos) enemigo(e);
-        for (const b of G.balas) { g.fillStyle = b.def.color; if (b.def.id === 'tnt') { g.fillStyle = '#ff6b5e'; g.fillRect(b.x - 4, b.y - 4, 8, 8); g.fillStyle = '#fff'; g.fillRect(b.x - 1, b.y - 6, 2, 2); } else { g.beginPath(); g.arc(b.x, b.y, b.def.id === 'hielo' ? 4 : 2.5, 0, 7); g.fill(); } }
-        for (const ef of G.efectos) {
-          if (ef.tipo === 'boom') { g.globalAlpha = ef.v / 0.35; g.fillStyle = '#ffb347'; g.beginPath(); g.arc(ef.x, ef.y, ef.r * (1.2 - ef.v), 0, 7); g.fill(); g.globalAlpha = 1; }
-          else if (ef.tipo === 'rayo') { g.globalAlpha = Math.min(1, ef.v * 6); g.strokeStyle = '#fff6b0'; g.lineWidth = 3; g.beginPath(); ef.pts.forEach(([x, y], i) => { if (i) g.lineTo(x + (rr() - 0.5) * 6, y + (rr() - 0.5) * 6); else g.moveTo(x, y); }); g.stroke(); g.globalAlpha = 1; }
-          else if (ef.tipo === 'sube') { g.globalAlpha = ef.v / 0.4; g.strokeStyle = '#ffd36a'; g.lineWidth = 2; g.beginPath(); g.arc(ef.x, ef.y, 12 + (0.4 - ef.v) * 40, 0, 7); g.stroke(); g.globalAlpha = 1; }
-          else { g.globalAlpha = Math.max(0, ef.v * 2); g.fillStyle = ef.color; g.fillRect(ef.x - 2, ef.y - 2, 4, 4); g.globalAlpha = 1; }
+        const pone = G.sel != null && !G.torre && !G.enOleada; if (pone) { g.fillStyle = `rgba(255,255,255,${0.06 + Math.sin(T0 * 3) * 0.035})`; for (const a of adorno) if (!G.torres.some((t) => t.f === a.f && t.c === a.c)) g.fillRect(a.c * CEL + 5, GY + a.f * CEL + 5, CEL - 10, CEL - 10); }
+        for (const t of G.torres) torre(t, t === G.torre);
+        for (const e of G.enemigos.slice().sort((a, b) => posEn(a.s)[1] - posEn(b.s)[1])) enemigo(e);
+        for (const b of G.balas) {
+          if (b.def.id === 'tnt') { brillo(b.x, b.y, 13, '#ff8a3c', 0.6); caja3(b.x - 5, b.y - 5, 10, 10, '#e8503e'); g.fillStyle = '#fff'; g.fillRect(b.x - 5, b.y - 1.5, 10, 3); }
+          else { brillo(b.x, b.y, b.def.id === 'hielo' ? 14 : 9, b.def.color, 0.75); g.fillStyle = '#fff'; g.fillRect(b.x - 2, b.y - 2, 4, 4); }
         }
-        g.textAlign = 'center'; for (const t of G.textos) { g.globalAlpha = Math.min(1, t.v * 2); g.fillStyle = '#ffd38a'; g.font = `700 ${t.grande ? 15 : 12}px Georgia, serif`; g.fillText(t.txt, t.x, t.y); } g.globalAlpha = 1;
+        for (const ef of G.efectos) {
+          if (ef.tipo === 'boom') { const p = 1 - ef.v / 0.35; brillo(ef.x, ef.y, ef.r * (1 + p * 0.5), '#ff9a3c', 1 - p); g.globalAlpha = 1 - p; g.strokeStyle = '#ffe3a8'; g.lineWidth = 4 * (1 - p) + 0.5; g.beginPath(); g.arc(ef.x, ef.y, ef.r * (0.35 + p * 0.75), 0, 7); g.stroke(); for (let k = 0; k < 9; k++) { const a = k * 0.7, q = ef.r * p * 1.15; g.fillStyle = k % 2 ? '#ffd36a' : '#ff6b3c'; g.fillRect(ef.x + Math.cos(a) * q - 3, ef.y + Math.sin(a) * q - 3, 6, 6); } g.globalAlpha = 1; }
+          else if (ef.tipo === 'rayo') { g.lineJoin = 'round'; for (const [w, c, a] of [[8, '#ffe066', 0.28], [3.6, '#fff0a0', 0.8], [1.4, '#fff', 1]]) { g.globalAlpha = Math.min(1, ef.v * 6) * a; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); ef.pts.forEach(([x, y], i) => { if (!i) { g.moveTo(x, y - 14); return; } const [x0, y0] = ef.pts[i - 1]; for (let k = 1; k < 4; k++) g.lineTo(x0 + (x - x0) * k / 4 + (Math.random() - 0.5) * 11, y0 + (y - y0) * k / 4 + (Math.random() - 0.5) * 11); g.lineTo(x, y); }); g.stroke(); } g.globalAlpha = 1; const u = ef.pts[ef.pts.length - 1]; brillo(u[0], u[1], 22, '#ffe066', Math.min(1, ef.v * 5)); }
+          else if (ef.tipo === 'sube') { const p = 1 - ef.v / 0.4; brillo(ef.x, ef.y, 34, '#ffd36a', 1 - p); g.globalAlpha = Math.max(0, 1 - p); g.strokeStyle = '#ffd36a'; g.lineWidth = 2.5; g.beginPath(); g.arc(ef.x, ef.y, 12 + p * 24, 0, 7); g.stroke(); g.globalAlpha = 1; }
+          else { g.globalAlpha = Math.max(0, Math.min(1, ef.v * 2)); g.fillStyle = ef.color; g.fillRect(ef.x - 2.5, ef.y - 2.5, 5, 5); g.globalAlpha = 1; }
+        }
+        g.textAlign = 'center'; for (const t of G.textos) { g.globalAlpha = Math.max(0, Math.min(1, t.v * 2)); g.font = `600 ${t.grande ? 18 : 14}px Grenze, Georgia, serif`; g.lineWidth = 3; g.strokeStyle = 'rgba(20,8,30,.75)'; g.strokeText(t.txt, t.x, t.y); g.fillStyle = '#ffd97a'; g.fillText(t.txt, t.x, t.y); } g.globalAlpha = 1;
       }
       g.restore();
       hud(); if (G) barra();
     }
+    const redondo = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); };
+    const tecla = (b, c) => { redondo(b.x, b.y, b.w, b.h, 11, c || 'rgba(255,255,255,.13)'); redondo(b.x + 1, b.y + 1, b.w - 2, b.h * 0.46, [10, 10, 4, 4], c ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.1)'); };
     function hud() {
-      g.fillStyle = 'rgba(10,7,18,.85)'; g.fillRect(0, 0, LW, TOPE - 6);
-      g.textAlign = 'left'; g.font = '700 17px Georgia, serif'; g.fillStyle = '#ffd36a'; g.fillText(G ? `$ ${G.oro}` : '$ 0', 10, 24);
+      g.fillStyle = '#120c1e'; g.fillRect(0, 0, LW, TOPE - 6);
+      g.textAlign = 'left'; g.font = '600 17px Grenze, Georgia, serif'; g.fillStyle = '#ffd36a'; g.fillText(G ? `$ ${G.oro}` : '$ 0', 10, 24);
       g.fillStyle = '#ff7a8a'; g.fillText(G ? `♥ ${G.vidas}` : '♥ 20', 10, 46);
-      g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '700 15px Georgia, serif'; g.fillText(G ? `Oleada ${G.oleada}` : '', 108, 24);
-      g.fillStyle = '#cdbb9c'; g.font = '11px sans-serif'; if (G) g.fillText(G.enOleada ? `Quedan ${G.cola.length + G.enemigos.length}` : (G.oleada ? 'Oleada superada' : 'Prepara tus torres'), 108, 42);
+      g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '600 15px Grenze, Georgia, serif'; g.fillText(G ? `Oleada ${G.oleada}` : '', 108, 24);
+      g.fillStyle = '#cdbb9c'; g.font = '11px Figtree, system-ui, sans-serif'; if (G) g.fillText(G.enOleada ? `Quedan ${G.cola.length + G.enemigos.length}` : (G.oleada ? 'Oleada superada' : 'Prepara tus torres'), 108, 42);
       if (G) {
         zonas.splice(0, zonas.length);
         const b1 = { x: 154, y: 8, w: 44, h: 36, tx: G.vel === 1 ? '×1' : '×2', id: 'vel' }, b2 = { x: 202, y: 8, w: 52, h: 36, tx: G.auto ? 'Auto ✓' : 'Auto', id: 'auto' };
-        for (const b of [b1, b2]) { zonas.push(b); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(b.x, b.y, b.w, b.h); g.fillStyle = '#fff'; g.font = '700 13px sans-serif'; g.fillText(b.tx, b.x + b.w / 2, b.y + 23); }
+        for (const b of [b1, b2]) { zonas.push(b); tecla(b, b.id === 'auto' && G.auto ? '#3fae6b' : b.id === 'vel' && G.vel > 1 ? '#e0862c' : null); g.fillStyle = '#fff'; g.font = '700 13px Figtree, system-ui, sans-serif'; g.fillText(b.tx, b.x + b.w / 2, b.y + 23); }
       }
     }
     const zonas = [];
@@ -252,26 +300,26 @@
       const y = LH - BARRA; g.fillStyle = 'rgba(10,7,18,.92)'; g.fillRect(0, y, LW, BARRA);
       if (G.torre) {
         const t = G.torre, def = TORRES.find((x) => x.id === t.id);
-        g.textAlign = 'left'; g.fillStyle = '#ffd38a'; g.font = '700 14px Georgia, serif'; g.fillText(`${def.nombre} · nivel ${t.nv}`, 10, y + 20);
-        g.fillStyle = '#cdbb9c'; g.font = '11.5px sans-serif'; g.fillText(`Daño ${(def.dano * (1 + 0.55 * (t.nv - 1))).toFixed(0)} · Alcance ${alcance(t).toFixed(0)}`, 10, y + 36);
+        g.textAlign = 'left'; g.fillStyle = '#ffd38a'; g.font = '600 14px Grenze, Georgia, serif'; g.fillText(`${def.nombre} · nivel ${t.nv}`, 10, y + 20);
+        g.fillStyle = '#cdbb9c'; g.font = '11.5px Figtree, system-ui, sans-serif'; g.fillText(`Daño ${(def.dano * (1 + 0.55 * (t.nv - 1))).toFixed(0)} · Alcance ${alcance(t).toFixed(0)}`, 10, y + 36);
         const ok = t.nv < 4 && G.oro >= costoMejora(t);
-        const bm = { x: 10, y: y + 46, w: 130, h: 38, id: 'mejorar', tx: t.nv >= 4 ? 'Nivel máximo' : `Mejorar $${costoMejora(t)}`, on: ok }, bv = { x: 148, y: y + 46, w: 90, h: 38, id: 'vender', tx: `Vender $${valorVenta(t)}`, on: true }, bc = { x: 246, y: y + 46, w: 46, h: 38, id: 'cerrar', tx: 'X', on: true };
-        for (const b of [bm, bv, bc]) { zonas.push(b); g.fillStyle = b.on ? 'rgba(255,179,71,.28)' : 'rgba(255,255,255,.08)'; g.fillRect(b.x, b.y, b.w, b.h); g.fillStyle = b.on ? '#fff' : '#8d7f68'; g.textAlign = 'center'; g.font = '700 12.5px sans-serif'; g.fillText(b.tx, b.x + b.w / 2, b.y + 24); }
+        const bm = { x: 10, y: y + 46, w: 130, h: 38, id: 'mejorar', tx: t.nv >= 4 ? 'Nivel máximo' : `Mejorar $${costoMejora(t)}`, on: ok }, bv = { x: 148, y: y + 46, w: 90, h: 38, id: 'vender', tx: `Vender $${valorVenta(t)}`, on: true }, bc = { x: 246, y: y + 46, w: 46, h: 38, id: 'cerrar', tx: '✕', on: true };
+        for (const b of [bm, bv, bc]) { zonas.push(b); tecla(b, b.on && b.id === 'mejorar' ? '#d9822b' : null); g.fillStyle = b.on ? '#fff' : '#8d7f68'; g.textAlign = 'center'; g.font = '700 12.5px Figtree, system-ui, sans-serif'; g.fillText(b.tx, b.x + b.w / 2, b.y + 24); }
       } else {
-        g.textAlign = 'left'; g.fillStyle = '#cdbb9c'; g.font = '11.5px sans-serif'; g.fillText(G.oleada === 0 || !G.enOleada ? 'Elige una torre y toca un espacio libre.' : 'Toca una torre para mejorarla.', 10, y + 14);
+        g.textAlign = 'left'; g.fillStyle = '#cdbb9c'; g.font = '11.5px Figtree, system-ui, sans-serif'; g.fillText(G.oleada === 0 || !G.enOleada ? 'Elige una torre y toca un espacio libre.' : 'Toca una torre para mejorarla.', 10, y + 14);
         TORRES.forEach((t, i) => {
           const b = { x: 6 + i * 72, y: y + 20, w: 68, h: 66, id: 'torre' + i, i }; zonas.push(b);
-          g.fillStyle = G.sel === i ? 'rgba(255,179,71,.3)' : 'rgba(255,255,255,.08)'; g.fillRect(b.x, b.y, b.w, b.h);
-          if (G.sel === i) { g.strokeStyle = '#ffb347'; g.lineWidth = 2; g.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2); }
-          g.fillStyle = t.color; g.fillRect(b.x + 24, b.y + 7, 20, 18); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(b.x + 24, b.y + 7, 20, 3);
-          g.textAlign = 'center'; g.fillStyle = G.oro >= t.costo ? '#fff' : '#8d7f68'; g.font = '700 11px sans-serif'; g.fillText(t.corto, b.x + 34, b.y + 42); g.fillStyle = G.oro >= t.costo ? '#ffd36a' : '#8d7f68'; g.fillText(`$${t.costo}`, b.x + 34, b.y + 58);
+          tecla(b, G.sel === i ? '#a8662a' : null);
+          if (G.sel === i) { g.strokeStyle = '#ffb347'; g.lineWidth = 2; g.beginPath(); if (g.roundRect) g.roundRect(b.x, b.y, b.w, b.h, 11); else g.rect(b.x, b.y, b.w, b.h); g.stroke(); }
+          g.save(); g.globalAlpha = G.oro >= t.costo ? 1 : 0.45; g.translate(b.x + 34, b.y + 25); g.scale(0.62, 0.62); figura(t.id, 1, -0.5, G.t); g.restore();
+          g.textAlign = 'center'; g.fillStyle = G.oro >= t.costo ? '#fff' : '#8d7f68'; g.font = '700 11px Figtree, system-ui, sans-serif'; g.fillText(t.corto, b.x + 34, b.y + 47); g.fillStyle = G.oro >= t.costo ? '#ffd36a' : '#8d7f68'; g.fillText(`$${t.costo}`, b.x + 34, b.y + 60);
         });
       }
       if (!G.enOleada && !G.fin) {
         const bt = { x: 70, y: GY + FILAS * CEL - 40, w: 160, h: 34, id: 'oleada' }; zonas.push(bt);
-        g.fillStyle = 'rgba(255,179,71,.92)'; g.fillRect(bt.x, bt.y, bt.w, bt.h); g.fillStyle = '#24160b'; g.textAlign = 'center'; g.font = '700 14px Georgia, serif'; g.fillText(G.oleada === 0 ? '¡Primera oleada!' : `Oleada ${G.oleada + 1}`, bt.x + bt.w / 2, bt.y + 22);
+        g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 14; g.shadowOffsetY = 4; redondo(bt.x, bt.y, bt.w, bt.h, 17, '#ffb347'); g.restore(); tecla(bt, '#ffa733'); g.fillStyle = '#24160b'; g.textAlign = 'center'; g.font = '600 14px Grenze, Georgia, serif'; g.fillText(G.oleada === 0 ? '¡Primera oleada!' : `Oleada ${G.oleada + 1}`, bt.x + bt.w / 2, bt.y + 22);
       }
-      if (G.jefeAviso > 0) { g.globalAlpha = Math.min(1, G.jefeAviso); g.fillStyle = '#ff6b5e'; g.font = '700 22px Georgia, serif'; g.textAlign = 'center'; g.fillText('¡Llega un gólem!', LW / 2, GY + 30); g.globalAlpha = 1; }
+      if (G.jefeAviso > 0) { g.globalAlpha = Math.min(1, G.jefeAviso); g.fillStyle = '#ff6b5e'; g.font = '600 22px Grenze, Georgia, serif'; g.textAlign = 'center'; g.fillText('¡Llega un gólem!', LW / 2, GY + 30); g.globalAlpha = 1; }
     }
     function bucle(ahora) {
       if (!vivo) return; raf = requestAnimationFrame(bucle);

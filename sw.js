@@ -1,9 +1,9 @@
 // Guarda la app para que abra sin conexión. Siempre pide primero a internet (sin usar copias viejas del navegador)
 // y solo usa lo guardado cuando no hay conexión, así las versiones nuevas llegan a todos.
-const CACHE = 'antraxcraft-v30';
-const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'atrapagemas.js', 'candy.js', 'trivia_datos.js', 'trivia.js', 'memoria.js', 'defensa.js', 'corredor.js', 'forja.js', 'pesca.js', 'extras.js', 'cartas.js', 'staff.js', 'motor_cartas.js', 'cartas.json', 'modpack.json', 'comunidad.js', 'bloqueo.js', 'personal.js', 'comunidad.json', 'minadatos.js', 'trofeos.js', 'social.js', 'recompensas.js', 'premios_app.json', 'config.js', 'manifest.webmanifest',
+const CACHE = 'antraxcraft-v31';
+const BASE = ['./', 'index.html', 'styles.css', 'aero.css', 'fondo.js', 'efectos.js', 'aero.js', 'widgets.js', 'fonts/grenze.woff2', 'fonts/figtree.woff2', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'atrapagemas.js', 'candy.js', 'trivia_datos.js', 'trivia.js', 'memoria.js', 'defensa.js', 'corredor.js', 'forja.js', 'pesca.js', 'extras.js', 'cartas.js', 'staff.js', 'motor_cartas.js', 'cartas.json', 'modpack.json', 'comunidad.js', 'bloqueo.js', 'personal.js', 'comunidad.json', 'minadatos.js', 'trofeos.js', 'social.js', 'recompensas.js', 'premios_app.json', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'img/logo-isla.webp', 'img/logo-taberna.webp', 'img/fondo-plaza.webp',
+  'img/logo-isla.webp', 'img/logo-taberna.webp', 'img/fondo-plaza.webp', 'img/fondo-cascadas.webp', 'img/fondo-portal.webp', 'img/fondo-castillo.webp',
   'img/mini/fondo-plaza.jpg', 'img/mini/fondo-cascadas.jpg', 'img/mini/fondo-portal.jpg', 'img/mini/fondo-castillo.jpg'];
 
 self.addEventListener('install', (e) => {

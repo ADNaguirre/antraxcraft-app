@@ -189,7 +189,7 @@
         AX.toast(`Cofre sorpresa: +${fmt(premio)} minerales`); AX.vibrar([20, 30, 20]);
       }
       const ahora = performance.now();
-      if (ahora - ultAnim > 350) { ultAnim = ahora; roca.classList.remove('rompe'); void roca.offsetWidth; roca.classList.add('rompe'); AX.vibrar(12); }
+      if (ahora - ultAnim > 350) { ultAnim = ahora; if (window.FX) FX.desde(roca, { n: 26, fuerza: 380, tam: 11, vida: .9, colores: ['#46d6e0', '#ffd36a', '#ffffff', '#a07bff'] }); roca.classList.remove('rompe'); void roca.offsetWidth; roca.classList.add('rompe'); AX.vibrar(12); }
       // Sin fijar un bloque, al romperlo pasas al siguiente que tu pico permita.
       if (!est.fijo && est.mena < mejorDisp()) { est.mena++; setTimeout(dibujar, 180); }
     }
@@ -208,7 +208,7 @@
       est.toques = (est.toques || 0) + 1;
       const gan = picar(toque());
       AX.vibrar(8);
-      roca.classList.remove('golpe'); void roca.offsetWidth; roca.classList.add('golpe');
+      roca.classList.remove('golpe'); void roca.offsetWidth; roca.classList.add('golpe'); if (window.FX && e.clientX) FX.chispas(e.clientX, e.clientY, { n: 7, arriba: true, fuerza: 230, tam: 8, vida: .6, halo: false, colores: B[est.mena].p ? [].concat(B[est.mena].p).slice(0, 4) : ['#b9a58a', '#8a7a66'] });
       flotante(e.clientX || roca.getBoundingClientRect().left + 60, e.clientY || roca.getBoundingClientRect().top + 40, `+${fmt(gan)}`);
       pintar();
     });
@@ -628,7 +628,7 @@
       g.lineWidth = 3; g.strokeStyle = p.color; g.stroke();
       g.fillStyle = p.color; g.strokeStyle = p.color;
       if (p.id === 'vida') corazon(-7, -6, 2, p.color);
-      else if (p.id === 'doble') { g.font = '700 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('x2', 0, 1); }
+      else if (p.id === 'doble') { g.font = '700 13px Figtree, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('x2', 0, 1); }
       else if (p.id === 'horda') { g.fillRect(-9, -8, 7, 7); g.fillRect(2, -8, 7, 7); g.fillRect(-3.5, 1, 7, 7); }
       else if (p.id === 'calma') { g.fillStyle = '#e8f3ff'; g.beginPath(); g.arc(0, 1, 7, 0, 7); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#ff6b5e'; g.beginPath(); g.moveTo(-9, 9); g.lineTo(9, -9); g.stroke(); }
       else { g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 8, 0, 7); g.stroke(); g.beginPath(); g.moveTo(0, -5); g.lineTo(0, 0); g.lineTo(4, 3); g.stroke(); }
@@ -703,20 +703,20 @@
         if (est.rt - b.t < 0.12 && Math.hypot(b.x - a.x, b.y - a.y) > 0.5) espada(b.x, b.y, Math.atan2(b.y - a.y, b.x - a.x));
       }
       g.textAlign = 'center'; g.textBaseline = 'middle';
-      for (const t of est.textos) { g.globalAlpha = Math.min(1, t.v * 1.5); g.font = '700 15px system-ui, sans-serif'; g.lineWidth = 3; g.strokeStyle = '#10161e'; g.strokeText(t.txt, t.x, t.y); g.fillStyle = t.col; g.fillText(t.txt, t.x, t.y); }
+      for (const t of est.textos) { g.globalAlpha = Math.min(1, t.v * 1.5); g.font = '700 15px Figtree, system-ui, sans-serif'; g.lineWidth = 3; g.strokeStyle = '#10161e'; g.strokeText(t.txt, t.x, t.y); g.fillStyle = t.col; g.fillText(t.txt, t.x, t.y); }
       g.globalAlpha = 1;
       if (est.flash > 0) { g.fillStyle = `rgba(255,90,60,${est.flash * 0.9})`; g.fillRect(-10, -10, LW + 20, LH + 20); }
       g.restore();
       // Marcador, vidas y efectos
       g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-      g.font = '700 30px Georgia, serif'; g.lineWidth = 4; g.strokeStyle = '#0a1018'; g.strokeText(String(est.puntos), 12, 36); g.fillStyle = '#ffffff'; g.fillText(String(est.puntos), 12, 36);
+      g.font = '600 30px Grenze, Georgia, serif'; g.lineWidth = 4; g.strokeStyle = '#0a1018'; g.strokeText(String(est.puntos), 12, 36); g.fillStyle = '#ffffff'; g.fillText(String(est.puntos), 12, 36);
       for (let i = 0; i < MAX_VIDAS; i++) { if (i < est.vidas) corazon(LW - 12 - (MAX_VIDAS - i) * 18, 12, 2, '#ff6b5e'); else if (i < 3) corazon(LW - 12 - (MAX_VIDAS - i) * 18, 12, 2, 'rgba(255,255,255,.18)'); }
       let yy = 50;
       for (const p of PODERES) {
         const v = est.efectos[p.id]; if (!(v > 0)) continue;
         g.fillStyle = 'rgba(10,16,24,.7)'; g.fillRect(12, yy, 92, 14);
         g.fillStyle = p.color; g.fillRect(14, yy + 2, 88 * v / p.dur, 10);
-        g.font = '700 9px system-ui, sans-serif'; g.fillStyle = '#10161e'; g.fillText(p.nombre, 18, yy + 10.5);
+        g.font = '700 9px Figtree, system-ui, sans-serif'; g.fillStyle = '#10161e'; g.fillText(p.nombre, 18, yy + 10.5);
         yy += 18;
       }
     }
@@ -770,8 +770,8 @@
   function abrir(id) {
     const def = LISTA.find((j) => j.id === id);
     if (!def) return;
-    cerrarInterno();
-    const cont = document.getElementById('juego');
+    cerrarInterno(); AX.guardar('ultimoJuego', id);
+    const cont = document.getElementById('juego'); cont.dataset.j = id;
     cont.replaceChildren();
     cont.hidden = false; document.body.classList.add('en-juego');
 
@@ -782,7 +782,7 @@
     const info = el('span', 'juego-info');
     cab.append(volver, titulo, info);
     const cuerpo = el('div', 'juego-cuerpo');
-    cont.append(cab, cuerpo);
+    cont.append(cab, cuerpo); if (window.FX) { FX.ambiente(cont, id); FX.entrada(cont, id, def.nombre); }
 
     const marco = {
       info: (t) => { info.textContent = t; },
@@ -792,7 +792,7 @@
         const caja = el('div', 'fin-caja');
         const b1 = el('button', 'btn-madera chico', 'Jugar otra vez'); b1.type = 'button'; b1.addEventListener('click', otra);
         const b2 = el('button', 'btn-vidrio', 'Salir'); b2.type = 'button'; b2.addEventListener('click', () => history.back());
-        caja.append(el('h3', '', t), el('p', '', texto), b1, b2); v.append(caja); cuerpo.append(v);
+        caja.append(el('h3', '', t), el('p', '', texto), b1, b2); v.append(caja); cuerpo.append(v); if (window.FX) setTimeout(() => caja.isConnected && FX.desde(caja.querySelector('h3'), { n: 34, fuerza: 330, arriba: true, vida: 1.1 }), 180);
       }
     };
     function montar() {

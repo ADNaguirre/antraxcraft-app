@@ -377,20 +377,20 @@
       g.restore();
       for (const p of G.parts) { g.globalAlpha = Math.max(0, Math.min(1, p.v * 2)); g.fillStyle = p.color; g.fillRect(p.x, p.y, p.s, p.s); } g.globalAlpha = 1;
       g.textAlign = 'center';
-      for (const tx of G.textos) { g.globalAlpha = Math.max(0, Math.min(1, tx.v * 2)); g.font = `700 ${tx.tam}px Georgia, serif`; g.fillStyle = tx.color; g.fillText(tx.txt, tx.x, tx.y); } g.globalAlpha = 1;
+      for (const tx of G.textos) { g.globalAlpha = Math.max(0, Math.min(1, tx.v * 2)); g.font = `600 ${tx.tam}px Grenze, Georgia, serif`; g.fillStyle = tx.color; g.fillText(tx.txt, tx.x, tx.y); } g.globalAlpha = 1;
       g.restore();
       hud();
-      if (G.banner) { const b = G.banner, a = Math.min(1, b.t / 0.3, (b.dur - b.t) / 0.2 + 0.01); g.globalAlpha = Math.max(0, Math.min(1, a)); g.font = '700 22px Georgia, serif'; g.textAlign = 'center'; const w = g.measureText(b.txt).width + 28; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(LW / 2 - w / 2, TOP + CEL * 3.2, w, 38); g.fillStyle = b.color || '#ffd38a'; g.fillText(b.txt, LW / 2, TOP + CEL * 3.2 + 27); g.globalAlpha = 1; }
+      if (G.banner) { const b = G.banner, a = Math.min(1, b.t / 0.3, (b.dur - b.t) / 0.2 + 0.01); g.globalAlpha = Math.max(0, Math.min(1, a)); g.font = '600 22px Grenze, Georgia, serif'; g.textAlign = 'center'; const w = g.measureText(b.txt).width + 28; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(LW / 2 - w / 2, TOP + CEL * 3.2, w, 38); g.fillStyle = b.color || '#ffd38a'; g.fillText(b.txt, LW / 2, TOP + CEL * 3.2 + 27); g.globalAlpha = 1; }
     }
     function hud() {
-      const d = G.def; g.textAlign = 'left'; g.fillStyle = '#ffd38a'; g.font = '700 15px Georgia, serif'; g.fillText(`Nivel ${d.n}`, 10, 24);
+      const d = G.def; g.textAlign = 'left'; g.fillStyle = '#ffd38a'; g.font = '600 15px Grenze, Georgia, serif'; g.fillText(`Nivel ${d.n}`, 10, 24);
       g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(LW / 2 - 40, 8, 80, 46);
-      g.fillStyle = G.movs <= 3 ? '#ff6b5e' : '#fff'; g.font = '700 30px Georgia, serif'; g.fillText(String(G.movs), LW / 2, 40);
-      g.fillStyle = '#cdbb9c'; g.font = '11px sans-serif'; g.fillText('movimientos', LW / 2, 51);
-      g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = '700 15px Georgia, serif'; g.fillText(String(G.puntos), LW - 44, 24);
+      g.fillStyle = G.movs <= 3 ? '#ff6b5e' : '#fff'; g.font = '600 30px Grenze, Georgia, serif'; g.fillText(String(G.movs), LW / 2, 40);
+      g.fillStyle = '#cdbb9c'; g.font = '11px Figtree, system-ui, sans-serif'; g.fillText('movimientos', LW / 2, 51);
+      g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = '600 15px Grenze, Georgia, serif'; g.fillText(String(G.puntos), LW - 44, 24);
       // objetivo
       const prog = Math.min(1, (d.tipo === 'puntos' ? G.puntos : G.cuenta) / d.meta);
-      g.textAlign = 'left'; g.fillStyle = '#cdbb9c'; g.font = '12px sans-serif';
+      g.textAlign = 'left'; g.fillStyle = '#cdbb9c'; g.font = '12px Figtree, system-ui, sans-serif';
       const etq = d.tipo === 'puntos' ? `Puntos: ${G.puntos} / ${d.meta}` : d.tipo === 'color' ? `${TIPOS[d.color].n}: ${Math.min(G.cuenta, d.meta)} / ${d.meta}` : `Telarañas: ${Math.min(G.cuenta, d.meta)} / ${d.meta}`;
       if (d.tipo === 'color') g.drawImage(sprite(d.color, ''), 8, 62, 22, 22);
       g.fillText(etq, d.tipo === 'color' ? 34 : 10, 78);
