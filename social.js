@@ -38,7 +38,7 @@
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
-    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', estado.comunidad || 0], ['ins-soporte', estado.soporte || 0]]) {
+    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', (estado.comunidad || 0) + (estado.clan || 0)], ['ins-soporte', estado.soporte || 0]]) {
       const b = $(id); if (!b) continue; b.textContent = n > 99 ? '99+' : String(n); b.hidden = n === 0;
     }
     window.dispatchEvent(new Event('social-cambio'));
@@ -49,7 +49,7 @@
     try {
       const d = await api('/yo');
       const nuevos = d.noLeidos + (d.grupos || 0) > estado.noLeidos, respondido = (d.soporte || 0) > (estado.soporte || 0), cambioVer = !!d.verificada !== estado.verificada;
-      d.noLeidos += d.grupos || 0; estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
+      d.noLeidos += d.grupos || 0; estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, clan: d.clan || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
       if (JSON.stringify(d.equipo || {}) !== JSON.stringify(AX.leer('equipo', {}))) AX.guardar('equipo', d.equipo || {});
       pintarSancion();
       const sv = JSON.stringify(d.servidor || {});

@@ -1,4 +1,9 @@
-# AntraxCraft App v0.31.1
+# AntraxCraft App v0.31.2
+
+## Novedad de la 0.31.2
+- **Invitar al clan**: el líder invita a sus contactos o a cualquier jugador por su nombre. La persona recibe un aviso y acepta o rechaza en Comunidad > Clan; al aceptar entra aunque el clan no esté abierto. Las invitaciones duran 14 días y se pueden cancelar.
+- Las invitaciones y solicitudes de clan suman en la insignia de Comunidad, en la pestaña Clan y en la pantalla de bloqueo.
+- Requiere el `worker.js` nuevo (rutas `/clan/invitar` y `/clan/invitacion`). Publica primero el worker: la tabla `clan_invitaciones` se crea sola. Sin cambios en el mod.
 
 ## Novedad de la 0.31.1
 - **Corregido el congelamiento al escribir** (existía desde la 0.30.0). Con el fondo vivo, `escena.js` quedaba oculta y medía 0 de ancho; al salir el teclado la función `montanas` avanzaba de 0 en 0 y no terminaba nunca. Afectaba a cualquier cuadro de texto y a girar el celular.

@@ -177,6 +177,7 @@
   }
   // Cada aplicación abierta es una entrada del historial: el botón Atrás del teléfono vuelve al inicio.
   function ir(nombre, arriba = true) {
+    if (nombre === 'clan') { Comunidad.irTab('clan'); if (vistaActual === 'comunidad') { Comunidad.repintar(); return; } nombre = 'comunidad'; }   // avisos de clan: directo a su sección
     if (!NOMBRES.includes(nombre)) nombre = 'casa';
     if (nombre === vistaActual) { if (arriba) $('vistas').scrollTop = 0; return; }
     const d = (history.state && history.state.d) || 0;       // cuántas entradas del historial puso la app encima de la pantalla de inicio
@@ -509,7 +510,7 @@
   });
 
   // Al tocar una notificación se abre directo en la sección que corresponde.
-  const destinoNotif = (d) => { if (d && Object.prototype.hasOwnProperty.call(TITULOS, d) && !PROFUNDAS.includes(d)) ir(d); };
+  const destinoNotif = (d) => { if (d === 'clan') { ir('clan'); return; } if (d && Object.prototype.hasOwnProperty.call(TITULOS, d) && !PROFUNDAS.includes(d)) ir(d); };
   destinoNotif0();
   function destinoNotif0() { const d = new URLSearchParams(location.search).get('ir'); if (d) setTimeout(() => destinoNotif(d), 500); }
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => destinoNotif(e.data && e.data.ir));

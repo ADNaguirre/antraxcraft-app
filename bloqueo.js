@@ -9,7 +9,7 @@
 
   // ---------- Avisos ----------
   let remotos = [], remotosT = 0, cargando = false;
-  const IR = { mensajes: 'mensajes', contactos: 'contactos', trofeos: 'trofeos', novedades: 'novedades', comunidad: 'comunidad', servidor: 'inicio', recompensas: 'recompensas', soporte: 'soporte' };
+  const IR = { mensajes: 'mensajes', contactos: 'contactos', trofeos: 'trofeos', novedades: 'novedades', comunidad: 'comunidad', clan: 'clan', servidor: 'inicio', recompensas: 'recompensas', soporte: 'soporte' };
   const ICO = { mensaje: 'mensajes', contacto: 'contactos', noticia: 'novedades', trofeo: 'trofeos', conexion: 'cuenta', comunidad: 'comunidad', soporte: 'soporte' };
   async function cargarRemotos(forzar) {
     const s = window.Social && Social.sesion();
@@ -33,6 +33,7 @@
     if (window.Recompensas && Recompensas.pendienteHoy()) out.push({ ico: 'regalo', titulo: 'Recompensa diaria', texto: 'Tu premio de hoy te espera. ¡Mantén tu racha!', t: now - 2, ir: 'recompensas' });
     const tr = window.Trofeos ? Trofeos.resumen() : null;
     if (tr && tr.listos > 0) out.push({ ico: 'trofeos', titulo: 'Trofeos', texto: tr.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${tr.listos} premios por reclamar`, t: now - 3, ir: 'trofeos' });
+    if (logged && est.clan > 0) out.push({ ico: 'bandera', titulo: 'Clan', texto: est.clan === 1 ? 'Tienes 1 invitación o solicitud de clan' : `Tienes ${est.clan} invitaciones o solicitudes de clan`, t: now - 3.5, ir: 'clan' });
     if (logged && est.comunidad > 0) out.push({ ico: 'comunidad', titulo: 'Comunidad', texto: est.comunidad === 1 ? 'Hay 1 encuesta o sorteo esperándote' : `Hay ${est.comunidad} encuestas o sorteos esperándote`, t: now - 4, ir: 'comunidad' });
     for (const a of remotos) {
       if (a.tipo === 'mensaje' || now - a.t > 86400000) continue;

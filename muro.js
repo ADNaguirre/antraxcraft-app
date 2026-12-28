@@ -109,6 +109,7 @@
     cont.replaceChildren(); const act = async (ruta, cuerpo, ok) => { try { const r = await api(ruta, cuerpo); if (ok) AX.toast(ok); AX.vibrar(12); if (cont.isConnected) pinta(cont, r); Social.refrescarYo(); return r; } catch (e) { AX.toast(e.message); return null; } };
     if (d.mio) miClan(cont, d, act);
     else {
+      if ((d.invitaciones || []).length) cont.append(invitaciones(d, act));
       cont.append(razones('¿Para qué sirve un clan?'));
       if (!d.verificada) cont.append(bot('Verifica tu nombre para entrar a un clan', 'btn-madera', () => Nav.ir('cuenta')));
       else { const p = el('div', 'par-botones'); p.append(bot('Crear mi clan', 'btn-madera', () => crear(act), 'bandera')); cont.append(p); }
@@ -120,10 +121,38 @@
       if (!d.mio && d.verificada) f.append(c.lleno ? el('small', 'pill-mini', 'Lleno') : c.pedida ? bot('Cancelar', 'btn-vidrio chico', () => act('/clan/unirse', { id: c.id, cancelar: true }, 'Solicitud cancelada')) : bot(c.abierto ? 'Entrar' : 'Pedir entrar', 'btn-madera chico', () => act('/clan/unirse', { id: c.id }, c.abierto ? `¡Bienvenido a ${c.nombre}!` : 'Solicitud enviada al líder'))); q.append(f);
     }); cont.append(q);
   }
+  // Invitaciones que me mandaron: van primero, porque esperan una respuesta.
+  function invitaciones(d, act) {
+    const p = panel(d.invitaciones.length > 1 ? 'Te invitaron a estos clanes' : 'Te invitaron a un clan'); p.classList.add('clan-invit');
+    for (const c of d.invitaciones) {
+      const f = el('div', 'clan-item'), t = el('div', 'clan-tx'), n = el('b', '', c.nombre), a = el('div', 'par-botones'); n.append(etiqueta(c)); t.append(n); if (c.descripcion) t.append(el('p', '', c.descripcion)); t.append(el('small', '', `Te invita ${c.de}. Son ${c.miembros} de ${d.max} personas.`)); f.append(AX.emblema(c.nombre, c.color), t);
+      a.append(c.lleno ? el('small', 'pill-mini', 'Está lleno') : d.verificada ? bot('Aceptar', 'btn-madera chico', async () => { if (await act('/clan/invitacion', { id: c.id, aceptar: true }, `¡Bienvenido a ${c.nombre}!`) && AX.confeti) AX.confeti(); }) : bot('Verificar mi nombre', 'btn-madera chico', () => Nav.ir('cuenta')), bot('Rechazar', 'btn-vidrio chico', () => act('/clan/invitacion', { id: c.id, aceptar: false }, 'Invitación rechazada'))); p.append(f, a);
+    }
+    if (!d.verificada) p.append(el('p', 'nota', 'Para entrar a un clan necesitas verificar tu nombre de Minecraft una sola vez.')); return p;
+  }
+  // Invitar: tus contactos a la mano y un buscador para cualquier otro jugador.
+  async function invitar(d, act) {
+    let m = d.mio, amigos = []; try { amigos = (await api('/contactos')).amigos.map((x) => x.usuario); } catch { /* queda el buscador */ }
+    const f = el('form', 'campo-fila'), q = el('input', 'campo'), l = el('div', 'invitar-lista'), aviso = el('p', 'panel-sub'); let hallados = null; f.noValidate = true; q.type = 'search'; q.maxLength = 16; q.placeholder = 'Nombre del jugador'; q.autocomplete = 'off'; q.autocapitalize = 'off'; q.spellcheck = false; q.enterKeyHint = 'search'; q.setAttribute('aria-label', 'Buscar jugador'); const b = el('button', 'btn-vidrio chico', 'Buscar'); b.type = 'submit'; f.append(q, b);
+    const es = (a, u) => a.toLowerCase() === u.toLowerCase();
+    function fila(u) {
+      const x = el('div', 'persona'), dentro = m.miembros.some((k) => es(k.usuario, u)), ya = (m.invitadas || []).some((k) => es(k.usuario, u)); x.append(AX.avatar(u), el('span', 'persona-tx', u));
+      if (dentro) x.append(el('small', 'pill-mini', 'Ya es del clan')); else { const k = bot(ya ? 'Cancelar' : 'Invitar', (ya ? 'btn-vidrio' : 'btn-madera') + ' chico', async () => { k.disabled = true; const r = await act('/clan/invitar', { usuario: u, cancelar: ya }, ya ? 'Invitación cancelada' : ''); k.disabled = false; if (r) { if (!ya) AX.toast(r.entro ? `${u} ya había pedido entrar. ¡Ya es del clan!` : `Invitación enviada a ${u}`); m = r.mio; pintarLista(); } }); x.append(k); } return x;
+    }
+    function pintarLista() {
+      const libres = d.max - m.miembros.length; aviso.textContent = libres > 0 ? `Quedan ${libres} lugares. La invitación dura 14 días.` : 'Tu clan está lleno.'; l.replaceChildren();
+      if (hallados) { l.append(el('p', 'panel-sub', 'Resultados')); if (!hallados.length) l.append(el('p', 'vacio', 'No hay jugadores con ese nombre en la app. Pídele que cree su cuenta.')); for (const u of hallados) l.append(fila(u)); return; }
+      l.append(el('p', 'panel-sub', 'Tus contactos')); if (!amigos.length) l.append(el('p', 'vacio', 'Todavía no tienes contactos. Busca a la persona por su nombre de Minecraft.')); for (const u of amigos) l.append(fila(u));
+    }
+    q.addEventListener('input', () => { if (!q.value.trim() && hallados) { hallados = null; pintarLista(); } });
+    f.addEventListener('submit', async (e) => { e.preventDefault(); const x = q.value.replace(/[^A-Za-z0-9_]/g, ''); if (x.length < 2) { AX.toast('Escribe al menos 2 letras.'); return; } b.disabled = true; try { hallados = (await api('/usuarios/buscar', { q: x })).usuarios; pintarLista(); } catch (er) { AX.toast(er.message); } b.disabled = false; });
+    pintarLista(); AX.hoja('Invitar al clan', [aviso, f, l]);
+  }
   function miClan(cont, d, act) {
     const m = d.mio, p = el('section', 'panel clan-hero'), cab = el('div', 'clan-cab'), t = el('div'), n = el('h3', '', m.nombre); p.style.setProperty('--c', m.color); n.append(etiqueta(m)); t.append(n, el('p', '', m.descripcion || (m.rol === 'dueno' ? 'Escribe una presentación en Ajustes.' : 'Tu clan en AntraxCraft.')), el('small', '', `Puesto ${m.puesto} de ${d.total} esta semana`)); cab.append(AX.emblema(m.nombre, m.color), t); p.append(cab);
-    const b = el('div', 'par-botones'); b.append(bot('Abrir el chat', 'btn-madera chico', () => Social.abrirGrupo({ id: m.grupo, nombre: m.nombre }), 'mensajes'), bot(m.rol === 'dueno' ? 'Ajustes' : 'Opciones', 'btn-vidrio chico', () => ajustes(m, act), 'ajustes')); p.append(b); cont.append(p);
+    const b = el('div', 'par-botones'), lider = m.rol === 'dueno'; if (lider) { const v = bot('Invitar al clan', 'btn-madera', () => invitar(d, act), 'personamas'); v.classList.add('clan-invitar'); p.append(v); } b.append(bot('Abrir el chat', (lider ? 'btn-vidrio' : 'btn-madera') + ' chico', () => Social.abrirGrupo({ id: m.grupo, nombre: m.nombre }), 'mensajes'), bot(m.rol === 'dueno' ? 'Ajustes' : 'Opciones', 'btn-vidrio chico', () => ajustes(m, act), 'ajustes')); p.append(b); cont.append(p);
     if (m.solicitudes.length) { const s = panel('Quieren entrar'); for (const u of m.solicitudes) { const f = el('div', 'persona'), a = el('span', 'acciones-fila'); a.append(bot('Aceptar', 'btn-madera chico', () => act('/clan/responder', { usuario: u, aceptar: true }, `${u} ya es del clan`)), bot('Rechazar', 'btn-vidrio chico', () => act('/clan/responder', { usuario: u, aceptar: false }))); const av = AX.avatar(u); av.addEventListener('click', () => Comunidad.verPerfil(u)); f.append(av, el('span', 'persona-tx', u), a); s.append(f); } cont.append(s); }
+    if ((m.invitadas || []).length) { const s = panel('Invitaciones enviadas', 'Falta que respondan.'); for (const x of m.invitadas) { const f = el('div', 'persona fila-corta'), t = el('span', 'persona-tx'), av = AX.avatar(x.usuario); av.addEventListener('click', () => Comunidad.verPerfil(x.usuario)); t.append(el('strong', '', x.usuario), el('small', '', AX.hace(x.t))); f.append(av, t, bot('Cancelar', 'btn-vidrio chico', () => act('/clan/invitar', { usuario: x.usuario, cancelar: true }, 'Invitación cancelada'))); s.append(f); } cont.append(s); }
     const g = panel('Meta de la semana', `Entre todos llevan ${m.semana} puntos. Se reinicia en ${resta(d.termina)}.`), tope = m.metas[m.metas.length - 1].meta, bar = el('div', 'meta-barra'), r = el('i'); r.style.width = Math.min(100, m.semana / tope * 100) + '%'; bar.append(r); for (const x of m.metas) { const k = el('span', x.lista ? 'si' : '', String(x.meta)); k.style.left = x.meta / tope * 100 + '%'; bar.append(k); } g.append(bar);
     m.metas.forEach((x, i) => { const f = el('div', 'meta-fila' + (x.lista ? ' lista' : '')), tx = el('span'); tx.append(el('b', '', `${x.meta} puntos`), el('small', '', `Premio: ${x.premio} puntos para cada quien`)); f.append(tx); if (x.cobrada) f.append(icono('check', 22)); else if (x.lista) { const c = bot('Cobrar', 'btn-madera chico', async () => { const z = await act('/clan/meta', { nivel: i }); if (z && z.puntos) { AX.toast(`+${z.puntos} puntos para la tienda`); if (AX.confeti) AX.confeti(); } }); f.append(c); } else f.append(el('small', '', `Faltan ${x.meta - m.semana}`)); g.append(f); });
     g.append(el('p', 'nota', m.aporte >= m.aporteMinimo ? `Tú aportaste ${m.aporte} puntos.` : `Tú aportaste ${m.aporte}. Llega a ${m.aporteMinimo} para poder cobrar: una misión basta.`), bot('Ir a mis misiones', 'btn-vidrio', () => Nav.ir('misiones'), 'mision')); cont.append(g);
@@ -140,7 +169,7 @@
   }
   function crear(act) {
     const n = el('input', 'campo'), e = el('input', 'campo'), c = campos(null); n.type = e.type = 'text'; n.maxLength = 16; n.placeholder = 'Nombre (3 a 16 letras)'; n.setAttribute('aria-label', 'Nombre del clan'); e.maxLength = 4; e.placeholder = 'Etiqueta: 2 a 4 letras, por ejemplo TAB'; e.setAttribute('aria-label', 'Etiqueta del clan'); e.autocapitalize = 'characters';
-    const h = AX.hoja('Crear clan', [n, e, ...c.nodos, bot('Crear clan', 'btn-madera', async () => { if (await act('/clan/crear', { nombre: n.value, etiqueta: e.value, ...c.valor() }, '¡Clan creado! Invita a tus amigos.')) h.cerrar(); })]);
+    const h = AX.hoja('Crear clan', [n, e, ...c.nodos, bot('Crear clan', 'btn-madera', async () => { const r = await act('/clan/crear', { nombre: n.value, etiqueta: e.value, ...c.valor() }, '¡Clan creado! Ahora invita a tus amigos.'); if (r) { h.cerrar(); setTimeout(() => invitar(r, act), 380); } })]);
   }
   function ajustes(m, act) {
     const l = []; if (m.rol === 'dueno') { const c = campos(m); l.push(...c.nodos, bot('Guardar cambios', 'btn-madera', async () => { if (await act('/clan/editar', c.valor(), 'Clan actualizado')) h.cerrar(); })); }

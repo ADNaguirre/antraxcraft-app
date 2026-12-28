@@ -246,7 +246,7 @@
   }
   function pintarSeg() {
     const s = $('com-seg'); if (!s) return; const n = com ? com.encuestas.filter((e) => !e.cerrada && e.voto === null).length + com.sorteos.filter((x) => !x.cerrado && !x.participo).length : 0;
-    s.replaceChildren(...TABS.map(([id, t, ic]) => { const b = boton('', '', () => { if (tab === id) return; AX.vibrar(5); tab = id; AX.guardar('comunidadTab', id); pintarComunidad(); $('vistas').scrollTop = 0; }); b.append(icono(ic, 18), el('span', '', t)); if (id === 'eventos' && n) b.append(el('span', 'chip-n', String(n))); b.setAttribute('aria-pressed', String(id === tab)); return b; }));
+    s.replaceChildren(...TABS.map(([id, t, ic]) => { const b = boton('', '', () => { if (tab === id) return; AX.vibrar(5); tab = id; AX.guardar('comunidadTab', id); pintarComunidad(); $('vistas').scrollTop = 0; }); b.append(icono(ic, 18), el('span', '', t)); const k = id === 'eventos' ? n : id === 'clan' ? estado().clan || 0 : 0; if (k) b.append(el('span', 'chip-n', String(k))); b.setAttribute('aria-pressed', String(id === tab)); return b; }));
   }
   function pintarComunidad() {
     const cont = $('comunidad-contenido'); if (!cont) return; cont.replaceChildren();
@@ -352,6 +352,7 @@
     else if (nombre === 'comunidad') { pintarComunidad(); cargarComunidad(); }
   }
   setInterval(() => { if (!document.hidden && Nav.actual() === 'ranking') cargarRanking(); }, 60000);
+  window.addEventListener('social-cambio', () => { if (Nav.actual() === 'comunidad') pintarSeg(); });
   setInterval(() => { if (!document.hidden && Nav.actual() === 'comunidad' && tab === 'eventos' && !document.querySelector('.com-modal')) pintarComunidad(); }, 30000);
 
   // Buscar a cualquier jugador y abrir su perfil.
