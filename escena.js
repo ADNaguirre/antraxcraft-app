@@ -18,7 +18,7 @@
   }
 
   function montanas(g, base, amp, color, paso, sem) {
-    const r = AX.rng(sem);
+    const r = AX.rng(sem); paso = Math.max(4, paso || 0);   // con paso 0 el dibujo no terminaría nunca
     g.fillStyle = color; g.beginPath(); g.moveTo(-24, H);
     let x = -24; g.lineTo(x, base - r() * amp);
     while (x < W + 24) { x += paso * (0.6 + r() * 0.8); g.lineTo(x, base - r() * amp); }
@@ -175,7 +175,7 @@
   function cuadro(ahora) {
     if (!corriendo) return;
     raf = requestAnimationFrame(cuadro);
-    if (document.hidden) return;
+    if (document.hidden) return; if (!W) { medir(); if (!W) return; }
     const dtMs = ahora - ultimo;
     if (dtMs < PASO) return;
     ultimo = ahora;
@@ -184,6 +184,10 @@
 
   function medir() {
     const nw = cv.clientWidth, nh = cv.clientHeight;
+    // Oculta detrás del fondo vivo mide 0: no hay nada que dibujar. Se mide de nuevo cuando vuelve a verse.
+    if (nw < 2 || nh < 2) return;
+    // El teclado encoge la pantalla: no se rehace el paisaje mientras se escribe.
+    const a = document.activeElement; if (W && nw === W && a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
     if (nw === W && Math.abs(nh - H) < 120) return;
     W = nw; H = nh;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -202,11 +206,11 @@
     },
     // true: animación continua. false: un solo cuadro quieto (ahorra batería).
     animar(si) {
-      congelada = !si;
+      if (cv) medir(); congelada = !si;
       if (si && !corriendo) { corriendo = true; ultimo = 0; raf = requestAnimationFrame(cuadro); }
       if (!si) { corriendo = false; cancelAnimationFrame(raf); if (cx && W) dibujar(0, 0); }
     },
-    soloParticulas(si) { soloParticulas = si; if (cx && W && !corriendo) dibujar(0, 0); }
+    soloParticulas(si) { soloParticulas = si; if (cv) medir(); if (cx && W && !corriendo) dibujar(0, 0); }
   };
   window.Escena = Escena;
 })();

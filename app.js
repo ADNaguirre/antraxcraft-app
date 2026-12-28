@@ -200,6 +200,12 @@
   $('pill').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !Juegos.activo() && vistaActual !== 'casa') ir('casa'); });
 
+  // ---------- Teclado ----------
+  // Al escribir, el celular puede desplazar la pantalla completa para mostrar el cuadro. Al cerrar el teclado se devuelve a su lugar.
+  const derecho = () => { for (const n of [document.scrollingElement, document.body, $('telefono')]) if (n && (n.scrollTop || n.scrollLeft)) { n.scrollTop = 0; n.scrollLeft = 0; } };
+  $('telefono').addEventListener('scroll', derecho); document.addEventListener('focusout', () => setTimeout(derecho, 120)); window.addEventListener('resize', derecho);
+  document.addEventListener('focusin', (e) => { const n = e.target; if (n.matches && n.matches('input:not([type=checkbox]):not([type=range]):not([type=file]),textarea')) setTimeout(() => { if (document.activeElement === n) n.scrollIntoView({ block: 'nearest' }); }, 320); });
+
   // ---------- Widgets de la pantalla de inicio ----------
   const pad2 = (n) => String(n).padStart(2, '0');
   function relojes() {

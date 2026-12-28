@@ -1,7 +1,13 @@
-# AntraxCraft App v0.31.0
+# AntraxCraft App v0.31.1
+
+## Novedad de la 0.31.1
+- **Corregido el congelamiento al escribir** (existía desde la 0.30.0). Con el fondo vivo, `escena.js` quedaba oculta y medía 0 de ancho; al salir el teclado la función `montanas` avanzaba de 0 en 0 y no terminaba nunca. Afectaba a cualquier cuadro de texto y a girar el celular.
+- **Navegador nuevo**: ningún sitio se incrusta. El worker trae la página pública y la app la muestra limpia en su lector. Búsqueda en la web, videos (se reproducen dentro), Minecraft Wiki, mods de Modrinth y Wikipedia. Solo se sale de la app desde ⋯ > «Abrir fuera de AntraxCraft», con confirmación.
+- Requiere el `worker.js` nuevo (rutas `/nav/leer`, `/nav/buscar`, `/nav/extraer`). Publica primero el worker. Sin cambios en `schema.sql` ni en el mod.
+- Opcional y recomendado: secreto `CLAVE_BUSCADOR` en Cloudflare con una clave gratuita de Tavily.
 
 ## Novedad de la 0.31.0
-- **Navegador** (`navegador.js`): buscador, lector para Minecraft Wiki y Wikipedia, favoritos, historial por cuenta (solo en el celular, se puede apagar o borrar) y ventana privada. Los sitios que no permiten mostrarse dentro de otra app se abren en una pestaña del celular.
+- **Navegador** (`navegador.js`): buscador, lector para Minecraft Wiki y Wikipedia, favoritos, historial por cuenta (solo en el celular, se puede apagar o borrar) y ventana privada. (Rehecho en la 0.31.1.)
 - **Comunidad** en tres secciones (`muro.js`): Muro (textos y fotos, me gusta, comentarios, compartir), Clan (meta semanal con premio, chat propio, solicitudes) y Eventos (sorteos y encuestas). Torneo y Duelos están en Juegos.
 - **Grupos** de conversación de hasta 30 personas con tus contactos.
 - **Buscador** general (`buscador.js`), acceso a tu perfil desde el inicio y botones de cada app siempre arriba a la derecha.

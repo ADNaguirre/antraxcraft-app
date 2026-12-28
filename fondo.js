@@ -87,8 +87,10 @@ void main(){
     return true;
   }
   const ESC = { 3: 0.75, 2: 0.5 };
+  // Con el teclado abierto la pantalla se encoge: el paisaje conserva su tamaño para no redibujarse en cada paso.
+  const escribiendo = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|range|button|submit|file)$/.test(a.type); };
   function medir() {
-    if (!gl) return; const d = Math.min(window.devicePixelRatio || 1, 2) * (ESC[nivel] || .5), w = Math.max(2, Math.round(cv.clientWidth * d)), h = Math.max(2, Math.round(cv.clientHeight * d));
+    if (!gl || (escribiendo() && cv.width > 2 && Math.abs(cv.clientWidth - anchoCss) < 2)) return; anchoCss = cv.clientWidth; const d = Math.min(window.devicePixelRatio || 1, 2) * (ESC[nivel] || .5), w = Math.max(2, Math.round(cv.clientWidth * d)), h = Math.max(2, Math.round(cv.clientHeight * d));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); sucio = true; }
   }
   function dibujar() {
@@ -97,10 +99,10 @@ void main(){
     gl.uniform1f(U.modo, modo); gl.uniform1f(U.partic, 1); gl.uniform1f(U.zoom, 1.08 + focoA * .05); gl.uniform3f(U.ac, ac[0], ac[1], ac[2]); gl.uniform4fv(U.ondas, ondas);
     gl.drawArrays(gl.TRIANGLES, 0, 3); sucio = false;
   }
-  let quietoHasta = 0;
+  let quietoHasta = 0, anchoCss = 0;
   function cuadro(a) {
     raf = 0; if (!vivo) return; raf = requestAnimationFrame(cuadro);
-    if (document.hidden || document.body.classList.contains('en-juego') || !listo || a < quietoHasta) return;
+    if (document.hidden || document.body.classList.contains('en-juego') || !listo || a < quietoHasta || (nivel < 3 && escribiendo())) return;
     // En calidad media el desenfoque cambia de una vez y, con una app abierta, el paisaje queda quieto: no gasta nada detrás.
     if (nivel < 3) { if (foco !== focoA) { focoA = foco; movA = [...mov]; ult = a; dibujar(); return; } if (focoA === 1 && !sucio) return; }
     const activo = Math.abs(foco - focoA) > .004 || Math.abs(mov[0] - movA[0]) + Math.abs(mov[1] - movA[1]) > .01 || (ondas[io * 4 + 3] && seg() - ondas[io * 4 + 2] < 1.6);
@@ -119,7 +121,7 @@ void main(){
       cv = canvas; if (!crear()) return false;
       cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); listo = false; tex = null; document.body.classList.remove('fondo-vivo'); });
       cv.addEventListener('webglcontextrestored', () => { if (crear()) { const u = urlActual; urlActual = ''; window.Fondo.poner(u); } });
-      window.addEventListener('resize', () => { sucio = true; if (vivo && listo) dibujar(); });
+      window.addEventListener('resize', () => { if (escribiendo()) return; sucio = true; if (vivo && listo) dibujar(); });
       return true;
     },
     // id de un fondo animado ("aurora", "nether"...) o la dirección de una imagen

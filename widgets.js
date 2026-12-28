@@ -225,7 +225,7 @@
   let min = -1; setInterval(() => { const m = new Date().getMinutes(); if (m !== min) { min = m; pintar('reloj'); } }, 1000);
   window.addEventListener('social-cambio', () => { if (!sesion()) for (const k of Object.keys(RUTAS)) delete datos[k]; pintar('mensajes'); pintar('recompensas'); traer(); });
   window.addEventListener('trofeos-cambio', () => pintar('trofeos')); window.addEventListener('juego-cerrado', () => pintar('juego'));
-  window.addEventListener('resize', () => { if (!pr) pr = requestAnimationFrame(alDeslizar); });
+  window.addEventListener('resize', () => { if (cuerpo.dataset.vista === 'casa' && !pr) pr = requestAnimationFrame(alDeslizar); });
 
   window.Widgets = {
     pintar, dato(id, d) { datos[id] = d; pintar(id === 'enApp' ? 'servidor' : id); }, editar, editando: () => editando,
