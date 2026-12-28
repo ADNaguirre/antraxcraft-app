@@ -1,4 +1,14 @@
-# AntraxCraft App v0.30.0
+# AntraxCraft App v0.31.0
+
+## Novedad de la 0.31.0
+- **Navegador** (`navegador.js`): buscador, lector para Minecraft Wiki y Wikipedia, favoritos, historial por cuenta (solo en el celular, se puede apagar o borrar) y ventana privada. Los sitios que no permiten mostrarse dentro de otra app se abren en una pestaña del celular.
+- **Comunidad** en tres secciones (`muro.js`): Muro (textos y fotos, me gusta, comentarios, compartir), Clan (meta semanal con premio, chat propio, solicitudes) y Eventos (sorteos y encuestas). Torneo y Duelos están en Juegos.
+- **Grupos** de conversación de hasta 30 personas con tus contactos.
+- **Buscador** general (`buscador.js`), acceso a tu perfil desde el inicio y botones de cada app siempre arriba a la derecha.
+- Inicio más ligero: al deslizar no se recalcula ni se desenfoca nada, y el paisaje se detiene detrás de las apps.
+- Requiere el `worker.js` nuevo. Publica primero el worker; las tablas se crean solas.
+- Con el mod 1.8.0, el código de `/celular` se pide una sola vez.
+
 
 ## Novedad de la 0.30.0: «Aero de taberna»
 - Fondos vivos con WebGL (`fondo.js`): profundidad, faroles, agua y portal, más Aurora, Nether y El vacío. Al abrir una app el paisaje se desenfoca.

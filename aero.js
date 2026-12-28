@@ -17,8 +17,9 @@
   }
   function nivelInicial() {
     const p = pedida(); if (p !== 'auto') return Number(p) || 2;
-    const g = AX.leer('calidadAuto', null); if (g && Date.now() - g.t < 14 * 864e5) return g.n;
-    return (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency || 8) <= 4 ? 2 : 3;
+    // En celulares la automática empieza en media: se ve casi igual y se siente ligera. La alta se elige en Ajustes.
+    const g = AX.leer('calidadAuto', null), tope = matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency || 8) <= 4 ? 2 : 3;
+    return g && Date.now() - g.t < 14 * 864e5 ? Math.min(g.n, tope) : tope;
   }
   function medirFluidez(rondas = 2) {
     if (pedida() !== 'auto' || quieto() || nivel === 1) return;
@@ -34,10 +35,14 @@
     requestAnimationFrame(paso);
   }
 
+  // También se mide mientras deslizas o abres una app, que es cuando un tirón se nota.
+  let malos = 0;
+  function anotarTirones(d) { if (pedida() !== 'auto' || nivel === 1 || d.length < 12) return; const m = [...d].sort((x, y) => x - y)[Math.floor(d.length * .75)]; malos = m > 26 ? malos + 1 : Math.max(0, malos - .5); if (malos >= 3) { malos = 0; ponerNivel(nivel - 1); AX.guardar('calidadAuto', { n: nivel, t: Date.now() }); } }
+
   // ---------- Luz: el brillo del cristal y la profundidad del fondo siguen al celular (o al dedo) ----------
   let lx = 0, ly = 0, plx = 9, pagina = 0, luzRaf = 0, giro0 = null;
   function luz() {
-    luzRaf = 0; if (window.Fondo) Fondo.mover(lx * .8 + pagina * .55, ly);
+    luzRaf = 0; if (window.Fondo) Fondo.mover(lx * .8 + (nivel === 3 ? pagina * .55 : 0), ly);
     if (nivel < 3 || quieto() || Math.abs(lx - plx) < .03) return; plx = lx;
     const v = cuerpo.dataset.vista === 'casa' ? document.querySelectorAll('.gadget,.dock,.app-ico') : document.querySelectorAll('.perfil-tarjeta,.holo');
     for (const n of v) n.style.setProperty('--lx', lx.toFixed(2));
@@ -79,8 +84,10 @@
   function caja(n) { const r = n.getBoundingClientRect(), t = tel.getBoundingClientRect(); return { x: r.left - t.left, y: r.top - t.top, w: r.width, h: r.height, W: t.width, H: t.height }; }
   function puerta(c, tono, abre) {
     const p = el('div', 'puerta'); p.style.setProperty('--tv', tono); tel.append(p);
-    const chico = { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px', borderRadius: Math.min(22, c.w / 3) + 'px' }, todo = { left: 0, top: 0, width: c.W + 'px', height: c.H + 'px', borderRadius: '34px' };
-    const a = p.animate(abre ? [{ ...chico, opacity: 1 }, { ...todo, opacity: .75, offset: .62 }, { ...todo, opacity: 0 }] : [{ ...todo, opacity: 0 }, { ...todo, opacity: .5, offset: .12 }, { ...chico, opacity: .9, offset: .82 }, { ...chico, opacity: 0 }], { duration: abre ? 400 : 340, easing: 'cubic-bezier(.22,.9,.24,1)' });
+    // Solo cambia transform y opacidad: lo mueve la tarjeta gráfica sin recalcular la pantalla.
+    p.style.cssText += `;left:0;top:0;width:${c.W / 4}px;height:${c.H / 4}px;border-radius:9px;transform-origin:0 0`; if (window.Fondo) Fondo.pausa(420);
+    const chico = { transform: `translate3d(${c.x}px,${c.y}px,0) scale(${c.w * 4 / c.W},${c.h * 4 / c.H})` }, todo = { transform: 'translate3d(0,0,0) scale(4)' };
+    const a = p.animate(abre ? [{ ...chico, opacity: 1 }, { ...todo, opacity: .75, offset: .62 }, { ...todo, opacity: 0 }] : [{ ...todo, opacity: 0 }, { ...todo, opacity: .5, offset: .12 }, { ...chico, opacity: .9, offset: .82 }, { ...chico, opacity: 0 }], { duration: abre ? 340 : 300, easing: 'cubic-bezier(.22,.9,.24,1)' });
     a.onfinish = a.oncancel = () => p.remove(); setTimeout(() => p.remove(), 700);
   }
   let vistaPrevia = 'casa';
@@ -91,28 +98,29 @@
     if (tipo === 'abrir') {
       sonar('abrir');
       if (ultimaCaja && Date.now() - ultimaCaja.t < 1500) puerta(ultimaCaja.c, tonoDe(ahora), true);
-      v.animate([{ opacity: 0, transform: 'scale(.93)' }, { opacity: 0, transform: 'scale(.95)', offset: .25 }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.85,.25,1)' });
+      v.animate([{ opacity: 0, transform: 'scale(.93)' }, { opacity: 0, transform: 'scale(.95)', offset: .25 }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.85,.25,1)' });
     } else if (tipo === 'volver') {
       sonar('cerrar'); const ic = iconoDe(antes); if (ic) { const c = caja(ic); if (c.w && c.y > 0 && c.y < c.H && c.x >= 0 && c.x < c.W) puerta(c, tonoDe(antes), false); }
-      v.animate([{ opacity: 0, transform: 'scale(1.09)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.85,.25,1)' });
-    } else v.animate([{ opacity: 0, transform: 'translateX(22px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.85,.25,1)' });
+      v.animate([{ opacity: 0, transform: 'scale(1.09)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.85,.25,1)' });
+    } else v.animate([{ opacity: 0, transform: 'translateX(22px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.85,.25,1)' });
   }
   // La caja del icono se mide al tocarlo: cuando la app ya se abrió, el icono deja de estar en pantalla.
   let ultimaCaja = null;
   document.addEventListener('pointerdown', () => { ultimaCaja = origen ? { c: caja(origen.n), t: Date.now() } : null; }, true);
 
   // ---------- Color de cada app ----------
-  const TONOS = { inicio: '#35d07f', novedades: '#ff9d3c', juegos: '#22b8e6', trofeos: '#f5b92e', recompensas: '#ff5f9e', ranking: '#f0a020', comunidad: '#b45cff', misiones: '#19c39a', tienda: '#ff7a45', cartas: '#7a5cff', staff: '#ff5348', soporte: '#36b6ff', guia: '#c98a4b', ajustes: '#8d98b3', mensajes: '#30cf68', contactos: '#16b8c9', cuenta: '#ffb02e', perfil: '#ffb02e', chat: '#30cf68' };
+  const TONOS = { inicio: '#35d07f', novedades: '#ff9d3c', juegos: '#22b8e6', trofeos: '#f5b92e', recompensas: '#ff5f9e', ranking: '#f0a020', comunidad: '#b45cff', misiones: '#19c39a', tienda: '#ff7a45', cartas: '#7a5cff', staff: '#ff5348', soporte: '#36b6ff', guia: '#c98a4b', ajustes: '#8d98b3', mensajes: '#30cf68', contactos: '#16b8c9', cuenta: '#ffb02e', perfil: '#ffb02e', navegador: '#3d8bff', chat: '#30cf68' };
   const tonoDe = (v) => TONOS[v] || '#8f6bff';
 
   // ---------- Apps abiertas en 3D ----------
   const abiertas = [];     // { id, titulo, nodo }
   function recordar(id, titulo) {
-    if (id === 'casa' || id === 'chat' || id === 'perfil') return;
+    if (id === 'casa' || id === 'chat' || id === 'perfil' || (id === 'navegador' && window.Navegador && Navegador.esPrivado())) return;
     const v = $('v-' + id); if (!v || !v.classList.contains('activa')) return;
     const i = abiertas.findIndex((a) => a.id === id); if (i >= 0) abiertas.splice(i, 1);
-    let nodo = null;
-    if (v.innerHTML.length < 180000) { nodo = v.cloneNode(true); nodo.removeAttribute('id'); nodo.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); nodo.querySelectorAll('canvas,input,textarea,select,video').forEach((n) => n.replaceWith(el('span', 'hueco-mini'))); nodo.style.marginTop = -Math.min(1200, $('vistas').scrollTop) + 'px'; }
+    const alto = Math.min(1200, $('vistas').scrollTop);
+    // La miniatura se copia solo al abrir la vista 3D: copiarla en cada cambio de app causaba tirones.
+    const nodo = () => { const o = $('v-' + id); if (!o || o.innerHTML.length > 180000) return null; const n = o.cloneNode(true); n.removeAttribute('id'); n.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); n.querySelectorAll('canvas,input,textarea,select,video,iframe').forEach((x) => x.replaceWith(el('span', 'hueco-mini'))); n.classList.add('activa'); n.style.marginTop = -alto + 'px'; return n; };
     abiertas.unshift({ id, titulo, nodo }); abiertas.length = Math.min(abiertas.length, 6);
   }
   let flip = null;
@@ -124,7 +132,7 @@
     const esc = el('div', 'flip-escena'), pie = el('div', 'flip-pie'); velo.append(esc, pie); tel.append(velo); flip = velo;
     let pos = 0; const W = tel.clientWidth; const cartas = abiertas.map((a) => {
       const b = el('button', 'flip-carta'); b.type = 'button'; b.setAttribute('aria-label', 'Abrir ' + a.titulo); b.style.setProperty('--tv', tonoDe(a.id));
-      const cab = el('span', 'flip-cab'); const ic = iconoDe(a.id); if (ic) { const c = ic.cloneNode(true); cab.append(c); } cab.append(el('b', '', a.titulo)); const m = el('span', 'flip-mini'); m.setAttribute('aria-hidden', 'true'); m.inert = true; if (a.nodo) { const k = a.nodo.cloneNode(true); k.style.width = W + 'px'; m.append(k); }
+      const cab = el('span', 'flip-cab'); const ic = iconoDe(a.id); if (ic) { const c = ic.cloneNode(true); cab.append(c); } cab.append(el('b', '', a.titulo)); const m = el('span', 'flip-mini'); m.setAttribute('aria-hidden', 'true'); m.inert = true; const k = a.nodo(); if (k) { k.style.width = W + 'px'; m.append(k); }
       b.append(cab, m); b.addEventListener('click', () => { const i = cartas.indexOf(b); if (arrastro) return; if (Math.round(pos) !== i) { ir(i); return; } cerrarFlip(); Nav.ir(a.id); }); esc.append(b); return b;
     });
     if (!cartas.length) esc.append(el('p', 'flip-vacio', 'Aún no has abierto ninguna aplicación. Las que uses aparecerán aquí.'));
@@ -206,7 +214,7 @@
 
   window.Aero = {
     TONOS, tonoDe, atras, animar, recordar, sonar, abrirFlip, cerrarFlip, pintarReloj, relojAnalogo, construir, nivel: () => nivel,
-    pagina(p) { pagina = p; pedirLuz(); },
+    pagina(p) { pagina = p; if (nivel === 3) pedirLuz(); }, anotarTirones,
     alMostrar(v) { cuerpo.style.setProperty('--tv', tonoDe(v)); },
     iniciar() { if (window.Personal) Personal.animar = animar; ponerNivel(nivelInicial()); vistaPrevia = cuerpo.dataset.vista || 'casa'; if (window.Fondo) Fondo.enfocar(vistaPrevia === 'casa'); construir(); setTimeout(() => medirFluidez(), 5000); }
   };

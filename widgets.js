@@ -151,13 +151,19 @@
   const pag = $('paginas'), puntos = $('puntos');
   for (const [i, t] of [[0, 'Aplicaciones'], [1, 'Widgets']]) { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir a ' + t); b.append(el('i'), el('span', '', t)); b.addEventListener('click', () => irPagina(i)); puntos.append(b); }
   function irPagina(i) { pag.scrollTo({ left: i * pag.clientWidth, behavior: AX.reducido() ? 'auto' : 'smooth' }); }
-  let pr = 0;
+  let pr = 0, actualP = -1;
   function alDeslizar() {
     pr = 0; const k = pag.clientWidth ? pag.scrollLeft / pag.clientWidth : 0; if (window.Aero) Aero.pagina(k);
-    [...puntos.children].forEach((b, i) => { const a = 1 - Math.min(1, Math.abs(k - i)); b.style.setProperty('--a', a.toFixed(2)); b.setAttribute('aria-current', a > .5 ? 'page' : 'false'); });
-    if (window.Aero && Aero.nivel() === 3 && !AX.reducido()) [...pag.children].forEach((p, i) => { const d = k - i; p.style.transform = Math.abs(d) < .002 ? '' : `perspective(900px) rotateY(${(d * 26).toFixed(2)}deg) scale(${(1 - Math.abs(d) * .1).toFixed(3)})`; p.style.opacity = String(1 - Math.min(1, Math.abs(d)) * .6); });
+    const n = k > .5 ? 1 : 0; if (n !== actualP) { actualP = n; [...puntos.children].forEach((b, i) => b.setAttribute('aria-current', i === n ? 'page' : 'false')); }
   }
-  pag.addEventListener('scroll', () => { if (!pr) pr = requestAnimationFrame(alDeslizar); }, { passive: true });
+  // Mientras se desliza, el paisaje y las animaciones se detienen: el movimiento lo hace el propio celular, sin recalcular nada.
+  let finD = 0, ritmo = [], antes = 0;
+  const medir = (t) => { if (!finD) return; if (antes) ritmo.push(t - antes); antes = t; requestAnimationFrame(medir); };
+  pag.addEventListener('scroll', () => {
+    if (!pr) pr = requestAnimationFrame(alDeslizar); if (window.Fondo) Fondo.pausa(160);
+    if (!finD) { cuerpo.classList.add('deslizando'); ritmo = []; antes = 0; finD = 1; requestAnimationFrame(medir); } else clearTimeout(finD);
+    finD = setTimeout(() => { finD = 0; cuerpo.classList.remove('deslizando'); if (window.Aero) Aero.anotarTirones(ritmo.slice(0, -8)); }, 140);
+  }, { passive: true });
 
   // ---------- Edición: mantener pulsado, arrastrar, cambiar tamaño, quitar y añadir ----------
   let cw = null, editando = false, hoja = null, arr = null, espera = 0;
@@ -223,7 +229,9 @@
 
   window.Widgets = {
     pintar, dato(id, d) { datos[id] = d; pintar(id === 'enApp' ? 'servidor' : id); }, editar, editando: () => editando,
-    alVolver() { if (editando) return; for (const i of ['mensajes', 'trofeos', 'juego', 'recompensas']) pintar(i); const viejo = AX.leer('wd.contactos', null); if (viejo && Date.now() - viejo.t > 60000) pedir('contactos', true); traer(); },
+    // Se espera a que termine la animación de volver para actualizar los widgets.
+    alVolver() { if (!editando) setTimeout(() => { if (cuerpo.dataset.vista === 'casa') this.refrescar(); }, AX.reducido() ? 0 : 360); },
+    refrescar() { if (editando) return; for (const i of ['mensajes', 'trofeos', 'juego', 'recompensas']) pintar(i); const viejo = AX.leer('wd.contactos', null); if (viejo && Date.now() - viejo.t > 60000) pedir('contactos', true); traer(); },
     alSalir() { editar(false); }, iniciar() { montar(); alDeslizar(); }
   };
 })();

@@ -54,7 +54,7 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', chat: '' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
   const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff' };
@@ -70,7 +70,7 @@
     ic.append(def.pixel || icono(def.ico, 30));
     b.append(ic, el('span', 'app-nom', def.corto || def.nombre));
     if (def.insignia) { const i = el('span', 'insignia'); i.id = def.insignia; i.hidden = true; b.append(i); }
-    b.addEventListener('click', () => { AX.vibrar(8); if (def.juego) Juegos.abrir(def.juego); else if (def.vista) ir(def.vista); });
+    b.addEventListener('click', () => { AX.vibrar(8); if (def.accion) def.accion(); else if (def.juego) Juegos.abrir(def.juego); else if (def.vista) ir(def.vista); });
     return b;
   }
   // Los minijuegos viven en una carpeta: así la pantalla de inicio no se llena de íconos.
@@ -92,6 +92,8 @@
     velo.append(hoja); velo.addEventListener('click', (e) => { if (e.target === velo) velo.remove(); });
     document.getElementById('telefono').append(velo);
   }
+  // «Perfil» abre tu tarjeta; sin sesión, la pantalla para entrar.
+  function miPerfil() { const s = window.Social && Social.sesion(); if (s && window.Comunidad) Comunidad.verPerfil(s.usuario); else ir('cuenta'); }
   function construirCasa() {
     const apps = $('apps'), dock = $('dock');
     apps.append(
@@ -99,6 +101,7 @@
       crearApp({ id: 'recompensas', nombre: 'Recompensas', vista: 'recompensas', ico: 'regalo', tono: '#ff9ad5', insignia: 'ins-recompensas' }),
       crearApp({ id: 'mensajes', nombre: 'Mensajes', vista: 'mensajes', ico: 'mensajes', tono: '#4be08a', insignia: 'ins-mensajes' }),
       crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
+      crearApp({ id: 'navegador', nombre: 'Navegador', vista: 'navegador', ico: 'navegador', tono: '#3d8bff' }),
       crearApp({ id: 'ranking', nombre: 'Ranking', vista: 'ranking', ico: 'ranking', tono: '#ffd36a' }),
       crearApp({ id: 'comunidad', nombre: 'Comunidad', vista: 'comunidad', ico: 'comunidad', tono: '#ff9ad5', insignia: 'ins-comunidad' }),
       crearApp({ id: 'misiones', nombre: 'Misiones', vista: 'misiones', ico: 'mision', tono: '#4be08a' }),
@@ -106,7 +109,7 @@
       crearApp({ id: 'cartas', nombre: 'Cartas', vista: 'cartas', ico: 'cartas', tono: '#8f6bff' }),
       crearApp({ id: 'soporte', nombre: 'Soporte', vista: 'soporte', ico: 'soporte', tono: '#5cd6ff', insignia: 'ins-soporte' }),
       crearApp({ id: 'staff', nombre: 'Staff', vista: 'staff', ico: 'staff', tono: '#ff6b5e' }),
-      crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', ico: 'cuenta', tono: '#ffd36a' }),
+      crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', accion: miPerfil, ico: 'cuenta', tono: '#ffd36a' }),
       crearApp({ id: 'guia', nombre: 'Guía', vista: 'guia', ico: 'guia', tono: '#ffb347' }),
       crearApp({ id: 'discord', nombre: 'Discord', enlace: C.discord, ico: 'chat', tono: '#8f6bff' }),
       crearApp({ id: 'facebook', nombre: 'Facebook', enlace: C.facebook, ico: 'facebook', tono: '#4d7cff' }),
@@ -121,6 +124,25 @@
   }
   construirCasa();
 
+  // Botones de cada app en la barra de arriba, siempre en el mismo lugar.
+  const con = () => window.Social && Social.sesion();
+  const ACCIONES = {
+    mensajes: () => con() && [['lapiz', 'Nuevo chat o grupo', () => Social.nuevoChat()], ['contactos', 'Contactos', () => ir('contactos')]],
+    contactos: () => con() && [['personamas', 'Agregar contacto', () => Social.hojaAgregar()], ['mensajes', 'Mensajes', () => ir('mensajes')]],
+    comunidad: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()], ['novedades', 'Actividad', () => Muro.actividad()]],
+    chat: () => [['aviso', 'Información del chat', () => Social.infoChat()]],
+    ranking: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()]],
+    juegos: () => [['trofeos', 'Trofeos', () => ir('trofeos')]], trofeos: () => [['juegos', 'Juegos', () => ir('juegos')]],
+    recompensas: () => [['mision', 'Misiones', () => ir('misiones')]], misiones: () => [['tienda', 'Tienda', () => ir('tienda')]], tienda: () => [['mision', 'Misiones', () => ir('misiones')]],
+    guia: () => [['soporte', 'Soporte', () => ir('soporte')]], ajustes: () => [['lupa', 'Buscar', () => Buscador.abrir()]], inicio: () => [['guia', 'Cómo jugar', () => ir('guia')]]
+  };
+  function pintarAcciones(n) {
+    const c = $('barra-acciones'); c.replaceChildren(); for (const [ic, et, f] of (ACCIONES[n] && ACCIONES[n]()) || []) { const b = el('button', 'icono-btn'); b.type = 'button'; b.setAttribute('aria-label', et); b.title = et; b.append(icono(ic, 20)); b.addEventListener('click', () => { AX.vibrar(6); f(); }); c.append(b); }
+    $('barra-titulo').classList.toggle('toca', n === 'chat');
+  }
+  $('barra-titulo').addEventListener('click', () => { if (vistaActual === 'chat') Social.infoChat(); });
+  window.addEventListener('social-cambio', () => pintarAcciones(vistaActual));
+
   function mostrar(nombre, arriba = true) {
     const anterior = vistaActual;
     if (window.Aero) { if (anterior !== nombre) Aero.recordar(anterior, TITULOS[anterior] || ''); Aero.alMostrar(nombre); }
@@ -129,6 +151,7 @@
     document.body.dataset.vista = nombre;
     document.querySelectorAll('.vista').forEach((v) => v.classList.toggle('activa', v.id === 'v-' + nombre));
     $('barra-titulo').textContent = nombre === 'chat' ? Nav.tituloChat : (TITULOS[nombre] || '');
+    pintarAcciones(nombre);
     if (arriba) $('vistas').scrollTop = 0;
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
@@ -138,8 +161,19 @@
     if (window.Comunidad) Comunidad.alMostrar(nombre);
     if (window.Extras) Extras.alMostrar(nombre);
     if (window.Cartas) Cartas.alMostrar(nombre);
+    if (window.Navegador) Navegador.alMostrar(nombre);
     if (window.Staff) Staff.alMostrar(nombre);
     if (window.Personal && anterior !== nombre) Personal.animar(nombre === 'casa' ? 'volver' : anterior === 'casa' ? 'abrir' : '');
+  }
+  // Cierra el navegador y regresa a la app desde la que se abrió. Las páginas que se tocaron dentro de un sitio también
+  // cuentan como pasos del historial y no avisan, así que se retrocede hasta llegar al punto de partida.
+  let cerrando = false;
+  const pasos = () => (history.state && history.state.d) || 0;
+  function cerrarNavegador(hasta) {
+    if (cerrando) return; const fin = () => { cerrando = false; const e = history.state || {}; let v = pasos() > 0 && e.app !== 'navegador' ? e.app : 'casa'; if (v === 'chat' && !(window.Social && Social.chatActivo())) v = 'mensajes'; if (v !== vistaActual) mostrar(v, false); };
+    if (pasos() <= hasta) { history.replaceState(null, ''); fin(); return; }
+    cerrando = true; $('navegador-velo').hidden = false; if (window.Navegador) Navegador.soltar(); let n = 0;
+    const sigue = () => { const q = pasos(); if (q > hasta && n++ < 14) { history.go(hasta - q); setTimeout(sigue, 90); } else { $('navegador-velo').hidden = true; fin(); } }; sigue();
   }
   // Cada aplicación abierta es una entrada del historial: el botón Atrás del teléfono vuelve al inicio.
   function ir(nombre, arriba = true) {
@@ -147,22 +181,21 @@
     if (nombre === vistaActual) { if (arriba) $('vistas').scrollTop = 0; return; }
     const d = (history.state && history.state.d) || 0;       // cuántas entradas del historial puso la app encima de la pantalla de inicio
     if (nombre === 'casa') {
-      if (d > 0) history.go(-d);
-      else mostrar('casa');
+      if (vistaActual === 'navegador') cerrarNavegador(0); else if (d > 0) history.go(-d); else mostrar('casa');
       return;
     }
-    if (PROFUNDAS.includes(nombre) || vistaActual === 'casa') history.pushState({ app: nombre, d: d + 1 }, '');
+    if (PROFUNDAS.includes(nombre) || nombre === 'navegador' || vistaActual === 'casa') history.pushState({ app: nombre, d: d + 1 }, '');
     else history.replaceState({ app: nombre, d: Math.max(1, d) }, '');
     mostrar(nombre, arriba);
   }
   window.addEventListener('popstate', (e) => {
-    if (e.state && e.state.juego) return;
+    if (cerrando || (e.state && e.state.juego)) return;
     let destino = (e.state && e.state.app) || 'casa';
     if (destino === 'chat' && !(window.Social && Social.chatActivo())) destino = 'mensajes';
     if (destino === 'perfil' && !(window.Comunidad && Comunidad.perfilActivo())) destino = 'ranking';
     if (destino !== vistaActual && NOMBRES.includes(destino)) mostrar(destino, false);
   });
-  window.Nav = { ir: (n) => ir(n), actual: () => vistaActual, tituloChat: '' };
+  window.Nav = { ir: (n) => ir(n), actual: () => vistaActual, cerrarNavegador, tituloChat: '', titulo: (t) => { Nav.tituloChat = t; if (vistaActual === 'chat') $('barra-titulo').textContent = t; } };
   $('btn-atras').addEventListener('click', () => { AX.vibrar(6); if (PROFUNDAS.includes(vistaActual)) history.back(); else ir('casa'); });
   $('pill').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !Juegos.activo() && vistaActual !== 'casa') ir('casa'); });
@@ -174,6 +207,10 @@
     $('eb-hora').textContent = `${h % 12 || 12}:${pad2(d.getMinutes())}`;
   }
   relojes(); setInterval(relojes, 15000);
+  // Accesos de la cabecera: tu perfil y el buscador de todo el celular
+  $('cab-buscar').append(icono('lupa', 21)); $('cab-buscar').addEventListener('click', () => { AX.vibrar(8); Buscador.abrir(); });
+  function pintarYo() { const b = $('cab-yo'), s = con(); b.replaceChildren(s ? AX.avatar(s.usuario) : icono('cuenta', 21)); b.setAttribute('aria-label', s ? 'Mi perfil' : 'Iniciar sesión'); }
+  $('cab-yo').addEventListener('click', () => { AX.vibrar(8); miPerfil(); }); for (const ev of ['social-cambio', 'fotos-cambio']) window.addEventListener(ev, pintarYo); setTimeout(pintarYo, 0);
   if (navigator.getBattery) {
     navigator.getBattery().then((b) => {
       const p = () => { const n = $('eb-bateria'); n.textContent = Math.round(b.level * 100) + '%'; n.hidden = false; };

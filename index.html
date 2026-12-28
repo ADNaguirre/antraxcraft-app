@@ -16,6 +16,7 @@
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="aero.css">
+  <link rel="stylesheet" href="nuevo.css">
 </head>
 <body class="cargando">
 <div id="telefono" class="telefono">
@@ -47,6 +48,7 @@
   <header id="barra-app" class="barra-app">
     <button id="btn-atras" class="icono-btn" type="button" aria-label="Volver al inicio"></button>
     <h2 id="barra-titulo" class="barra-titulo"></h2>
+    <div id="barra-acciones" class="barra-acciones"></div>
   </header>
 
   <div id="sancion" class="sancion" role="alert" hidden></div>
@@ -55,7 +57,7 @@
     <section class="vista activa casa" id="v-casa" aria-label="Pantalla de inicio">
       <div id="paginas" class="paginas">
       <div class="pagina" data-pag="1">
-      <img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros">
+      <div class="casa-cab"><button id="cab-yo" class="icono-btn" type="button" aria-label="Mi perfil"></button><img class="casa-cartel" src="img/logo-taberna.webp" alt="AntraxCraft, taberna y refugio de aventureros"><button id="cab-buscar" class="icono-btn" type="button" aria-label="Buscar en el celular y en la web"></button></div>
       <div id="aviso-equipo" class="aviso-equipo" hidden role="status"></div>
 
       <section id="casa-instalar" class="casa-instalar" aria-label="Instalar la app" hidden>
@@ -174,6 +176,9 @@
     <section class="vista" id="v-cartas" role="tabpanel" aria-label="Cartas"><h2 class="vista-titulo">Cartas de Antrax</h2><div id="cartas-contenido"></div></section>
     <section class="vista" id="v-soporte" role="tabpanel" aria-label="Soporte"><h2 class="vista-titulo">Soporte</h2><div id="soporte-contenido"></div></section>
     <section class="vista" id="v-staff" role="tabpanel" aria-label="Staff"><h2 class="vista-titulo">Staff</h2><div id="staff-contenido"></div></section>
+
+    <!-- NAVEGADOR -->
+    <section class="vista" id="v-navegador" role="tabpanel" aria-label="Navegador"><div id="navegador-contenido"></div><div id="navegador-velo" hidden></div></section>
 
     <!-- PERFIL DE JUGADOR -->
     <section class="vista" id="v-perfil" role="tabpanel" aria-label="Perfil de jugador">
@@ -466,7 +471,10 @@
   <script src="social.js"></script>
   <script src="recompensas.js"></script>
   <script src="comunidad.js"></script>
+  <script src="muro.js"></script>
   <script src="extras.js"></script>
+  <script src="navegador.js"></script>
+  <script src="buscador.js"></script>
   <script src="bloqueo.js"></script>
   <script src="personal.js"></script>
   <script src="aero.js"></script>

@@ -27,8 +27,8 @@ body:not(.fondo-vivo):not([data-vista=casa]) .fondo-img{filter:blur(14px) bright
 
 /* ---------- Cristal ---------- */
 .gadget,.dock,.aviso-tarjeta,.tile,.panel,.widget,.anuncio,.trofeo,.hoja-editar,.centro-hoja,.modal,.carpeta-hoja,.tienda-item,.rec-racha,.rec-unico,.burbuja,.chat-form,.gal-foto,.casa-instalar,.mision{border:0!important;box-shadow:var(--canto),var(--caida)}
-[data-cal="3"] :is(.gadget,.dock,.aviso-tarjeta,.puntos button){backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7)}
-[data-cal="2"] :is(.dock,.aviso-tarjeta){backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+[data-cal="3"] :is(.dock,.aviso-tarjeta){backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7)}
+[data-cal="2"] .aviso-tarjeta{backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
 [data-cal="1"] *,[data-cal="2"] .gadget{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 [data-cal="1"],[data-cal="2"]{--relleno:rgba(28,20,44,calc(.6 + var(--opaco)*.38))}
 /* Dentro de las apps el fondo ya está desenfocado: los paneles no necesitan volver a desenfocar */
@@ -92,8 +92,8 @@ body[data-vista=casa] #vistas{padding:0;overflow:hidden}
 .casa-cartel{width:min(52%,212px);margin:0 auto 12px}
 .apps{gap:18px 6px;margin-top:20px}
 .puntos{position:absolute;z-index:31;left:50%;bottom:calc(122px + var(--seguro));transform:translateX(-50%);display:flex;gap:2px;touch-action:none}
-.puntos button{position:relative;display:grid;place-items:center;height:26px;min-width:26px;padding:0 9px;border:0;border-radius:99px;background:rgba(20,12,36,calc(.25 + .3*var(--a,0)));color:var(--pergamino);font:600 12px/1 var(--sans)}
-.puntos i{grid-area:1/1;width:7px;height:7px;border-radius:50%;background:#fff;opacity:calc(.6 - .6*var(--a,0))}.puntos span{grid-area:1/1;max-width:calc(90px*var(--a,0));overflow:hidden;white-space:nowrap;opacity:var(--a,0)}
+.puntos button{position:relative;display:grid;place-items:center;height:26px;min-width:26px;padding:0 9px;border:0;border-radius:99px;background:rgba(20,12,36,.4);color:var(--pergamino);font:600 12px/1 var(--sans)}
+.puntos i{grid-area:1/1;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.6}.puntos [aria-current=page] i{display:none}.puntos [aria-current=page] span{display:block!important}.puntos span{grid-area:1/1;white-space:nowrap;display:none}
 body:not([data-vista=casa]) .puntos,body.en-juego .puntos,body.bloqueado .puntos,body.editando .puntos{display:none}
 .dock{padding:12px 10px 10px;border-radius:32px!important;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.1) 46%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.13)),rgba(22,14,40,calc(.12 + var(--opaco)*.7))}
 .pill{height:34px;bottom:var(--seguro);touch-action:none}.pill i{width:128px;background:rgba(255,250,240,.82)}

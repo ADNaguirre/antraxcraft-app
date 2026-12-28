@@ -1,4 +1,4 @@
-// Extras 0.17: misiones, liga, tienda, clanes, duelos, torneo, comentarios de la galería, soporte, mods, panel del staff y fotos en el chat.
+// Extras 0.17: misiones, liga, tienda, duelos, torneo, soporte, mods, panel del staff y fotos en el chat.
 // Todo lo que escriben las personas se pinta con textContent: nunca se interpreta como HTML.
 (() => {
   'use strict';
@@ -184,7 +184,7 @@
     if (!estado().verificada) p.append(pedirVerificar());
     else if (!amigos.length) p.append(el('p', 'vacio', 'Agrega contactos para retarlos.'));
     else {
-      const sel = el('select', 'campo'); for (const a of amigos) sel.append(new Option(a.usuario, a.usuario));
+      const sel = el('select', 'campo'); for (const a of amigos) sel.append(new Option(a.usuario, a.usuario)); if (retar) sel.value = retar;
       const jg = el('select', 'campo'); jg.append(new Option('Trivia (10 preguntas)', 'trivia'), new Option('Carrera de Antrax', 'corredor'));
       const m2 = el('div');
       const b = boton('Crear duelo y jugar', 'btn-madera', async () => { b.disabled = true; try { const r = await api('/duelo/crear', { con: sel.value, juego: jg.value }); jugarDuelo({ id: r.id, juego: r.juego, semilla: r.semilla }, true); } catch (e) { m2.replaceChildren(msg(e.message, true)); } b.disabled = false; });
@@ -205,72 +205,17 @@
     cont.append(q);
   }
 
-  // ---------- Clanes ----------
-  async function pintarClanes(cont) {
-    cont.append(cargando());
-    let d; try { d = await api('/clan/estado'); } catch (e) { cont.replaceChildren(msg(e.message, true)); return; }
-    if (!cont.isConnected) return;
-    cont.replaceChildren();
-    const accion = async (ruta, cuerpo, ok) => { try { await api(ruta, cuerpo); if (ok) AX.toast(ok); window.Social.refrescarYo(); pintarComunidadTab(); } catch (e) { AX.toast(e.message); } };
-    if (d.mio) {
-      const m = d.mio, p = panel(`[${m.etiqueta}] ${m.nombre}`, `${m.miembros.length} de ${d.max} miembros · ${AX.formato(m.puntos)} puntos entre todos`);
-      for (const x of m.miembros) {
-        const f = el('div', 'miembro'); const av = AX.avatar(x.usuario); av.classList.add('chico'); f.append(av, el('strong', '', x.usuario), el('small', '', x.rol === 'dueno' ? 'Líder' : ''), el('b', '', AX.formato(x.puntos)));
-        if (m.rol === 'dueno' && x.rol !== 'dueno') f.append(boton('Expulsar', 'btn-vidrio chico', () => { if (confirm(`¿Expulsar a ${x.usuario}?`)) accion('/clan/expulsar', { usuario: x.usuario }, 'Expulsado'); }));
-        p.append(f);
-      }
-      p.append(boton('Salir del clan', 'btn-vidrio chico', () => { if (confirm('¿Salir del clan?')) accion('/clan/salir', {}, 'Saliste del clan'); }));
-      if (m.rol === 'dueno') p.append(boton('Disolver el clan', 'btn-vidrio chico', () => { if (confirm('Se borrará el clan para todos. ¿Seguro?')) accion('/clan/disolver', {}, 'Clan disuelto'); }));
-      cont.append(p);
-    } else if (!d.verificada) cont.append(pedirVerificar());
-    else {
-      const p = panel('Crea tu clan', 'Un clan reúne hasta ' + d.max + ' jugadores y suma sus puntos en el ranking de clanes.');
-      const n = el('input', 'campo'); n.type = 'text'; n.maxLength = 16; n.placeholder = 'Nombre del clan'; n.setAttribute('aria-label', 'Nombre del clan');
-      const e2 = el('input', 'campo'); e2.type = 'text'; e2.maxLength = 4; e2.placeholder = 'Etiqueta (2 a 4 letras)'; e2.setAttribute('aria-label', 'Etiqueta del clan');
-      p.append(n, e2, boton('Crear clan', 'btn-madera', () => accion('/clan/crear', { nombre: n.value, etiqueta: e2.value }, '¡Clan creado!'))); cont.append(p);
-    }
-    const q = panel('Ranking de clanes'); if (!d.ranking.length) q.append(el('p', 'vacio', 'Todavía no hay clanes. ¡Crea el primero!'));
-    d.ranking.forEach((c, i) => {
-      const f = el('div', 'clan-fila'); f.append(el('span', 'liga-pos', '#' + (i + 1)), el('strong', '', `[${c.etiqueta}] ${c.nombre}`), el('small', '', `${c.miembros}/${d.max}`), el('b', '', AX.formato(c.puntos)));
-      if (!d.mio && d.verificada && !c.lleno) f.append(boton('Unirme', 'btn-madera chico', () => accion('/clan/unirse', { id: c.id }, 'Te uniste al clan')));
-      q.append(f);
-    });
-    cont.append(q);
+  // Torneo y duelos viven en la app Juegos, junto a los minijuegos.
+  let juegosTab = 'jugar';
+  function pintarJuegosTab() {
+    const v = $('v-juegos'), l = $('lista-juegos'); if (!v || !l) return; let s = $('juegos-seg'), c = $('juegos-competir');
+    if (!s) { s = el('div', 'seg'); s.id = 'juegos-seg'; c = el('div'); c.id = 'juegos-competir'; l.before(s); l.after(c); const sub = v.querySelector('.vista-sub'); if (sub) sub.remove(); }
+    s.replaceChildren(...[['jugar', 'Jugar', 'juegos'], ['torneo', 'Torneo', 'trofeos'], ['duelos', 'Duelos', 'espada2']].map(([id, n, ic]) => { const b = boton('', '', () => { juegosTab = id; AX.vibrar(5); pintarJuegosTab(); }); b.append(icono(ic, 18), el('span', '', n)); b.setAttribute('aria-pressed', String(id === juegosTab)); return b; }));
+    l.hidden = juegosTab !== 'jugar'; c.replaceChildren(); if (juegosTab === 'jugar') return;
+    if (!sesion()) { c.append(pedirSesion('Necesitas una cuenta para competir contra otros jugadores.')); return; }
+    const caja = el('div'); c.append(caja); (juegosTab === 'torneo' ? pintarTorneo : pintarDuelos)(caja);
   }
-
-  const TABS = [['clanes', 'Clanes', pintarClanes], ['duelos', 'Duelos', pintarDuelos], ['torneo', 'Torneo', pintarTorneo]];
-  const pintarComunidadTab = () => { if (window.Comunidad && Comunidad.repintar) Comunidad.repintar(); };
-
-  // ---------- Galería: reacciones y comentarios ----------
-  async function galeriaSocial(f) {
-    const caja = el('div', 'gal-social');
-    const cargar = async (d) => {
-      try { d = d || await api('/galeria/extras', { foto: f.id }); } catch (e) { caja.replaceChildren(msg(e.message, true)); return; }
-      caja.replaceChildren();
-      const fr = el('div', 'reacciones');
-      for (const e of ['🔥', '😮', '😂', '👏']) {
-        const b = boton(`${e} ${d.reacciones[e] || 0}`, 'chip reac', async () => { try { cargar(await api('/galeria/reaccionar', { foto: f.id, emoji: e })); } catch (er) { AX.toast(er.message); } });
-        b.setAttribute('aria-pressed', String(d.mias.includes(e))); fr.append(b);
-      }
-      caja.append(fr);
-      const lista = el('div', 'comentarios');
-      if (!d.comentarios.length) lista.append(el('p', 'nota', 'Sin comentarios todavía.'));
-      for (const c of d.comentarios) {
-        const fila = el('div', 'comentario'); const tx = el('p'); tx.append(nombreV(c.usuario, d.verificados), document.createTextNode(' ' + c.texto)); fila.append(tx);
-        if (c.mio || f.mia) fila.append(boton('×', 'comentario-x', async () => { try { cargar(await api('/galeria/comentario/borrar', { id: c.id })); } catch (er) { AX.toast(er.message); } })); fila.lastChild.setAttribute('aria-label', 'Borrar comentario');
-        lista.append(fila);
-      }
-      caja.append(lista);
-      if (estado().verificada) {
-        const form = el('form', 'comentar'); const i = el('input', 'campo'); i.type = 'text'; i.maxLength = 200; i.placeholder = 'Escribe un comentario'; i.setAttribute('aria-label', 'Comentario');
-        const b = el('button', 'btn-madera chico', 'Enviar'); b.type = 'submit'; form.append(i, b);
-        form.addEventListener('submit', async (e) => { e.preventDefault(); if (!i.value.trim()) return; b.disabled = true; try { cargar(await api('/galeria/comentar', { foto: f.id, texto: i.value })); } catch (er) { AX.toast(er.message); b.disabled = false; } });
-        caja.append(form);
-      }
-    };
-    cargar();
-    return caja;
-  }
+  const pintarComunidadTab = pintarJuegosTab;
 
   // ---------- Chat: emojis y fotos ----------
   const EMOJIS = '😀 😂 😍 😎 🤔 😭 😡 👍 👏 🙏 💪 🔥 ❤️ 💎 ⛏️ 🗡️ 🏹 🛡️ 🌲 🏠 🐷 🐮 🐑 🐔 🧟 💀 🎉 ⭐ 🍖 🎣'.split(' ');
@@ -304,7 +249,7 @@
       const a = el('input'); a.type = 'file'; a.accept = 'image/*';
       a.addEventListener('change', async () => {
         const arch = a.files && a.files[0]; if (!arch || !/^image\//.test(arch.type)) return;
-        try { const img = await reducirFoto(arch); const quien = window.Social.chatUsuario(); if (!quien) return; AX.toast('Enviando foto…'); await api('/mensajes/enviar_img', { para: quien, img }); window.Social.recargarChat(); } catch (e) { AX.toast(e.message); }
+        try { const img = await reducirFoto(arch); AX.toast('Enviando foto…'); await window.Social.enviarFoto(img); } catch (e) { AX.toast(e.message); }
       }); a.click();
     });
     if (!$('chat-enviar').firstChild) $('chat-enviar').append(icono('arriba', 22));
@@ -314,10 +259,12 @@
   const cacheImg = new Map();
   // Devuelve el contenido de un mensaje: texto normal o una foto que se descarga al verla.
   function contenidoMensaje(m) {
-    if (m.texto !== '📷 Foto' || !m.id) return el('p', '', m.texto);
+    const pub = /^📌 Publicación de (\S{3,16}): «([\s\S]*)» #p(\d+)$/.exec(m.texto);
+    if (pub) { const b = boton('', 'msg-pub', () => Muro.abrirPublicacion(Number(pub[3]))); b.append(icono('comunidad', 20), el('b', '', pub[1]), el('span', '', pub[2] || 'Ver publicación')); return b; }
+    if (m.texto !== '📷 Foto' || !m.id) return AX.textoRico(el('p'), m.texto); const clave = (m.grupo ? 'g' : 'm') + m.id;
     const caja = el('button', 'msg-foto', 'Toca para ver la foto'); caja.type = 'button';
     const poner = (src) => { caja.replaceChildren(); caja.classList.add('cargada'); const im = el('img'); im.src = src; im.alt = 'Foto enviada'; caja.append(im); caja.onclick = () => { const g = el('img', 'gal-grande'); g.src = src; g.alt = 'Foto enviada'; modal('Foto', [g, boton('Cerrar', 'btn-vidrio chico', () => document.querySelector('.com-modal').remove())]); }; };
-    const bajar = async () => { if (cacheImg.has(m.id)) { poner(cacheImg.get(m.id)); return; } caja.textContent = 'Cargando…'; try { const r = await api('/mensajes/imagen', { id: m.id }); cacheImg.set(m.id, r.img); poner(r.img); } catch (e) { caja.textContent = 'No se pudo cargar la foto'; caja.onclick = bajar; } };
+    const bajar = async () => { if (cacheImg.has(clave)) { poner(cacheImg.get(clave)); return; } caja.textContent = 'Cargando…'; try { const r = await api(m.grupo ? '/grupos/imagen' : '/mensajes/imagen', { id: m.id }); cacheImg.set(clave, r.img); poner(r.img); } catch (e) { caja.textContent = 'No se pudo cargar la foto'; caja.onclick = bajar; } };
     caja.onclick = bajar; bajar();
     return caja;
   }
@@ -337,7 +284,8 @@
     const i = el('input', 'campo'); i.type = 'text'; i.maxLength = 60; i.value = d.estado || ''; i.placeholder = 'Por ejemplo: Construyendo mi base'; l.append(i);
     return { etiqueta: l, guardar: () => api('/estado/poner', { texto: i.value }) };
   }
-  function botonDuelo(d) { return boton('Retar a un duelo', 'btn-vidrio', () => { Comunidad.irTab('duelos'); Nav.ir('comunidad'); }); }
+  let retar = '';
+  function botonDuelo(d) { return boton('Retar a un duelo', 'btn-vidrio', () => { retar = d.usuario; juegosTab = 'duelos'; Nav.ir('juegos'); pintarJuegosTab(); }); }
 
   // ---------- Soporte: escribir al equipo y leer sus respuestas ----------
   const TEMAS = [['error', 'Algo no funciona'], ['sugerencia', 'Una sugerencia'], ['jugador', 'Reportar a un jugador'], ['otro', 'Otro tema']];
@@ -402,6 +350,7 @@
 
 
   function alMostrar(n) {
+    if (n === 'juegos') pintarJuegosTab();
     if (n === 'misiones') pintarMisiones();
     else if (n === 'tienda') pintarTienda();
     else if (n === 'soporte') pintarSoporte();
@@ -410,5 +359,5 @@
   }
   setTimeout(() => { construirGuia(); }, 0);
 
-  window.Extras = { alMostrar, TABS, galeriaSocial, contenidoMensaje, aplicarMarco, colorChat, adornosPerfil, campoEstado, botonDuelo, retoTrivia, cosDe };
+  window.Extras = { alMostrar, juegosEn: (t) => { juegosTab = t; if (Nav.actual() === 'juegos') pintarJuegosTab(); else Nav.ir('juegos'); }, contenidoMensaje, aplicarMarco, colorChat, adornosPerfil, campoEstado, botonDuelo, retoTrivia, cosDe };
 })();

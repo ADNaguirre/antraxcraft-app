@@ -48,8 +48,8 @@
     refrescando = true;
     try {
       const d = await api('/yo');
-      const nuevos = d.noLeidos > estado.noLeidos, respondido = (d.soporte || 0) > (estado.soporte || 0), cambioVer = !!d.verificada !== estado.verificada;
-      estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
+      const nuevos = d.noLeidos + (d.grupos || 0) > estado.noLeidos, respondido = (d.soporte || 0) > (estado.soporte || 0), cambioVer = !!d.verificada !== estado.verificada;
+      d.noLeidos += d.grupos || 0; estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
       if (JSON.stringify(d.equipo || {}) !== JSON.stringify(AX.leer('equipo', {}))) AX.guardar('equipo', d.equipo || {});
       pintarSancion();
       const sv = JSON.stringify(d.servidor || {});
@@ -90,10 +90,10 @@
   }
   const verificado = (u) => !!((datos && datos.verificados) || []).includes(u) || (extraVerificados.includes(u));
   let extraVerificados = [];
-  function filaPersona(usuario, { sub, badge, enLinea, accion } = {}) {
+  function filaPersona(usuario, { sub, badge, enLinea, accion, alPerfil } = {}) {
     const f = el(accion ? 'button' : 'div', 'persona'); if (accion) { f.type = 'button'; f.addEventListener('click', accion); }
     const av = AX.avatar(usuario); if (enLinea !== undefined) av.classList.add(enLinea ? 'en-linea' : 'fuera');
-    if (window.Comunidad && Comunidad.verPerfil) { av.classList.add('abre-perfil'); av.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); Comunidad.verPerfil(usuario); }); }
+    if (window.Comunidad && Comunidad.verPerfil) { av.classList.add('abre-perfil'); av.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); if (alPerfil) alPerfil(); Comunidad.verPerfil(usuario); }); }
     const tx = el('span', 'persona-tx'); const nom = AX.marcaRol(el('strong', '', usuario), usuario);
     if (verificado(usuario)) { const v = el('span', 'verif'); v.title = 'Nombre verificado en el juego'; v.setAttribute('aria-label', 'Nombre verificado'); v.append(icono('check', 13)); nom.append(v); }
     tx.append(nom); if (sub) tx.append(el('small', '', sub));
@@ -111,14 +111,14 @@
       const t = el('div'); t.append(el('h3', '', sesion.usuario), el('p', 'panel-sub', 'Sesión iniciada en este celular'));
       cab.append(av, t); p.append(cab);
       const ver = panel(estado.verificada ? 'Nombre verificado' : 'Nombre sin verificar', estado.verificada
-        ? 'Tu cuenta está ligada a tu jugador del servidor. Tus contactos ven una marca junto a tu nombre.'
-        : 'Conecta el celular del juego una vez para verificar que este nombre es tuyo.');
+        ? 'Listo, no hay que repetirlo. Tu cuenta está ligada a tu jugador del servidor y tus contactos ven una marca junto a tu nombre.'
+        : 'Conecta el celular del juego una sola vez para verificar que este nombre es tuyo.');
       ver.classList.add('verificacion'); if (estado.verificada) ver.classList.add('ok');
       p.append(ver);
       const tj = el('button', 'btn-vidrio sep', 'Mi tarjeta de jugador'); tj.type = 'button'; tj.addEventListener('click', () => { if (window.Comunidad) Comunidad.verPerfil(sesion.usuario); }); p.append(tj);
       const cel = el('div', 'celular-juego');
-      cel.append(el('h4', '', 'Celular del juego'), el('p', 'panel-sub', 'Abre tu celular dentro de Minecraft: mensajes, contactos y trofeos con premio directo. Necesitas estar conectado al servidor.'));
-      const pedir = el('button', 'btn-madera', 'Obtener código para el juego'); pedir.type = 'button';
+      cel.append(el('h4', '', 'Celular del juego'), el('p', 'panel-sub', estado.verificada ? 'Dentro de Minecraft escribe /celular para abrirlo: el servidor ya te recuerda. Solo pide un código si el juego te lo solicita.' : 'Abre tu celular dentro de Minecraft: mensajes, contactos y trofeos con premio directo. Entra al servidor, pide un código aquí y escríbelo en el juego. Se hace una sola vez.'));
+      const pedir = el('button', estado.verificada ? 'btn-vidrio' : 'btn-madera', estado.verificada ? 'El juego me pide un código' : 'Obtener código para el juego'); pedir.type = 'button';
       const caja = el('div');
       pedir.addEventListener('click', async () => {
         pedir.disabled = true; caja.replaceChildren();
@@ -150,7 +150,7 @@
       const sepa = el('div', 'separa'); sepa.append(salir); p.append(sepa);
       cont.append(p);
       const info = panel('Privacidad');
-      info.append(el('p', 'panel-sub', 'Solo tus contactos pueden escribirte. Los mensajes se borran solos a los 90 días. Si alguien te molesta, usa Bloquear desde Contactos o avisa en el Discord.'));
+      info.append(el('p', 'panel-sub', 'Solo tus contactos pueden escribirte o agregarte a un grupo. Los mensajes se borran solos a los 90 días. Si alguien te molesta, usa Bloquear desde Contactos o avisa en el Discord.'));
       cont.append(info);
       return;
     }
@@ -221,17 +221,13 @@
     } catch (e) { /* sin conexión: se intenta la próxima vez */ }
     sincFotos = false;
   }
-  function pintarContactos() {
-    const cont = $('contactos-contenido'); if (Nav.actual() !== 'contactos' && cont.childElementCount && !datos) return;
-    cont.replaceChildren();
-    if (!sesion) { cont.append(avisoSesion('Necesitas una cuenta para agregar contactos y chatear.')); return; }
-    if (!datos) { cont.append(el('p', 'vacio', 'Cargando…')); return; }
-
-    const busca = panel('Agregar contacto', 'Escribe al menos 2 letras del nombre de Minecraft de tu amigo.');
+  async function hojaAgregar() {
+    if (!datos) { try { datos = await api('/contactos'); } catch (e) { AX.toast(e.message); return; } }
+    const busca = el('div'); busca.append(el('p', 'panel-sub', 'Escribe al menos 2 letras del nombre de Minecraft de tu amigo.'));
     const f = el('form', 'campo-fila'); f.noValidate = true;
     const q = el('input', 'campo'); q.type = 'search'; q.placeholder = 'Nombre del jugador'; q.maxLength = 16; q.autocomplete = 'off'; q.autocapitalize = 'off'; q.setAttribute('aria-label', 'Buscar jugador');
     const b = el('button', 'btn-vidrio chico', 'Buscar'); b.type = 'submit'; f.append(q, b);
-    const res = el('div', 'resultados'); busca.append(f, res); cont.append(busca);
+    const res = el('div', 'resultados'); busca.append(f, res);
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); res.replaceChildren();
       const texto = q.value.trim().replace(/[^A-Za-z0-9_]/g, '');
@@ -241,7 +237,7 @@
         if (!d.usuarios.length) { res.append(el('p', 'vacio', 'No hay jugadores con esa cuenta. Pídele que cree la suya en la app.')); return; }
         for (const u of d.usuarios) {
           const ya = datos.amigos.some((x) => x.usuario === u) || datos.salientes.includes(u) || datos.entrantes.includes(u);
-          const fila = filaPersona(u); const ac = el('button', 'btn-vidrio chico', ya ? 'Ya está' : 'Agregar'); ac.type = 'button'; ac.disabled = ya;
+          const fila = filaPersona(u, { alPerfil: () => h.cerrar() }); const ac = el('button', 'btn-vidrio chico', ya ? 'Ya está' : 'Agregar'); ac.type = 'button'; ac.disabled = ya;
           ac.addEventListener('click', async () => {
             ac.disabled = true;
             try { const r = await api('/contactos/solicitar', { usuario: u }); AX.toast(r.estado === 'amigos' ? `${u} ya es tu contacto` : `Solicitud enviada a ${u}`); AX.vibrar(10); await cargarContactos(); }
@@ -251,6 +247,16 @@
         }
       } catch (er) { res.append(mensajeForm(er.message, true)); }
     });
+    const h = AX.hoja('Agregar contacto', [busca]); setTimeout(() => q.focus(), 60);
+  }
+  function pintarContactos() {
+    const cont = $('contactos-contenido'); if (Nav.actual() !== 'contactos' && cont.childElementCount && !datos) return;
+    cont.replaceChildren();
+    if (!sesion) { cont.append(avisoSesion('Necesitas una cuenta para agregar contactos y chatear.')); return; }
+    if (!datos) { cont.append(el('p', 'vacio', 'Cargando…')); return; }
+
+    const arriba = el('div', 'par-botones'); const bA = el('button', 'btn-madera chico', 'Agregar contacto'), bG = el('button', 'btn-vidrio chico', 'Crear grupo'); bA.type = bG.type = 'button'; bA.prepend(icono('personamas', 18)); bG.prepend(icono('grupo', 18));
+    bA.addEventListener('click', hojaAgregar); bG.addEventListener('click', () => nuevoGrupo()); arriba.append(bA, bG); cont.append(arriba);
 
     if (datos.entrantes.length) {
       const p = panel('Solicitudes');
@@ -265,7 +271,7 @@
       cont.append(p);
     }
     const pc = panel('Mis contactos');
-    if (!datos.amigos.length) pc.append(el('p', 'vacio', 'Aún no tienes contactos. Busca a un amigo arriba y envíale una solicitud.'));
+    if (!datos.amigos.length) pc.append(el('p', 'vacio', 'Aún no tienes contactos. Toca «Agregar contacto» y envíale una solicitud a un amigo.'));
     for (const a of datos.amigos) {
       const fila = el('div', 'persona-bloque');
       const principal = filaPersona(a.usuario, { sub: a.enJuego ? 'Jugando en el servidor' : a.enLinea ? 'En la app ahora' : 'Fuera de la app', enLinea: a.enLinea || a.enJuego, badge: a.noLeidos, accion: () => abrirChat(a.usuario) });
@@ -302,24 +308,96 @@
     }
   }
 
-  // ---------- Lista de mensajes ----------
+  // ---------- Lista de mensajes: personas y grupos juntos, lo más reciente primero ----------
+  let filtroMsj = 'todos';
   function pintarMensajes() {
     const cont = $('mensajes-contenido'); cont.replaceChildren();
-    if (!sesion) { cont.append(avisoSesion('Inicia sesión para chatear con tus contactos.')); return; }
+    if (!sesion) { cont.append(avisoSesion('Inicia sesión para chatear con tus contactos y crear grupos.')); return; }
     if (!datos) { cont.append(el('p', 'vacio', 'Cargando…')); return; }
-    if (!datos.amigos.length) {
-      const p = panel('Todavía no hay chats', 'Agrega a tus amigos como contactos y aquí aparecerán sus conversaciones.');
-      const b = el('button', 'btn-madera', 'Ir a Contactos'); b.type = 'button'; b.addEventListener('click', () => Nav.ir('contactos')); p.append(b); cont.append(p); return;
+    const grupos = datos.grupos || [];
+    if (!datos.amigos.length && !grupos.length) {
+      const p = panel('Todavía no hay chats', 'Agrega a tus amigos como contactos y aquí aparecerán sus conversaciones. También podrás crear grupos con ellos.');
+      const b = el('button', 'btn-madera', 'Agregar contacto'); b.type = 'button'; b.addEventListener('click', hojaAgregar); p.append(b); cont.append(p); return;
     }
+    const filt = el('div', 'filtros'); for (const [id, n] of [['todos', 'Todos'], ['sinleer', 'Sin leer'], ['grupos', 'Grupos']]) { const b = el('button', 'chip', n); b.type = 'button'; b.setAttribute('aria-pressed', String(id === filtroMsj)); b.addEventListener('click', () => { filtroMsj = id; AX.vibrar(5); pintarMensajes(); }); filt.append(b); }
+    cont.append(filt);
+    const todo = [...datos.amigos.map((a) => ({ a, t: a.ultimo ? a.ultimo.t : 0, n: a.noLeidos })), ...grupos.map((g) => ({ g, t: g.t, n: g.noLeidos }))].filter((x) => filtroMsj === 'todos' || (filtroMsj === 'grupos' ? x.g : x.n)).sort((x, y) => y.t - x.t);
     const lista = el('div', 'lista-chats');
-    for (const a of datos.amigos) {
-      const sub = a.ultimo ? (a.ultimo.mio ? 'Tú: ' : '') + a.ultimo.texto : 'Sin mensajes todavía';
-      const f = filaPersona(a.usuario, { sub, badge: a.noLeidos, enLinea: a.enLinea, accion: () => abrirChat(a.usuario) });
-      f.classList.add('chat-fila'); if (a.noLeidos) f.classList.add('sin-leer');
-      if (a.ultimo) f.append(el('time', 'chat-hora', hora(a.ultimo.t)));
-      lista.append(f);
+    for (const x of todo) {
+      const u = x.a || x.g, m = u.ultimo; let f;
+      if (x.g) {
+        f = el('button', 'persona'); f.type = 'button'; f.addEventListener('click', () => abrirGrupo(x.g)); const tx = el('span', 'persona-tx'), nom = el('strong', '', x.g.nombre); if (x.g.clan) nom.append(el('span', 'pill-mini', 'Clan')); if (x.g.mudo) nom.append(icono('silencio', 14));
+        tx.append(nom, el('small', '', m ? (m.sistema ? m.texto : `${m.mio ? 'Tú' : m.de}: ${resumenMsj(m.texto)}`) : `${x.g.miembros} personas`)); f.append(AX.emblema(x.g.nombre, x.g.color), tx); if (x.n) f.append(el('span', 'insignia fila-ins', x.n > 99 ? '99+' : String(x.n)));
+      } else f = filaPersona(u.usuario, { sub: m ? (m.mio ? 'Tú: ' : '') + resumenMsj(m.texto) : 'Toca para saludar', badge: x.n, enLinea: u.enLinea || u.enJuego, accion: () => abrirChat(u.usuario) });
+      f.classList.add('chat-fila'); if (x.n) f.classList.add('sin-leer'); if (m) f.append(el('time', 'chat-hora', hora(m.t))); lista.append(f);
     }
+    if (!todo.length) lista.append(el('p', 'vacio', filtroMsj === 'grupos' ? 'Todavía no estás en ningún grupo.' : 'No tienes mensajes sin leer.'));
     cont.append(lista);
+    const b = el('button', 'btn-vidrio'); b.type = 'button'; b.append(icono('grupo', 20), el('span', '', 'Crear un grupo')); b.classList.add('con-ico', 'sep'); b.addEventListener('click', () => nuevoGrupo()); cont.append(b);
+  }
+  const resumenMsj = (t) => t.replace(/^📌 Publicación de (\S+): «([\s\S]*)» #p\d+$/, '📌 $1: $2');
+
+  // ---------- Grupos ----------
+  const COLORES_G = ['#ffb347', '#4be08a', '#46d6e0', '#9d7dff', '#ff6b5e', '#ff9ad5', '#58bdff'];
+  const bot = (t, c, f, ic) => { const b = el('button', c); b.type = 'button'; if (ic) b.append(icono(ic, 20)); b.append(el('span', '', t)); if (ic) b.classList.add('con-ico'); if (f) b.addEventListener('click', f); return b; };
+  function paleta(valor) { const c = el('div', 'paleta'); c.setAttribute('role', 'radiogroup'); c.setAttribute('aria-label', 'Color'); c.valor = COLORES_G.includes(valor) ? valor : COLORES_G[0]; for (const [i, x] of COLORES_G.entries()) { const b = el('button'); b.type = 'button'; b.style.setProperty('--c', x); b.setAttribute('role', 'radio'); b.setAttribute('aria-label', 'Color ' + (i + 1)); b.setAttribute('aria-checked', String(x === c.valor)); b.addEventListener('click', () => { c.valor = x; for (const k of c.children) k.setAttribute('aria-checked', String(k === b)); AX.vibrar(5); c.dispatchEvent(new Event('change')); }); c.append(b); } return c; }
+  // Lista de contactos para marcar varios.
+  function elegirContactos(quienes, alCambiar) {
+    const caja = el('div'), q = el('input', 'campo'), l = el('div', 'marcar'), sel = new Set(); q.type = 'search'; q.placeholder = 'Buscar contacto'; q.setAttribute('aria-label', 'Buscar contacto'); if (quienes.length > 6) caja.append(q);
+    const pinta = () => { l.replaceChildren(); for (const u of quienes.filter((x) => x.toLowerCase().includes(q.value.trim().toLowerCase()))) { const b = el('button', 'persona'); b.type = 'button'; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', String(sel.has(u))); const c = el('span', 'casilla'); c.append(icono('check', 16)); b.append(AX.avatar(u), el('span', 'persona-tx', u), c); b.addEventListener('click', () => { if (sel.has(u)) sel.delete(u); else sel.add(u); b.setAttribute('aria-checked', String(sel.has(u))); AX.vibrar(5); alCambiar(sel); }); l.append(b); } };
+    q.addEventListener('input', pinta); pinta(); caja.append(l); return caja;
+  }
+  async function asegurarDatos() { if (!datos) datos = await api('/contactos'); return datos; }
+  async function nuevoGrupo(previos) {
+    if (!sesion) { Nav.ir('cuenta'); return; } try { await asegurarDatos(); } catch (e) { AX.toast(e.message); return; }
+    if (!datos.amigos.length) { AX.toast('Primero agrega contactos para poder crear un grupo.'); hojaAgregar(); return; }
+    const n = el('input', 'campo'), cab = el('div', 'grupo-cab'), col = paleta(), msg = el('div'); let sel = new Set(previos || []); n.type = 'text'; n.maxLength = 30; n.placeholder = 'Nombre del grupo'; n.setAttribute('aria-label', 'Nombre del grupo');
+    const pintaE = () => { const e = AX.emblema(n.value || 'Grupo', col.valor); if (cab.firstChild) cab.firstChild.replaceWith(e); else cab.append(e); }; pintaE(); cab.append(n); n.addEventListener('input', pintaE); col.addEventListener('change', pintaE);
+    const crear = bot('Crear grupo', 'btn-madera', async () => {
+      crear.disabled = true; msg.replaceChildren();
+      try { const r = await api('/grupos/crear', { nombre: n.value, color: col.valor, usuarios: [...sel] }); h.cerrar(); AX.vibrar(16); datos = null; abrirGrupo(r.grupo); } catch (e) { msg.append(mensajeForm(e.message, true)); crear.disabled = false; }
+    }); const ver = (s) => { sel = s; crear.lastChild.textContent = s.size ? `Crear grupo con ${s.size} ${s.size === 1 ? 'contacto' : 'contactos'}` : 'Elige a quién agregar'; crear.disabled = !s.size; };
+    const h = AX.hoja('Nuevo grupo', [cab, col, elegirContactos(datos.amigos.map((a) => a.usuario), ver), msg, crear]); ver(sel);
+  }
+  async function nuevoChat() {
+    if (!sesion) { Nav.ir('cuenta'); return; } try { await asegurarDatos(); } catch (e) { AX.toast(e.message); return; }
+    const l = el('div'); for (const a of datos.amigos) l.append(filaPersona(a.usuario, { sub: a.enJuego ? 'Jugando en el servidor' : a.enLinea ? 'En la app ahora' : '', enLinea: a.enLinea || a.enJuego, accion: () => { h.cerrar(); abrirChat(a.usuario); }, alPerfil: () => h.cerrar() }));
+    const h = AX.hoja('Nuevo chat', [bot('Crear un grupo', 'op-hoja', () => { h.cerrar(); nuevoGrupo(); }, 'grupo'), bot('Agregar un contacto', 'op-hoja', () => { h.cerrar(); hojaAgregar(); }, 'personamas'), l]);
+  }
+  // Manda un texto o un enlace a la persona o grupo que se elija.
+  async function compartir(texto) {
+    if (!sesion) { Nav.ir('cuenta'); return; } try { await asegurarDatos(); } catch (e) { AX.toast(e.message); return; }
+    const l = el('div'), listo = (n) => { h.cerrar(); AX.toast('Enviado a ' + n); AX.vibrar(12); datos = null; };
+    for (const g of datos.grupos || []) { const b = el('button', 'persona'); b.type = 'button'; b.append(AX.emblema(g.nombre, g.color), el('span', 'persona-tx', g.nombre), icono('enviar', 18)); b.addEventListener('click', async () => { b.disabled = true; try { await api('/grupos/enviar', { id: g.id, texto }); listo(g.nombre); } catch (e) { AX.toast(e.message); b.disabled = false; } }); l.append(b); }
+    for (const a of datos.amigos) { const b = el('button', 'persona'); b.type = 'button'; b.append(AX.avatar(a.usuario), el('span', 'persona-tx', a.usuario), icono('enviar', 18)); b.addEventListener('click', async () => { b.disabled = true; try { await api('/mensajes/enviar', { para: a.usuario, texto }); listo(a.usuario); } catch (e) { AX.toast(e.message); b.disabled = false; } }); l.append(b); }
+    if (!l.firstChild) l.append(el('p', 'vacio', 'Agrega contactos para poder compartir.')); const h = AX.hoja('Enviar a', [l]);
+  }
+  async function infoGrupo() {
+    const c = chat; if (!c || !c.grupo) return; let d; try { d = await api('/grupos/ver', { id: c.grupo }); } catch (e) { AX.toast(e.message); return; }
+    const cuerpo = el('div'), h = AX.hoja('', [cuerpo]);
+    const hacer = async (ruta, extra, ok) => { try { const r = await api(ruta, { id: c.grupo, ...extra }); if (r.grupo) { d = r; pinta(); } if (ok) AX.toast(ok); leerChat(false); return true; } catch (e) { AX.toast(e.message); return false; } };
+    function pinta() {
+      const g = d.grupo, admin = g.rol === 'admin', yo = sesion.usuario.toLowerCase(); cuerpo.replaceChildren(); if (chat === c) { c.nombre = g.nombre; Nav.titulo(g.nombre); }
+      const cab = el('div', 'grupo-info'); cab.append(AX.emblema(g.nombre, g.color), el('h3', '', g.nombre), el('p', 'panel-sub', g.clan ? `Chat de tu clan, ${g.miembros.length} personas` : `${g.miembros.length} de ${g.max} personas`)); cuerpo.append(cab);
+      const fila = el('div', 'par-botones'); if (!g.clan) fila.append(bot('Agregar', 'btn-madera chico', agregar, 'personamas')); if (admin && !g.clan) fila.append(bot('Editar', 'btn-vidrio chico', editar, 'lapiz'));
+      fila.append(bot(g.mudo ? 'Activar avisos' : 'Silenciar', 'btn-vidrio chico', async () => { if (await hacer('/grupos/mudo', { si: !g.mudo }, g.mudo ? 'Volverás a recibir avisos' : 'Grupo silenciado')) { g.mudo = !g.mudo; pinta(); refrescar(true); } }, g.mudo ? 'sonido' : 'silencio')); if (g.clan) fila.append(bot('Ver el clan', 'btn-madera chico', () => { h.cerrar(); Comunidad.irTab('clan'); Nav.ir('comunidad'); }, 'bandera')); cuerpo.append(fila);
+      extraVerificados = d.verificados || [];
+      for (const m of g.miembros) {
+        const f = filaPersona(m.usuario, { sub: m.rol === 'admin' ? (g.clan ? 'Líder' : 'Administrador') : m.usuario.toLowerCase() === yo ? 'Tú' : '', accion: () => {
+          if (m.usuario.toLowerCase() === yo || !admin || g.clan) { h.cerrar(); Comunidad.verPerfil(m.usuario); return; }
+          const o = AX.hoja(m.usuario, [bot('Ver perfil', 'op-hoja', () => { o.cerrar(); h.cerrar(); Comunidad.verPerfil(m.usuario); }, 'cuenta'), bot(m.rol === 'admin' ? 'Quitar como administrador' : 'Hacer administrador', 'op-hoja', () => { o.cerrar(); hacer('/grupos/admin', { usuario: m.usuario, si: m.rol !== 'admin' }); }, 'staff'), bot('Sacar del grupo', 'op-hoja peligro', () => { o.cerrar(); if (confirm(`¿Sacar a ${m.usuario} del grupo?`)) hacer('/grupos/quitar', { usuario: m.usuario }); }, 'salir')]);
+        }, alPerfil: () => h.cerrar() }); cuerpo.append(f);
+      }
+      if (!g.clan) cuerpo.append(bot('Salir del grupo', 'btn-vidrio sep peligro', async () => { if (!confirm(`¿Salir de «${g.nombre}»? Dejarás de ver sus mensajes.`)) return; if (await hacer('/grupos/salir', {}, 'Saliste del grupo')) { h.cerrar(); chat = null; datos = null; Nav.ir('mensajes'); } }, 'salir'));
+    }
+    function agregar() {
+      const ya = new Set(d.grupo.miembros.map((m) => m.usuario.toLowerCase())), libres = (datos ? datos.amigos : []).map((a) => a.usuario).filter((u) => !ya.has(u.toLowerCase())); if (!libres.length) { AX.toast('Todos tus contactos ya están en el grupo.'); return; } let sel = new Set();
+      const ok = bot('Agregar', 'btn-madera', async () => { ok.disabled = true; if (await hacer('/grupos/agregar', { usuarios: [...sel] })) o.cerrar(); ok.disabled = false; }); ok.disabled = true; const o = AX.hoja('Agregar al grupo', [elegirContactos(libres, (s) => { sel = s; ok.disabled = !s.size; }), ok]);
+    }
+    function editar() {
+      const n = el('input', 'campo'), col = paleta(d.grupo.color); n.type = 'text'; n.maxLength = 30; n.value = d.grupo.nombre; n.setAttribute('aria-label', 'Nombre del grupo'); const o = AX.hoja('Editar grupo', [n, col, bot('Guardar', 'btn-madera', async () => { if (await hacer('/grupos/editar', { nombre: n.value, color: col.valor }, 'Grupo actualizado')) { o.cerrar(); datos = null; } })]);
+    }
+    if (!datos) asegurarDatos().catch(() => undefined); pinta();
   }
 
   // ---------- Chat ----------
@@ -330,14 +408,25 @@
     return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
   }
   let ultimoDia = '';
+  let ultimoDe = '';
   function burbuja(m, pendiente) {
     const lista = $('chat-lista');
-    const d = dia(m.t); if (d !== ultimoDia) { lista.append(el('p', 'chat-dia', d)); ultimoDia = d; }
-    const mio = m.de.toLowerCase() === sesion.usuario.toLowerCase();
-    const b = el('div', 'burbuja ' + (mio ? 'mio' : 'suyo') + (pendiente ? ' pendiente' : ''));
+    const d = dia(m.t); if (d !== ultimoDia) { lista.append(el('p', 'chat-dia', d)); ultimoDia = d; ultimoDe = ''; }
+    if (m.tipo === 'sistema') { const n = el('p', 'chat-nota', m.texto); lista.append(n); ultimoDe = ''; return n; }
+    const mio = m.de.toLowerCase() === sesion.usuario.toLowerCase(), sigue = ultimoDe === m.de.toLowerCase(); ultimoDe = m.de.toLowerCase(); if (chat && chat.grupo) m.grupo = chat.grupo;
+    const b = el('div', 'burbuja ' + (mio ? 'mio' : 'suyo') + (pendiente ? ' pendiente' : '') + (sigue ? ' sigue' : ''));
     const col = window.Extras ? Extras.colorChat(m.de) : ''; if (col) { b.style.background = col; b.style.color = '#fff'; }
+    if (m.grupo && !mio && !sigue) { const a = el('button', 'burbuja-de', m.de); a.type = 'button'; a.style.color = `hsl(${AX.hash(m.de) % 360} 85% 78%)`; a.addEventListener('click', () => Comunidad.verPerfil(m.de)); b.append(a); }
     b.append(window.Extras ? Extras.contenidoMensaje(m) : el('p', '', m.texto), el('time', '', new Date(m.t).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })));
-    lista.append(b); return b;
+    b.addEventListener('contextmenu', (e) => { e.preventDefault(); AX.vibrar(12); opcionesMensaje(m, mio); });
+    if (m.grupo && !mio) { const f = el('div', 'fila-grupo' + (sigue ? ' sigue' : '')); f.append(sigue ? el('span', 'hueco-av') : AX.avatar(m.de), b); lista.append(f); } else lista.append(b);
+    return b;
+  }
+  function opcionesMensaje(m, mio) {
+    const ops = [bot('Copiar', 'op-hoja', async () => { h.cerrar(); try { await navigator.clipboard.writeText(m.texto); AX.toast('Copiado'); } catch (e) { AX.toast('No se pudo copiar'); } }, 'copiar'), bot('Reenviar', 'op-hoja', () => { h.cerrar(); compartir(m.texto); }, 'enviar')];
+    if (m.texto === '📷 Foto') ops.length = 0;
+    if (m.grupo && !mio && m.id) ops.push(bot('Reportar al equipo', 'op-hoja peligro', async () => { h.cerrar(); if (!confirm('El equipo de AntraxCraft verá este mensaje y quién lo escribió. ¿Reportar?')) return; try { await api('/grupos/reportar', { id: m.grupo, mensaje: m.id }); AX.toast('Gracias. El equipo lo revisará.'); } catch (e) { AX.toast(e.message); } }, 'aviso'));
+    if (!ops.length) return; const h = AX.hoja('Mensaje', ops);
   }
   function alFondo(forzar) {
     const l = $('chat-lista');
@@ -348,9 +437,13 @@
     chat = { usuario, ultimo: 0, ids: new Set(), timer: 0, enviando: false, cargado: false };
     Nav.tituloChat = usuario; Nav.ir('chat');
   }
+  function abrirGrupo(g) {
+    if (!sesion) { Nav.ir('cuenta'); return; } if (typeof g === 'number') g = (datos && (datos.grupos || []).find((x) => x.id === g)) || { id: g, nombre: 'Grupo' };
+    chat = { usuario: '', grupo: g.id, nombre: g.nombre, ultimo: 0, ids: new Set(), timer: 0, enviando: false }; Nav.tituloChat = g.nombre; if (Nav.actual() === 'chat') { Nav.titulo(g.nombre); iniciarChat(); } else Nav.ir('chat');
+  }
   function iniciarChat() {
     if (!chat || !sesion) { Nav.ir('mensajes'); return; }
-    $('chat-lista').replaceChildren(); ultimoDia = '';
+    $('chat-lista').replaceChildren(); ultimoDia = ''; ultimoDe = '';
     $('chat-texto').value = ''; ajustarCaja();
     leerChat(true);
     clearInterval(chat.timer); chat.timer = setInterval(() => leerChat(false), 3500);
@@ -360,10 +453,11 @@
     if (!chat || !sesion || chat.enviando || (document.hidden && !primera)) return;
     const c = chat;
     try {
-      const d = await api('/mensajes/leer', { con: c.usuario, desde: c.ultimo });
+      const d = c.grupo ? await api('/grupos/leer', { id: c.grupo, desde: c.ultimo }) : await api('/mensajes/leer', { con: c.usuario, desde: c.ultimo });
+      if (c.grupo && chat === c && d.nombre && d.nombre !== c.nombre) { c.nombre = d.nombre; if (Nav.actual() === 'chat') Nav.titulo(d.nombre); }
       if (chat !== c) return;
       const nuevos = d.mensajes.filter((m) => !c.ids.has(m.id));
-      if (primera && !nuevos.length) $('chat-lista').append(el('p', 'vacio centro', `Este es el inicio de tu chat con ${c.usuario}.`));
+      if (primera && !nuevos.length) $('chat-lista').append(el('p', 'vacio centro', c.grupo ? 'Sé la primera persona en escribir.' : `Este es el inicio de tu chat con ${c.usuario}.`));
       const cerca = primera;
       for (const m of nuevos) { c.ids.add(m.id); c.ultimo = Math.max(c.ultimo, m.id); burbuja(m, false); }
       if (nuevos.length) { alFondo(cerca || nuevos.some((m) => m.de.toLowerCase() !== sesion.usuario.toLowerCase()) ? true : false); if (!primera) AX.vibrar(8); }
@@ -378,7 +472,7 @@
     const b = burbuja({ de: sesion.usuario, texto, t: Date.now() }, true); alFondo(true);
     t.value = ''; ajustarCaja();
     try {
-      const r = await api('/mensajes/enviar', { para: c.usuario, texto });
+      const r = c.grupo ? await api('/grupos/enviar', { id: c.grupo, texto }) : await api('/mensajes/enviar', { para: c.usuario, texto });
       c.ids.add(r.id); c.ultimo = Math.max(c.ultimo, r.id); b.classList.remove('pendiente'); AX.vibrar(6);
     } catch (e) {
       b.classList.remove('pendiente'); b.classList.add('fallo'); b.append(el('small', 'fallo-txt', 'No se envió. ' + e.message));
@@ -404,7 +498,7 @@
   // ---------- Integración con la navegación ----------
 
   // ---------- Notificaciones push ----------
-  const TIPOS_PUSH = [['mensaje', 'Mensajes nuevos'], ['contacto', 'Solicitudes de contacto'], ['noticia', 'Noticias del servidor'], ['trofeo', 'Trofeos cumplidos'], ['comunidad', 'Sorteos y comunidad'], ['conexion', 'Cuando un contacto entra al servidor']];
+  const TIPOS_PUSH = [['mensaje', 'Mensajes y grupos'], ['contacto', 'Solicitudes de contacto'], ['noticia', 'Noticias del servidor'], ['trofeo', 'Trofeos cumplidos'], ['comunidad', 'Comunidad, clan y sorteos'], ['conexion', 'Cuando un contacto entra al servidor']];
   const pushSoportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const esIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const enModoApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -474,6 +568,8 @@
   window.Social = {
     iniciar, alMostrar, api,
     sesion: () => sesion, estado: () => ({ ...estado }),
-    chatActivo: () => !!chat, abrirChat, refrescarYo: () => refrescar(true), sincronizarFotos: () => sincronizarFotos(), chatUsuario: () => (chat ? chat.usuario : ''), recargarChat: () => leerChat(false)
+    chatActivo: () => !!chat, abrirChat, abrirGrupo, nuevoGrupo, nuevoChat, hojaAgregar, compartir, paleta, datos: () => datos,
+    infoChat: () => { if (chat && chat.grupo) infoGrupo(); else if (chat) Comunidad.verPerfil(chat.usuario); }, chatGrupo: () => (chat && chat.grupo) || 0,
+    enviarFoto: async (img) => { const c = chat; if (!c) return; if (c.grupo) await api('/grupos/enviar_img', { id: c.grupo, img }); else await api('/mensajes/enviar_img', { para: c.usuario, img }); leerChat(false); }, refrescarYo: () => refrescar(true), sincronizarFotos: () => sincronizarFotos(), chatUsuario: () => (chat ? chat.usuario : ''), recargarChat: () => leerChat(false)
   };
 })();

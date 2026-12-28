@@ -58,6 +58,17 @@
     basura: '<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
     bandera: '<path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/>',
     mas2: '<path d="M12 5v14M5 12h14"/>',
+    adelante: '<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>',
+    historial: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/>',
+    privado: '<path d="M4 11l2-6h12l2 6"/><path d="M2 11h20"/><circle cx="7" cy="16" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 16h4"/>',
+    fuera: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    navegador: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2c3 3 4 6.500 4 10s-1 7-4 10c-3-3-4-6.500-4-10s1-7 4-10z"/>',
+    comentar: '<path d="M21 11.500a8.500 8.500 0 0 1-12.300 7.600L3 21l1.900-5.700A8.500 8.500 0 1 1 21 11.500z"/>',
+    enviar: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+    grupo: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.500a5 5 0 0 1 3 4.500v1"/>',
+    lapiz: '<path d="M12 20h9"/><path d="M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    personamas: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M19 8v6M16 11h6"/>',
+    salir: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
     espada2: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>'
   };
 
@@ -243,6 +254,8 @@
       if (rol) { const ins = AX.el('i', 'rol-ins rol-' + rol); ins.title = AX.ROLES[rol]; ins.setAttribute('aria-hidden', 'true'); cont.append(ins); }
       return cont;
     },
+    // Emblema de un grupo o clan: siempre el mismo dibujo para el mismo nombre.
+    emblema(nombre, color) { const c = AX.el('span', 'avatar emblema'), k = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#ffb347'; c.style.setProperty('--c', k); c.append(AX.pixeles(AX.hash('emblema-' + String(nombre).toLowerCase()), 7, '#fff', .5)); return c; },
     toast(texto) {
       const t = document.getElementById('toast');
       if (!t) return;
@@ -250,6 +263,22 @@
       t.classList.add('visible');
       clearTimeout(AX._tt);
       AX._tt = setTimeout(() => t.classList.remove('visible'), 2200);
+    },
+    // Hoja que sube desde abajo. Se cierra tocando fuera, deslizando hacia abajo, con Escape o con el botón Atrás.
+    hoja(titulo, hijos, alCerrar) {
+      const velo = AX.el('div', 'modal-velo hoja-velo com-modal'), caja = AX.el('div', 'hoja-baja'), asa = AX.el('div', 'hoja-asa'); caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', titulo || 'Opciones'); caja.tabIndex = -1;
+      let hecho = false, cw = null; const cerrar = () => { if (hecho) return; hecho = true; document.removeEventListener('keydown', tecla, true); if (cw) cw.destroy(); velo.classList.add('sale'); setTimeout(() => velo.remove(), AX.reducido() ? 0 : 190); if (alCerrar) alCerrar(); };
+      const tecla = (e) => { if (e.key === 'Escape') { e.stopPropagation(); cerrar(); } };
+      caja.append(asa); if (titulo) caja.append(AX.el('h3', '', titulo)); caja.append(...hijos.filter(Boolean)); velo.append(caja);
+      velo.addEventListener('click', (e) => { if (e.target === velo) cerrar(); }); document.addEventListener('keydown', tecla, true);
+      let y0 = null; caja.addEventListener('pointerdown', (e) => { if (e.target === asa || (caja.scrollTop <= 0 && e.target.tagName === 'H3')) { y0 = e.clientY; caja.setPointerCapture(e.pointerId); } });
+      caja.addEventListener('pointermove', (e) => { if (y0 !== null) caja.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; }); caja.addEventListener('pointerup', (e) => { if (y0 === null) return; const d = e.clientY - y0; y0 = null; caja.style.transform = ''; if (d > 90) cerrar(); });
+      document.getElementById('telefono').append(velo); if (window.Aero && Aero.atras) cw = Aero.atras(cerrar); caja.focus({ preventScroll: true });
+      return { cerrar, caja };
+    },
+    hace(t) {
+      const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'ahora'; if (s < 3600) return `${Math.floor(s / 60)} min`; if (s < 86400) return `${Math.floor(s / 3600)} h`; if (s < 7 * 86400) return `${Math.floor(s / 86400)} d`;
+      return new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
     },
     confeti(x, y) {
       if (AX.reducido()) return;
@@ -272,6 +301,11 @@
         ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' });
         a.onfinish = () => p.remove();
       }
+    },
+    // Pinta texto escrito por personas: los enlaces se abren en el navegador de la app. Nunca se interpreta como HTML.
+    textoRico(nodo, texto) {
+      let i = 0; for (const m of String(texto).matchAll(/https?:\/\/[^\s<>"']+/gi)) { let u = m[0].replace(/[.,;:!?)\]]+$/, ''); nodo.append(String(texto).slice(i, m.index)); const b = AX.el('button', 'enlace', u.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 60)); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); Navegador.abrir(u); }); nodo.append(b); i = m.index + u.length; }
+      nodo.append(String(texto).slice(i)); return nodo;
     },
     formato(n) {
       n = Math.floor(n);

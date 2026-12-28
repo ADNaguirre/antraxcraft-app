@@ -64,7 +64,7 @@
     }
     p.append(g); c.append(p);
     const n = panel('Qué puedes hacer'); const ul = el('ul', 'ct-lista');
-    const lista = [[can('soporte'), 'Responder los mensajes de soporte (la respuesta llega a la app Soporte de la persona, con aviso).'], [can('galeria'), 'Ocultar, restaurar o borrar fotos de la galería.'], [can('silenciar'), 'Silenciar: la persona sigue jugando pero no puede publicar.'], [can('suspender'), 'Suspender la cuenta por un tiempo.'], [can('banear'), 'Bloquear una cuenta sin fecha de fin.'], [can('contenido'), 'Publicar noticias, banner, encuestas, sorteos y reglas.'], [can('equipo_mod'), 'Nombrar moderadores' + (can('equipo_admin') ? ' y administradores.' : '.')], [can('registro'), 'Ver el registro de lo que hace el equipo.']];
+    const lista = [[can('soporte'), 'Responder los mensajes de soporte (la respuesta llega a la app Soporte de la persona, con aviso).'], [can('galeria'), 'Ocultar, restaurar o borrar publicaciones del muro.'], [can('silenciar'), 'Silenciar: la persona sigue jugando pero no puede publicar.'], [can('suspender'), 'Suspender la cuenta por un tiempo.'], [can('banear'), 'Bloquear una cuenta sin fecha de fin.'], [can('contenido'), 'Publicar noticias, banner, encuestas, sorteos y reglas.'], [can('equipo_mod'), 'Nombrar moderadores' + (can('equipo_admin') ? ' y administradores.' : '.')], [can('registro'), 'Ver el registro de lo que hace el equipo.']];
     for (const [ok, t] of lista) if (ok) ul.append(el('li', '', t)); n.append(ul); c.append(n);
   }
 
@@ -87,7 +87,7 @@
   async function tFotos(c) {
     const d = await api('/staff/galeria/lista'); const p = panel('Fotos por revisar', d.fotos.length ? 'Con 3 reportes una foto se oculta sola hasta que alguien del equipo la revise.' : 'No hay fotos reportadas ni ocultas.'); c.append(p);
     for (const x of d.fotos) {
-      const k = el('article', 'st-card'), fila = el('div', 'st-foto'); const im = el('img'); im.src = x.mini; im.alt = x.titulo; im.addEventListener('click', () => verFoto(x));
+      const k = el('article', 'st-card'), fila = el('div', 'st-foto'); const im = el(x.mini ? 'img' : 'p', x.mini ? '' : 'st-texto', x.mini ? undefined : x.texto); if (x.mini) { im.src = x.mini; im.alt = x.titulo; im.addEventListener('click', () => verFoto(x)); }
       const tx = el('div'); tx.append(el('strong', '', x.titulo), el('p', '', `De ${x.usuario}`), el('small', '', `${x.reportes} reporte${x.reportes === 1 ? '' : 's'} · ${x.estado === 'ok' ? 'visible' : 'oculta'} · ${hace(x.t)}`)); fila.append(im, tx); k.append(fila);
       const ac = el('div', 'st-acc');
       ac.append(boton('Ver completa', 'btn-vidrio chico', () => verFoto(x)));

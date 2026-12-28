@@ -86,7 +86,7 @@ void main(){
     for (const n of ['tex', 'res', 'img', 'mov', 't', 'foco', 'modo', 'partic', 'zoom', 'ac', 'ondas']) U[n] = gl.getUniformLocation(pr, n);
     return true;
   }
-  const ESC = { 3: 0.8, 2: 0.55 };
+  const ESC = { 3: 0.75, 2: 0.5 };
   function medir() {
     if (!gl) return; const d = Math.min(window.devicePixelRatio || 1, 2) * (ESC[nivel] || .5), w = Math.max(2, Math.round(cv.clientWidth * d)), h = Math.max(2, Math.round(cv.clientHeight * d));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); sucio = true; }
@@ -97,9 +97,12 @@ void main(){
     gl.uniform1f(U.modo, modo); gl.uniform1f(U.partic, 1); gl.uniform1f(U.zoom, 1.08 + focoA * .05); gl.uniform3f(U.ac, ac[0], ac[1], ac[2]); gl.uniform4fv(U.ondas, ondas);
     gl.drawArrays(gl.TRIANGLES, 0, 3); sucio = false;
   }
+  let quietoHasta = 0;
   function cuadro(a) {
     raf = 0; if (!vivo) return; raf = requestAnimationFrame(cuadro);
-    if (document.hidden || document.body.classList.contains('en-juego') || !listo) return;
+    if (document.hidden || document.body.classList.contains('en-juego') || !listo || a < quietoHasta) return;
+    // En calidad media el desenfoque cambia de una vez y, con una app abierta, el paisaje queda quieto: no gasta nada detrás.
+    if (nivel < 3) { if (foco !== focoA) { focoA = foco; movA = [...mov]; ult = a; dibujar(); return; } if (focoA === 1 && !sucio) return; }
     const activo = Math.abs(foco - focoA) > .004 || Math.abs(mov[0] - movA[0]) + Math.abs(mov[1] - movA[1]) > .01 || (ondas[io * 4 + 3] && seg() - ondas[io * 4 + 2] < 1.6);
     const paso = activo ? (nivel === 3 ? 15 : 30) : focoA > .9 ? 90 : nivel === 3 ? 30 : 42;      // detrás de una app está desenfocado: basta con moverse despacio
     if (a - ult < paso) return; const dt = Math.min(.1, (a - ult) / 1000); ult = a;
@@ -134,6 +137,8 @@ void main(){
     },
     acento(hex) { const c = hexa(hex); if (c) { ac = c; sucio = true; } },
     enfocar(si) { foco = si ? 0 : 1; if (AX.reducido()) { focoA = foco; if (vivo && listo) dibujar(); } },
+    // Congela el paisaje un momento para dejar libre la tarjeta gráfica mientras algo se mueve encima.
+    pausa(ms) { if (nivel < 3 || ms > 300) quietoHasta = Math.max(quietoHasta, performance.now() + ms); },
     mover(x, y) { mov[0] = Math.max(-1, Math.min(1, x)); mov[1] = Math.max(-1, Math.min(1, y)); },
     onda(x, y) { if (!vivo) return; io = (io + 1) % 4; ondas.set([x, y, seg() % 3600, 1], io * 4); },
     // 3 = alta, 2 = media, 1 = ahorro (imagen fija)
