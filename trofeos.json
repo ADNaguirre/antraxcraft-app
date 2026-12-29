@@ -965,7 +965,7 @@
    "id": "cartas_150",
    "grupo": "Cartas de Antrax",
    "nombre": "Álbum completo",
-   "desc": "Reúne las 150 cartas distintas.",
+   "desc": "Reúne 150 cartas distintas.",
    "stat": "cartas_unicas",
    "meta": 150,
    "minMin": 5,

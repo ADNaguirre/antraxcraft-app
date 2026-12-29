@@ -224,6 +224,7 @@
   });
 
   window.Bloqueo = {
+    recuperar() { const habia = Object.keys(AX.leer(claveD(), {})).length; AX.guardar(claveD(), {}); return habia; },
     bloquear, desbloquear, abrirCentro, cerrarCentro, estaBloqueado: () => bloqueado, pintarTiles,
     // Al abrir la app: solo si no viene de una notificación, de un enlace de instalación o de una pantalla guardada.
     alIniciar() {

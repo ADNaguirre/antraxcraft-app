@@ -82,3 +82,11 @@
 .mini .m-a,.mini .m-v{z-index:2}.ms-ficha p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .ms-fin{font-size:14px!important;font-weight:700!important}
 @media (max-height:720px){.mesa{gap:4px;padding-top:calc(var(--arriba,0px) + 4px);padding-bottom:4px}.ms-campo{min-height:70px;padding:5px}.ms-ficha small{display:none}.ms-info{height:78px;font-size:12.5px;padding:5px 9px;line-height:1.2}.ms-ficha p{-webkit-line-clamp:2}.ms-centro{min-height:38px}.ms-fin{min-height:36px}.ms-ic{width:34px;height:34px}.ms-base{padding:3px 8px}.ms-cuenta{font-size:11px}.ms-mano{height:88px;--anc:62px}}
+.ct-elige{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ct-elige.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-elige .campo{margin:0;min-width:0;font-size:14px;padding-left:10px;padding-right:4px}.ct-elige .puesto{box-shadow:0 0 0 2px var(--oro)}
+.ct-edfila{border-radius:12px}.ct-edfila .mas{width:42px;flex:none}.ct-edtxt small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.ct-pie{flex-wrap:nowrap;border-radius:18px;border:1px solid rgba(255,255,255,.14);z-index:5}.ct-pie .btn-vidrio{width:auto;flex:none}.ct-pie .btn-madera{flex:1}
+.ct-detalle .ct-acc-fila:empty{display:none}
+.carta.hueco{opacity:1;filter:grayscale(.85) brightness(.62)}.carta.hueco .c-nombre,.carta.hueco .c-texto{visibility:visible}.ct-detalle .carta.hueco{filter:grayscale(.6) brightness(.8)}
+.ct-giro{--g:min(10.8px,2.75vw)}.ct-reveal .ct-giro .carta.peq{--cf:var(--g)}
+.ct-pie{bottom:calc(var(--seguro) - 32px)}
+.carta .c-nueva{top:auto;bottom:.35em;left:50%;right:auto;width:auto;transform:translateX(-50%);padding:.1em .9em;border-radius:99px}

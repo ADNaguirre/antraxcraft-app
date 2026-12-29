@@ -4,6 +4,24 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-29",
+      "titulo": "Versión 0.34: batallas de cartas renovadas",
+      "texto": "La mesa ahora anima cada jugada y te dice qué pasará antes de atacar. Tu base tiene un poder propio y, al terminar el turno del rival, ves un resumen de lo que hizo. La primera vez hay un tutorial corto."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-29",
+      "titulo": "30 cartas nuevas y dibujos nuevos",
+      "texto": "Llegan los equipos, los terrenos y las trampas: ya son 180 cartas, todas con dibujo nuevo. Conservas tus cartas y mazos, y al entrar en Cartas recibes un regalo de 10 cartas de apoyo."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-29",
+      "titulo": "Ya puedes borrar tus avisos",
+      "texto": "En el panel de avisos toca la X, desliza el aviso a un lado o pulsa «Borrar todo». Si te arrepientes, recupéralos en Ajustes."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-29",
       "titulo": "Launcher 0.9.0: pantalla renovada",
       "texto": "El launcher de PC estrena botones más modernos y una pantalla más ordenada, donde ya nada se empalma. Si ya lo tienes, ábrelo y pulsa «Actualizar ahora» cuando aparezca el aviso."
     },

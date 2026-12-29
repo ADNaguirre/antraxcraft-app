@@ -409,12 +409,36 @@
           <button id="sw-son" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Sonido de los juegos"></button>
         </div>
         <div class="ajuste">
+          <span><strong>Volumen de los juegos</strong><small>Al cambiarlo suena una muestra.</small></span>
+          <select id="sel-vol" class="campo chico" aria-label="Volumen de los juegos"><option value="0.4">Bajo</option><option value="1">Normal</option><option value="1.8">Alto</option></select>
+        </div>
+        <div class="ajuste">
+          <span><strong>Avisos borrados</strong><small>Vuelve a mostrar los avisos recientes que quitaste.</small></span>
+          <button id="btn-avisos-volver" class="btn-vidrio chico" type="button">Recuperar</button>
+        </div>
+        <div class="ajuste">
           <span><strong>Pantalla de bloqueo</strong><small>Al abrir la app verás la hora y tus avisos. Desliza hacia arriba para entrar.</small></span>
           <button id="sw-bloqueo" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Pantalla de bloqueo"></button>
         </div>
         <div class="ajuste">
           <span><strong>Actualizar la app</strong><small>Si ves una versión vieja, pulsa aquí. Tus récords y progreso se conservan.</small></span>
           <button id="btn-actualizar" class="btn-vidrio chico" type="button">Actualizar</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Cartas de Antrax</h3>
+        <div class="ajuste">
+          <span><strong>Animaciones rápidas</strong><small>La batalla se reproduce al doble de velocidad.</small></span>
+          <button id="sw-car-rapido" class="interruptor" type="button" role="switch" aria-checked="false" aria-label="Animaciones rápidas de las cartas"></button>
+        </div>
+        <div class="ajuste">
+          <span><strong>Avisar antes de terminar</strong><small>Te pregunta si aún puedes atacar o jugar cartas.</small></span>
+          <button id="sw-car-avisar" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Avisar antes de terminar el turno"></button>
+        </div>
+        <div class="ajuste">
+          <span><strong>Cómo se juega</strong><small>Repasa las reglas en 6 páginas cortas.</small></span>
+          <button id="btn-car-ayuda" class="btn-vidrio chico" type="button">Ver</button>
         </div>
       </section>
 

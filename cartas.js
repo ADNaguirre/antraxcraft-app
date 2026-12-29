@@ -188,7 +188,10 @@
     const f = el('div', 'ct-filtros'), f1 = el('div', 'ct-busca'), q = el('input', 'campo'), o = el('select', 'campo'); q.type = 'search'; q.placeholder = 'Buscar carta'; q.value = filtro.q; q.maxLength = 30; q.setAttribute('aria-label', 'Buscar carta por nombre o efecto'); q.addEventListener('input', () => { filtro.q = q.value.trim(); repintar(); });
     o.setAttribute('aria-label', 'Ordenar cartas'); for (const [k, [n]] of Object.entries(ORDENES)) { const x = el('option', '', n); x.value = k; o.append(x); } o.value = filtro.o; o.addEventListener('change', () => { filtro.o = o.value; repintar(); }); f1.append(q, o); f.append(f1);
     const grupo = (k, ops) => { const g = el('div', 'filtros'); for (const [id, n] of ops) { const b = boton('', 'chip', () => { filtro[k] = id; g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); repintar(); }); if (k === 'e' && id) b.append(iconoElem(id, 15)); b.append(n); b.setAttribute('aria-pressed', String(filtro[k] === id)); g.append(b); } f.append(g); };
-    grupo('e', [['', 'Todos'], ...Object.entries(ELEM)]); grupo('t', [['', 'Todo tipo'], ...Object.entries(TIPO)]); grupo('r', [['', 'Toda rareza'], ...Object.entries(RAREZA)]); if (conTengo) grupo('v', [['todas', 'Todas'], ['tengo', 'Las que tengo'], ['faltan', 'Me faltan']]);
+    grupo('e', [['', 'Todos'], ...Object.entries(ELEM)]); const f2 = el('div', 'ct-elige' + (conTengo ? '' : ' dos'));
+    const lista = (k, rotulo, ops) => { const s = el('select', 'campo'); s.setAttribute('aria-label', rotulo); for (const [id, n] of ops) { const x = el('option', '', n); x.value = id; s.append(x); } s.value = filtro[k]; s.classList.toggle('puesto', !!filtro[k] && filtro[k] !== 'todas'); s.addEventListener('change', () => { filtro[k] = s.value; s.classList.toggle('puesto', !!s.value && s.value !== 'todas'); repintar(); }); f2.append(s); };
+    if (conTengo) lista('v', 'Cartas que tengo o me faltan', [['todas', 'Todas'], ['tengo', 'Las que tengo'], ['faltan', 'Me faltan']]);
+    lista('t', 'Tipo de carta', [['', 'Todo tipo'], ...Object.entries(TIPO)]); lista('r', 'Rareza', [['', 'Toda rareza'], ...Object.entries(RAREZA)]); f.append(f2);
     return f;
   }
   const ordenar = (a, b) => (a.e === b.e ? (ORDEN_R[a.r] - ORDEN_R[b.r]) || (a.c - b.c) || (a.i < b.i ? -1 : 1) : a.e < b.e ? -1 : 1);
@@ -227,7 +230,7 @@
     rec.disabled = libres < 1;
     const coste = E.polvoCoste[c.r], fab = boton(`Fabricar (${coste} polvo)`, 'btn-madera chico', async (e) => { e.currentTarget.disabled = true; try { const r = await api('/cartas/fabricar', { carta: c.i }); E = r.estado; AX.toast('¡Carta fabricada!'); AX.vibrar(15); refrescarTrofeos(); cerrar(); marco(); } catch (er) { AX.toast(er.message); e.currentTarget.disabled = false; } });
     fab.disabled = E.polvo < coste || n >= (c.r === 'L' ? 1 : 3) + 2;
-    acc.append(rec, fab);
+    if (libres) acc.append(rec); acc.append(fab);
     const cer = boton('Cerrar', 'btn-vidrio chico', cerrar);
     caja.append(grande, msg, glosario(c), el('p', 'nota', `Guardamos ${guardar} ${guardar === 1 ? 'copia' : 'copias'} de cada carta y las que usan tus mazos; el resto se puede reciclar. Tu polvo: ${E.polvo}.`), acc, cer);
     velo.append(caja); document.body.append(velo);
