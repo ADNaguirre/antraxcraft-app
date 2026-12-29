@@ -3,6 +3,12 @@
   "anuncios": [
     {
       "tipo": "novedad",
+      "fecha": "2026-12-29",
+      "titulo": "Versión 0.33.1: Memoria más cómoda",
+      "texto": "Las cartas de Memoria de Antrax ahora se acomodan al tamaño de tu pantalla. Además, las barras de botones de Ranking, Tienda y Cartas ya no regresan al inicio cuando eliges una opción."
+    },
+    {
+      "tipo": "novedad",
       "fecha": "2026-12-28",
       "titulo": "Batallas de cartas en vivo",
       "texto": "Reta a tus contactos en Cartas de Antrax. Al aceptar, se abre una mesa para los dos y cada quien juega sus cartas por turnos de 75 segundos."
