@@ -135,3 +135,8 @@ body[data-vista=navegador] #vistas{padding-bottom:0!important}.seg svg{flex:none
 .td-est{padding:5px 12px;border-radius:99px;background:rgba(255,211,106,.16);color:#ffd36a;font:700 15px var(--sans)}
 .td-dif{margin:0}.td-dif.on{background:linear-gradient(180deg,#ffc25e,#d9822b)!important;color:#24160b!important}.td-dif.bloq{opacity:.5}
 .td-consejo{margin:0;padding:10px 12px;border-radius:14px;background:rgba(255,211,106,.12);color:#ffe3a8;font-size:14px;text-align:left}.ag-menu h3.td-h{font-size:24px!important}
+
+/* 0.34: descartar avisos */
+.aviso-fila{position:relative;touch-action:pan-y}.aviso-fila .aviso-tarjeta{padding-right:46px}.aviso-x{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--suave)}.aviso-x .ico{box-sizing:content-box;padding:5px;border-radius:50%;background:rgba(255,255,255,.12)}
+.centro-tit{display:flex;align-items:center;justify-content:space-between;gap:10px}.centro-borrar{min-height:36px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:var(--pergamino);font:600 14px var(--sans)}.centro-borrar[hidden]{display:none}
+#bq-avisos .aviso-fila{touch-action:none}

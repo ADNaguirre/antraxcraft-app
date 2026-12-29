@@ -27,20 +27,58 @@
     const out = [], now = Date.now();
     const est = window.Social ? Social.estado() : { noLeidos: 0, solicitudes: 0, comunidad: 0 };
     const logged = !!(window.Social && Social.sesion());
-    if (logged && est.noLeidos > 0) out.push({ ico: 'mensajes', titulo: 'Mensajes', texto: est.noLeidos === 1 ? 'Tienes 1 mensaje sin leer' : `Tienes ${est.noLeidos} mensajes sin leer`, t: now, ir: 'mensajes' });
-    if (logged && est.solicitudes > 0) out.push({ ico: 'contactos', titulo: 'Contactos', texto: est.solicitudes === 1 ? 'Tienes 1 solicitud de contacto' : `Tienes ${est.solicitudes} solicitudes de contacto`, t: now - 1, ir: 'contactos' });
-    if (window.Recompensas && Recompensas.pendienteHoy()) out.push({ ico: 'regalo', titulo: 'Recompensa diaria', texto: 'Tu premio de hoy te espera. ¡Mantén tu racha!', t: now - 2, ir: 'recompensas' });
+    if (logged && est.noLeidos > 0) out.push({ ico: 'mensajes', titulo: 'Mensajes', texto: est.noLeidos === 1 ? 'Tienes 1 mensaje sin leer' : `Tienes ${est.noLeidos} mensajes sin leer`, t: now, ir: 'mensajes', n: est.noLeidos });
+    if (logged && est.solicitudes > 0) out.push({ ico: 'contactos', titulo: 'Contactos', texto: est.solicitudes === 1 ? 'Tienes 1 solicitud de contacto' : `Tienes ${est.solicitudes} solicitudes de contacto`, t: now - 1, ir: 'contactos', n: est.solicitudes });
+    if (window.Recompensas && Recompensas.pendienteHoy()) out.push({ ico: 'regalo', titulo: 'Recompensa diaria', texto: 'Tu premio de hoy te espera. ¡Mantén tu racha!', t: now - 2, ir: 'recompensas', n: new Date().toDateString() });
     const tr = window.Trofeos ? Trofeos.resumen() : null;
-    if (tr && tr.listos > 0) out.push({ ico: 'trofeos', titulo: 'Trofeos', texto: tr.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${tr.listos} premios por reclamar`, t: now - 3, ir: 'trofeos' });
-    if (logged && est.clan > 0) out.push({ ico: 'bandera', titulo: 'Clan', texto: est.clan === 1 ? 'Tienes 1 invitación o solicitud de clan' : `Tienes ${est.clan} invitaciones o solicitudes de clan`, t: now - 3.5, ir: 'clan' });
-    if (logged && est.cartas > 0) out.push({ ico: 'espada2', titulo: 'Batalla de cartas', texto: est.cartas === 1 ? 'Tienes 1 batalla esperando' : `Tienes ${est.cartas} batallas esperando`, t: now - 3.7, ir: 'batallas' });
-    if (logged && est.comunidad > 0) out.push({ ico: 'comunidad', titulo: 'Comunidad', texto: est.comunidad === 1 ? 'Hay 1 encuesta o sorteo esperándote' : `Hay ${est.comunidad} encuestas o sorteos esperándote`, t: now - 4, ir: 'comunidad' });
+    if (tr && tr.listos > 0) out.push({ ico: 'trofeos', titulo: 'Trofeos', texto: tr.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${tr.listos} premios por reclamar`, t: now - 3, ir: 'trofeos', n: tr.listos });
+    if (logged && est.clan > 0) out.push({ ico: 'bandera', titulo: 'Clan', texto: est.clan === 1 ? 'Tienes 1 invitación o solicitud de clan' : `Tienes ${est.clan} invitaciones o solicitudes de clan`, t: now - 3.5, ir: 'clan', n: est.clan });
+    if (logged && est.cartas > 0) out.push({ ico: 'espada2', titulo: 'Batalla de cartas', texto: est.cartas === 1 ? 'Tienes 1 batalla esperando' : `Tienes ${est.cartas} batallas esperando`, t: now - 3.7, ir: 'batallas', n: est.cartas });
+    if (logged && est.comunidad > 0) out.push({ ico: 'comunidad', titulo: 'Comunidad', texto: est.comunidad === 1 ? 'Hay 1 encuesta o sorteo esperándote' : `Hay ${est.comunidad} encuestas o sorteos esperándote`, t: now - 4, ir: 'comunidad', n: est.comunidad });
     for (const a of remotos) {
       if (a.tipo === 'mensaje' || now - a.t > 86400000) continue;
       const texto = a.tipo === 'conexion' ? `${a.titulo} ${a.texto}` : a.texto;
       out.push({ id: a.id, ico: ICO[a.tipo] || 'aviso', titulo: a.tipo === 'conexion' ? 'Servidor' : a.titulo, texto, t: a.t, ir: a.ir || '', tag: a.tag || '' });
     }
     return out.sort((x, y) => y.t - x.t);
+  }
+  // ---------- Descartar ----------
+  // Se recuerda por persona en este celular. Los que cuentan cosas (mensajes, trofeos…) vuelven solo si llega algo más; la recompensa, al día siguiente.
+  const claveD = () => 'avisosDescartados.' + (((window.Social && Social.sesion()) || {}).usuario || '').toLowerCase();
+  const firma = (a) => (a.id ? 'r' + a.id : 'l' + a.ir);
+  function visibles() {
+    const D = AX.leer(claveD(), {}), todos = avisos(); let cambio = false;
+    const cuentas = new Map(todos.filter((a) => !a.id).map((a) => [firma(a), a.n]));
+    for (const k of Object.keys(D)) {
+      if (k[0] === 'l') { if (!cuentas.has(k) && yaCargo(k)) { delete D[k]; cambio = true; } else if (cuentas.has(k) && typeof D[k] === 'number' && cuentas.get(k) < D[k]) { D[k] = cuentas.get(k); cambio = true; } }
+      else if (Date.now() - D[k] > 3 * 86400000) { delete D[k]; cambio = true; }
+    }
+    if (cambio) AX.guardar(claveD(), D);
+    return todos.filter((a) => { const v = D[firma(a)]; return v === undefined || (!a.id && (typeof a.n === 'number' ? a.n > v : a.n !== v)); });
+  }
+  // Hasta que los datos llegan, un contador en cero no significa que ya no haya nada. La recompensa se compara por día y no hace falta borrarla.
+  function yaCargo(k) { if (k === 'lrecompensas') return false; if (k === 'ltrofeos') { const t = window.Trofeos && Trofeos.resumen(); return !!(t && t.cargado); } return !!(window.Social && Social.sesion() && Social.estado().clan !== undefined); }
+  function descartar(lista) { const D = AX.leer(claveD(), {}); for (const a of lista) D[firma(a)] = a.id ? Date.now() : a.n; AX.guardar(claveD(), D); }
+  // Tarjeta con su X; también se quita deslizándola a un lado.
+  function fila(a, alIr, alQuitar) {
+    const f = el('div', 'aviso-fila'), b = tarjeta(a, alIr), x = el('button', 'aviso-x'); x.type = 'button'; x.setAttribute('aria-label', 'Descartar aviso: ' + a.titulo); x.append(icono('cerrar', 16)); f.append(b, x);
+    const quitar = (lado) => {
+      if (f.dataset.fuera) return; f.dataset.fuera = '1'; AX.vibrar(8); descartar([a]); const fin = () => alQuitar(); if (AX.reducido()) { fin(); return; }
+      f.style.height = f.offsetHeight + 'px'; f.style.transition = 'transform .2s ease-in, opacity .2s, height .18s .16s, margin .18s .16s'; void f.offsetWidth; f.style.transform = `translateX(${lado * 110}%)`; f.style.opacity = '0'; f.style.height = '0'; f.style.marginBottom = '-9px'; setTimeout(fin, 350);
+    };
+    x.addEventListener('click', (e) => { e.stopPropagation(); quitar(1); });
+    let p = null;
+    f.addEventListener('pointerdown', (e) => { if (e.target.closest('.aviso-x')) return; p = { x: e.clientX, y: e.clientY, id: e.pointerId, lado: false }; });
+    f.addEventListener('pointermove', (e) => {
+      if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (!p.lado) { if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { p = null; return; } if (Math.abs(dx) < 12) return; p.lado = true; b.dataset.arrastre = '1'; f.style.transition = 'none'; try { f.setPointerCapture(p.id); } catch (er) { /* sin captura */ } }
+      e.stopPropagation(); f.style.transform = `translateX(${dx}px)`; f.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 260));
+    });
+    const suelta = (e) => {
+      if (!p) return; const dx = e.clientX - p.x, l = p.lado; p = null; if (!l) return; setTimeout(() => { b.dataset.arrastre = ''; }, 60);
+      if (e.type === 'pointerup' && Math.abs(dx) > 90) quitar(Math.sign(dx)); else { f.style.transition = 'transform .2s, opacity .2s'; f.style.transform = ''; f.style.opacity = ''; }
+    };
+    f.addEventListener('pointerup', suelta); f.addEventListener('pointercancel', suelta); return f;
   }
   function tarjeta(a, alIr) {
     const b = el('button', 'aviso-tarjeta'); b.type = 'button';
@@ -62,9 +100,9 @@
   }
   function pintarAvisosBloqueo() {
     const cont = $('bq-avisos'); cont.replaceChildren();
-    const lista = avisos();
+    const lista = visibles();
     if (!lista.length) { cont.append(el('p', 'bq-vacio', 'Sin avisos nuevos')); return; }
-    for (const a of lista.slice(0, 4)) cont.append(tarjeta(a, (x) => desbloquear(x)));
+    for (const a of lista.slice(0, 4)) cont.append(fila(a, (x) => desbloquear(x), () => { if (bloqueado) pintarAvisosBloqueo(); }));
     if (lista.length > 4) cont.append(el('p', 'bq-mas', `+${lista.length - 4} más en el centro de control`));
   }
   function bloquear() {
@@ -137,9 +175,12 @@
   }
   function pintarAvisosCentro() {
     const cont = $('centro-avisos'); cont.replaceChildren();
-    const lista = avisos();
+    const lista = visibles(), tit = cont.previousElementSibling; let bt = document.getElementById('centro-borrar');
+    if (!bt) { bt = el('button', 'centro-borrar', 'Borrar todo'); bt.id = 'centro-borrar'; bt.type = 'button'; tit.append(bt); bt.addEventListener('click', () => { AX.vibrar([8, 30, 8]); descartar(visibles()); pintarAvisosCentro(); }); }
+    bt.hidden = lista.length < 2;
     if (!lista.length) { cont.append(el('p', 'bq-vacio', 'Sin avisos por ahora')); return; }
-    for (const a of lista.slice(0, 8)) cont.append(tarjeta(a, (x) => { cerrarCentro(); Avisos.abrir(x.ir, x.tag); }));
+    for (const a of lista.slice(0, 8)) cont.append(fila(a, (x) => { cerrarCentro(); Avisos.abrir(x.ir, x.tag); }, () => { if (abierto) pintarAvisosCentro(); }));
+    if (lista.length > 8) cont.append(el('p', 'bq-mas', `+${lista.length - 8} más`));
   }
   function abrirCentro() {
     if (abierto || bloqueado || (window.Juegos && Juegos.activo())) return;
@@ -174,7 +215,7 @@
     tel.addEventListener('touchend', () => { ini = null; }, { passive: true });
     $('tirador').append(el('i'));
     // Punto de aviso en el tirador si llegó algo nuevo
-    setInterval(async () => { await cargarRemotos(false); const vistos = AX.leer('avisosVistos', 0); $('tirador').classList.toggle('nuevo', remotos.some((a) => a.tipo !== 'mensaje' && a.t > vistos)); }, 45000);
+    setInterval(async () => { await cargarRemotos(false); const vistos = AX.leer('avisosVistos', 0); $('tirador').classList.toggle('nuevo', visibles().some((a) => a.id && a.t > vistos)); }, 45000);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { AX.guardar('ocultoDesde', Date.now()); return; }
