@@ -1,26 +1,34 @@
 {
-  "actualizado": "2026-12-25",
+  "actualizado": "2026-12-29",
   "anuncios": [
     {
+      "tipo": "novedad",
+      "fecha": "2026-12-28",
+      "titulo": "Batallas de cartas en vivo",
+      "texto": "Reta a tus contactos en Cartas de Antrax. Al aceptar, se abre una mesa para los dos y cada quien juega sus cartas por turnos de 75 segundos."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-28",
+      "titulo": "La Defensa de la Taberna creció",
+      "texto": "Hay 6 mapas, 9 torres, 4 poderes y 12 jefes, con dificultad difícil y modo infinito. Tu partida se guarda para que la sigas después, y tus récords se conservan."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-28",
+      "titulo": "Los avisos te llevan a su lugar",
+      "texto": "Toca una notificación y se abre justo lo que anuncia: el mensaje, la batalla, el clan, el sorteo o el comentario. Actívalas en Ajustes, en Notificaciones."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-28",
+      "titulo": "Launcher 0.8.0",
+      "texto": "El launcher de PC estrena retoques visuales, porcentaje en la barra de descarga y un botón para abrir esta app. Si ya lo tienes, ábrelo y pulsa «Actualizar ahora»."
+    },
+    {
       "tipo": "aviso",
-      "fecha": "2026-12-25",
-      "titulo": "Bienvenido a la app de AntraxCraft",
-      "texto": "Aquí verás si el servidor está en línea y los anuncios del equipo. Este texto es de ejemplo: edita el archivo anuncios.json para cambiarlo."
-    },
-    {
-      "tipo": "novedad",
-      "titulo": "Launcher 0.5.2",
-      "texto": "El launcher ahora instala también el mod Dungeons Arise: Seven Seas."
-    },
-    {
-      "tipo": "novedad",
-      "titulo": "Launcher 0.5.1",
-      "texto": "Después de actualizar, el launcher muestra una ventana con las novedades."
-    },
-    {
-      "tipo": "novedad",
-      "titulo": "Launcher 0.5.0",
-      "texto": "Botón Reparar, modo de pantalla (completa o ventana) y el servidor aparece como AntraxCraft en Multijugador."
+      "titulo": "Te damos la bienvenida a la app de AntraxCraft",
+      "texto": "Mira si el servidor está en línea, juega minijuegos, chatea con tus contactos y junta trofeos con premio en el servidor. En la Guía te explicamos cómo empezar."
     }
   ]
 }
