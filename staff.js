@@ -63,6 +63,11 @@
       g.append(item(res.soporte, 'mensajes de soporte', can('soporte') ? 'soporte' : '', true), item(res.fotos, 'fotos por revisar', can('galeria') ? 'fotos' : '', true), item(res.sanciones, 'sanciones activas', can('usuarios') ? 'usuarios' : ''), item(res.activos, 'jugadores activos hoy'), item(res.verificadas + ' / ' + res.cuentas, 'cuentas verificadas'), item(res.equipo, 'personas en el equipo', can('equipo_mod') ? 'equipo' : ''));
     }
     p.append(g); c.append(p);
+    if (res && (res.dudosos || []).length) {
+      const q = panel('Puntajes por revisar', 'La app de estos jugadores envió cifras imposibles o muy exageradas. El servicio ya las recortó: no recibieron premios por ellas. Puede ser trampa o un error, así que revisa antes de sancionar.');
+      for (const x of res.dudosos) { const k = el('article', 'st-card'), h = el('header'), ac = el('div', 'st-acc'); h.append(el('strong', '', x.usuario), el('small', '', `${x.alertas} ${x.alertas === 1 ? 'vez' : 'veces'} · ${hace(x.t)}`)); ac.append(boton('Ver jugador', 'btn-vidrio chico', () => { tab = 'usuarios'; fichaDe = x.usuario; repintar(); })); k.append(h, el('p', '', x.alerta), ac); q.append(k); }
+      c.append(q);
+    }
     const n = panel('Qué puedes hacer'); const ul = el('ul', 'ct-lista');
     const lista = [[can('soporte'), 'Responder los mensajes de soporte (la respuesta llega a la app Soporte de la persona, con aviso).'], [can('galeria'), 'Ocultar, restaurar o borrar publicaciones del muro.'], [can('silenciar'), 'Silenciar: la persona sigue jugando pero no puede publicar.'], [can('suspender'), 'Suspender la cuenta por un tiempo.'], [can('banear'), 'Bloquear una cuenta sin fecha de fin.'], [can('contenido'), 'Publicar noticias, banner, encuestas, sorteos y reglas.'], [can('equipo_mod'), 'Nombrar moderadores' + (can('equipo_admin') ? ' y administradores.' : '.')], [can('registro'), 'Ver el registro de lo que hace el equipo.']];
     for (const [ok, t] of lista) if (ok) ul.append(el('li', '', t)); n.append(ul); c.append(n);
@@ -118,6 +123,7 @@
     const cab = el('div', 'st-rol'); const av = AX.avatar(d.usuario); av.classList.add('grande'); const tx = el('div'); const h = AX.marcaRol(el('h3', '', d.usuario), d.usuario); tx.append(h); if (d.rol) tx.append(el('span', 'rol-pill rol-' + d.rol, AX.ROLES[d.rol])); cab.append(av, tx); p.append(cab);
     const dl = el('dl', 'st-dl'); const fila = (a, b) => { dl.append(el('dt', '', a), el('dd', '', b)); };
     fila('Nombre verificado', d.verificada ? 'Sí' : 'No'); fila('Cuenta creada', new Date(d.creada).toLocaleDateString('es-MX')); fila('Última vez', d.visto ? hace(d.visto) : 'Sin datos'); fila('Fotos en la galería', String(d.fotos)); if (d.clan) fila('Clan', d.clan); fila('Foto de perfil', d.conFoto ? 'Sí' : 'No'); if (d.estado) fila('Estado', d.estado);
+    if (d.alertas) fila('Puntajes dudosos', `${d.alertas} ${d.alertas === 1 ? 'vez' : 'veces'}: ${d.alerta}`);
     p.append(dl);
     if (d.sancion) {
       const s = el('div', 'st-sancion'); const q = { silencio: 'Silenciada', suspension: 'Suspendida', ban: 'Bloqueada' }[d.sancion.tipo];
@@ -132,7 +138,7 @@
     if (can('limpiar')) {
       const l = el('div', 'st-acc');
       const lim = (t, que) => boton(t, 'btn-vidrio chico', () => { if (confirm(t + ' de ' + d.usuario + '?')) hacer('/staff/limpiar', { usuario: d.usuario, que }, 'Hecho'); });
-      l.append(lim('Quitar estado', 'estado'), lim('Quitar foto de perfil', 'foto'), lim('Ocultar sus fotos de galería', 'galeria'), lim('Quitar cosméticos', 'cosmeticos'));
+      l.append(lim('Quitar estado', 'estado'), lim('Quitar foto de perfil', 'foto'), lim('Ocultar sus fotos de galería', 'galeria'), lim('Quitar cosméticos', 'cosmeticos'), lim('Reiniciar puntajes de juegos', 'puntajes')); if (d.alertas) l.append(lim('Marcar puntajes como revisados', 'alerta'));
       p.append(el('h4', '', 'Limpiar perfil'), l);
     }
     if (d.historial.length) {

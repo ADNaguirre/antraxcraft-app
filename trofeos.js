@@ -40,7 +40,8 @@
   function cumplido(t, st) { const v = st[t.stat]; return t.menor ? (v != null && v > 0 && v <= t.meta) : (v || 0) >= t.meta; }
   function progreso(t, st) { if (t.menor) return cumplido(t, st) ? 1 : 0; return Math.min(1, (st[t.stat] || 0) / t.meta); }
 
-  function jugador() { return AX.leer('jugador', ''); }
+  const cuenta = () => (window.Social ? Social.sesion() : null);
+  function jugador() { const s = cuenta(); return s ? s.usuario : AX.leer('jugador', ''); }
   function clave(id) { return jugador().toLowerCase() + '|' + id; }
   function dispositivo() {
     let d = AX.leer('dispositivo', '');
@@ -61,9 +62,9 @@
   }
   function avisarPresencia() { if (API) api('/ping', { dispositivo: dispositivo() }).catch(() => undefined); }
   async function sincronizar() {
-    if (!API || !NOMBRE_OK.test(jugador())) return;
+    if (!API || !cuenta()) return;
     try {
-      const d = await api('/estado', { nombre: jugador(), dispositivo: dispositivo() });
+      const d = await Social.api('/premios/codigos');
       for (const x of d.reclamos || []) reclamos[jugador().toLowerCase() + '|' + x.trofeo] = { codigo: x.codigo, estado: x.estado };
       AX.guardar('reclamos', reclamos); pintar(); actualizarInsignia();
     } catch (e) { /* sin conexión: se queda lo guardado */ }
@@ -87,22 +88,10 @@
     const hechos = lista.filter((t) => cumplido(t, st)).length;
     const canjeados = lista.filter((t) => (reclamos[clave(t.id)] || {}).estado === 'canjeado').length;
 
-    // Tarjeta del jugador
-    const caja = el('div', 'panel trofeos-jugador');
-    caja.append(el('h3', null, 'Tu nombre en Minecraft'));
-    caja.append(el('p', 'vista-sub', 'El código de cada trofeo solo funcionará con este nombre dentro del servidor.'));
-    const fila = el('div', 'campo-fila');
-    const inp = el('input', 'campo'); inp.type = 'text'; inp.id = 'inp-jugador'; inp.maxLength = 16; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
-    inp.placeholder = 'Tu nombre de jugador'; inp.value = jugador(); inp.setAttribute('aria-label', 'Tu nombre en Minecraft');
-    const gb = el('button', 'btn-vidrio chico', jugador() ? 'Cambiar' : 'Guardar'); gb.type = 'button';
-    const guardarNombre = () => {
-      const v = inp.value.trim();
-      if (!NOMBRE_OK.test(v)) { AX.toast('Usa de 3 a 16 letras, números o guion bajo.'); return; }
-      AX.guardar('jugador', v); AX.vibrar(10); AX.toast('Nombre guardado'); sincronizar(); pintar(); actualizarInsignia();
-    };
-    gb.addEventListener('click', guardarNombre);
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') guardarNombre(); });
-    fila.append(inp, gb); caja.append(fila);
+    // A nombre de quién salen los premios: siempre el de la cuenta, con el nombre ya verificado.
+    const ses = cuenta(), verif = ses && Social.estado().verificada, caja = el('div', 'panel trofeos-jugador'); caja.append(el('h3', null, ses ? `Premios para ${ses.usuario}` : 'Inicia sesión para reclamar'));
+    caja.append(el('p', 'vista-sub', !ses ? 'Tu progreso se guarda en este celular. Para convertirlo en premios del servidor necesitas tu cuenta.' : verif ? `Los códigos solo funcionan con tu nombre dentro del servidor. Puedes reclamar hasta 12 trofeos al día.` : 'Falta un paso: verifica que este nombre es tuyo. Se hace una sola vez.'));
+    if (!verif) { const b = el('button', 'btn-madera chico', ses ? 'Verificar mi nombre' : 'Entrar o crear cuenta'); b.type = 'button'; b.addEventListener('click', () => Nav.ir('cuenta')); caja.append(b); }
     cont.append(caja);
 
     const resumen = el('p', 'trofeos-resumen');
@@ -202,14 +191,15 @@
   // Ventana de confirmación: el código queda ligado al nombre para siempre.
   function pedirReclamo(t) {
     const nombre = jugador();
-    if (!NOMBRE_OK.test(nombre)) { AX.toast('Primero escribe y guarda tu nombre de Minecraft.'); document.getElementById('inp-jugador')?.focus(); return; }
+    if (!cuenta()) { AX.toast('Inicia sesión para reclamar tus premios.'); Nav.ir('cuenta'); return; }
+    if (!Social.estado().verificada) { AX.toast('Primero verifica tu nombre. Se hace una sola vez.'); Nav.ir('cuenta'); return; }
     const velo = el('div', 'modal-velo'); const caja = el('div', 'modal bloque'); caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true');
     caja.append(el('h3', null, `Reclamar “${t.nombre}”`));
-    const p = el('p'); p.append('El código solo servirá para el jugador '); p.append(el('strong', null, nombre)); p.append('. Revisa que esté bien escrito, porque no se puede cambiar después.');
+    const p = el('p'); p.append('El código solo servirá para el jugador '); p.append(el('strong', null, nombre)); p.append(', dentro del servidor.');
     caja.append(p);
     const fila = el('div', 'modal-fila');
     const no = el('button', 'btn-vidrio chico', 'Cancelar'); no.type = 'button';
-    const si = el('button', 'btn-madera chico', 'Es correcto, reclamar'); si.type = 'button';
+    const si = el('button', 'btn-madera chico', 'Reclamar'); si.type = 'button';
     fila.append(no, si); caja.append(fila); velo.append(caja); document.body.append(velo);
     const cerrar = () => velo.remove();
     no.addEventListener('click', cerrar); velo.addEventListener('click', (e) => { if (e.target === velo) cerrar(); });
@@ -219,7 +209,7 @@
   async function reclamar(t) {
     ocupado = t.id; pintar();
     try {
-      const d = await api('/reclamar', { dispositivo: dispositivo(), nombre: jugador(), trofeo: t.id, stats: estadisticas() });
+      const d = await Social.api('/premios/reclamar', { dispositivo: dispositivo(), trofeo: t.id, stats: estadisticas() });
       reclamos[clave(t.id)] = { codigo: d.codigo, estado: d.estado || 'pendiente' };
       AX.guardar('reclamos', reclamos);
       AX.confeti(); AX.vibrar([20, 30, 20]); AX.toast('Código listo. Cópialo y canjéalo en el servidor.');

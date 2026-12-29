@@ -1,4 +1,12 @@
-# AntraxCraft App v0.31.2
+# AntraxCraft App v0.32.0
+
+## Novedad de la 0.32.0 (seguridad)
+- **Trofeos solo con cuenta verificada.** Las rutas públicas `/estado` y `/reclamar` ya no reparten códigos. Se usan `/premios/codigos` y `/premios/reclamar`, con sesión.
+- **Puntajes creíbles.** El servicio limita cada cifra por máximo absoluto y por minuto (`LIMITES` en `worker.js`) y mide él mismo el tiempo de juego (tabla `confianza`, se crea sola). Máximo 12 trofeos por jugador cada 24 horas. Lo exagerado aparece en Equipo > Resumen. Si agregas un juego o trofeo nuevo, agrega su cifra a `LIMITES`.
+- **Control contra robots** al crear cuentas (Turnstile): se activa con `TURNSTILE_SITIO` y `TURNSTILE_SECRETO` en Cloudflare.
+- **Notificaciones**: pasos por navegador si están bloqueadas, errores a la vista y aviso de prueba (`/push/prueba`).
+- **Privacidad y contacto** (`legal.js`); `responsable` y `correo` se cambian en `config.js`.
+- Publica primero el worker. El mod no cambia.
 
 ## Novedad de la 0.31.2
 - **Invitar al clan**: el líder invita a sus contactos o a cualquier jugador por su nombre. La persona recibe un aviso y acepta o rechaza en Comunidad > Clan; al aceptar entra aunque el clan no esté abierto. Las invitaciones duran 14 días y se pueden cancelar.

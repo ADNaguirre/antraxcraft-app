@@ -103,6 +103,27 @@
   }
 
   // ---------- Cuenta ----------
+  // ---------- Comprobación contra robots al crear cuenta (Turnstile de Cloudflare) ----------
+  // La dirección pública la da el servicio. Si no está configurada, no se muestra nada.
+  const turno = { sitio: '', prueba: '', id: null, caja: null, fallo: '' };
+  const NO_CARGO = 'No se pudo cargar la comprobación. Desactiva el bloqueador de anuncios para esta app e inténtalo otra vez, o crea tu cuenta desde el juego: escribe /app y usa «Tengo un código».';
+  function cargarGuion() {
+    if (window.turnstile) return Promise.resolve();
+    return new Promise((si, no) => { const g = el('script'); g.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; g.async = true; const f = () => { clearTimeout(q); g.remove(); no(new Error(NO_CARGO)); }, q = setTimeout(f, 12000); g.onerror = f; g.onload = () => { clearTimeout(q); window.turnstile ? si() : f(); }; document.head.append(g); });
+  }
+  function otraPrueba() { turno.prueba = ''; try { if (window.turnstile && turno.id !== null) window.turnstile.reset(turno.id); } catch (e) { /* se vuelve a pintar al reintentar */ } }
+  async function prepararControl(caja) {
+    if (turno.caja === caja) return;
+    Object.assign(turno, { sitio: '', prueba: '', id: null, caja, fallo: '' });
+    const fallar = (t) => { turno.fallo = t; const b = el('button', 'btn-vidrio chico', 'Intentar otra vez'); b.type = 'button'; b.addEventListener('click', () => { turno.caja = null; prepararControl(caja); }); caja.replaceChildren(mensajeForm(t, true), b); };
+    try {
+      const d = await api('/contenido', {}, false); if (turno.caja !== caja || !d.control) return;
+      turno.sitio = d.control; caja.replaceChildren(el('p', 'nota', 'Comprobando que eres una persona…')); await cargarGuion(); if (turno.caja !== caja || !caja.isConnected) return;
+      const sitio = el('div'); caja.replaceChildren(sitio);
+      turno.id = window.turnstile.render(sitio, { sitekey: d.control, action: 'crear', language: 'es', theme: 'dark', size: 'flexible', callback: (x) => { turno.prueba = x; turno.fallo = ''; }, 'expired-callback': () => { turno.prueba = ''; }, 'error-callback': () => { turno.prueba = ''; fallar(NO_CARGO); return true; } });
+    } catch (e) { if (turno.caja === caja && turno.sitio) fallar(e.message || NO_CARGO); }
+  }
+
   function pintarCuenta() {
     const cont = $('cuenta-contenido'); cont.replaceChildren();
     if (sesion) {
@@ -149,8 +170,8 @@
       salir.addEventListener('click', async () => { AX.vibrar(10); try { await desactivarPush(true); await api('/cuenta/salir'); } catch (e) { /* se cierra igual en este celular */ } cerrarLocal(); AX.toast('Sesión cerrada'); });
       const sepa = el('div', 'separa'); sepa.append(salir); p.append(sepa);
       cont.append(p);
-      const info = panel('Privacidad');
-      info.append(el('p', 'panel-sub', 'Solo tus contactos pueden escribirte o agregarte a un grupo. Los mensajes se borran solos a los 90 días. Si alguien te molesta, usa Bloquear desde Contactos o avisa en el Discord.'));
+      const info = panel('Privacidad'), masInfo = el('button', 'btn-vidrio chico', 'Privacidad y contacto'); masInfo.type = 'button'; masInfo.addEventListener('click', () => Legal.abrir());
+      info.append(el('p', 'panel-sub', 'Solo tus contactos pueden escribirte o agregarte a un grupo. Los mensajes se borran solos a los 90 días. Si alguien te molesta, usa Bloquear desde Contactos o avisa en el Discord.'), masInfo);
       cont.append(info);
       return;
     }
@@ -166,8 +187,9 @@
     const clave = campo('cu-clave', 'Contraseña', 'password', { autocomplete: 'current-password', maxLength: 64 });
     const clave2 = campo('cu-clave2', 'Repite la contraseña', 'password', { autocomplete: 'new-password', maxLength: 64 });
     const boton = el('button', 'btn-madera'); boton.type = 'submit';
-    const msg = el('div'); const nota = el('p', 'nota');
-    f.append(codigoCampo, nombre, clave, clave2, boton, msg, nota); p.append(f); cont.append(p);
+    const msg = el('div'); const nota = el('p', 'nota'), control = el('div', 'control-humano'), legal = el('p', 'nota'); control.hidden = true;
+    { const a = el('button', 'enlace', 'Privacidad y contacto'); a.type = 'button'; a.addEventListener('click', () => Legal.abrir()); legal.append('Al crear tu cuenta aceptas las reglas del servidor. Si eres menor de edad, pide permiso a tu mamá, papá o tutor. ', a); }
+    f.append(codigoCampo, nombre, clave, clave2, control, boton, msg, nota, legal); p.append(f); cont.append(p);
     function modoActual() {
       const nueva = modo === 'crear', rec = modo === 'recuperar';
       bE.setAttribute('aria-pressed', String(modo === 'entrar')); bC.setAttribute('aria-pressed', String(nueva)); bR.setAttribute('aria-pressed', String(rec));
@@ -177,7 +199,7 @@
       boton.textContent = rec ? 'Reclamar mi nombre' : (nueva ? 'Crear cuenta' : 'Entrar');
       nota.textContent = rec ? 'En el juego escribe /app y copia el código. Sirve para reclamar tu nombre si otra persona lo registró primero, o para recuperar una contraseña olvidada. Vale 10 minutos.'
         : (nueva ? 'Elige una contraseña que no uses en otros sitios (mínimo 6 caracteres). Después podrás verificar tu nombre conectando el celular del juego. Si alguien registró tu nombre, usa "Tengo un código".' : '');
-      msg.replaceChildren();
+      msg.replaceChildren(); legal.hidden = !nueva; control.hidden = !nueva; if (nueva) prepararControl(control);
     }
     bE.addEventListener('click', () => { modo = 'entrar'; modoActual(); }); bC.addEventListener('click', () => { modo = 'crear'; modoActual(); }); bR.addEventListener('click', () => { modo = 'recuperar'; modoActual(); });
     modoActual();
@@ -189,11 +211,12 @@
       if (modo !== 'entrar' && k !== $('cu-clave2').value) { msg.append(mensajeForm('Las contraseñas no coinciden.', true)); return; }
       const cod = $('cu-codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (modo === 'recuperar' && cod.length !== 6) { msg.append(mensajeForm('El código del juego tiene 6 letras y números.', true)); return; }
+      if (modo === 'crear' && turno.sitio && !turno.prueba) { msg.append(mensajeForm(turno.fallo || 'Espera a que termine la comprobación de arriba.', true)); return; }
       boton.disabled = true; boton.textContent = 'Un momento…';
       try {
-        const d = modo === 'recuperar' ? await api('/cuenta/recuperar', { codigo: cod, clave: k }, false) : await api(modo === 'crear' ? '/cuenta/crear' : '/cuenta/entrar', { usuario: u, clave: k }, false);
+        const d = modo === 'recuperar' ? await api('/cuenta/recuperar', { codigo: cod, clave: k }, false) : await api(modo === 'crear' ? '/cuenta/crear' : '/cuenta/entrar', { usuario: u, clave: k, ...(modo === 'crear' ? { control: turno.prueba } : {}) }, false);
         guardarSesion(d); AX.toast(modo === 'recuperar' ? `Listo. Tu nombre ${d.usuario} es tuyo` : (modo === 'crear' ? `Cuenta creada. Hola, ${d.usuario}` : `Hola, ${d.usuario}`)); AX.vibrar(12); pintarCuenta();
-      } catch (er) { boton.disabled = false; modoActual(); msg.append(mensajeForm(er.message, true)); }
+      } catch (er) { boton.disabled = false; if (modo === 'crear') otraPrueba(); modoActual(); msg.append(mensajeForm(er.message, true)); }
     });
   }
 
@@ -490,7 +513,7 @@
       if (!sesion) return;
       const st = Trofeos.estadisticas(); for (const k of ['racha_mejor', 'fotos', 'votos_recibidos', 'votos_dados', 'encuestas', 'sorteos', 'perfil_ok']) delete st[k]; if (AX.leer('abiertaComoApp', false)) st.instalada = 1; const j = JSON.stringify(st);
       if (j === ultimoProgreso) return;
-      try { await api('/cuenta/progreso', { stats: st }); ultimoProgreso = j; } catch (e) { /* se reintenta en el próximo cambio */ }
+      try { const r = await api('/cuenta/progreso', { stats: st }); if (!r.pendiente) ultimoProgreso = j; } catch (e) { /* se reintenta en el próximo cambio */ }
     }, espera);
   }
   window.addEventListener('trofeos-cambio', () => sincronizarProgreso());
@@ -512,12 +535,31 @@
   }
   async function activarPush(tipos) {
     const permiso = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
-    if (permiso !== 'granted') throw new Error('No diste permiso. Puedes activarlo en los ajustes del navegador.');
-    const reg = await navigator.serviceWorker.ready;
+    if (permiso !== 'granted') throw new Error(permiso === 'denied' ? 'Tu navegador bloqueó las notificaciones. Abajo te decimos cómo permitirlas.' : 'No elegiste «Permitir». Vuelve a intentarlo cuando quieras.');
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 8000))]); if (!reg) throw new Error('La app todavía se está preparando. Ciérrala, ábrela otra vez e inténtalo de nuevo.');
     const { clave } = await api('/push/clave', {}, false);
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(clave) });
+    if (!sub) {
+      try { sub = await Promise.race([reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(clave) }), new Promise((_, no) => setTimeout(() => no(new Error('tarda')), 20000))]); }
+      catch (e) { console.warn('push', e && e.name, e && e.message); throw new Error(`${navegador().nombre} no pudo registrar este celular para recibir avisos. Actualízalo e inténtalo otra vez. Si sigue igual, instala la app desde Chrome: tu cuenta y tus mensajes son los mismos.`); }
+    }
     await api('/push/suscribir', { sub: sub.toJSON(), tipos });
+  }
+  function navegador() {
+    const u = navigator.userAgent;
+    if (/OPR\/|Opera/i.test(u)) return { id: 'opera', nombre: 'Opera' }; if (/SamsungBrowser/i.test(u)) return { id: 'samsung', nombre: 'Samsung Internet' };
+    if (/EdgA?\//i.test(u)) return { id: 'edge', nombre: 'Edge' }; if (/Firefox|FxiOS/i.test(u)) return { id: 'firefox', nombre: 'Firefox' };
+    return esIos ? { id: 'ios', nombre: 'Tu iPhone' } : { id: 'chrome', nombre: /Chrome/i.test(u) ? 'Chrome' : 'Tu navegador' };
+  }
+  // Qué tocar en cada navegador para quitar el bloqueo.
+  function pasosPermiso() {
+    const n = navegador(), sitio = location.host, dir = location.origin + location.pathname;
+    if (n.id === 'ios') return ['Abre Ajustes de tu iPhone y entra a Notificaciones.', 'Busca AntraxCraft y enciende «Permitir notificaciones».', 'Vuelve a la app.'];
+    const abrir = `Abre ${n.nombre} (no el ícono de AntraxCraft) y entra a ${dir}`;
+    const medio = { opera: ['Toca el escudo verde que está junto a la dirección y luego «Configuración del sitio».', 'Baja hasta «Permisos», toca «Notificaciones» y elige «Permitir». No toques «Borrar los datos».'],
+      firefox: ['Toca el candado junto a la dirección.', 'En «Notificaciones» elige «Permitir».'],
+      samsung: ['Abre el menú ≡ y entra a Ajustes > Sitios y descargas > Notificaciones.', `Enciende ${sitio}.`] }[n.id] || ['Toca el ícono que está a la izquierda de la dirección y luego «Permisos».', 'Enciende «Notificaciones».'];
+    return [abrir, ...medio, 'Cierra AntraxCraft por completo y ábrelo otra vez.', `Si sigue bloqueado: en los ajustes de Android entra a Aplicaciones > ${n.nombre} > Notificaciones y enciéndelas.`];
   }
   async function desactivarPush(silencioso) {
     if (!pushSoportado() || Notification.permission !== 'granted') return;   // nunca activó avisos: nada que dar de baja
@@ -525,12 +567,16 @@
     try { if (sesion) await api('/push/baja', { endpoint: sub.endpoint }); } catch (e) { if (!silencioso) throw e; }
     try { await sub.unsubscribe(); } catch (e) { /* ya estaba */ }
   }
+  let avisoPush = '';   // el último error se queda a la vista en vez de desaparecer
   async function pintarNotificaciones() {
     const cont = $('notif-contenido'); if (!cont) return;
     const nota = (t) => el('p', 'nota', t);
     if (!pushSoportado()) { cont.replaceChildren(nota(esIos && !enModoApp() ? 'En iPhone las notificaciones solo funcionan con la app instalada: agrégala a tu pantalla de inicio (Compartir → Agregar a pantalla de inicio) y ábrela desde el ícono. Requiere iOS 16.4 o más nuevo.' : 'Este navegador no permite notificaciones.')); return; }
     if (!sesion) { const b = el('button', 'btn-vidrio chico', 'Iniciar sesión'); b.type = 'button'; b.addEventListener('click', () => Nav.ir('cuenta')); cont.replaceChildren(nota('Necesitas una cuenta para recibir avisos de tus mensajes y contactos.'), b); return; }
-    if (Notification.permission === 'denied') { cont.replaceChildren(nota('Las notificaciones están bloqueadas para esta app. Actívalas en los ajustes de tu navegador o del sistema y vuelve aquí.')); return; }
+    if (Notification.permission === 'denied') {
+      const ol = el('ol', 'pasos-permiso'); for (const x of pasosPermiso()) ol.append(el('li', '', x)); const b = el('button', 'btn-vidrio chico', 'Ya lo permití'); b.type = 'button'; b.addEventListener('click', () => { pintarNotificaciones(); if (Notification.permission === 'denied') AX.toast('Sigue bloqueado. Cierra la app por completo y ábrela otra vez.'); });
+      cont.replaceChildren(el('p', 'form-msg mal', `${navegador().nombre} tiene bloqueadas las notificaciones de esta app.`), nota('Para permitirlas:'), ol, b); return;
+    }
     const sub = await suscripcionActual();
     let tipos = null;
     if (sub) { try { tipos = (await api('/push/estado', { endpoint: sub.endpoint })).tipos; } catch (e) { /* sin conexión */ } }
@@ -538,11 +584,18 @@
     const fila = (titulo, sub2, on, alCambiar, etiqueta) => {
       const f = el('div', 'ajuste'); const t = el('span'); t.append(el('strong', '', titulo)); if (sub2) t.append(el('small', '', sub2));
       const sw = el('button', 'interruptor'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-label', etiqueta || titulo);
-      sw.addEventListener('click', async () => { sw.disabled = true; AX.vibrar(8); try { await alCambiar(sw.getAttribute('aria-checked') !== 'true'); } catch (e) { AX.toast(e.message || 'No se pudo cambiar'); } pintarNotificaciones(); });
+      sw.addEventListener('click', async () => { sw.disabled = true; AX.vibrar(8); avisoPush = ''; try { await alCambiar(sw.getAttribute('aria-checked') !== 'true'); } catch (e) { avisoPush = e.message || 'No se pudo cambiar.'; } pintarNotificaciones(); });
       f.append(t, sw); return f;
     };
-    const filas = [fila('Avisos en este celular', activa ? 'Activados' : 'Apagados', activa, async (on) => { if (on) await activarPush(Object.fromEntries(TIPOS_PUSH.map(([k]) => [k, k !== 'conexion']))); else await desactivarPush(false); })];
+    const falta = !activa && Notification.permission === 'granted';
+    const filas = [fila('Avisos en este celular', activa ? 'Activados' : falta ? 'Ya diste permiso. Enciéndelo para terminar.' : 'Apagados', activa, async (on) => { if (on) await activarPush(Object.fromEntries(TIPOS_PUSH.map(([k]) => [k, k !== 'conexion']))); else await desactivarPush(false); })];
     if (activa) for (const [k, nombre] of TIPOS_PUSH) filas.push(fila(nombre, '', k === 'conexion' ? tipos[k] === true : tipos[k] !== false, async (on) => { await api('/push/suscribir', { sub: sub.toJSON(), tipos: { ...tipos, [k]: on } }); }));
+    if (activa) {
+      const b = el('button', 'btn-vidrio chico', 'Enviar aviso de prueba'), m = el('div'); b.type = 'button';
+      b.addEventListener('click', async () => { b.disabled = true; m.replaceChildren(); try { await api('/push/prueba', { endpoint: sub.endpoint }); m.append(mensajeForm('Enviado. Debe aparecer arriba en unos segundos. Si no llega, revisa que las notificaciones de ' + navegador().nombre + ' estén encendidas en los ajustes de Android y que no tengas activo «No molestar».')); } catch (e) { m.append(mensajeForm(e.message, true)); } b.disabled = false; });
+      filas.push(b, m);
+    }
+    if (avisoPush) { filas.splice(1, 0, mensajeForm(avisoPush, true)); }
     cont.replaceChildren(...filas);
   }
   window.addEventListener('social-cambio', () => { if (Nav.actual() === 'ajustes') pintarNotificaciones(); });
@@ -570,6 +623,6 @@
     sesion: () => sesion, estado: () => ({ ...estado }),
     chatActivo: () => !!chat, abrirChat, abrirGrupo, nuevoGrupo, nuevoChat, hojaAgregar, compartir, paleta, datos: () => datos,
     infoChat: () => { if (chat && chat.grupo) infoGrupo(); else if (chat) Comunidad.verPerfil(chat.usuario); }, chatGrupo: () => (chat && chat.grupo) || 0,
-    enviarFoto: async (img) => { const c = chat; if (!c) return; if (c.grupo) await api('/grupos/enviar_img', { id: c.grupo, img }); else await api('/mensajes/enviar_img', { para: c.usuario, img }); leerChat(false); }, refrescarYo: () => refrescar(true), sincronizarFotos: () => sincronizarFotos(), chatUsuario: () => (chat ? chat.usuario : ''), recargarChat: () => leerChat(false)
+    enviarFoto: async (img) => { const c = chat; if (!c) return; if (c.grupo) await api('/grupos/enviar_img', { id: c.grupo, img }); else await api('/mensajes/enviar_img', { para: c.usuario, img }); leerChat(false); }, refrescarYo: () => refrescar(true), sincronizarFotos: () => sincronizarFotos(), pasosPermiso, chatUsuario: () => (chat ? chat.usuario : ''), recargarChat: () => leerChat(false)
   };
 })();
