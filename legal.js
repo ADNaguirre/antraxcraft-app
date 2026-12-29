@@ -14,6 +14,10 @@
     h('Menores de edad'); p('Pide permiso a tu mamá, papá o tutor antes de crear una cuenta. No publiques tu nombre real, tu escuela, tu dirección ni tu teléfono.');
     h('Contacto');
     if (C.correo) { const a = el('a', 'enlace', C.correo); a.href = 'mailto:' + C.correo; const q = el('p', 'panel-sub', 'Escribe a '); q.append(a); n.push(q); }
+    else if (C.discord) {
+      n.push(el('p', 'panel-sub', 'El contacto con el equipo es por nuestro Discord. Si tienes cuenta en la app, también puedes escribir a Soporte.'));
+      const d = el('a', 'btn-vidrio chico', 'Abrir Discord'); d.href = C.discord; d.target = '_blank'; d.rel = 'noopener noreferrer'; n.push(d);
+    }
     const b = el('button', 'btn-vidrio chico', 'Escribir a Soporte'); b.type = 'button'; let hoja = null; b.addEventListener('click', () => { if (hoja && hoja.cerrar) hoja.cerrar(); Nav.ir('soporte'); }); n.push(b);
     hoja = AX.hoja('Privacidad y contacto', n);
   }
