@@ -9,7 +9,6 @@
 
   // ---------- Avisos ----------
   let remotos = [], remotosT = 0, cargando = false;
-  const IR = { mensajes: 'mensajes', contactos: 'contactos', trofeos: 'trofeos', novedades: 'novedades', comunidad: 'comunidad', clan: 'clan', servidor: 'inicio', recompensas: 'recompensas', soporte: 'soporte' };
   const ICO = { mensaje: 'mensajes', contacto: 'contactos', noticia: 'novedades', trofeo: 'trofeos', conexion: 'cuenta', comunidad: 'comunidad', soporte: 'soporte' };
   async function cargarRemotos(forzar) {
     const s = window.Social && Social.sesion();
@@ -34,11 +33,12 @@
     const tr = window.Trofeos ? Trofeos.resumen() : null;
     if (tr && tr.listos > 0) out.push({ ico: 'trofeos', titulo: 'Trofeos', texto: tr.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${tr.listos} premios por reclamar`, t: now - 3, ir: 'trofeos' });
     if (logged && est.clan > 0) out.push({ ico: 'bandera', titulo: 'Clan', texto: est.clan === 1 ? 'Tienes 1 invitación o solicitud de clan' : `Tienes ${est.clan} invitaciones o solicitudes de clan`, t: now - 3.5, ir: 'clan' });
+    if (logged && est.cartas > 0) out.push({ ico: 'espada2', titulo: 'Batalla de cartas', texto: est.cartas === 1 ? 'Tienes 1 batalla esperando' : `Tienes ${est.cartas} batallas esperando`, t: now - 3.7, ir: 'batallas' });
     if (logged && est.comunidad > 0) out.push({ ico: 'comunidad', titulo: 'Comunidad', texto: est.comunidad === 1 ? 'Hay 1 encuesta o sorteo esperándote' : `Hay ${est.comunidad} encuestas o sorteos esperándote`, t: now - 4, ir: 'comunidad' });
     for (const a of remotos) {
       if (a.tipo === 'mensaje' || now - a.t > 86400000) continue;
       const texto = a.tipo === 'conexion' ? `${a.titulo} ${a.texto}` : a.texto;
-      out.push({ id: a.id, ico: ICO[a.tipo] || 'aviso', titulo: a.tipo === 'conexion' ? 'Servidor' : a.titulo, texto, t: a.t, ir: IR[a.ir] || '' });
+      out.push({ id: a.id, ico: ICO[a.tipo] || 'aviso', titulo: a.tipo === 'conexion' ? 'Servidor' : a.titulo, texto, t: a.t, ir: a.ir || '', tag: a.tag || '' });
     }
     return out.sort((x, y) => y.t - x.t);
   }
@@ -64,7 +64,7 @@
     const cont = $('bq-avisos'); cont.replaceChildren();
     const lista = avisos();
     if (!lista.length) { cont.append(el('p', 'bq-vacio', 'Sin avisos nuevos')); return; }
-    for (const a of lista.slice(0, 4)) cont.append(tarjeta(a, (x) => desbloquear(x.ir)));
+    for (const a of lista.slice(0, 4)) cont.append(tarjeta(a, (x) => desbloquear(x)));
     if (lista.length > 4) cont.append(el('p', 'bq-mas', `+${lista.length - 4} más en el centro de control`));
   }
   function bloquear() {
@@ -80,7 +80,7 @@
   function desbloquear(destino) {
     if (!bloqueado) return;
     bloqueado = false; clearInterval(relojT); if (window.Aero) Aero.sonar('desbloquear');
-    const fin = () => { bq.hidden = true; bq.style.transform = ''; bq.style.transition = ''; document.body.classList.remove('bloqueado'); if (destino && window.Nav) Nav.ir(destino); };
+    const fin = () => { bq.hidden = true; bq.style.transform = ''; bq.style.transition = ''; document.body.classList.remove('bloqueado'); if (destino && window.Avisos) Avisos.abrir(destino.ir, destino.tag); };
     if (AX.reducido()) { fin(); return; }
     bq.style.transition = 'transform .32s cubic-bezier(.3,.8,.3,1), opacity .32s'; bq.style.transform = 'translateY(-100%)'; bq.style.opacity = '0';
     setTimeout(() => { fin(); bq.style.opacity = ''; }, 330);
@@ -139,7 +139,7 @@
     const cont = $('centro-avisos'); cont.replaceChildren();
     const lista = avisos();
     if (!lista.length) { cont.append(el('p', 'bq-vacio', 'Sin avisos por ahora')); return; }
-    for (const a of lista.slice(0, 8)) cont.append(tarjeta(a, (x) => { cerrarCentro(); if (x.ir) Nav.ir(x.ir); }));
+    for (const a of lista.slice(0, 8)) cont.append(tarjeta(a, (x) => { cerrarCentro(); Avisos.abrir(x.ir, x.tag); }));
   }
   function abrirCentro() {
     if (abierto || bloqueado || (window.Juegos && Juegos.activo())) return;

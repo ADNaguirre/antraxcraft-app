@@ -38,7 +38,7 @@
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
-    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', (estado.comunidad || 0) + (estado.clan || 0)], ['ins-soporte', estado.soporte || 0]]) {
+    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', (estado.comunidad || 0) + (estado.clan || 0)], ['ins-soporte', estado.soporte || 0], ['ins-cartas', estado.cartas || 0]]) {
       const b = $(id); if (!b) continue; b.textContent = n > 99 ? '99+' : String(n); b.hidden = n === 0;
     }
     window.dispatchEvent(new Event('social-cambio'));
@@ -48,13 +48,14 @@
     refrescando = true;
     try {
       const d = await api('/yo');
-      const nuevos = d.noLeidos + (d.grupos || 0) > estado.noLeidos, respondido = (d.soporte || 0) > (estado.soporte || 0), cambioVer = !!d.verificada !== estado.verificada;
-      d.noLeidos += d.grupos || 0; estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, clan: d.clan || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
+      const nuevos = d.noLeidos + (d.grupos || 0) > estado.noLeidos, respondido = (d.soporte || 0) > (estado.soporte || 0), batalla = (d.cartas || 0) > (estado.cartas || 0), cambioVer = !!d.verificada !== estado.verificada;
+      d.noLeidos += d.grupos || 0; estado = { solicitudes: d.solicitudes, noLeidos: d.noLeidos, verificada: !!d.verificada, comunidad: d.comunidad || 0, clan: d.clan || 0, cartas: d.cartas || 0, soporte: d.soporte || 0, sancion: d.sancion || null, rol: d.rol || '' };
       if (JSON.stringify(d.equipo || {}) !== JSON.stringify(AX.leer('equipo', {}))) AX.guardar('equipo', d.equipo || {});
       pintarSancion();
       const sv = JSON.stringify(d.servidor || {});
       if (sv !== JSON.stringify(AX.leer('statsServidor', {}))) { AX.guardar('statsServidor', d.servidor || {}); window.dispatchEvent(new Event('trofeos-cambio')); }
       if (nuevos && Nav.actual() !== 'chat') { AX.toast('Tienes un mensaje nuevo'); AX.vibrar(20); }
+      if (batalla && Nav.actual() !== 'cartas' && !(window.Juegos && Juegos.activo())) { Avisos.flotante('Tienes una batalla de cartas esperando', 'Ir a la mesa', () => Avisos.batalla()); AX.vibrar(20); }
       if (respondido) { AX.toast('El equipo respondió tu mensaje de soporte'); AX.vibrar(20); }
       notificar();
       if (cambioVer && Nav.actual() === 'cuenta') pintarCuenta();

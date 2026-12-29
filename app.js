@@ -106,7 +106,7 @@
       crearApp({ id: 'comunidad', nombre: 'Comunidad', vista: 'comunidad', ico: 'comunidad', tono: '#ff9ad5', insignia: 'ins-comunidad' }),
       crearApp({ id: 'misiones', nombre: 'Misiones', vista: 'misiones', ico: 'mision', tono: '#4be08a' }),
       crearApp({ id: 'tienda', nombre: 'Tienda', vista: 'tienda', ico: 'tienda', tono: '#ffb347' }),
-      crearApp({ id: 'cartas', nombre: 'Cartas', vista: 'cartas', ico: 'cartas', tono: '#8f6bff' }),
+      crearApp({ id: 'cartas', nombre: 'Cartas', vista: 'cartas', ico: 'cartas', tono: '#8f6bff', insignia: 'ins-cartas' }),
       crearApp({ id: 'soporte', nombre: 'Soporte', vista: 'soporte', ico: 'soporte', tono: '#5cd6ff', insignia: 'ins-soporte' }),
       crearApp({ id: 'staff', nombre: 'Staff', vista: 'staff', ico: 'staff', tono: '#ff6b5e' }),
       crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', accion: miPerfil, ico: 'cuenta', tono: '#ffd36a' }),
@@ -510,10 +510,35 @@
   });
 
   // Al tocar una notificación se abre directo en la sección que corresponde.
-  const destinoNotif = (d) => { if (d === 'clan') { ir('clan'); return; } if (d && Object.prototype.hasOwnProperty.call(TITULOS, d) && !PROFUNDAS.includes(d)) ir(d); };
-  destinoNotif0();
-  function destinoNotif0() { const d = new URLSearchParams(location.search).get('ir'); if (d) setTimeout(() => destinoNotif(d), 500); }
-  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => destinoNotif(e.data && e.data.ir));
+  // ---------- A dónde lleva cada aviso ----------
+  // Lo usan las notificaciones del celular, el centro de control y la pantalla de bloqueo. La etiqueta dice qué abrir exactamente.
+  const DEST = { servidor: 'inicio', recompensas: 'recompensas' };
+  function abrirAviso(destino, etiqueta) {
+    const e = String(etiqueta || ''), k = e.slice(0, e.indexOf('-')), resto = e.slice(e.indexOf('-') + 1), num = Number(resto) || 0, conSesion = window.Social && Social.sesion();
+    if (window.Juegos && Juegos.activo()) { history.back(); setTimeout(() => abrirAviso(destino, etiqueta), 350); return; }
+    if (conSesion) {
+      if (destino === 'batallas') { Cartas.abrirBatalla(0); return; }
+      if (k === 'm' && resto && destino === 'mensajes') { Social.abrirChat(resto); return; }
+      if (k === 'g' && num) { Social.abrirGrupo(num); return; }
+      if ((k === 'cd' || k === 'cr') && num) { Cartas.abrirBatalla(num); return; }
+      if (k === 'du' || k === 'dr') { Extras.juegosEn('duelos'); return; }
+      if (k === 'clan' || destino === 'clan') { ir('clan'); return; }
+      if (k === 'sorteo') { Comunidad.irTab('eventos'); if (vistaActual === 'comunidad') Comunidad.repintar(); else ir('comunidad'); return; }
+      if ((k === 'coment' || k === 'megusta') && num) { Comunidad.irTab('muro'); ir('comunidad'); setTimeout(() => Muro.abrirPublicacion(num), 500); return; }
+    }
+    const v = DEST[destino] || destino; if (Object.prototype.hasOwnProperty.call(TITULOS, v || '') && !PROFUNDAS.includes(v)) ir(v);
+  }
+  let flotaT = 0;
+  window.Avisos = {
+    abrir: abrirAviso, batalla: () => Cartas.abrirBatalla(0),
+    // Aviso dentro de la app que se puede tocar.
+    flotante(texto, accion, f) {
+      document.querySelectorAll('.aviso-flota').forEach((x) => x.remove()); clearTimeout(flotaT);
+      const c = AX.el('div', 'aviso-flota'), b = AX.el('button', 'btn-madera chico', accion), x = AX.el('button', 'flota-x', '✕'); b.type = x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso'); c.setAttribute('role', 'status'); const q = () => c.remove(); b.addEventListener('click', () => { q(); f(); }); x.addEventListener('click', q); c.append(AX.el('span', '', texto), b, x); $('telefono').append(c); flotaT = setTimeout(q, 12000);
+    }
+  };
+  { const q = new URLSearchParams(location.search), d = q.get('ir'), e = q.get('tag'); if (d || e) setTimeout(() => { history.replaceState(history.state, '', location.pathname); abrirAviso(d, e); }, 500); }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && (e.data.ir || e.data.tag)) { if (window.Bloqueo && Bloqueo.estaBloqueado()) Bloqueo.desbloquear({ ir: e.data.ir, tag: e.data.tag }); else abrirAviso(e.data.ir, e.data.tag); } });
 
   // ---------- Juegos ----------
   function pintarJuegos() {

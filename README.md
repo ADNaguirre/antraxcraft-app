@@ -1,5 +1,11 @@
 # AntraxCraft App v0.32.0
 
+## Novedades de la 0.33.0
+
+- **Batallas de cartas en vivo**: al aceptar un reto se abre una mesa para los dos y cada quien juega sus cartas por turnos (75 s por turno). El Worker es el árbitro. Tabla nueva `cartas_mesas` (se crea sola).
+- **Notificaciones**: cada aviso, dentro y fuera de la app, abre su lugar exacto (mensaje, grupo, batalla, duelo, clan, sorteo o comentario).
+- **Defensa de la Taberna**: 6 mapas con meta de rondas y un jefe distinto cada 10 rondas (12 en total), modo infinito, dificultad difícil, 9 torres con dos especialidades y maestría sin límite, 4 poderes, taller con estrellas y partida guardada. Las reglas están en `defensa_motor.js` y el dibujo en `defensa.js`. Se conservan los récords.
+
 ## Novedad de la 0.32.0 (seguridad)
 - **Trofeos solo con cuenta verificada.** Las rutas públicas `/estado` y `/reclamar` ya no reparten códigos. Se usan `/premios/codigos` y `/premios/reclamar`, con sesión.
 - **Puntajes creíbles.** El servicio limita cada cifra por máximo absoluto y por minuto (`LIMITES` en `worker.js`) y mide él mismo el tiempo de juego (tabla `confianza`, se crea sola). Máximo 12 trofeos por jugador cada 24 horas. Lo exagerado aparece en Equipo > Resumen. Si agregas un juego o trofeo nuevo, agrega su cifra a `LIMITES`.
