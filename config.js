@@ -7,7 +7,7 @@ window.ANTRAX = {
   discord: 'https://discord.gg/Znj8DVereC',
   facebook: 'https://www.facebook.com/AntraxCraftOficial/',
   descargaLauncher: 'https://github.com/ADNaguirre/antraxcraft-launcher/releases/download/v0.8.0/AntraxCraft-Launcher-Setup-0.8.0.exe',
-  // Quién responde por la app y a qué correo escribirle (se muestra en Privacidad y contacto). Vacío = solo la app Soporte.
+  // Quién responde por la app y a qué correo escribirle (se muestra en Privacidad y contacto). Vacío = el contacto es por Discord y Soporte.
   responsable: 'Equipo de AntraxCraft',
   correo: '',
   // Dirección del servicio de premios (Cloudflare). Déjala vacía hasta que lo publiques; la app funciona sin ella.

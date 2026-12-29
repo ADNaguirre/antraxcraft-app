@@ -91,7 +91,7 @@ Misiones semanales y liga, tienda de cosméticos, clanes, duelos y torneo diario
 - **Panel del staff:** en el Worker crea la variable `STAFF` (por ejemplo `AdrianAntrax,Otro`), con los nombres de jugador separados por comas. Solo cuentas verificadas con ese nombre ven la aplicación Staff. Desde ahí se publican encuestas y sorteos sin editar archivos, se moderan fotos y se leen los mensajes de soporte.
 - **Soporte a Discord (opcional):** crea la variable secreta `DISCORD_WEBHOOK` con la URL de un webhook y cada mensaje de soporte llegará también a tu canal.
 - **Reglas:** siguen saliendo de `info.json` (lista `reglas`).
-- **Mods y novedades del modpack:** edita `modpack.json`. Formato: `{"novedades":[{"titulo":"","fecha":"","texto":""}],"mods":[{"nombre":"","version":"","descripcion":""}]}`. Mientras las listas estén vacías la app muestra un aviso.
+- **Mods y novedades del modpack:** edita `modpack.json`. Formato: `{"novedades":[{"titulo":"","fecha":"","texto":""}],"mods":[{"nombre":"","grupo":"","version":"","descripcion":""}]}`. `grupo` y `version` son opcionales; los mods con el mismo `grupo` salen juntos en una lista plegable. Mientras las listas estén vacías la app muestra un aviso.
 - **Mod del servidor 1.5.0:** trae premios por defecto para los 10 trofeos nuevos (pesca y comunidad).
 
 ## Novedad de la 0.16.0
