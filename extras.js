@@ -341,7 +341,16 @@
       const nov = d.novedades || [], ml = d.mods || [];
       if (!nov.length && !ml.length) { mc.append(el('p', 'vacio', 'Aún no hay información del modpack. El equipo la publicará aquí.')); return; }
       if (nov.length) { mc.append(el('h4', 'subtit', 'Novedades del modpack')); for (const n of nov) { const f = el('div', 'mod-fila'); f.append(el('strong', '', n.titulo || ''), el('small', '', n.fecha || ''), el('p', '', n.texto || '')); mc.append(f); } }
-      if (ml.length) { mc.append(el('h4', 'subtit', 'Mods instalados')); for (const m of ml) { const f = el('div', 'mod-fila'); f.append(el('strong', '', m.nombre || ''), el('small', '', m.version || ''), el('p', '', m.descripcion || '')); mc.append(f); } }
+      if (ml.length) {
+        mc.append(el('h4', 'subtit', 'Mods destacados'));
+        const fila = (m) => { const f = el('div', 'mod-fila'); f.append(el('strong', '', m.nombre || ''), el('small', '', m.version || ''), el('p', '', m.descripcion || '')); return f; };
+        const grupos = new Map();   // los mods con «grupo» van en listas plegables
+        for (const m of ml) {
+          if (!m.grupo) { mc.append(fila(m)); continue; }
+          let g = grupos.get(m.grupo); if (!g) { g = el('details', 'fila'); g.append(el('summary', '', m.grupo)); grupos.set(m.grupo, g); mc.append(g); }
+          g.append(fila(m));
+        }
+      }
     }).catch(() => mc.append(el('p', 'vacio', 'No se pudo cargar la información del modpack.')));
     const sop = panel('Soporte', 'Cuéntale al equipo si algo falla, tienes una idea o quieres reportar a un jugador. Sus respuestas también llegan ahí.'); sop.id = 'sec-soporte';
     sop.append(boton('Abrir Soporte', 'btn-vidrio chico', () => Nav.ir('soporte')));
