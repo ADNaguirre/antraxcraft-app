@@ -8,18 +8,18 @@
   const TITULOS = { bloques: 'Bloques', herramientas: 'Herramientas', armas: 'Armas', comida: 'Comida', criaturas: 'Criaturas', gemas: 'Gemas y runas', personajes: 'Personajes' };
   // pares: cuántas parejas; fallos: intentos fallidos permitidos; tema: de dónde salen las cartas.
   const NIVELES = [
-    { pares: 2,  fallos: 6,  cols: 2, tema: ['bloques'] },
-    { pares: 3,  fallos: 7,  cols: 3, tema: ['herramientas'] },
-    { pares: 4,  fallos: 8,  cols: 4, tema: ['armas'] },
-    { pares: 5,  fallos: 9,  cols: 5, tema: ['comida'] },
-    { pares: 6,  fallos: 10, cols: 4, tema: ['criaturas'] },
-    { pares: 8,  fallos: 11, cols: 4, tema: ['gemas'] },
-    { pares: 9,  fallos: 12, cols: 6, tema: ['personajes'] },
-    { pares: 10, fallos: 13, cols: 5, tema: ['armas', 'herramientas'], titulo: 'Armas y herramientas' },
-    { pares: 12, fallos: 15, cols: 6, tema: ['criaturas', 'comida'], titulo: 'Criaturas y comida' },
-    { pares: 15, fallos: 17, cols: 6, tema: null, titulo: 'Mezcla' },
-    { pares: 18, fallos: 19, cols: 6, tema: null, titulo: 'Mezcla' },
-    { pares: 21, fallos: 22, cols: 6, tema: null, titulo: 'Mezcla total' }
+    { pares: 2,  fallos: 6, tema: ['bloques'] },
+    { pares: 3,  fallos: 7, tema: ['herramientas'] },
+    { pares: 4,  fallos: 8, tema: ['armas'] },
+    { pares: 5,  fallos: 9, tema: ['comida'] },
+    { pares: 6,  fallos: 10, tema: ['criaturas'] },
+    { pares: 8,  fallos: 11, tema: ['gemas'] },
+    { pares: 9,  fallos: 12, tema: ['personajes'] },
+    { pares: 10, fallos: 13, tema: ['armas', 'herramientas'], titulo: 'Armas y herramientas' },
+    { pares: 12, fallos: 15, tema: ['criaturas', 'comida'], titulo: 'Criaturas y comida' },
+    { pares: 15, fallos: 17, tema: null, titulo: 'Mezcla' },
+    { pares: 18, fallos: 19, tema: null, titulo: 'Mezcla' },
+    { pares: 21, fallos: 22, tema: null, titulo: 'Mezcla total' }
   ];
   const nombreNivel = (n) => n.titulo || TITULOS[n.tema[0]];
 
@@ -78,7 +78,8 @@
     const timers = [];
     const esperar = (ms, f) => { const t = setTimeout(f, window.MemoriaAntrax._rapido ? 4 : ms); timers.push(t); return t; };
     const rnd = AX.rng((Date.now() & 0x7fffffff) | 1);
-    let partida = null;
+    let partida = null, acomodar = null;
+    const ojo = window.ResizeObserver ? new ResizeObserver(() => { if (partida && acomodar) acomodar(); }) : null; if (ojo) ojo.observe(cuerpo);
 
     // ---------- Mapa de niveles ----------
     function mostrarMapa() {
@@ -122,8 +123,7 @@
       const txtInt = el('span', 'mem-int'), txtPar = el('span', 'mem-par');
       const barra = el('div', 'mem-barra'), relleno = el('i'); barra.append(relleno);
       info.append(txtInt, txtPar);
-      const tablero = el('div', 'memoria-tablero'); tablero.style.setProperty('--cols', nv.cols);
-      tablero.style.maxWidth = Math.min(400, nv.cols * 100) + 'px';
+      const tablero = el('div', 'memoria-tablero'); 
       panel.append(cab, info, barra, tablero);
 
       function hud() {
@@ -134,14 +134,28 @@
       }
       hud();
 
+      // Busca el acomodo de columnas que deja las cartas lo más grandes posible sin salirse de la pantalla.
+      acomodar = () => {
+        const cs = getComputedStyle(cuerpo), W = Math.min(panel.clientWidth, 900), G = 7, n = nv.pares * 2;
+        const H = cuerpo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (tablero.getBoundingClientRect().top - panel.getBoundingClientRect().top);
+        if (!(W > 60) || !(H > 60)) return;
+        let mejor = null;
+        for (let c = 2; c <= n; c++) {
+          const f = Math.ceil(n / c), a = Math.min(130, (W - G * (c - 1)) / c, (H - G * (f - 1)) / f * 0.75), nota = a * (n % c ? 0.9 : 1);
+          if (a > 0 && (!mejor || nota > mejor.nota)) mejor = { c, a: Math.floor(a), nota };
+        }
+        tablero.style.setProperty('--ancho', mejor.a + 'px'); tablero.style.maxWidth = mejor.c * mejor.a + (mejor.c - 1) * G + 1 + 'px';
+      };
+
       let abiertas = [], bloqueo = false;
       mazo.forEach((c) => {
-        const b = el('button', 'carta'); b.type = 'button'; b.dataset.id = c.id; b.setAttribute('aria-label', 'Carta oculta');
+        const b = el('button', 'mcarta'); b.type = 'button'; b.dataset.id = c.id; b.setAttribute('aria-label', 'Carta oculta');
         const dorso = el('span', 'cara dorso'), frente = el('span', 'cara frente'); frente.append(c.cara());
         b.append(dorso, frente);
         b.addEventListener('click', () => voltear(b, c));
         tablero.append(b);
       });
+      acomodar();
 
       function voltear(b, c) {
         if (est.fin || bloqueo || b.classList.contains('abierta') || b.classList.contains('hecha')) return;
@@ -197,7 +211,7 @@
     }
 
     mostrarMapa();
-    return { destruir() { timers.forEach(clearTimeout); }, _estado: () => partida, _jugar: jugar, _mapa: mostrarMapa };
+    return { destruir() { timers.forEach(clearTimeout); if (ojo) ojo.disconnect(); }, _estado: () => partida, _jugar: jugar, _mapa: mostrarMapa };
   }
 
   window.MemoriaAntrax = { crear, NIVELES, totalEstrellas: () => totalEstrellas(leer()), progreso: leer, _rapido: false };

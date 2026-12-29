@@ -692,3 +692,16 @@
     location.replace(location.pathname + '?v=' + Date.now());
   });
 })();
+
+// Las barras de botones que se deslizan de lado se vuelven a dibujar al elegir una opción: aquí se recuerda dónde iban
+// para que no salten al inicio. La primera vez se muestra la opción elegida.
+(() => {
+  const SEL = '.filtros,.bt-mano', pos = new Map();
+  const clave = (f) => (f.classList.contains('bt-mano') ? 'mano' : f.className + '|' + (f.getAttribute('aria-label') || '') + '|' + (f.firstElementChild ? f.firstElementChild.textContent : ''));
+  document.addEventListener('scroll', (e) => { const f = e.target; if (f instanceof Element && f.matches(SEL)) pos.set(clave(f), f.scrollLeft); }, { capture: true, passive: true });
+  const poner = (f) => {
+    if (f.scrollWidth <= f.clientWidth) return; const x = pos.get(clave(f)); if (x !== undefined) { f.scrollLeft = x; return; }
+    const s = f.querySelector('[aria-pressed="true"],[aria-selected="true"]'); if (s) f.scrollLeft = s.offsetLeft - f.offsetLeft - (f.clientWidth - s.offsetWidth) / 2;
+  };
+  new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { if (n.matches(SEL)) poner(n); else if (n.firstElementChild) n.querySelectorAll(SEL).forEach(poner); } }).observe(document.body, { childList: true, subtree: true });
+})();

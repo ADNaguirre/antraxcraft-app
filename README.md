@@ -1,5 +1,10 @@
 # AntraxCraft App v0.32.0
 
+## Novedades de la 0.33.1
+
+- La Memoria acomoda sus cartas al tamaño de la pantalla (sus estilos chocaban con los del juego de Cartas; ahora usa la clase `.mcarta`).
+- Las barras de botones que se deslizan (ranking, tienda, cartas) conservan su posición al elegir una opción.
+
 ## Novedades de la 0.33.0
 
 - **Batallas de cartas en vivo**: al aceptar un reto se abre una mesa para los dos y cada quien juega sus cartas por turnos (75 s por turno). El Worker es el árbitro. Tabla nueva `cartas_mesas` (se crea sola).
