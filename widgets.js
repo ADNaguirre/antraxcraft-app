@@ -112,7 +112,7 @@
       const a = datos.novedades; if (!a) { n.append(tit('Novedades'), vacio('Sin novedades por ahora.')); return; } n.append(tit(a.etiqueta, a.fecha), el('b', 'g-tit', a.titulo), el('span', 'g-txt dos', a.texto));
     } },
     cartas: { nombre: 'Cartas', tam: ['s', 'm'], ir: 'cartas', datos: 'cartas', pintar(n, t) {
-      const d = datos.cartas || {}, g = d.gratis || 0; n.classList.toggle('listo', g > 0); const s = el('span', 'g-sobre'); s.append(el('i'), el('i'), el('i')); const x = el('span', 'g-col'); if (t === 'm') x.append(el('b', 'g-tit', 'Cartas de Antrax')); x.append(el('span', 'g-pie', g ? (g === 1 ? '1 sobre gratis' : `${g} sobres gratis`) : `${d.n || 0} de 150`)); n.append(s, x);
+      const d = datos.cartas || {}, g = d.gratis || 0; n.classList.toggle('listo', g > 0); const s = el('span', 'g-sobre'); s.append(el('i'), el('i'), el('i')); const x = el('span', 'g-col'); if (t === 'm') x.append(el('b', 'g-tit', 'Cartas de Antrax')); x.append(el('span', 'g-pie', g ? (g === 1 ? '1 sobre gratis' : `${g} sobres gratis`) : `${d.n || 0} de 180`)); n.append(s, x);
     } }
   };
   function juegoDe() { const l = Juegos.lista, u = AX.leer('ultimoJuego', ''); return l.find((j) => j.id === u) || l[new Date().getDate() % l.length]; }

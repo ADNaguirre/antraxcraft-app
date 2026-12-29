@@ -1,4 +1,14 @@
-# AntraxCraft App v0.32.0
+# AntraxCraft App v0.34.0
+
+## Novedades de la 0.34.0
+
+- **Batalla de cartas nueva** (`duelo.js`, `cartas.css`): mesa a pantalla completa que anima cada jugada, avisa qué pasará antes de atacar, muestra cuánto daño te pueden hacer, resume el turno del rival y guarda el historial. Hay tutorial y opciones.
+- **Reglas 2** en `motor_cartas.js`: poder de base según el elemento del mazo, equipo, terrenos, trampas y ventaja de elemento de +2. Las partidas y repeticiones con las reglas 1 siguen igual (`S.ver`).
+- **30 cartas de apoyo** (180 en total): 12 equipos, 12 terrenos y 6 trampas. `arte_cartas.js` dibuja las 180 cartas.
+- La partida contra la IA se guarda en el celular y se puede seguir después. Álbum y mazos con búsqueda, orden y filtros.
+- **Avisos descartables** (`bloqueo.js`): con la X, deslizando a un lado o con «Borrar todo». Se recuperan en Ajustes.
+- Ajustes: volumen de los juegos y opciones de las cartas.
+- Requiere el `worker.js` nuevo. **Publica primero el worker.** No cambia `schema.sql` ni el mod. Si cambias el catálogo o el motor, usa `worker/sincronizar_cartas.mjs` del repositorio de servicios.
 
 ## Novedades de la 0.33.1
 

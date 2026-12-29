@@ -161,6 +161,7 @@
     if (window.Comunidad) Comunidad.alMostrar(nombre);
     if (window.Extras) Extras.alMostrar(nombre);
     if (window.Cartas) Cartas.alMostrar(nombre);
+    if (nombre === 'ajustes') { ajustesCartas(); }
     if (window.Navegador) Navegador.alMostrar(nombre);
     if (window.Staff) Staff.alMostrar(nombre);
     if (window.Personal && anterior !== nombre) Personal.animar(nombre === 'casa' ? 'volver' : anterior === 'casa' ? 'abrir' : '');
@@ -607,6 +608,14 @@
   const SonJ = window.Atrapagemas && Atrapagemas.Son;
   if (SonJ) { $('sw-son').setAttribute('aria-checked', String(!SonJ.mudo())); $('sw-son').addEventListener('click', () => { const mudo = SonJ.alternar(); $('sw-son').setAttribute('aria-checked', String(!mudo)); AX.vibrar(10); }); }
   interruptor('sw-bloqueo', 'bloqueo');
+  if (SonJ) { $('sel-vol').value = String(SonJ.volumen()); $('sel-vol').addEventListener('change', () => { SonJ.volumen(Number($('sel-vol').value)); SonJ.bonus(); }); }
+  $('btn-avisos-volver').addEventListener('click', () => { const n = window.Bloqueo ? Bloqueo.recuperar() : 0; AX.toast(n ? 'Listo: tus avisos recientes están de vuelta.' : 'No has borrado avisos.'); });
+  // Opciones de las cartas: son las mismas del menú de la batalla, por eso se vuelven a leer al entrar en Ajustes.
+  const CAR = [['sw-car-rapido', 'cartas.rapido', false], ['sw-car-avisar', 'cartas.avisar', true]];
+  function ajustesCartas() { for (const [id, k, d] of CAR) $(id).setAttribute('aria-checked', String(!!AX.leer(k, d))); }
+  for (const [id, k, d] of CAR) $(id).addEventListener('click', () => { AX.guardar(k, !AX.leer(k, d)); AX.vibrar(10); ajustesCartas(); });
+  $('btn-car-ayuda').addEventListener('click', () => { if (window.Duelo) Duelo.ayuda(); });
+  ajustesCartas();
   window.addEventListener('focus', () => { if (SonJ) $('sw-son').setAttribute('aria-checked', String(!SonJ.mudo())); });
 
   // ---------- Arranque ----------

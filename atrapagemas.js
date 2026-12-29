@@ -44,7 +44,7 @@
 
   // ---------- Sonido (se genera al vuelo, sin archivos) ----------
   const Son = (() => {
-    let ctx = null, mudo = !!AX.leer('atrapa.mudo', false);
+    let ctx = null, volumen = Number(AX.leer('volumen', 1)) || 1, mudo = !!AX.leer('atrapa.mudo', false);
     function asegurar() {
       if (mudo) return null;
       if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } }
@@ -55,11 +55,11 @@
       const c = asegurar(); if (!c) return;
       const t0 = c.currentTime + retraso, o = c.createOscillator(), g = c.createGain();
       o.type = tipo; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
-      g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      g.gain.setValueAtTime(vol * volumen, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
       o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
     }
     return {
-      tono, mudo: () => mudo, alternar() { mudo = !mudo; AX.guardar('atrapa.mudo', mudo); return mudo; }, abrir: asegurar,
+      tono, mudo: () => mudo, volumen(v) { if (v) { volumen = v; AX.guardar('volumen', v); } return volumen; }, alternar() { mudo = !mudo; AX.guardar('atrapa.mudo', mudo); return mudo; }, abrir: asegurar,
       gema(m) { tono(520 * Math.pow(1.06, Math.min(m, 12)), 0.09, 'triangle', 0.06); },
       rara() { tono(880, 0.1, 'triangle', 0.06); tono(1320, 0.14, 'triangle', 0.05, 0, 0.07); },
       diamante() { [1046, 1318, 1568, 2093].forEach((f, i) => tono(f, 0.16, 'triangle', 0.05, 0, i * 0.06)); },
