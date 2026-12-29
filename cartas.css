@@ -90,3 +90,5 @@
 .ct-giro{--g:min(10.8px,2.75vw)}.ct-reveal .ct-giro .carta.peq{--cf:var(--g)}
 .ct-pie{bottom:calc(var(--seguro) - 32px)}
 .carta .c-nueva{top:auto;bottom:.35em;left:50%;right:auto;width:auto;transform:translateX(-50%);padding:.1em .9em;border-radius:99px}
+.carta .c-tipo>span:not(.c-habs){white-space:nowrap}.carta.larga:not(.grande) .c-texto{font-size:.6em;line-height:1.12;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6}.carta.larga:not(.grande) .c-lore{display:none}
+.carta.larga.muy:not(.grande) .c-texto{font-size:.53em}

@@ -50,11 +50,11 @@
   function textoHab(c) { return c.x || ''; }
   function cartaEl(c, o) {
     o = o || {};
-    const d = el('div', `carta t-${c.t} e-${c.e} r-${c.r}` + (o.peq ? ' peq' : '') + (o.hueco ? ' hueco' : '')); d.dataset.id = c.i;
+    const d = el('div', `carta t-${c.t} e-${c.e} r-${c.r}` + (o.peq ? ' peq' : '') + (o.hueco ? ' hueco' : '') + ((c.x || '').length > 78 ? ' larga' : '') + ((c.x || '').length > 150 ? ' muy' : '')); d.dataset.id = c.i;
     d.setAttribute('role', 'img');
     d.setAttribute('aria-label', `${c.n}. ${TIPO[c.t]} de ${ELEM[c.e]}, ${RAREZA[c.r].toLowerCase()}. Cuesta ${c.c}. ${c.t === 'c' ? `Ataque ${c.a}, vida ${c.v}. ` : ''}${c.x || ''}`);
     const coste = el('span', 'c-coste', String(c.c)), nom = el('b', 'c-nombre', c.n), art = el('div', 'c-arte'); art.append(imgArte(c));
-    const tipo = el('span', 'c-tipo'); tipo.append(iconoElem(c.e), el('span', '', `${TIPO[c.t]} · ${ELEM[c.e]}`)); const hs = el('span', 'c-habs'); for (const k of new Set((c.h || []).map(claveHab))) hs.append(svg(HAB[k][3], 0, HAB[k][2])); if (DT[c.t]) hs.append(svg(DT[c.t], 0, '#ffe9a8')); tipo.append(hs);
+    const tipo = el('span', 'c-tipo'); tipo.append(iconoElem(c.e), el('span', '', (c.h || []).length > 2 ? ELEM[c.e] : `${TIPO[c.t]} · ${ELEM[c.e]}`)); const hs = el('span', 'c-habs'); for (const k of new Set((c.h || []).map(claveHab))) hs.append(svg(HAB[k][3], 0, HAB[k][2])); if (DT[c.t]) hs.append(svg(DT[c.t], 0, '#ffe9a8')); tipo.append(hs);
     const tx = el('p', 'c-texto', textoHab(c) || ''); const lore = el('p', 'c-lore', c.d || '');
     d.append(coste, nom, art, tipo, tx, lore);
     if (c.t === 'c') art.append(el('span', 'c-a', String(c.a)), el('span', 'c-v', String(c.v)));
