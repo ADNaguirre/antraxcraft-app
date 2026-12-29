@@ -55,7 +55,7 @@
 - Requiere el `worker.js` nuevo (agrega solo las columnas a la tabla `soporte`). Publica primero el worker.
 
 ## Novedad de la 0.19.2
-- «Descargar el launcher» baja directamente el instalador 0.7.7. Para cambiar de versión, edita `descargaLauncher` en `config.js`.
+- «Descargar el launcher» baja directamente el instalador 0.9.0. Para cambiar de versión, edita `descargaLauncher` en `config.js`.
 
 ## Novedad de la 0.19.1
 - 11 trofeos cambian de premio para que los más difíciles valgan más. Los textos de `trofeos.json` van junto con `config/antraxcanje.json` del servidor.

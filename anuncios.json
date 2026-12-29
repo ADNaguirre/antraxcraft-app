@@ -4,6 +4,12 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-29",
+      "titulo": "Launcher 0.9.0: pantalla renovada",
+      "texto": "El launcher de PC estrena botones más modernos y una pantalla más ordenada, donde ya nada se empalma. Si ya lo tienes, ábrelo y pulsa «Actualizar ahora» cuando aparezca el aviso."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-29",
       "titulo": "Versión 0.33.1: Memoria más cómoda",
       "texto": "Las cartas de Memoria de Antrax ahora se acomodan al tamaño de tu pantalla. Además, las barras de botones de Ranking, Tienda y Cartas ya no regresan al inicio cuando eliges una opción."
     },
