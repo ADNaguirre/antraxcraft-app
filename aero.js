@@ -172,7 +172,7 @@
   function pintarReloj(cont, d, estilo) {
     const e = estilo || AX.leer('relojBq', 'taberna'), h = d.getHours() % 12 || 12, m = String(d.getMinutes()).padStart(2, '0'), clave = e + h + m; if (cont.dataset.k === clave) return; cont.dataset.k = clave;
     cont.className = cont.className.replace(/\brj-\S+/g, '').trim() + ' rj-' + e; cont.setAttribute('role', 'img'); cont.setAttribute('aria-label', `${h}:${m}`);
-    if (e === 'bloques') cont.replaceChildren(relojBloques(`${h}:${m}`)); else if (e === 'analogo') cont.replaceChildren(relojAnalogo(d, !estilo)); else if (e === 'fino') cont.replaceChildren(el('span', '', String(h).padStart(2, '0')), el('span', '', m)); else cont.textContent = `${h}:${m}`;
+    if (window.Cubos && Cubos.es(e)) Cubos.reloj(cont, d, e); else if (e === 'bloques') cont.replaceChildren(relojBloques(`${h}:${m}`)); else if (e === 'analogo') cont.replaceChildren(relojAnalogo(d, !estilo)); else if (e === 'fino') cont.replaceChildren(el('span', '', String(h).padStart(2, '0')), el('span', '', m)); else cont.textContent = `${h}:${m}`;
   }
 
   // ---------- Temas ----------
@@ -185,7 +185,7 @@
     { id: 'bloques', nombre: 'Bloques', fondo: 'castillo', acento: 'ambar', pack: 'bloque', forma: 'cuadrado', reloj: 'bloques' }
   ];
   function ponerTema(t) {
-    AX.guardar('acento', t.acento); AX.guardar('pack', t.pack); AX.guardar('forma', t.forma); if (t.reloj) AX.guardar('relojBq', t.reloj);
+    AX.guardar('acento', t.acento); AX.guardar('pack', t.pack); AX.guardar('forma', t.forma); AX.guardar('letra', t.letra || 'normal'); AX.guardar('marco', t.marco || 'cristal'); if (t.reloj) AX.guardar('relojBq', t.reloj); else if (String(AX.leer('relojBq', '')).startsWith('mc-')) AX.guardar('relojBq', 'taberna');
     if (window.Personal) Personal.aplicar(); if (window.FondoApp) FondoApp.poner(t.fondo); AX.guardar('tema', t.id); construir(); sonar('tema'); AX.vibrar(14); AX.toast(`Tema ${t.nombre}`);
   }
   function radio(cont, lista, actual, pinta, alElegir) {
@@ -194,11 +194,13 @@
   function construir() {
     const t = $('temas'); if (!t) return;
     const f = AX.leer('fondo', 'plaza'), a = AX.leer('acento', 'ambar'), pk = AX.leer('pack', 'aero'), fo = AX.leer('forma', 'redondeado');
-    const act = (TEMAS.find((x) => x.fondo === f && x.acento === a && x.pack === pk && x.forma === fo) || {}).id;
-    radio(t, TEMAS, act, (b, o) => {
+    const TODOS = window.Cubos ? [...TEMAS, ...Cubos.TEMAS] : TEMAS, act = (TODOS.find((x) => x.fondo === f && x.acento === a && x.pack === pk && x.forma === fo) || {}).id;
+    const pintaTema = (b, o) => {
       b.className = 'tema'; const im = window.FondoApp ? FondoApp.mini(o.fondo) : ''; if (im) b.style.backgroundImage = `url("${im}")`; const c = window.Personal ? Personal.color(o.acento) : '#ffb347'; b.style.setProperty('--ambar', c);
-      const m = el('span', 'tema-iconos'); m.dataset.pack = o.pack; m.dataset.icono = o.forma; for (const [i, tv] of [['mensajes', TONOS.mensajes], ['trofeos', TONOS.trofeos], ['cartas', TONOS.cartas], ['regalo', TONOS.recompensas]]) { const s = el('span', 'app-ico'); s.style.setProperty('--tono', tv); s.append(icono(i, 14)); m.append(s); } b.append(m, el('b', '', o.nombre));
-    }, ponerTema);
+      const m = el('span', 'tema-iconos'); m.dataset.pack = o.pack; m.dataset.icono = o.forma; for (const [i, tv] of [['mensajes', TONOS.mensajes], ['trofeos', TONOS.trofeos], ['cartas', TONOS.cartas], ['regalo', TONOS.recompensas]]) { if (window.Cubos && Cubos.es(o.pack)) { m.append(Cubos.icoMini(i, o.pack)); continue; } const s = el('span', 'app-ico'); s.style.setProperty('--tono', tv); s.append(icono(i, 14)); m.append(s); } b.append(m, el('b', '', o.nombre));
+    };
+    radio(t, TEMAS, act, pintaTema, ponerTema);
+    if (window.Cubos && $('temas-mc')) { radio($('temas-mc'), Cubos.TEMAS, act, pintaTema, ponerTema); Cubos.construir(radio, (k, v) => { AX.guardar(k, v); Personal.aplicar(); construir(); }); }
     radio($('packs'), [{ id: 'aero', nombre: 'Aero' }, { id: 'cristal', nombre: 'Cristal' }, { id: 'bloque', nombre: 'Bloque' }], pk, (b, o) => { b.className = 'pack'; b.dataset.pack = o.id; const s = el('span', 'app-ico'); s.style.setProperty('--tono', TONOS.juegos); s.append(icono('juegos', 24)); b.append(s, el('span', '', o.nombre)); }, (o) => { AX.guardar('pack', o.id); Personal.aplicar(); construir(); });
     radio($('relojes-bq'), RELOJES, AX.leer('relojBq', 'taberna'), (b, o) => { b.className = 'reloj-op'; const m = el('span', 'reloj-mini'); pintarReloj(m, new Date(), o.id); b.append(m, el('span', '', o.nombre)); }, (o) => { AX.guardar('relojBq', o.id); construir(); });
   }

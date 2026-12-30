@@ -12,6 +12,6 @@ window.ANTRAX = {
   correo: '',
   // Dirección del servicio de premios (Cloudflare). Déjala vacía hasta que lo publiques; la app funciona sin ella.
   apiPremios: 'https://antrax-premios.adrianeliaguirre.workers.dev',
-  version: '0.36.0',
+  version: '0.37.0',
   refrescoSegundos: 60
 };

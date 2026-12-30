@@ -4,6 +4,18 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-30",
+      "titulo": "Versión 0.37: tu celular, estilo Minecraft",
+      "texto": "Entra en Ajustes, Temas, y elige Pradera, Aldea, Mina, Fortaleza o El End. De un toque cambian el fondo, los íconos, el reloj, la letra y los botones."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "Combínalo a tu gusto",
+      "texto": "En Ajustes también puedes cambiar solo una cosa: íconos de inventario, cuatro relojes nuevos, letra de píxeles o ventanas de bloques. Si te gusta la app como estaba, no tienes que hacer nada."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
       "titulo": "Versión 0.36: llega Antraxheim",
       "texto": "Un minijuego nuevo de supervivencia. Elige qué comer, explora de día, mejora tu refugio y aguanta la noche. Junta 3 cuernos para invocar al guardián Bjornak, el Oso Runa. Está en Juegos."
     },

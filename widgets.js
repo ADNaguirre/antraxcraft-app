@@ -46,7 +46,7 @@
   const CAT = {
     reloj: { nombre: 'Reloj', tam: ['s', 'm'], ir: null, pintar(n, t) {
       const d = new Date(), h = d.getHours(), f = d.toLocaleDateString('es-MX', t === 's' ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
-      if (t === 's') { n.append(Aero.relojAnalogo(d, true), el('span', 'g-fecha', f)); return; }
+      if (t === 's') { n.append(window.Cubos && Cubos.es(AX.leer('relojBq', 'taberna')) ? Cubos.relojOro(d) : Aero.relojAnalogo(d, true), el('span', 'g-fecha', f)); return; }
       n.append(cielo(n, d)); const c = el('span', 'g-hora'); c.append(el('b', '', `${h % 12 || 12}:${pad(d.getMinutes())}`), el('small', '', h < 12 ? 'a. m.' : 'p. m.'));
       const s = sesion(), q = h < 6 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
       n.append(el('span', 'g-saludo', s ? `${q}, ${s.usuario}` : q), c, el('span', 'g-fecha', f.charAt(0).toUpperCase() + f.slice(1)));
