@@ -769,7 +769,10 @@
     { id: 'caldero', nombre: 'Caldero de Antrax', desc: 'Deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Llega al huevo de dragón sin pasar la línea.', crear: (c, m) => CalderoAntrax.crear(c, m), mejor: () => CalderoAntrax.mejor(), icono: () => AX.gema('#c66bff') }
   ];
 
+  // Cartas vive en su propia pantalla (tiene cuenta, sobres y mesas), pero se muestra y se abre como un juego más.
+  const CARTAS = { id: 'cartas', vista: 'cartas', nombre: 'Cartas de Antrax', desc: 'Colecciona 180 cartas, arma tu mazo y pelea.', mejor: () => 'Sobres, mazos y batallas', icono: () => AX.icono('cartas', 30) };
   function abrir(id) {
+    if (id === 'cartas') { Nav.ir('cartas'); return; }
     const def = LISTA.find((j) => j.id === id);
     if (!def) return;
     cerrarInterno(); AX.guardar('ultimoJuego', id);
@@ -815,5 +818,5 @@
   window.addEventListener('popstate', () => { if (activo) { cerrarInterno(); window.dispatchEvent(new Event('juego-cerrado')); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activo) history.back(); });
 
-  window.Juegos = { lista: LISTA, abrir, activo: () => activo, criaturas: MOBS };
+  window.Juegos = { lista: LISTA, todos: [...LISTA, CARTAS], abrir, activo: () => activo, criaturas: MOBS };
 })();

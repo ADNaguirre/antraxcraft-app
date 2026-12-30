@@ -142,3 +142,8 @@ body[data-vista=navegador] #vistas{padding-bottom:0!important}.seg svg{flex:none
 #bq-avisos .aviso-fila{touch-action:none}
 
 .cal-foto{display:block;width:100%;height:auto;image-rendering:pixelated}.cal-gran{width:110px;margin:0 auto}.cal-tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}.cal-tira figure{margin:0;display:grid;justify-items:center;gap:3px}.cal-tira .cal-foto{width:44px}.cal-tira figcaption{font-size:13px;line-height:1.15;text-align:center;color:var(--suave)}.ag-menu.cal-fin::before{display:none!important}.ag-menu.cal-fin{text-align:center}
+
+/* 0.39: juegos en el inicio */
+.acc-juego b{flex:1;min-width:0;font-weight:600}.acc-juego .interruptor{display:block;pointer-events:none}.acc-juego .op-ic svg{width:28px;height:28px}
+.carpeta-hoja .btn-madera{width:100%;margin-bottom:10px}
+.juego-poster>.insignia{top:10px;right:10px;left:auto}

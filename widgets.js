@@ -115,7 +115,7 @@
       const d = datos.cartas || {}, g = d.gratis || 0; n.classList.toggle('listo', g > 0); const s = el('span', 'g-sobre'); s.append(el('i'), el('i'), el('i')); const x = el('span', 'g-col'); if (t === 'm') x.append(el('b', 'g-tit', 'Cartas de Antrax')); x.append(el('span', 'g-pie', g ? (g === 1 ? '1 sobre gratis' : `${g} sobres gratis`) : `${d.n || 0} de 180`)); n.append(s, x);
     } }
   };
-  function juegoDe() { const l = Juegos.lista, u = AX.leer('ultimoJuego', ''); return l.find((j) => j.id === u) || l[new Date().getDate() % l.length]; }
+  function juegoDe() { const l = Juegos.todos, u = AX.leer('ultimoJuego', ''); return l.find((j) => j.id === u) || l[new Date().getDate() % l.length]; }
 
   // ---------- Configuración: qué widgets hay, en qué página y de qué tamaño ----------
   const DEF = [['reloj', 1, 'm'], ['servidor', 1, 's'], ['recompensas', 1, 's'], ['mensajes', 2, 'm'], ['juego', 2, 's'], ['trofeos', 2, 's'], ['contactos', 2, 'm'], ['galeria', 2, 's'], ['misiones', 2, 's'], ['ranking', 2, 'm'], ['novedades', 2, 'm']].map(([id, p, t]) => ({ id, p, t }));
@@ -220,6 +220,7 @@
   window.addEventListener('pointerup', soltar); window.addEventListener('pointercancel', soltar);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editando) { e.stopImmediatePropagation(); editar(false); } }, true);
   $('btn-editar-casa').addEventListener('click', () => editar(true));
+  $('btn-juegos-inicio').addEventListener('click', () => Personal.juegosInicio());
   $('btn-editar-ajustes').addEventListener('click', () => { Nav.ir('casa'); setTimeout(() => { irPagina(1); editar(true); }, 450); });
 
   let min = -1; setInterval(() => { const m = new Date().getMinutes(); if (m !== min) { min = m; pintar('reloj'); } }, 1000);

@@ -18,9 +18,10 @@
   const APPS = [
     { id: 'carpeta', nombre: 'Carpeta de juegos' }, { id: 'recompensas', nombre: 'Recompensas' }, { id: 'mensajes', nombre: 'Mensajes' },
     { id: 'contactos', nombre: 'Contactos' }, { id: 'navegador', nombre: 'Navegador' }, { id: 'ranking', nombre: 'Ranking' }, { id: 'comunidad', nombre: 'Comunidad' },
-    { id: 'misiones', nombre: 'Misiones' }, { id: 'tienda', nombre: 'Tienda' }, { id: 'cartas', nombre: 'Cartas' }, { id: 'staff', nombre: 'Staff (solo equipo)' },
+    { id: 'misiones', nombre: 'Misiones' }, { id: 'tienda', nombre: 'Tienda' }, { id: 'staff', nombre: 'Staff (solo equipo)' },
     { id: 'cuenta', nombre: 'Perfil' }, { id: 'guia', nombre: 'Guía' }, { id: 'soporte', nombre: 'Soporte' }, { id: 'discord', nombre: 'Discord' }, { id: 'facebook', nombre: 'Facebook' },
-    { id: 'ajustes', nombre: 'Ajustes', fija: true }
+    { id: 'ajustes', nombre: 'Ajustes', fija: true },
+    ...Juegos.todos.map((j) => ({ id: j.id, nombre: j.nombre, juego: true }))   // accesos directos a juegos: se eligen aparte
   ];
 
   const propio = () => { const c = AX.leer('acentoPropio', null); return c && /^#[0-9a-f]{6}$/i.test(c.a) ? { id: 'propio', nombre: 'De mi fondo', a: c.a, o: c.o } : null; };
@@ -52,30 +53,45 @@
     const c = AX.leer('apps', null) || {}, ids = APPS.map((a) => a.id);
     const orden = Array.isArray(c.orden) ? c.orden.filter((x) => ids.includes(x)) : [];
     for (const i of ids) if (!orden.includes(i)) orden.push(i);
-    return { orden, ocultos: Array.isArray(c.ocultos) ? c.ocultos.filter((x) => ids.includes(x) && !APPS.find((a) => a.id === x).fija && x !== 'carpeta') : [] };
+    return { orden, ocultos: Array.isArray(c.ocultos) ? c.ocultos.filter((x) => ids.includes(x) && !APPS.find((a) => a.id === x).fija && x !== 'carpeta') : [], accesos: Array.isArray(c.accesos) ? c.accesos.filter((x) => APPS.some((a) => a.id === x && a.juego)) : [] };
   }
   function aplicarApps() {
-    const { orden, ocultos } = configApps();
-    document.querySelectorAll('#apps > .app').forEach((a) => { const i = orden.indexOf(a.dataset.app); a.style.order = i < 0 ? '99' : String(i); a.classList.toggle('oculto', ocultos.includes(a.dataset.app)); });
+    const { orden, ocultos, accesos } = configApps(), juego = (id) => APPS.some((a) => a.id === id && a.juego);
+    document.querySelectorAll('#apps > .app').forEach((a) => { const i = orden.indexOf(a.dataset.app); a.style.order = i < 0 ? '99' : String(i); a.classList.toggle('oculto', juego(a.dataset.app) ? !accesos.includes(a.dataset.app) : ocultos.includes(a.dataset.app)); });
   }
   function pintarApps() {
     const cont = $('lista-apps'); if (!cont) return; cont.replaceChildren();
-    const { orden, ocultos } = configApps();
+    const { orden: todas, ocultos, accesos } = configApps(), orden = todas.filter((id) => accesos.includes(id) || !APPS.find((a) => a.id === id).juego), resto = todas.filter((id) => !orden.includes(id));
     orden.forEach((id, i) => {
-      const def = APPS.find((a) => a.id === id), on = !ocultos.includes(id);
+      const def = APPS.find((a) => a.id === id), on = def.juego || !ocultos.includes(id);
       const f = el('div', 'widget-fila'); f.append(el('strong', '', def.nombre));
       const sube = el('button', 'icono-btn sube'); sube.type = 'button'; sube.setAttribute('aria-label', `Subir ${def.nombre}`); sube.append(icono('volver', 18)); sube.disabled = i === 0;
       const baja = el('button', 'icono-btn baja'); baja.type = 'button'; baja.setAttribute('aria-label', `Bajar ${def.nombre}`); baja.append(icono('volver', 18)); baja.disabled = i === orden.length - 1;
-      const guardar = (o, oc) => { AX.guardar('apps', { orden: o, ocultos: oc }); aplicarApps(); pintarApps(); };
+      const guardar = (o, oc) => { AX.guardar('apps', { orden: [...o, ...resto], ocultos: oc, accesos }); aplicarApps(); pintarApps(); };
       sube.addEventListener('click', () => { AX.vibrar(6); const o = [...orden]; [o[i - 1], o[i]] = [o[i], o[i - 1]]; guardar(o, ocultos); });
       baja.addEventListener('click', () => { AX.vibrar(6); const o = [...orden]; [o[i + 1], o[i]] = [o[i], o[i + 1]]; guardar(o, ocultos); });
       f.append(sube, baja);
       if (!def.fija && id !== 'carpeta') {
         const sw = el('button', 'interruptor'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-label', `Mostrar ${def.nombre}`);
-        sw.addEventListener('click', () => { AX.vibrar(8); guardar(orden, on ? [...ocultos, id] : ocultos.filter((x) => x !== id)); }); f.append(sw);
+        sw.addEventListener('click', () => { AX.vibrar(8); if (def.juego) ponerAcceso(id, false); else guardar(orden, on ? [...ocultos, id] : ocultos.filter((x) => x !== id)); }); f.append(sw);
       } else f.append(el('span', 'fija', 'Siempre'));
       cont.append(f);
     });
+  }
+  // Pone o quita un juego del inicio. Al ponerlo queda junto a la carpeta de juegos, donde se ve sin bajar.
+  function ponerAcceso(id, on) {
+    const c = configApps(), orden = c.orden.filter((x) => x !== id), accesos = c.accesos.filter((x) => x !== id);
+    if (on) { accesos.push(id); let i = orden.indexOf('carpeta') + 1; while (accesos.includes(orden[i])) i++; orden.splice(i, 0, id); } else orden.push(id);
+    AX.guardar('apps', { orden, ocultos: c.ocultos, accesos }); aplicarApps(); pintarApps();
+  }
+  function juegosInicio() {
+    const l = [el('p', 'panel-sub', 'Enciende los juegos que quieras tener a la mano. Luego puedes moverlos con el dedo, como cualquier icono.')];
+    for (const j of Juegos.todos) {
+      const f = el('button', 'op-hoja acc-juego'), ic = el('span', 'op-ic'), sw = el('span', 'interruptor'), p = () => { const on = configApps().accesos.includes(j.id); f.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-checked', String(on)); };
+      f.type = 'button'; f.setAttribute('role', 'switch'); f.setAttribute('aria-label', `${j.nombre} en el inicio`); ic.append(j.icono()); f.append(ic, el('b', '', j.nombre), sw); p();
+      f.addEventListener('click', () => { AX.vibrar(8); ponerAcceso(j.id, !configApps().accesos.includes(j.id)); p(); }); l.push(f);
+    }
+    AX.hoja('Juegos en tu inicio', l);
   }
   function construirAjustes() {
     const ac = $('acentos'); if (ac) { ac.replaceChildren(); for (const a of [...ACENTOS, ...(propio() ? [propio()] : [])]) { const b = el('button', 'acento'); b.type = 'button'; b.dataset.id = a.id; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', a.nombre); b.style.setProperty('--c', a.a); b.append(el('span', '', a.nombre)); b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('acento', a.id); aplicarAcento(a.id); }); ac.append(b); } }
@@ -83,9 +99,9 @@
     aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); pintarApps();
   }
   window.Personal = {
-    aplicar() { aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); aplicarPack(AX.leer('pack', 'aero')); aplicarApps(); }, construirAjustes, aplicarApps, colorDeFondo, animar() { /* lo pone aero.js */ },
+    aplicar() { aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); aplicarPack(AX.leer('pack', 'aero')); aplicarApps(); }, construirAjustes, aplicarApps, juegosInicio, colorDeFondo, animar() { /* lo pone aero.js */ },
     color: (id) => (ACENTOS.find((x) => x.id === id) || ACENTOS[0]).a,
-    guardarOrden(orden) { const { ocultos } = configApps(), todas = configApps().orden; AX.guardar('apps', { orden: [...orden, ...todas.filter((x) => !orden.includes(x))], ocultos }); aplicarApps(); pintarApps(); }
+    guardarOrden(orden) { const { ocultos, accesos, orden: todas } = configApps(); AX.guardar('apps', { orden: [...orden, ...todas.filter((x) => !orden.includes(x))], ocultos, accesos }); aplicarApps(); pintarApps(); }
   };
   aplicarAcento(AX.leer('acento', 'ambar')); aplicarForma(AX.leer('forma', 'redondeado')); aplicarPack(AX.leer('pack', 'aero'));
 })();
