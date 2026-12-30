@@ -30,12 +30,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:coal",
+     "n": 32,
+     "nombre": "Carbón"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "32 × Carbón"
   },
   {
    "id": "mina_pico_50",
@@ -49,12 +49,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "cosmicore:titanium_ingot",
+     "n": 4,
+     "nombre": "Lingote de titanio"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "4 × Lingote de titanio"
   },
   {
    "id": "mina_bloques_20",
@@ -68,12 +68,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "cosmicore:titanium_pickaxe",
+     "n": 1,
+     "nombre": "Pico de titanio"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Pico de titanio"
   },
   {
    "id": "mina_obsidiana",
@@ -87,12 +87,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "minecraft:diamond_block",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Bloque de diamante"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Bloque de diamante"
   },
   {
    "id": "mina_toques_100000",
@@ -106,12 +106,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "cosmicore:lonsdaleite_pickaxe",
+     "n": 1,
+     "nombre": "Pico de lonsdaleíta"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Pico de lonsdaleíta"
   },
   {
    "id": "mina_toques_100",
@@ -161,12 +161,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
+     "id": "lightmanscurrency:coin_chocolate_gold",
      "n": 8,
-     "nombre": "Lingote de hierro"
+     "nombre": "Moneda de chocolate"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "8 × Moneda de chocolate"
   },
   {
    "id": "memoria_nivel_9",
@@ -180,12 +180,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "camera:camera",
+     "n": 1,
+     "nombre": "Cámara"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Cámara"
   },
   {
    "id": "memoria_nivel_12",
@@ -199,12 +199,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "travelersbackpack:fox",
+     "n": 1,
+     "nombre": "Mochila de zorro"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Mochila de zorro"
   },
   {
    "id": "memoria_estrellas_30",
@@ -218,12 +218,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "a_man_with_plushies:allay_plush",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Peluche de Allay"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Peluche de Allay"
   },
   {
    "id": "memoria_estrellas_36",
@@ -237,12 +237,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "littleframes:creative_pic_frame",
+     "n": 1,
+     "nombre": "Little Frame"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Little Frame"
   },
   {
    "id": "memoria_nivel_6",
@@ -302,12 +302,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "minecraft:emerald",
+     "n": 8,
+     "nombre": "Esmeralda"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "8 × Esmeralda"
   },
   {
    "id": "atrapa_300",
@@ -340,12 +340,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "ironchest:diamond_chest",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Cofre de diamante"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Cofre de diamante"
   },
   {
    "id": "atrapa_jefe_50",
@@ -359,12 +359,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "cosmicore:lonsdaleite_chestplate",
+     "n": 1,
+     "nombre": "Peto de lonsdaleíta"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Peto de lonsdaleíta"
   },
   {
    "id": "atrapa_150",
@@ -423,12 +423,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:cooked_beef",
+     "n": 16,
+     "nombre": "Filete"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "16 × Filete"
   },
   {
    "id": "ninja_puntos_100",
@@ -442,12 +442,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "dummmmmmy:target_dummy",
+     "n": 1,
+     "nombre": "Muñeco de pruebas"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Muñeco de pruebas"
   },
   {
    "id": "ninja_corte_5",
@@ -461,12 +461,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "narutos_hitaiate:hitaiate_armor_helmet",
+     "n": 1,
+     "nombre": "Banda ninja"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Banda ninja"
   },
   {
    "id": "ninja_puntos_250",
@@ -480,12 +480,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "endermanoverhaul:corrupted_blade",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Espada corrupta"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Espada corrupta"
   },
   {
    "id": "ninja_cabezas_10000",
@@ -499,12 +499,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "cosmicore:lonsdaleite_sword",
+     "n": 1,
+     "nombre": "Espada de lonsdaleíta"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Espada de lonsdaleíta"
   },
   {
    "id": "ninja_cabezas_100",
@@ -545,12 +545,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
+     "id": "lightmanscurrency:coin_chocolate_gold",
      "n": 8,
-     "nombre": "Lingote de hierro"
+     "nombre": "Moneda de chocolate"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "8 × Moneda de chocolate"
   },
   {
    "id": "candy_nivel_15",
@@ -583,12 +583,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "travelersbackpack:cake",
+     "n": 1,
+     "nombre": "Mochila de pastel"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Mochila de pastel"
   },
   {
    "id": "candy_nivel_50",
@@ -602,12 +602,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "minecraft:diamond_block",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Bloque de diamante"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Bloque de diamante"
   },
   {
    "id": "candy_nivel_80",
@@ -621,12 +621,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "lightmanscurrency:coin_netherite",
+     "n": 1,
+     "nombre": "Moneda de netherita"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Moneda de netherita"
   },
   {
    "id": "candy_estrellas_30",
@@ -667,12 +667,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "lightmanscurrency:coin_copper",
+     "n": 10,
+     "nombre": "Moneda de cobre"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "10 × Moneda de cobre"
   },
   {
    "id": "trivia_perfecto_1",
@@ -686,12 +686,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "ad_astra:ti_69",
+     "n": 1,
+     "nombre": "Calculadora TI-69"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Calculadora TI-69"
   },
   {
    "id": "trivia_puntos_5000",
@@ -705,12 +705,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "ad_astra:earth_globe",
+     "n": 1,
+     "nombre": "Globo terráqueo"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Globo terráqueo"
   },
   {
    "id": "trivia_correctas_500",
@@ -724,12 +724,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "rpg_attribute_system:scroll_of_rebirth",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Pergamino de renacimiento"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Pergamino de renacimiento"
   },
   {
    "id": "trivia_dominadas_150",
@@ -743,12 +743,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "a_man_with_plushies:original_glados_plush",
+     "n": 1,
+     "nombre": "Peluche de GLaDOS"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Peluche de GLaDOS"
   },
   {
    "id": "trivia_correctas_100",
@@ -789,12 +789,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:cooked_beef",
+     "n": 16,
+     "nombre": "Filete"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "16 × Filete"
   },
   {
    "id": "defensa_oleada_10",
@@ -808,12 +808,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "dummmmmmy:target_dummy",
+     "n": 1,
+     "nombre": "Muñeco de pruebas"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Muñeco de pruebas"
   },
   {
    "id": "defensa_oleada_20",
@@ -827,12 +827,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "cataclysm:black_steel_targe",
+     "n": 1,
+     "nombre": "Escudo de acero negro"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Escudo de acero negro"
   },
   {
    "id": "defensa_oleada_30",
@@ -846,12 +846,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "cosmicore:cosmic_shield",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Escudo cósmico"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Escudo cósmico"
   },
   {
    "id": "defensa_bajas_10000",
@@ -865,12 +865,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "runicclaims:piedra_runica_2x2",
+     "n": 1,
+     "nombre": "Piedra Rúnica de 2x2"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Piedra Rúnica de 2x2"
   },
   {
    "id": "defensa_bajas_100",
@@ -902,12 +902,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:golden_carrot",
+     "n": 16,
+     "nombre": "Zanahoria dorada"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "16 × Zanahoria dorada"
   },
   {
    "id": "corredor_1000",
@@ -921,12 +921,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "minecraft:saddle",
+     "n": 1,
+     "nombre": "Montura"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Montura"
   },
   {
    "id": "corredor_3000",
@@ -940,12 +940,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "aether:white_moa_egg",
+     "n": 1,
+     "nombre": "Huevo de Moa blanco"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Huevo de Moa blanco"
   },
   {
    "id": "corredor_6000",
@@ -959,12 +959,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "ad_astra:tier_1_rover",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Vehículo espacial"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Vehículo espacial"
   },
   {
    "id": "corredor_10000",
@@ -978,12 +978,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "waystones:warp_stone",
+     "n": 1,
+     "nombre": "Piedra de viaje"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Piedra de viaje"
   },
   {
    "id": "corredor_monedas_200",
@@ -1025,12 +1025,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "minecraft:gold_ingot",
+     "n": 8,
+     "nombre": "Lingote de oro"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "8 × Lingote de oro"
   },
   {
    "id": "forja_10000",
@@ -1044,12 +1044,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "cosmicore:titanium_sword",
+     "n": 1,
+     "nombre": "Espada de titanio"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Espada de titanio"
   },
   {
    "id": "forja_100000",
@@ -1085,9 +1085,14 @@
      "id": "minecraft:netherite_ingot",
      "n": 2,
      "nombre": "Lingote de netherita"
+    },
+    {
+     "id": "minecraft:netherite_upgrade_smithing_template",
+     "n": 1,
+     "nombre": "Molde de mejora de netherita"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "2 × Lingote de netherita, 1 × Molde de mejora de netherita"
   },
   {
    "id": "forja_mejoras_10",
@@ -1110,12 +1115,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:cooked_salmon",
+     "n": 16,
+     "nombre": "Salmón cocido"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "16 × Salmón cocido"
   },
   {
    "id": "pesca_esp_8",
@@ -1129,12 +1134,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "minecraft:fishing_rod[enchantments={levels:{\"minecraft:lure\":2,\"minecraft:luck_of_the_sea\":2}}]",
+     "n": 1,
+     "nombre": "Caña de pescar encantada"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Caña de pescar encantada"
   },
   {
    "id": "pesca_100",
@@ -1148,12 +1153,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "travelersbackpack:squid",
+     "n": 1,
+     "nombre": "Mochila de calamar"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Mochila de calamar"
   },
   {
    "id": "pesca_500",
@@ -1167,12 +1172,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "a_man_with_plushies:pufferfish_plush",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Peluche de pez globo"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Peluche de pez globo"
   },
   {
    "id": "pesca_esp_16",
@@ -1186,12 +1191,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "smallships:oak_cog",
+     "n": 1,
+     "nombre": "Barco Coca"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Barco Coca"
   },
   {
    "id": "norte_noche_1",
@@ -1205,12 +1210,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:cooked_beef",
+     "n": 16,
+     "nombre": "Filete"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "16 × Filete"
   },
   {
    "id": "norte_noche_5",
@@ -1224,12 +1229,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "waystones:return_scroll",
+     "n": 2,
+     "nombre": "Pergamino para volver"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "2 × Pergamino para volver"
   },
   {
    "id": "norte_bjornak",
@@ -1243,12 +1248,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "remnant_mobs:brand_of_challenge",
+     "n": 1,
+     "nombre": "Marca de desafío"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Marca de desafío"
   },
   {
    "id": "norte_hrafna",
@@ -1262,12 +1267,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "runicclaims:piedra_runica_1x1",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Piedra Rúnica de 1x1"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Piedra Rúnica de 1x1"
   },
   {
    "id": "norte_noche_30",
@@ -1281,12 +1286,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "smallships:oak_drakkar",
+     "n": 1,
+     "nombre": "Barco Drakkar"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Barco Drakkar"
   },
   {
    "id": "norte_bajas_100",
@@ -1318,12 +1323,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "minecraft:melon_slice",
+     "n": 16,
+     "nombre": "Rebanada de sandía"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "16 × Rebanada de sandía"
   },
   {
    "id": "caldero_1000",
@@ -1337,12 +1342,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "minecraft:golden_apple",
+     "n": 2,
+     "nombre": "Manzana dorada"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "2 × Manzana dorada"
   },
   {
    "id": "caldero_sandia",
@@ -1356,12 +1361,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "minecraft:ender_pearl",
+     "n": 8,
+     "nombre": "Perla de ender"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "8 × Perla de ender"
   },
   {
    "id": "caldero_2500",
@@ -1375,12 +1380,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "minecraft:enchanted_golden_apple",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Manzana dorada encantada"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Manzana dorada encantada"
   },
   {
    "id": "caldero_huevo",
@@ -1394,12 +1399,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "moa_toys:p_enderman",
+     "n": 1,
+     "nombre": "Peluche de enderman"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Peluche de enderman"
   },
   {
    "id": "caldero_500",
@@ -1422,12 +1427,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "lightmanscurrency:coin_copper",
+     "n": 10,
+     "nombre": "Moneda de cobre"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "10 × Moneda de cobre"
   },
   {
    "id": "cartasia_10",
@@ -1441,12 +1446,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "lightmanscurrency:wallet_leather",
+     "n": 1,
+     "nombre": "Monedero"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Monedero"
   },
   {
    "id": "cartas_75",
@@ -1460,12 +1465,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "lightmanscurrency:coin_gold",
+     "n": 5,
+     "nombre": "Moneda de oro"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "5 × Moneda de oro"
   },
   {
    "id": "campana_10",
@@ -1479,12 +1484,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "moa_toys:p_warden",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Peluche de warden"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Peluche de warden"
   },
   {
    "id": "cartas_150",
@@ -1498,12 +1503,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "a_man_with_plushies:herobrine_plush",
+     "n": 1,
+     "nombre": "Peluche de Herobrine"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Peluche de Herobrine"
   },
   {
    "id": "cartas_25",
@@ -1553,12 +1558,12 @@
    "minMin": 0,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
-     "n": 8,
-     "nombre": "Lingote de hierro"
+     "id": "lightmanscurrency:coin_copper",
+     "n": 10,
+     "nombre": "Moneda de cobre"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "10 × Moneda de cobre"
   },
   {
    "id": "racha_7",
@@ -1572,12 +1577,12 @@
    "minMin": 0,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "lightmanscurrency:coin_iron",
+     "n": 10,
+     "nombre": "Moneda de hierro"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "10 × Moneda de hierro"
   },
   {
    "id": "racha_14",
@@ -1591,12 +1596,12 @@
    "minMin": 0,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "lightmanscurrency:coin_gold",
+     "n": 5,
+     "nombre": "Moneda de oro"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "5 × Moneda de oro"
   },
   {
    "id": "racha_30",
@@ -1610,12 +1615,12 @@
    "minMin": 0,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 1,
-     "nombre": "Lingote de netherita"
+     "id": "lightmanscurrency:coin_emerald",
+     "n": 3,
+     "nombre": "Moneda de esmeralda"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "3 × Moneda de esmeralda"
   },
   {
    "id": "racha_60",
@@ -1629,12 +1634,12 @@
    "minMin": 0,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "lightmanscurrency:coin_diamond",
+     "n": 1,
+     "nombre": "Moneda de diamante"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Moneda de diamante"
   },
   {
    "id": "racha_100",
@@ -1657,12 +1662,12 @@
    "minMin": 10,
    "items": [
     {
-     "id": "minecraft:iron_ingot",
+     "id": "lightmanscurrency:coin_chocolate_gold",
      "n": 8,
-     "nombre": "Lingote de hierro"
+     "nombre": "Moneda de chocolate"
     }
    ],
-   "premio": "8 × Lingote de hierro"
+   "premio": "8 × Moneda de chocolate"
   },
   {
    "id": "mision_5",
@@ -1676,12 +1681,12 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "camera:camera",
+     "n": 1,
+     "nombre": "Cámara"
     }
    ],
-   "premio": "3 × Diamante"
+   "premio": "1 × Cámara"
   },
   {
    "id": "com_foto_5",
@@ -1695,12 +1700,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 6,
-     "nombre": "Diamante"
+     "id": "ad_astra:moon_globe",
+     "n": 1,
+     "nombre": "Globo de la Luna"
     }
    ],
-   "premio": "6 × Diamante"
+   "premio": "1 × Globo de la Luna"
   },
   {
    "id": "mision_20",
@@ -1714,12 +1719,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
+     "id": "waystones:waystone",
      "n": 1,
-     "nombre": "Lingote de netherita"
+     "nombre": "Waystone"
     }
    ],
-   "premio": "1 × Lingote de netherita"
+   "premio": "1 × Waystone"
   },
   {
    "id": "mision_50",
@@ -1733,12 +1738,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "minecraft:netherite_ingot",
-     "n": 2,
-     "nombre": "Lingote de netherita"
+     "id": "littleframes:creative_pic_frame",
+     "n": 1,
+     "nombre": "Little Frame"
     }
    ],
-   "premio": "2 × Lingote de netherita"
+   "premio": "1 × Little Frame"
   },
   {
    "id": "com_foto_1",

@@ -44,12 +44,12 @@
    "id": "dia_4",
    "nombre": "Día 4",
    "desc": "Un poco de oro.",
-   "premio": "8 × Lingote de oro",
+   "premio": "8 × Zanahoria dorada",
    "items": [
     {
-     "id": "minecraft:gold_ingot",
+     "id": "minecraft:golden_carrot",
      "n": 8,
-     "nombre": "Lingote de oro"
+     "nombre": "Zanahoria dorada"
     }
    ]
   },
@@ -70,12 +70,12 @@
    "id": "dia_6",
    "nombre": "Día 6",
    "desc": "Sabiduría de aventurero.",
-   "premio": "8 × Botella de experiencia",
+   "premio": "32 × Carbón",
    "items": [
     {
-     "id": "minecraft:experience_bottle",
-     "n": 8,
-     "nombre": "Botella de experiencia"
+     "id": "minecraft:coal",
+     "n": 32,
+     "nombre": "Carbón"
     }
    ]
   },
@@ -83,12 +83,12 @@
    "id": "dia_7",
    "nombre": "Día 7",
    "desc": "El gran premio de la semana.",
-   "premio": "3 × Diamante",
+   "premio": "10 × Moneda de hierro",
    "items": [
     {
-     "id": "minecraft:diamond",
-     "n": 3,
-     "nombre": "Diamante"
+     "id": "lightmanscurrency:coin_iron",
+     "n": 10,
+     "nombre": "Moneda de hierro"
     }
    ]
   }
@@ -113,11 +113,11 @@
    "nombre": "Aventurero móvil",
    "desc": "Abre la app desde el ícono de tu pantalla de inicio.",
    "cond": "instalada",
-   "premio": "16 × Esmeralda",
+   "premio": "8 × Esmeralda",
    "items": [
     {
      "id": "minecraft:emerald",
-     "n": 16,
+     "n": 8,
      "nombre": "Esmeralda"
     }
    ]
@@ -127,11 +127,11 @@
    "nombre": "Siempre al día",
    "desc": "Activa las notificaciones en Ajustes.",
    "cond": "avisos",
-   "premio": "4 × Manzana dorada",
+   "premio": "2 × Manzana dorada",
    "items": [
     {
      "id": "minecraft:golden_apple",
-     "n": 4,
+     "n": 2,
      "nombre": "Manzana dorada"
     }
    ]
@@ -161,23 +161,23 @@
  "liga": [
   [
    {
-    "id": "minecraft:diamond",
-    "n": 6,
-    "nombre": "Diamante"
+    "id": "lightmanscurrency:coin_gold",
+    "n": 5,
+    "nombre": "Moneda de oro"
    }
   ],
   [
    {
-    "id": "minecraft:diamond",
-    "n": 3,
-    "nombre": "Diamante"
+    "id": "lightmanscurrency:coin_iron",
+    "n": 10,
+    "nombre": "Moneda de hierro"
    }
   ],
   [
    {
-    "id": "minecraft:diamond",
-    "n": 3,
-    "nombre": "Diamante"
+    "id": "lightmanscurrency:coin_iron",
+    "n": 5,
+    "nombre": "Moneda de hierro"
    }
   ]
  ],
@@ -205,6 +205,28 @@
    ]
   },
   {
+   "clave": "camara",
+   "nivel": 2,
+   "items": [
+    {
+     "id": "camera:camera",
+     "n": 1,
+     "nombre": "Cámara"
+    }
+   ]
+  },
+  {
+   "clave": "manzanas",
+   "nivel": 2,
+   "items": [
+    {
+     "id": "minecraft:golden_apple",
+     "n": 2,
+     "nombre": "Manzana dorada"
+    }
+   ]
+  },
+  {
    "clave": "diamantes_6",
    "nivel": 3,
    "items": [
@@ -216,6 +238,39 @@
    ]
   },
   {
+   "clave": "mochila_zorro",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:fox",
+     "n": 1,
+     "nombre": "Mochila de zorro"
+    }
+   ]
+  },
+  {
+   "clave": "globo_tierra",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "ad_astra:earth_globe",
+     "n": 1,
+     "nombre": "Globo terráqueo"
+    }
+   ]
+  },
+  {
+   "clave": "banda",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "narutos_hitaiate:hitaiate_armor_helmet",
+     "n": 1,
+     "nombre": "Banda ninja"
+    }
+   ]
+  },
+  {
    "clave": "netherita",
    "nivel": 4,
    "items": [
@@ -223,6 +278,61 @@
      "id": "minecraft:netherite_ingot",
      "n": 1,
      "nombre": "Lingote de netherita"
+    }
+   ]
+  },
+  {
+   "clave": "waystone",
+   "nivel": 4,
+   "items": [
+    {
+     "id": "waystones:waystone",
+     "n": 1,
+     "nombre": "Waystone"
+    }
+   ]
+  },
+  {
+   "clave": "peluche_warden",
+   "nivel": 4,
+   "items": [
+    {
+     "id": "moa_toys:p_warden",
+     "n": 1,
+     "nombre": "Peluche de warden"
+    }
+   ]
+  },
+  {
+   "clave": "frame",
+   "nivel": 5,
+   "items": [
+    {
+     "id": "littleframes:creative_pic_frame",
+     "n": 1,
+     "nombre": "Little Frame"
+    }
+   ]
+  },
+  {
+   "clave": "coca",
+   "nivel": 5,
+   "items": [
+    {
+     "id": "smallships:oak_cog",
+     "n": 1,
+     "nombre": "Barco Coca"
+    }
+   ]
+  },
+  {
+   "clave": "drakkar",
+   "nivel": 5,
+   "items": [
+    {
+     "id": "smallships:oak_drakkar",
+     "n": 1,
+     "nombre": "Barco Drakkar"
     }
    ]
   }
