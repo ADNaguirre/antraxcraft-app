@@ -1,76 +1,230 @@
 {
-  "diarias": [
+ "provisional": true,
+ "diarias": [
+  {
+   "id": "dia_1",
+   "nombre": "Día 1",
+   "desc": "Raciones para el camino.",
+   "premio": "16 × Pan",
+   "items": [
     {
-      "id": "dia_1",
-      "nombre": "Día 1",
-      "desc": "Raciones para el camino.",
-      "premio": "8 panes"
-    },
-    {
-      "id": "dia_2",
-      "nombre": "Día 2",
-      "desc": "Hierro de la mina.",
-      "premio": "6 lingotes de hierro"
-    },
-    {
-      "id": "dia_3",
-      "nombre": "Día 3",
-      "desc": "Luz para las cuevas.",
-      "premio": "32 antorchas"
-    },
-    {
-      "id": "dia_4",
-      "nombre": "Día 4",
-      "desc": "Un poco de oro.",
-      "premio": "8 lingotes de oro"
-    },
-    {
-      "id": "dia_5",
-      "nombre": "Día 5",
-      "desc": "Brillo verde.",
-      "premio": "4 esmeraldas"
-    },
-    {
-      "id": "dia_6",
-      "nombre": "Día 6",
-      "desc": "Sabiduría de aventurero.",
-      "premio": "15 niveles de experiencia"
-    },
-    {
-      "id": "dia_7",
-      "nombre": "Día 7",
-      "desc": "El gran premio de la semana.",
-      "premio": "3 diamantes"
+     "id": "minecraft:bread",
+     "n": 16,
+     "nombre": "Pan"
     }
+   ]
+  },
+  {
+   "id": "dia_2",
+   "nombre": "Día 2",
+   "desc": "Hierro de la mina.",
+   "premio": "6 × Lingote de hierro",
+   "items": [
+    {
+     "id": "minecraft:iron_ingot",
+     "n": 6,
+     "nombre": "Lingote de hierro"
+    }
+   ]
+  },
+  {
+   "id": "dia_3",
+   "nombre": "Día 3",
+   "desc": "Luz para las cuevas.",
+   "premio": "32 × Antorcha",
+   "items": [
+    {
+     "id": "minecraft:torch",
+     "n": 32,
+     "nombre": "Antorcha"
+    }
+   ]
+  },
+  {
+   "id": "dia_4",
+   "nombre": "Día 4",
+   "desc": "Un poco de oro.",
+   "premio": "8 × Lingote de oro",
+   "items": [
+    {
+     "id": "minecraft:gold_ingot",
+     "n": 8,
+     "nombre": "Lingote de oro"
+    }
+   ]
+  },
+  {
+   "id": "dia_5",
+   "nombre": "Día 5",
+   "desc": "Brillo verde.",
+   "premio": "4 × Esmeralda",
+   "items": [
+    {
+     "id": "minecraft:emerald",
+     "n": 4,
+     "nombre": "Esmeralda"
+    }
+   ]
+  },
+  {
+   "id": "dia_6",
+   "nombre": "Día 6",
+   "desc": "Sabiduría de aventurero.",
+   "premio": "8 × Botella de experiencia",
+   "items": [
+    {
+     "id": "minecraft:experience_bottle",
+     "n": 8,
+     "nombre": "Botella de experiencia"
+    }
+   ]
+  },
+  {
+   "id": "dia_7",
+   "nombre": "Día 7",
+   "desc": "El gran premio de la semana.",
+   "premio": "3 × Diamante",
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 3,
+     "nombre": "Diamante"
+    }
+   ]
+  }
+ ],
+ "unicos": [
+  {
+   "id": "bienvenida",
+   "nombre": "Ciudadano verificado",
+   "desc": "Verifica tu nombre con un código de la app.",
+   "cond": "verificada",
+   "premio": "3 × Diamante",
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 3,
+     "nombre": "Diamante"
+    }
+   ]
+  },
+  {
+   "id": "instalada",
+   "nombre": "Aventurero móvil",
+   "desc": "Abre la app desde el ícono de tu pantalla de inicio.",
+   "cond": "instalada",
+   "premio": "16 × Esmeralda",
+   "items": [
+    {
+     "id": "minecraft:emerald",
+     "n": 16,
+     "nombre": "Esmeralda"
+    }
+   ]
+  },
+  {
+   "id": "avisos",
+   "nombre": "Siempre al día",
+   "desc": "Activa las notificaciones en Ajustes.",
+   "cond": "avisos",
+   "premio": "4 × Manzana dorada",
+   "items": [
+    {
+     "id": "minecraft:golden_apple",
+     "n": 4,
+     "nombre": "Manzana dorada"
+    }
+   ]
+  },
+  {
+   "id": "amigo",
+   "nombre": "Nunca solo",
+   "desc": "Consigue tu primer contacto.",
+   "cond": "amigo",
+   "premio": "1 × Bloque de oro",
+   "items": [
+    {
+     "id": "minecraft:gold_block",
+     "n": 1,
+     "nombre": "Bloque de oro"
+    }
+   ]
+  }
+ ],
+ "semana": [
+  {
+   "id": "minecraft:diamond",
+   "n": 3,
+   "nombre": "Diamante"
+  }
+ ],
+ "liga": [
+  [
+   {
+    "id": "minecraft:diamond",
+    "n": 6,
+    "nombre": "Diamante"
+   }
   ],
-  "unicos": [
-    {
-      "id": "bienvenida",
-      "nombre": "Ciudadano verificado",
-      "desc": "Verifica tu nombre con /celular CODIGO.",
-      "cond": "verificada",
-      "premio": "3 diamantes"
-    },
-    {
-      "id": "instalada",
-      "nombre": "Aventurero móvil",
-      "desc": "Abre la app desde el ícono de tu pantalla de inicio.",
-      "cond": "instalada",
-      "premio": "16 esmeraldas"
-    },
-    {
-      "id": "avisos",
-      "nombre": "Siempre al día",
-      "desc": "Activa las notificaciones en Ajustes.",
-      "cond": "avisos",
-      "premio": "4 manzanas doradas"
-    },
-    {
-      "id": "amigo",
-      "nombre": "Nunca solo",
-      "desc": "Consigue tu primer contacto.",
-      "cond": "amigo",
-      "premio": "1 bloque de oro"
-    }
+  [
+   {
+    "id": "minecraft:diamond",
+    "n": 3,
+    "nombre": "Diamante"
+   }
+  ],
+  [
+   {
+    "id": "minecraft:diamond",
+    "n": 3,
+    "nombre": "Diamante"
+   }
   ]
+ ],
+ "catalogo": [
+  {
+   "clave": "hierro",
+   "nivel": 1,
+   "items": [
+    {
+     "id": "minecraft:iron_ingot",
+     "n": 8,
+     "nombre": "Lingote de hierro"
+    }
+   ]
+  },
+  {
+   "clave": "diamantes_3",
+   "nivel": 2,
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 3,
+     "nombre": "Diamante"
+    }
+   ]
+  },
+  {
+   "clave": "diamantes_6",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 6,
+     "nombre": "Diamante"
+    }
+   ]
+  },
+  {
+   "clave": "netherita",
+   "nivel": 4,
+   "items": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "n": 1,
+     "nombre": "Lingote de netherita"
+    }
+   ]
+  }
+ ]
 }

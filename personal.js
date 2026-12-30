@@ -16,7 +16,7 @@
   const FORMAS = [{ id: 'redondeado', nombre: 'Redondeado' }, { id: 'circulo', nombre: 'Círculo' }, { id: 'cuadrado', nombre: 'Cuadrado' }];
   // Aplicaciones de la pantalla de inicio que se pueden ordenar. Ajustes nunca se oculta, para poder deshacer cambios.
   const APPS = [
-    { id: 'carpeta', nombre: 'Carpeta de juegos' }, { id: 'recompensas', nombre: 'Recompensas' }, { id: 'mensajes', nombre: 'Mensajes' },
+    { id: 'carpeta', nombre: 'Carpeta de juegos' }, { id: 'recompensas', nombre: 'Recompensas' }, { id: 'buzon', nombre: 'Buzón' }, { id: 'mensajes', nombre: 'Mensajes' },
     { id: 'contactos', nombre: 'Contactos' }, { id: 'navegador', nombre: 'Navegador' }, { id: 'ranking', nombre: 'Ranking' }, { id: 'comunidad', nombre: 'Comunidad' },
     { id: 'misiones', nombre: 'Misiones' }, { id: 'tienda', nombre: 'Tienda' }, { id: 'staff', nombre: 'Staff (solo equipo)' },
     { id: 'cuenta', nombre: 'Perfil' }, { id: 'guia', nombre: 'Guía' }, { id: 'soporte', nombre: 'Soporte' }, { id: 'discord', nombre: 'Discord' }, { id: 'facebook', nombre: 'Facebook' },

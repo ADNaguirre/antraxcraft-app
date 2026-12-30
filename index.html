@@ -150,14 +150,21 @@
     <!-- TROFEOS -->
     <section class="vista" id="v-trofeos" role="tabpanel" aria-label="Trofeos">
       <h2 class="vista-titulo">Trofeos</h2>
-      <p class="vista-sub">Cumple retos en los minijuegos, reclama un código y canjéalo dentro del servidor.</p>
+      <p class="vista-sub">Cumple retos en los minijuegos y los premios llegan solos a tu Buzón.</p>
       <div id="trofeos-contenido"></div>
+    </section>
+
+    <!-- BUZÓN -->
+    <section class="vista" id="v-buzon" role="tabpanel" aria-label="Buzón">
+      <h2 class="vista-titulo">Buzón</h2>
+      <p class="vista-sub">Aquí esperan todos los premios que ganas en la app hasta que los recojas en el servidor.</p>
+      <div id="buzon-contenido"></div>
     </section>
 
     <!-- RECOMPENSAS -->
     <section class="vista" id="v-recompensas" role="tabpanel" aria-label="Recompensas">
       <h2 class="vista-titulo">Recompensas</h2>
-      <p class="vista-sub">Entra cada día para mantener tu racha. Los premios los recoges en el servidor.</p>
+      <p class="vista-sub">Entra cada día para mantener tu racha. Los premios caen en tu Buzón.</p>
       <div id="recompensas-contenido"></div>
     </section>
 
@@ -235,8 +242,9 @@
           <dt>Servidor</dt><dd>Si está encendido, cuántos hay conectados y a qué hora se comprobó.</dd>
           <dt>Novedades</dt><dd>Avisos y cambios del servidor.</dd>
           <dt>Juegos</dt><dd>Minijuegos que dan progreso para los trofeos.</dd>
-          <dt>Trofeos</dt><dd>Retos con premio. Al cumplir uno obtienes un código para canjear en el juego.</dd>
-          <dt>Recompensas</dt><dd>Entra cada día para subir tu racha y ganar premios. Hay premios exclusivos por usar la app. Los recoges en el servidor con /celular → Recompensas.</dd>
+          <dt>Trofeos</dt><dd>Cinco retos por juego, cada uno con su premio. Los logros son retos más pequeños que dan puntos.</dd>
+          <dt>Buzón</dt><dd>Todos tus premios juntos: trofeos, racha, misiones, liga y sorteos. En el servidor escribe /canjear y te llegan todos.</dd>
+          <dt>Recompensas</dt><dd>Entra cada día para subir tu racha y ganar premios. Hay premios exclusivos por usar la app. Todos caen en tu Buzón.</dd>
           <dt>Ranking</dt><dd>Los mejores jugadores de la semana y de siempre, por trofeos, racha y cada minijuego.</dd>
           <dt>Comunidad</dt><dd>Galería de fotos con votos, encuestas del equipo y sorteos con premio.</dd>
           <dt>Mensajes y Contactos</dt><dd>Chats con tus amigos y solicitudes. Necesitas una cuenta.</dd>
@@ -270,7 +278,8 @@
           <dt><code class="comando">/celular CODIGO</code></dt><dd>Conecta tu cuenta de la app con el juego y verifica tu nombre. El código sale en Mi cuenta.</dd>
           <dt><code class="comando">/app</code></dt><dd>Te da un código para reclamar tu nombre o recuperar tu contraseña en la app.</dd>
           <dt><code class="comando">/celular texturas</code></dt><dd>Cambia entre el celular con dibujo y el menú sencillo. Úsalo si ves cuadros raros en el título.</dd>
-          <dt><code class="comando">/canjear CODIGO</code></dt><dd>Canjea el código de un trofeo y recibes el premio. También puedes reclamar desde Trofeos del celular del juego, sin código.</dd>
+          <dt><code class="comando">/canjear</code></dt><dd>Recoge todos los premios de tu Buzón. Deja espacio en tu inventario: lo que no quepa se queda guardado.</dd>
+          <dt><code class="comando">/canjear CODIGO</code></dt><dd>Si aún no conectas tu cuenta: la conecta con el código de Mi cuenta y te da tus premios.</dd>
         </dl>
       </section>
 
@@ -298,8 +307,8 @@
           <li>Escribe <code class="comando">/celular</code>. Se abre un menú con ocho apps en dos filas.</li>
           <li><b>Mensajes:</b> toca un amigo para ver el chat. Con <b>Escribir mensaje</b> se cierra el menú: escribe tu mensaje en el chat y se envía solo a esa persona. Escribe «cancelar» para salir.</li>
           <li><b>Contactos:</b> clic izquierdo acepta una solicitud y clic derecho la rechaza. <b>Agregar contacto</b> pide el nombre de Minecraft de tu amigo.</li>
-          <li><b>Trofeos:</b> los trofeos con brillo dorado están listos. Tócalos para recibir el premio al instante.</li>
-          <li><b>Recompensas:</b> aquí aparecen los premios de tu racha diaria y los exclusivos de la app. Tócalos para recibirlos.</li>
+          <li><b>Trofeos:</b> los trofeos con brillo dorado están listos. Tócalos para recibir el premio al instante, si tienes espacio.</li>
+          <li><b>Buzón de premios:</b> todos los premios que ganaste. Toca uno para recibirlo o usa <b>Recoger todo</b>.</li>
           <li><b>Ranking:</b> la tabla de los mejores. Con un clic cambias de categoría y con otro ves el perfil de un jugador.</li>
           <li><b>Perfil:</b> tu tarjeta con trofeos, puntos, racha y posición.</li>
           <li><b>Comunidad:</b> vota las encuestas y participa en los sorteos sin salir del juego.</li>
@@ -527,6 +536,7 @@
   <script src="trofeos.js"></script>
   <script src="legal.js"></script>
   <script src="social.js"></script>
+  <script src="buzon.js"></script>
   <script src="recompensas.js"></script>
   <script src="comunidad.js"></script>
   <script src="muro.js"></script>

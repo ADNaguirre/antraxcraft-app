@@ -7,7 +7,7 @@
   const pinta = (id, k) => D.img(D.icono(id), 'no-ic ' + (k || ''));
   const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const ESTILO = { g: 'Guerrero', m: 'Mago' };
-  function resumen() { const E = leer(); return E ? { nochesNorte: E.noches, jefesNorte: E.jefes, bajasNorte: E.bajas, paradasNorte: E.paradas } : { nochesNorte: 0, jefesNorte: 0, bajasNorte: 0, paradasNorte: 0 }; }
+  function resumen() { const E = leer(); return E ? { nochesNorte: E.noches, jefesNorte: E.jefes, bajasNorte: E.bajas, paradasNorte: E.paradas, bjornakNorte: (E.vence && E.vence.oso) || 0, hrafnaNorte: (E.vence && E.vence.cuervo) || 0 } : { nochesNorte: 0, jefesNorte: 0, bajasNorte: 0, paradasNorte: 0, bjornakNorte: 0, hrafnaNorte: 0 }; }
 
   function crear(cuerpo, marco) {
     const Son = window.Atrapagemas ? Atrapagemas.Son : null;

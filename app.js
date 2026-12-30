@@ -54,7 +54,7 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', buzon: 'Buzón', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
   const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', cartas: '#8f6bff' };
@@ -107,6 +107,7 @@
     apps.append(
       crearCarpeta(),
       crearApp({ id: 'recompensas', nombre: 'Recompensas', vista: 'recompensas', ico: 'regalo', tono: '#ff9ad5', insignia: 'ins-recompensas' }),
+      crearApp({ id: 'buzon', nombre: 'Buzón', vista: 'buzon', ico: 'buzon', tono: '#c98bff', insignia: 'ins-buzon' }),
       crearApp({ id: 'mensajes', nombre: 'Mensajes', vista: 'mensajes', ico: 'mensajes', tono: '#4be08a', insignia: 'ins-mensajes' }),
       crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
       crearApp({ id: 'navegador', nombre: 'Navegador', vista: 'navegador', ico: 'navegador', tono: '#3d8bff' }),
@@ -127,7 +128,7 @@
       crearApp({ id: 'inicio', nombre: 'Servidor', vista: 'inicio', ico: 'servidor', tono: '#4be08a' }),
       crearApp({ id: 'novedades', nombre: 'Novedades', vista: 'novedades', ico: 'novedades', tono: '#ffb347', insignia: 'insignia' }),
       crearApp({ id: 'juegos', nombre: 'Juegos', vista: 'juegos', ico: 'juegos', tono: '#46d6e0' }),
-      crearApp({ id: 'trofeos', nombre: 'Trofeos', vista: 'trofeos', ico: 'trofeos', tono: '#ffd36a', insignia: 'insignia-trofeos' })
+      crearApp({ id: 'trofeos', nombre: 'Trofeos', vista: 'trofeos', ico: 'trofeos', tono: '#ffd36a' })
     );
   }
   construirCasa();
@@ -140,7 +141,7 @@
     comunidad: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()], ['novedades', 'Actividad', () => Muro.actividad()]],
     chat: () => [['aviso', 'Información del chat', () => Social.infoChat()]],
     ranking: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()]],
-    juegos: () => [['mas2', 'Poner juegos en el inicio', () => Personal.juegosInicio()], ['trofeos', 'Trofeos', () => ir('trofeos')]], trofeos: () => [['juegos', 'Juegos', () => ir('juegos')]],
+    juegos: () => [['mas2', 'Poner juegos en el inicio', () => Personal.juegosInicio()], ['trofeos', 'Trofeos', () => ir('trofeos')]], trofeos: () => [['juegos', 'Juegos', () => ir('juegos')]], buzon: () => [['trofeos', 'Trofeos', () => ir('trofeos')], ['regalo', 'Recompensas', () => ir('recompensas')]],
     recompensas: () => [['mision', 'Misiones', () => ir('misiones')]], misiones: () => [['tienda', 'Tienda', () => ir('tienda')]], tienda: () => [['mision', 'Misiones', () => ir('misiones')]],
     guia: () => [['soporte', 'Soporte', () => ir('soporte')]], ajustes: () => [['lupa', 'Buscar', () => Buscador.abrir()]], inicio: () => [['guia', 'Cómo jugar', () => ir('guia')]]
   };
@@ -164,6 +165,7 @@
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
     if (nombre === 'recompensas' && window.Recompensas) Recompensas.mostrar();
+    if (nombre === 'buzon') Buzon.mostrar();
     if (nombre === 'casa') pintarCasa();
     if (nombre === 'cartas') AX.guardar('ultimoJuego', 'cartas');
     if (nombre === 'juegos') pintarJuegos();
