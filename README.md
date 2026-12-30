@@ -1,7 +1,8 @@
-# AntraxCraft App v0.37.2
+# AntraxCraft App v0.38.0
 
-## Corrección de la 0.37.2
+## Novedades de la 0.38.0
 
+- **Caldero de Antrax**: caen cosas de Minecraft y dos iguales se juntan en la siguiente. Reglas y física en `caldero_motor.js` (sin pantalla, se prueba en Node), dibujos propios y pantalla en `caldero.js`. Récord y partida a medias en la clave `caldero`; no usa el worker.
 - Antraxheim: en la comida, tocar una ya elegida la quitaba sin avisar y bajaban las barras. Ahora se ve el plato con lo de la última vez, solo se quita desde ahí, y el botón de salir siempre dice qué falta.
 
 ## Corrección de la 0.37.1
