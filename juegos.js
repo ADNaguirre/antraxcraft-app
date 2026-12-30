@@ -765,7 +765,8 @@
     { id: 'corredor', nombre: 'Carrera de Antrax', desc: 'Corre sin parar, cambia de carril, salta obstáculos y junta monedas.', crear: (c, m) => CarreraAntrax.crear(c, m), mejor: () => CarreraAntrax.mejor(), icono: () => AX.gema('#5cd6ff') },
     { id: 'forja', nombre: 'Forja de Antrax', desc: 'Forja lingotes, contrata ayudantes y compra mejoras. Sigue produciendo cuando no juegas.', crear: (c, m) => ForjaAntrax.crear(c, m), mejor: () => ForjaAntrax.mejor(), icono: () => AX.gema('#ff7a3d') },
     { id: 'pesca', nombre: 'Pesca de Antrax', desc: 'Lanza la caña, espera a que pique y saca 16 especies de peces. Colecciónalas todas.', crear: (c, m) => PescaAntrax.crear(c, m), mejor: () => PescaAntrax.mejor(), icono: () => AX.gema('#46a0ff') },
-    { id: 'norte', nombre: 'Antraxheim', desc: 'Come, explora de día, mejora tu refugio y aguanta la noche como guerrero, mago o ambos. Invoca al guardián y véncelo.', crear: (c, m) => TierrasNorte.crear(c, m), mejor: () => TierrasNorte.mejor(), icono: () => AX.gema('#6ff0c8') }
+    { id: 'norte', nombre: 'Antraxheim', desc: 'Come, explora de día, mejora tu refugio y aguanta la noche como guerrero, mago o ambos. Invoca al guardián y véncelo.', crear: (c, m) => TierrasNorte.crear(c, m), mejor: () => TierrasNorte.mejor(), icono: () => AX.gema('#6ff0c8') },
+    { id: 'caldero', nombre: 'Caldero de Antrax', desc: 'Deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Llega al huevo de dragón sin pasar la línea.', crear: (c, m) => CalderoAntrax.crear(c, m), mejor: () => CalderoAntrax.mejor(), icono: () => AX.gema('#c66bff') }
   ];
 
   function abrir(id) {
