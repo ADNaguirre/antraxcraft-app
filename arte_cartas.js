@@ -300,5 +300,5 @@
     try { if (!x) p.elip(32, 32, 16, 16, { T: '#5ec06a', F: '#ff7a3d', A: '#3da0ff', R: '#ff4d5e', E: '#9d7dff' }[c.e] || '#b9b3a8'); else if (x[0] === 'H') H[x[1].d](p, x[1]); else C[x[0]](p, x[1]); } catch (e) { console.warn('arte', c.i, e); }
     return (hechas[c.i] = cv.toDataURL());
   }
-  window.ArteCartas = { dibujar, tiene: (i) => !!R[i] };
+  window.ArteCartas = { dibujar, tiene: (i) => !!R[i], pincel, mez, cla, osc, llama };
 })();
