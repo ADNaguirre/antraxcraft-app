@@ -4,7 +4,7 @@
   const { el, icono } = AX, norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const APPS = [
     ['inicio', 'Servidor', 'servidor', 'jugadores en linea estado minecraft'], ['novedades', 'Novedades', 'novedades', 'noticias avisos'], ['juegos', 'Juegos', 'juegos', 'minijuegos jugar'], ['trofeos', 'Trofeos', 'trofeos', 'premios logros codigo canjear'],
-    ['recompensas', 'Recompensas', 'regalo', 'racha diaria premio'], ['mensajes', 'Mensajes', 'mensajes', 'chat grupos conversacion'], ['contactos', 'Contactos', 'contactos', 'amigos agregar solicitudes'], ['comunidad', 'Comunidad', 'comunidad', 'muro fotos galeria publicar social'],
+    ['recompensas', 'Recompensas', 'regalo', 'racha diaria premio'], ['referidos', 'Invita amigos', 'personamas', 'invitar referidos enlace codigo qr reclutador'], ['mensajes', 'Mensajes', 'mensajes', 'chat grupos conversacion'], ['contactos', 'Contactos', 'contactos', 'amigos agregar solicitudes'], ['comunidad', 'Comunidad', 'comunidad', 'muro fotos galeria publicar social'],
     ['navegador', 'Navegador', 'navegador', 'web internet historial wiki'], ['ranking', 'Ranking', 'ranking', 'tabla puntos mejores'], ['misiones', 'Misiones', 'mision', 'semana liga puntos'], ['tienda', 'Tienda', 'tienda', 'marcos titulos colores comprar'], ['cartas', 'Cartas', 'cartas', 'sobres mazos album'],
     ['cuenta', 'Mi cuenta', 'cuenta', 'contraseña verificar nombre cerrar sesion codigo juego celular'], ['guia', 'Guía', 'guia', 'como entrar reglas mods launcher instalar descargar'], ['soporte', 'Soporte', 'soporte', 'ayuda error reportar equipo'], ['ajustes', 'Ajustes', 'ajustes', 'configuracion']
   ];

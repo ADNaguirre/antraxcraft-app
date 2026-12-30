@@ -1,4 +1,11 @@
-# AntraxCraft App v0.34.0
+# AntraxCraft App v0.35.0
+
+## Novedades de la 0.35.0
+
+- **Invita amigos** (`referidos.js`): enlace `?invita=NOMBRE`, código QR, avance de cada invitado, premios y tabla. Quien abre el enlace ve una página con los pasos para entrar.
+- **Staff > Invitaciones**: revisar las dudosas y, solo el dueño, abrir o cerrar el sistema. **Empieza cerrado.**
+- El título y el marco «Reclutador» no se venden; solo los ve quien los gana.
+- Requiere el `worker.js` 0.35 y, para funcionar, el mod de canje 1.9.0 y Gatehouse en el servidor. **Publica primero el worker.** Las tablas se crean solas.
 
 ## Novedades de la 0.34.0
 

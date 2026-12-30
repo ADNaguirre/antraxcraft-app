@@ -1,6 +1,12 @@
 {
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-30",
   "anuncios": [
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "Versión 0.35: pronto podrás invitar amigos",
+      "texto": "La app ya tiene la sección «Invita amigos», con tu enlace, un código QR y el avance de cada invitado. Muy pronto la abriremos: cuando tu amigo juegue 3 horas en 2 días distintos, ganan premios los dos."
+    },
     {
       "tipo": "novedad",
       "fecha": "2026-12-29",

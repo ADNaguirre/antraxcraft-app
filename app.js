@@ -54,7 +54,7 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', referidos: 'Invita amigos', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
   const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff' };
@@ -99,6 +99,7 @@
     apps.append(
       crearCarpeta(),
       crearApp({ id: 'recompensas', nombre: 'Recompensas', vista: 'recompensas', ico: 'regalo', tono: '#ff9ad5', insignia: 'ins-recompensas' }),
+      crearApp({ id: 'referidos', nombre: 'Invita amigos', corto: 'Invitar', vista: 'referidos', ico: 'personamas', tono: '#ff9d3c' }),
       crearApp({ id: 'mensajes', nombre: 'Mensajes', vista: 'mensajes', ico: 'mensajes', tono: '#4be08a', insignia: 'ins-mensajes' }),
       crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
       crearApp({ id: 'navegador', nombre: 'Navegador', vista: 'navegador', ico: 'navegador', tono: '#3d8bff' }),
@@ -128,6 +129,7 @@
   const con = () => window.Social && Social.sesion();
   const ACCIONES = {
     mensajes: () => con() && [['lapiz', 'Nuevo chat o grupo', () => Social.nuevoChat()], ['contactos', 'Contactos', () => ir('contactos')]],
+    referidos: () => [['regalo', 'Recompensas', () => ir('recompensas')]],
     contactos: () => con() && [['personamas', 'Agregar contacto', () => Social.hojaAgregar()], ['mensajes', 'Mensajes', () => ir('mensajes')]],
     comunidad: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()], ['novedades', 'Actividad', () => Muro.actividad()]],
     chat: () => [['aviso', 'Información del chat', () => Social.infoChat()]],
@@ -156,6 +158,7 @@
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
     if (nombre === 'recompensas' && window.Recompensas) Recompensas.mostrar();
+    if (nombre === 'referidos' && window.Referidos) Referidos.mostrar();
     if (nombre === 'casa') pintarCasa();
     if (window.Social) Social.alMostrar(nombre);
     if (window.Comunidad) Comunidad.alMostrar(nombre);
@@ -647,6 +650,8 @@
   }
   else if (inicial && inicial !== 'casa' && NOMBRES.includes(inicial)) ir(inicial, false);
   else mostrar('casa', false);
+
+  if (window.Referidos) Referidos.alCargar();   // enlace …/?invita=NOMBRE
 
   actualizarEstado(); cargarAnuncios(); cargarInfo();
   // ---------- Personas con la app abierta ahora ----------
