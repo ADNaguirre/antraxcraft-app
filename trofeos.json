@@ -68,12 +68,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "cosmicore:titanium_pickaxe",
+     "id": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:fortune\":3}}]",
      "n": 1,
-     "nombre": "Pico de titanio"
+     "nombre": "Libro de Fortuna III"
     }
    ],
-   "premio": "1 × Pico de titanio"
+   "premio": "1 × Libro de Fortuna III"
   },
   {
    "id": "mina_obsidiana",
@@ -106,12 +106,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "cosmicore:lonsdaleite_pickaxe",
+     "id": "minecraft:diamond_pickaxe[enchantments={levels:{\"minecraft:efficiency\":5,\"minecraft:fortune\":3,\"minecraft:unbreaking\":3,\"minecraft:mending\":1}}]",
      "n": 1,
-     "nombre": "Pico de lonsdaleíta"
+     "nombre": "Pico de diamante maestro"
     }
    ],
-   "premio": "1 × Pico de lonsdaleíta"
+   "premio": "1 × Pico de diamante maestro"
   },
   {
    "id": "mina_toques_100",
@@ -218,7 +218,7 @@
    "minMin": 480,
    "items": [
     {
-     "id": "a_man_with_plushies:allay_plush",
+     "id": "moa_toys:p_allay",
      "n": 1,
      "nombre": "Peluche de Allay"
     }
@@ -359,12 +359,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "cosmicore:lonsdaleite_chestplate",
-     "n": 1,
-     "nombre": "Peto de lonsdaleíta"
+     "id": "minecraft:diamond_block",
+     "n": 3,
+     "nombre": "Bloque de diamante"
     }
    ],
-   "premio": "1 × Peto de lonsdaleíta"
+   "premio": "3 × Bloque de diamante"
   },
   {
    "id": "atrapa_150",
@@ -480,12 +480,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "endermanoverhaul:corrupted_blade",
+     "id": "minecraft:diamond_sword[enchantments={levels:{\"minecraft:sharpness\":4,\"minecraft:unbreaking\":3}}]",
      "n": 1,
-     "nombre": "Espada corrupta"
+     "nombre": "Espada de diamante encantada"
     }
    ],
-   "premio": "1 × Espada corrupta"
+   "premio": "1 × Espada de diamante encantada"
   },
   {
    "id": "ninja_cabezas_10000",
@@ -499,12 +499,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "cosmicore:lonsdaleite_sword",
+     "id": "minecraft:diamond_sword[enchantments={levels:{\"minecraft:sharpness\":5,\"minecraft:looting\":3,\"minecraft:unbreaking\":3,\"minecraft:mending\":1}}]",
      "n": 1,
-     "nombre": "Espada de lonsdaleíta"
+     "nombre": "Espada de diamante maestra"
     }
    ],
-   "premio": "1 × Espada de lonsdaleíta"
+   "premio": "1 × Espada de diamante maestra"
   },
   {
    "id": "ninja_cabezas_100",
@@ -621,12 +621,12 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "lightmanscurrency:coin_netherite",
-     "n": 1,
-     "nombre": "Moneda de netherita"
+     "id": "lightmanscurrency:coin_diamond",
+     "n": 3,
+     "nombre": "Moneda de diamante"
     }
    ],
-   "premio": "1 × Moneda de netherita"
+   "premio": "3 × Moneda de diamante"
   },
   {
    "id": "candy_estrellas_30",
@@ -743,7 +743,7 @@
    "minMin": 1200,
    "items": [
     {
-     "id": "a_man_with_plushies:original_glados_plush",
+     "id": "a_man_with_plushies:glados_plush",
      "n": 1,
      "nombre": "Peluche de GLaDOS"
     }
@@ -827,12 +827,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "cataclysm:black_steel_targe",
+     "id": "minecraft:shield[enchantments={levels:{\"minecraft:unbreaking\":3,\"minecraft:mending\":1}}]",
      "n": 1,
-     "nombre": "Escudo de acero negro"
+     "nombre": "Escudo encantado"
     }
    ],
-   "premio": "1 × Escudo de acero negro"
+   "premio": "1 × Escudo encantado"
   },
   {
    "id": "defensa_oleada_30",
@@ -1044,12 +1044,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "cosmicore:titanium_sword",
+     "id": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:mending\":1}}]",
      "n": 1,
-     "nombre": "Espada de titanio"
+     "nombre": "Libro de Reparación"
     }
    ],
-   "premio": "1 × Espada de titanio"
+   "premio": "1 × Libro de Reparación"
   },
   {
    "id": "forja_100000",
@@ -1083,16 +1083,11 @@
    "items": [
     {
      "id": "minecraft:netherite_ingot",
-     "n": 2,
+     "n": 3,
      "nombre": "Lingote de netherita"
-    },
-    {
-     "id": "minecraft:netherite_upgrade_smithing_template",
-     "n": 1,
-     "nombre": "Molde de mejora de netherita"
     }
    ],
-   "premio": "2 × Lingote de netherita, 1 × Molde de mejora de netherita"
+   "premio": "3 × Lingote de netherita"
   },
   {
    "id": "forja_mejoras_10",
@@ -1134,7 +1129,7 @@
    "minMin": 60,
    "items": [
     {
-     "id": "minecraft:fishing_rod[enchantments={levels:{\"minecraft:lure\":2,\"minecraft:luck_of_the_sea\":2}}]",
+     "id": "minecraft:fishing_rod[enchantments={levels:{\"minecraft:lure\":3,\"minecraft:luck_of_the_sea\":3,\"minecraft:unbreaking\":3}}]",
      "n": 1,
      "nombre": "Caña de pescar encantada"
     }
@@ -1153,12 +1148,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "travelersbackpack:squid",
+     "id": "minecraft:axolotl_bucket",
      "n": 1,
-     "nombre": "Mochila de calamar"
+     "nombre": "Cubo con ajolote"
     }
    ],
-   "premio": "1 × Mochila de calamar"
+   "premio": "1 × Cubo con ajolote"
   },
   {
    "id": "pesca_500",
@@ -1248,12 +1243,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "remnant_mobs:brand_of_challenge",
+     "id": "minecraft:goat_horn[instrument=\"minecraft:call_goat_horn\"]",
      "n": 1,
-     "nombre": "Marca de desafío"
+     "nombre": "Cuerno de cabra"
     }
    ],
-   "premio": "1 × Marca de desafío"
+   "premio": "1 × Cuerno de cabra"
   },
   {
    "id": "norte_hrafna",
@@ -1380,12 +1375,12 @@
    "minMin": 480,
    "items": [
     {
-     "id": "minecraft:enchanted_golden_apple",
-     "n": 1,
-     "nombre": "Manzana dorada encantada"
+     "id": "minecraft:golden_apple",
+     "n": 8,
+     "nombre": "Manzana dorada"
     }
    ],
-   "premio": "1 × Manzana dorada encantada"
+   "premio": "8 × Manzana dorada"
   },
   {
    "id": "caldero_huevo",

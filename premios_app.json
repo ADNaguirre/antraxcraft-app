@@ -83,12 +83,12 @@
    "id": "dia_7",
    "nombre": "Día 7",
    "desc": "El gran premio de la semana.",
-   "premio": "10 × Moneda de hierro",
+   "premio": "2 × Moneda de oro",
    "items": [
     {
-     "id": "lightmanscurrency:coin_iron",
-     "n": 10,
-     "nombre": "Moneda de hierro"
+     "id": "lightmanscurrency:coin_gold",
+     "n": 2,
+     "nombre": "Moneda de oro"
     }
    ]
   }
@@ -161,6 +161,13 @@
  "liga": [
   [
    {
+    "id": "lightmanscurrency:coin_emerald",
+    "n": 1,
+    "nombre": "Moneda de esmeralda"
+   }
+  ],
+  [
+   {
     "id": "lightmanscurrency:coin_gold",
     "n": 5,
     "nombre": "Moneda de oro"
@@ -168,16 +175,9 @@
   ],
   [
    {
-    "id": "lightmanscurrency:coin_iron",
-    "n": 10,
-    "nombre": "Moneda de hierro"
-   }
-  ],
-  [
-   {
-    "id": "lightmanscurrency:coin_iron",
-    "n": 5,
-    "nombre": "Moneda de hierro"
+    "id": "lightmanscurrency:coin_gold",
+    "n": 3,
+    "nombre": "Moneda de oro"
    }
   ]
  ],
