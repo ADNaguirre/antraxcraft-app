@@ -4,8 +4,20 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-30",
-      "titulo": "Versión 0.35: pronto podrás invitar amigos",
+      "titulo": "Versión 0.37: pronto podrás invitar amigos",
       "texto": "La app ya tiene la sección «Invita amigos», con tu enlace, un código QR y el avance de cada invitado. Muy pronto la abriremos: cuando tu amigo juegue 3 horas en 2 días distintos, ganan premios los dos."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "Versión 0.36: llega Antraxheim",
+      "texto": "Un minijuego nuevo de supervivencia. Elige qué comer, explora de día, mejora tu refugio y aguanta la noche. Junta 3 cuernos para invocar al guardián Bjornak, el Oso Runa. Está en Juegos."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "¿Guerrero, mago o los dos?",
+      "texto": "En Antraxheim no hay clases: tu estilo sale de lo que comes y lo que llevas. Mejora tu hacha y tu pico para talar y picar más rápido, y sube tus armas hasta el nivel 5."
     },
     {
       "tipo": "novedad",

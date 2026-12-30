@@ -1,4 +1,4 @@
-// Invita amigos (0.35): enlace con tu nombre, código QR, avance de cada invitado y página que ve quien abre el enlace.
+// Invita amigos (0.37): enlace con tu nombre, código QR, avance de cada invitado y página que ve quien abre el enlace.
 // El tiempo lo mide el servidor de Minecraft; aquí solo se muestra. La invitación se confirma en el juego con /invitado NOMBRE.
 (() => {
   'use strict';
