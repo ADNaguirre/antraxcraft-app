@@ -1,4 +1,4 @@
-// Tierras del Norte: reglas del juego, sin dibujos. Todo sale de una semilla, así se puede probar y repetir igual.
+// Antraxheim: reglas del juego, sin dibujos. Todo sale de una semilla, así se puede probar y repetir igual.
 // Un día completo: comer, explorar el mapa, mejorar el refugio y aguantar la noche. Con tres ofrendas se invoca al jefe.
 // No hay clases: el estilo sale de la comida y del equipo, y se puede mezclar.
 var MotorNorte = (function () {

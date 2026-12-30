@@ -1,4 +1,4 @@
-/* Tierras del Norte */
+/* Antraxheim */
 .juego-cuerpo.no-cuerpo{padding:0 14px calc(14px + env(safe-area-inset-bottom))}
 .norte{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;gap:12px;color:var(--pergamino)}
 .norte h3{margin:6px 0 0;font:600 25px/1.1 var(--serif);color:var(--oro);text-align:center}.norte h4{margin:8px 2px 0;font:600 19px var(--serif);color:var(--oro)}

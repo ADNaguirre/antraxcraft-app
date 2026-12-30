@@ -1,4 +1,4 @@
-// Tierras del Norte (pantallas y pelea). Las reglas están en norte_motor.js y los dibujos en norte_arte.js.
+// Antraxheim (pantallas y pelea). Las reglas están en norte_motor.js y los dibujos en norte_arte.js.
 (() => {
   'use strict';
   const M = window.MotorNorte, D = window.ArteNorte, { el } = AX, CLAVE = 'norte';

@@ -1,4 +1,4 @@
-// Tierras del Norte: todos los dibujos, hechos en píxeles por código. Cada uno se pinta una vez y se guarda.
+// Antraxheim: todos los dibujos, hechos en píxeles por código. Cada uno se pinta una vez y se guarda.
 (() => {
   'use strict';
   const { pincel, mez, cla, osc, llama } = window.ArteCartas;
