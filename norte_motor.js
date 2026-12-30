@@ -156,7 +156,7 @@ var MotorNorte = (function () {
     oso: { n: 'Bjornak, el Oso Runa', vida: 1350, dano: 27, vel: 66, alcance: 74, prep: 0.8, cd: 1.15, tam: 2.7, firme: 1, jefe: 1, premio: 'garra', corto: 'Bjornak', ayuda: ['jabato', 'raizudo'] },
     cuervo: { n: 'Hrafna, Cuerva de Tormenta', vida: 1900, dano: 27, vel: 78, alcance: 74, prep: 0.72, cd: 1.2, tam: 2.4, firme: 1, jefe: 1, premio: 'pluma', corto: 'Hrafna', ayuda: ['chispa', 'chispa'] }
   };
-  var ORILLA = 205;
+  var ORILLA = 205, CARRERA = 190;   // CARRERA: hasta dónde corre el jugador para pegarle a un enemigo que se quedó lejos
   function oleadas(noche, r) {
     var n = Math.min(noche, 14), L = [];
     for (var w = 0; w < 3; w++) {
@@ -170,7 +170,7 @@ var MotorNorte = (function () {
   function Pelea(o) {
     var E = o.E, s = cuerpo(E), A = ARMAS[E.usa.arma], M = MANOS[E.usa.mano], r = rng(o.sem || 7), n = o.noche || 1, fA = fuerza(E, E.usa.arma) * s.dano, nA = E.tengo[E.usa.arma] || 1, ritmo = A.ritmo * (1 - 0.05 * (nA - 1)), quien = o.jefe || 'oso', veces = (E.vence && E.vence[quien]) || 0, fM = fuerza(E, E.usa.mano);
     var jefe = o.tipo === 'jefe', durezaV = 1 + 0.07 * (n - 1), durezaD = 1 + 0.045 * (n - 1);
-    var P = { vida: s.vida, max: s.vida, ag: s.aguante, agMax: s.aguante, mg: s.magia, mgMax: s.magia, cd: 0, cdE: 0, cdM: 0, guardia: false, tG: 9, sueltaT: 9, uso: 9, burbuja: 0, tB: 0, lado: 1, golpeT: 9, dolor: 9, roto: 0, cdD: 0, inv: 0, contra: 0, combo: 0, comboT: 9, remate: 0 };
+    var P = { vida: s.vida, max: s.vida, ag: s.aguante, agMax: s.aguante, mg: s.magia, mgMax: s.magia, cd: 0, cdE: 0, cdM: 0, guardia: false, tG: 9, sueltaT: 9, uso: 9, burbuja: 0, tB: 0, lado: 1, golpeT: 9, dolor: 9, roto: 0, cdD: 0, inv: 0, contra: 0, combo: 0, comboT: 9, remate: 0, px: 0, pl: 1, tx: 0, va: null };
     var G = { P: P, s: s, A: A, M: M, E: [], tiros: [], lobo: null, t: 0, ola: -1, olas: o.tipo === 'noche' ? oleadas(n, r) : jefe ? [[quien]] : [o.lista], cola: [], sale: 0, pausa: 1.2, muro: o.tipo === 'dia' ? 0 : MURO[E.obras.muro], muroMax: o.tipo === 'dia' ? 0 : MURO[E.obras.muro], fin: null, ev: [], bajas: 0, paradas: 0, esquivas: 0, quien: jefe ? quien : '', nA: nA, ritmo: ritmo, botin: { runa: 0, cuero: 0, cuerno: 0 }, tipo: o.tipo, uid: 1, dano: 0 };
     var ev = function (k, d) { d = d || {}; d.k = k; G.ev.push(d); };
     function nace(id, lado, x) { var b = BICHOS[id], v = b.vida * (jefe ? (b.jefe ? 1 + 0.2 * veces : 1) : durezaV), e = { uid: G.uid++, id: id, b: b, x: x || ORILLA, l: lado, vida: v, max: v, est: 'camina', t: 0, tEst: 0, frio: 0, quema: 0, atu: 0, luz: 9, dano: b.dano * (jefe ? 1 + 0.08 * veces : durezaD), fase: 1, nro: 0, sem: r() * 9 }; G.E.push(e); ev('nace', { e: e }); return e; }
@@ -201,11 +201,18 @@ var MotorNorte = (function () {
       if (G.fin || P.cd > 0 || P.guardia || P.roto > 0) return false; if (l) P.lado = l; if (!gasta(A.tipo, A.gasto)) { P.cd = 0.3; return false; }
       P.cd = ritmo; P.golpeT = 0; P.combo = P.comboT < 1.15 ? P.combo + 1 : 1; P.comboT = 0; var rem = P.combo % 3 === 0, k = (rem ? 1.6 : 1) * (P.contra > 0 ? 1.8 : 1); P.remate = rem ? 1 : 0; if (P.contra > 0) { P.contra = 0; ev('contra', {}); } ev('ataca', { l: P.lado, a: E.usa.arma, rem: rem });
       if (A.tiro) G.tiros.push({ x: 16, l: P.lado, v: { hielo: 380, fuego: 310, flecha: 430, rayo: 460 }[A.tiro], d: A.golpe * fA * k, mio: 1, q: A.tiro, rem: rem });
-      else { var e = cercano(P.lado, A.alcance); if (e) { herir(e, A.golpe * fA * k, rem ? 'remate' : 'filo'); if (rem && e.vida > 0 && !e.b.firme) e.x = Math.min(ORILLA, e.x + 26); } else ev('aire', {}); }
+      else {
+        var e = cercano(P.lado, A.alcance + P.px * (P.pl === P.lado ? 1 : 0)), da = A.golpe * fA * k; if (e) filo(e, da, rem);
+        else if ((e = cercano(P.lado, CARRERA))) { P.cd = Math.max(ritmo, 0.5); correr(e, 0.17, function () { if (e.vida > 0) filo(e, da, rem); }); ev('corre_tu', {}); }
+        else ev('aire', { lejos: !!cercano(P.lado, 999) });
+      }
       return true;
     };
+    function filo(e, d, rem) { herir(e, d, rem ? 'remate' : 'filo'); if (rem && e.vida > 0 && !e.b.firme) e.x = Math.min(ORILLA, e.x + 26); }
+    // El jugador corre hasta el enemigo, pega y vuelve a su puesto junto a la choza
+    function correr(e, t, f) { P.pl = e.l; P.tx = Math.max(0, e.x - e.b.tam * 9 - 34); P.va = { t: t, de: t, x0: P.px, f: f }; }
     G.especial = function () {
-      if (G.fin || P.cdE > 0 || P.guardia || P.roto > 0) return false; var l = P.lado, id = E.usa.arma; if (!cercano(l, 999)) { l = -l; P.lado = l; } if (!gasta(A.tipo, A.espG)) return false;
+      if (G.fin || P.cdE > 0 || P.guardia || P.roto > 0) return false; var l = P.lado, id = E.usa.arma; if (!cercano(l, 999)) { l = -l; P.lado = l; } if ((id === 'garrote' || id === 'hacha') && !G.E.some(function (e) { return e.vida > 0 && e.x < 105; })) { ev('falta', { q: 'cerca' }); return false; } if (!gasta(A.tipo, A.espG)) return false;
       P.cdE = 5; P.cd = Math.max(P.cd, 0.35); P.golpeT = 0; ev('especial', { l: l, a: id }); var L = G.E.slice();
       if (id === 'garrote') L.forEach(function (e) { if (e.x < 105) { herir(e, 17 * fA, 'tierra'); aturdir(e, 1.5); } });
       else if (id === 'hacha') { L.forEach(function (e) { if (e.x < 100) { herir(e, 18 * fA, 'filo'); herir(e, 18 * fA, 'filo'); } }); }
@@ -217,8 +224,8 @@ var MotorNorte = (function () {
       return true;
     };
     G.mano = function () {
-      if (G.fin || P.cdM > 0 || P.roto > 0) return false; if (M.acc === 'Embate' && !cercano(0, 90)) { ev('falta', { q: 'cerca' }); return false; } if (!gasta(M.tipo, M.gasto)) return false; P.cdM = M.esp; P.golpeT = 0; ev('mano', { a: E.usa.mano });
-      if (M.acc === 'Embate') { var e = cercano(0, 90); P.lado = e.l; herir(e, 9 * fM * s.dano, 'tierra'); if (e.vida > 0) { aturdir(e, 1.6); if (!e.b.firme) e.x = Math.min(ORILLA, e.x + 40); } }
+      if (G.fin || P.cdM > 0 || P.roto > 0) return false; if (M.acc === 'Embate' && !cercano(0, CARRERA)) { ev('falta', { q: 'cerca' }); return false; } if (!gasta(M.tipo, M.gasto)) return false; P.cdM = M.esp; P.golpeT = 0; ev('mano', { a: E.usa.mano });
+      if (M.acc === 'Embate') { var e = cercano(0, CARRERA), lejos = e.x - e.b.tam * 9 > 90, da = 9 * fM * s.dano; P.lado = e.l; var emb = function () { if (e.vida <= 0) return; herir(e, da, 'tierra'); if (e.vida > 0) { aturdir(e, 1.6); if (!e.b.firme && !lejos) e.x = Math.min(ORILLA, e.x + 40); } }; if (lejos) { P.cd = Math.max(P.cd, 0.35); correr(e, 0.17, emb); } else emb(); }
       else if (M.acc === 'Burbuja') { P.burbuja = 42 * fM; P.tB = 9; }
       else G.lobo = { x: 20, l: P.lado, t: 14, cd: 0.4, d: 11 * fM * s.dano, golpeT: 9 };
       return true;
@@ -243,6 +250,7 @@ var MotorNorte = (function () {
     }
     G.paso = function (dt) {
       if (G.fin) return; G.t += dt; ['cd', 'cdE', 'cdM', 'cdD', 'inv', 'contra', 'roto', 'tB'].forEach(function (k) { P[k] = Math.max(0, P[k] - dt); }); ['tG', 'sueltaT', 'uso', 'golpeT', 'dolor', 'comboT'].forEach(function (k) { P[k] += dt; });
+      if (P.va) { P.va.t -= dt; P.px = P.va.x0 + (P.tx - P.va.x0) * Math.min(1, 1 - P.va.t / P.va.de); if (P.va.t <= 0) { var llega = P.va.f; P.va = null; P.golpeT = 0; llega(); } } else if (P.px > 0 && P.golpeT > 0.16) P.px = Math.max(0, P.px - 520 * dt);
       if (P.tB <= 0 && P.burbuja > 0) { P.burbuja = 0; ev('burbuja_fin', {}); }
       P.ag = Math.min(P.agMax, P.ag + (P.uso > 0.55 ? s.regA : s.regA * 0.35) * (P.guardia ? 0.3 : 1) * dt); P.mg = Math.min(P.mgMax, P.mg + s.regM * dt);
       // salen los enemigos
@@ -255,7 +263,7 @@ var MotorNorte = (function () {
         if (e.atu > 0) { e.atu -= dt; continue; } if (e.b.jefe) { jefePaso(e, dt); if (G.fin) return; continue; }
         var len = e.frio > 0 ? 0.5 : 1; e.tEst -= dt * (e.frio > 0 ? 0.7 : 1);
         if (e.est === 'prepara') { if (e.tEst <= 0) { ev('golpe', { e: e }); e.est = 'descansa'; e.tEst = e.b.cd * (0.85 + r() * 0.5); if (e.b.lejos) G.tiros.push({ x: e.x - 8, l: e.l, v: 175, d: e.dano, mio: 0, e: e }); else recibir({ d: e.dano, e: e }); if (G.fin) return; } }
-        else if (e.x > e.b.alcance) { var tope = e.b.alcance; G.E.forEach(function (o2) { if (o2 !== e && o2.vida > 0 && o2.l === e.l && o2.x < e.x && e.x - o2.x < 22 * (o2.b.tam + e.b.tam) / 2) tope = Math.max(tope, e.x); }); if (e.x > tope) e.x = Math.max(tope, e.x - e.b.vel * len * dt); }
+        else if (e.x > e.b.alcance) { var tope = e.b.alcance; G.E.forEach(function (o2) { if (o2 !== e && o2.vida > 0 && (!o2.b.lejos || e.b.lejos) && o2.l === e.l && o2.x < e.x && e.x - o2.x < 22 * (o2.b.tam + e.b.tam) / 2) tope = Math.max(tope, e.x); }); if (e.x > tope) e.x = Math.max(tope, e.x - e.b.vel * len * dt); }
         else if (e.tEst <= 0 && preparando() < 2 && !G.E.some(function (z) { return z.est === 'prepara' && z.prep - (z.prep - z.tEst) > z.prep - 0.4; })) { e.est = 'prepara'; e.tEst = e.prep = e.b.prep; ev('prepara', { e: e }); }
       }
       // proyectiles
