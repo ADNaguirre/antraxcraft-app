@@ -1,4 +1,8 @@
-# AntraxCraft App v0.37.0
+# AntraxCraft App v0.37.1
+
+## Corrección de la 0.37.1
+
+- Antraxheim: con armas de cerca no se alcanzaba a la chispa errante, que además atoraba a los de atrás. Ahora el jugador corre hasta el enemigo (`CARRERA` en `norte_motor.js`), pega y vuelve.
 
 ## Novedades de la 0.37.0
 
