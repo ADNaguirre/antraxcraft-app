@@ -1,5 +1,4 @@
 {
- "provisional": true,
  "grupos": [
   "Mina de Antrax",
   "Memoria de Antrax",
@@ -1148,12 +1147,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:axolotl_bucket",
+     "id": "travelersbackpack:sponge",
      "n": 1,
-     "nombre": "Cubo con ajolote"
+     "nombre": "Mochila de esponja"
     }
    ],
-   "premio": "1 × Cubo con ajolote"
+   "premio": "1 × Mochila de esponja"
   },
   {
    "id": "pesca_500",
@@ -1356,12 +1355,12 @@
    "minMin": 180,
    "items": [
     {
-     "id": "minecraft:ender_pearl",
-     "n": 8,
-     "nombre": "Perla de ender"
+     "id": "travelersbackpack:cow",
+     "n": 1,
+     "nombre": "Mochila de vaca"
     }
    ],
-   "premio": "8 × Perla de ender"
+   "premio": "1 × Mochila de vaca"
   },
   {
    "id": "caldero_2500",

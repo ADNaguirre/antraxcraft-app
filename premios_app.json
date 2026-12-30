@@ -1,5 +1,4 @@
 {
- "provisional": true,
  "diarias": [
   {
    "id": "dia_1",
@@ -245,6 +244,138 @@
      "id": "travelersbackpack:fox",
      "n": 1,
      "nombre": "Mochila de zorro"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_vaca",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:cow",
+     "n": 1,
+     "nombre": "Mochila de vaca"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_esponja",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:sponge",
+     "n": 1,
+     "nombre": "Mochila de esponja"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_wolf",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:wolf",
+     "n": 1,
+     "nombre": "Mochila de lobo"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_horse",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:horse",
+     "n": 1,
+     "nombre": "Mochila de caballo"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_coal",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:coal",
+     "n": 1,
+     "nombre": "Mochila de carbón"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_melon",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:melon",
+     "n": 1,
+     "nombre": "Mochila de sandía"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_pumpkin",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:pumpkin",
+     "n": 1,
+     "nombre": "Mochila de calabaza"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_chicken",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:chicken",
+     "n": 1,
+     "nombre": "Mochila de gallina"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_sheep",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:sheep",
+     "n": 1,
+     "nombre": "Mochila de oveja"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_snow",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:snow",
+     "n": 1,
+     "nombre": "Mochila de nieve"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_skeleton",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:skeleton",
+     "n": 1,
+     "nombre": "Mochila de esqueleto"
+    }
+   ]
+  },
+  {
+   "clave": "ajolote",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "minecraft:axolotl_bucket",
+     "n": 1,
+     "nombre": "Cubo con ajolote"
     }
    ]
   },
