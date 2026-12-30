@@ -109,7 +109,8 @@
   document.addEventListener('pointerdown', () => { ultimaCaja = origen ? { c: caja(origen.n), t: Date.now() } : null; }, true);
 
   // ---------- Color de cada app ----------
-  const TONOS = { inicio: '#35d07f', novedades: '#ff9d3c', juegos: '#22b8e6', trofeos: '#f5b92e', recompensas: '#ff5f9e', referidos: '#ff8a2b', ranking: '#f0a020', comunidad: '#b45cff', misiones: '#19c39a', tienda: '#ff7a45', cartas: '#7a5cff', staff: '#ff5348', soporte: '#36b6ff', guia: '#c98a4b', ajustes: '#8d98b3', mensajes: '#30cf68', contactos: '#16b8c9', cuenta: '#ffb02e', perfil: '#ffb02e', navegador: '#3d8bff', chat: '#30cf68' };
+  const TONOS = { inicio: '#35d07f', novedades: '#ff9d3c', juegos: '#22b8e6', trofeos: '#f5b92e', recompensas: '#ff5f9e', buzon: '#a25bff', ranking: '#f0a020', comunidad: '#b45cff', misiones: '#19c39a', tienda: '#ff7a45', cartas: '#7a5cff', staff: '#ff5348', soporte: '#36b6ff', guia: '#c98a4b', ajustes: '#8d98b3', mensajes: '#30cf68', contactos: '#16b8c9', cuenta: '#ffb02e', perfil: '#ffb02e', navegador: '#3d8bff', chat: '#30cf68' };
+  TONOS.referidos = '#ff8a2b';
   const tonoDe = (v) => TONOS[v] || '#8f6bff';
 
   // ---------- Apps abiertas en 3D ----------

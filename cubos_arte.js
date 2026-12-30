@@ -3,6 +3,8 @@
   'use strict';
   const COL = { k: '#1b1420', K: '#3a2f3f', w: '#ffffff', W: '#d9dde3', g: '#9aa0a8', G: '#5d636b', d: '#7df3ea', D: '#2fc4bd', e: '#1c8f8c', E: '#125e60', b: '#8a5a2e', B: '#5f3b1c', n: '#b98146', N: '#3f2611', y: '#fff3a0', Y: '#ffd83d', o: '#eda21c', O: '#a8640c', r: '#ff5a4a', R: '#c9251f', q: '#7d1212', v: '#7ef08f', V: '#25c457', u: '#118a3a', U: '#0a5a27', p: '#d59bff', P: '#9a4ff0', m: '#5d22a8', M: '#371268', c: '#6fb5ff', C: '#2f7be0', z: '#1a4a9c', s: '#f0c39a', S: '#c98f66', t: '#f3e6c3', T: '#d2bd8a', x: '#a58d5a', a: '#4b2e1a', A: '#2c1a0e', l: '#7f88ff', L: '#5865f2', j: '#3a45b8', i: '#ff9d3c' };
   const D = {
+    // carta con sello
+    buzon: ['................', '................', '..OOOOOOOOOOOO..', '.OTTttttttttTTO.', '.OtTTttttttTTtO.', '.OttTTttttTTttO.', '.OtttTTttTTtttO.', '.OttttTTTTttttO.', '.OtttttrrtttttO.', '.OttttrRRrttttO.', '.OttttrRRqttttO.', '.OtttttqqtttttO.', '.OttttttttttttO.', '.OTTTTTTTTTTTTO.', '..OOOOOOOOOOOO..', '................'],
     // pico de diamante
     juegos: ['................', '.....EEEEE......', '....EdDDDeE.....', '.....EEEdDDENN..', '........EDDbnN..', '.........NbnNE..', '........NbnNDDE.', '.......NbnNEDDE.', '......NbnN..EdE.', '.....NbnN...EDE.', '....NbnN....EDE.', '...NbnN.....EeE.', '..NbnN.......E..', '.NbnN...........', '.NnN............', '..N.............'],
     novedades: ['................', '.......BB.......', '......BnnB......', '......OOOO......', '.....OyYYoO.....', '....OyYYYooO....', '....OyYYYooO....', '....OyYYYooO....', '....OyYYYooO....', '...OyYYYYYooO...', '...OyYYYYYooO...', '..OyYYYYYYYooO..', '..OOOOOOOOOOOO..', '......ONNO......', '.......OO.......', '................'],

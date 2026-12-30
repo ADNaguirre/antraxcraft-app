@@ -31,7 +31,7 @@
     if (logged && est.solicitudes > 0) out.push({ ico: 'contactos', titulo: 'Contactos', texto: est.solicitudes === 1 ? 'Tienes 1 solicitud de contacto' : `Tienes ${est.solicitudes} solicitudes de contacto`, t: now - 1, ir: 'contactos', n: est.solicitudes });
     if (window.Recompensas && Recompensas.pendienteHoy()) out.push({ ico: 'regalo', titulo: 'Recompensa diaria', texto: 'Tu premio de hoy te espera. ¡Mantén tu racha!', t: now - 2, ir: 'recompensas', n: new Date().toDateString() });
     const tr = window.Trofeos ? Trofeos.resumen() : null;
-    if (tr && tr.listos > 0) out.push({ ico: 'trofeos', titulo: 'Trofeos', texto: tr.listos === 1 ? 'Tienes 1 premio por reclamar' : `Tienes ${tr.listos} premios por reclamar`, t: now - 3, ir: 'trofeos', n: tr.listos });
+    if (tr && tr.listos > 0) out.push({ ico: 'buzon', titulo: 'Buzón', texto: tr.listos === 1 ? 'Tienes 1 premio por recoger en el servidor' : `Tienes ${tr.listos} premios por recoger en el servidor`, t: now - 3, ir: 'buzon', n: tr.listos });
     if (logged && est.clan > 0) out.push({ ico: 'bandera', titulo: 'Clan', texto: est.clan === 1 ? 'Tienes 1 invitación o solicitud de clan' : `Tienes ${est.clan} invitaciones o solicitudes de clan`, t: now - 3.5, ir: 'clan', n: est.clan });
     if (logged && est.cartas > 0) out.push({ ico: 'espada2', titulo: 'Batalla de cartas', texto: est.cartas === 1 ? 'Tienes 1 batalla esperando' : `Tienes ${est.cartas} batallas esperando`, t: now - 3.7, ir: 'batallas', n: est.cartas });
     if (logged && est.comunidad > 0) out.push({ ico: 'comunidad', titulo: 'Comunidad', texto: est.comunidad === 1 ? 'Hay 1 encuesta o sorteo esperándote' : `Hay ${est.comunidad} encuestas o sorteos esperándote`, t: now - 4, ir: 'comunidad', n: est.comunidad });

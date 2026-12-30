@@ -1,13 +1,11 @@
-// Trofeos: progreso de los minijuegos, reclamo de códigos y estado de canje.
-// Los trofeos salen de trofeos.json. Los códigos los reparte el servicio de premios (config.apiPremios).
+// Trofeos y logros: progreso de los minijuegos.
+// Salen de trofeos.json. Un trofeo cumplido da su premio, que cae solo en el Buzón (lo decide el servicio); un logro solo da puntos.
 (() => {
   'use strict';
   const C = window.ANTRAX, { el, icono } = AX;
   const API = (C.apiPremios || '').replace(/\/+$/, '');
-  const NOMBRE_OK = /^[A-Za-z0-9_]{3,16}$/;
+  const NIVEL = ['', 'Común', 'Poco común', 'Raro', 'Épico', 'Legendario'], PUNTOS = [0, 15, 25, 40, 60, 100], PUNTOS_LOGRO = 10;   // los mismos del servicio
   let lista = [], grupos = [], cargado = false, errorCarga = false;
-  let reclamos = AX.leer('reclamos', {});     // "nombre|id" -> { codigo, estado }
-  let ocupado = '';                            // id que se está reclamando
 
   // ---------- Estadísticas que salen de los minijuegos ----------
   function estadisticas() {
@@ -32,6 +30,8 @@
       ...(window.CarreraAntrax ? CarreraAntrax.resumen() : {}),
       ...(window.ForjaAntrax ? ForjaAntrax.resumen() : {}),
       ...(window.PescaAntrax ? PescaAntrax.resumen() : {}),
+      ...(window.TierrasNorte ? TierrasNorte.resumen() : {}),
+      ...(window.CalderoAntrax ? CalderoAntrax.resumen() : {}),
       ...AX.leer('statsServidor', {}),              // cifras que fija el servicio (fotos, votos, encuestas...)
       racha_mejor: AX.leer('racha.mejor', 0) || 0      // la fija el servicio; aquí solo se muestra
     };
@@ -41,18 +41,11 @@
   function progreso(t, st) { if (t.menor) return cumplido(t, st) ? 1 : 0; return Math.min(1, (st[t.stat] || 0) / t.meta); }
 
   const cuenta = () => (window.Social ? Social.sesion() : null);
-  function jugador() { const s = cuenta(); return s ? s.usuario : AX.leer('jugador', ''); }
-  function clave(id) { return jugador().toLowerCase() + '|' + id; }
   function dispositivo() {
     let d = AX.leer('dispositivo', '');
     if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); AX.guardar('dispositivo', d); }
     return d;
   }
-  function listosParaReclamar() {
-    const st = estadisticas();
-    return lista.filter((t) => cumplido(t, st) && !reclamos[clave(t.id)]).length;
-  }
-
   // ---------- Conexión con el servicio de premios ----------
   async function api(ruta, cuerpo) {
     const r = await fetch(API + ruta, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
@@ -61,19 +54,8 @@
     return d;
   }
   function avisarPresencia() { if (API) api('/ping', { dispositivo: dispositivo() }).catch(() => undefined); }
-  async function sincronizar() {
-    if (!API || !cuenta()) return;
-    try {
-      const d = await Social.api('/premios/codigos');
-      for (const x of d.reclamos || []) reclamos[jugador().toLowerCase() + '|' + x.trofeo] = { codigo: x.codigo, estado: x.estado };
-      AX.guardar('reclamos', reclamos); pintar(); actualizarInsignia();
-    } catch (e) { /* sin conexión: se queda lo guardado */ }
-  }
-
   // ---------- Interfaz ----------
   const raiz = () => document.getElementById('trofeos-contenido');
-  const formatoCodigo = (c) => (c && c.length === 7 ? c.slice(0, 3) + '-' + c.slice(3) : c || '');
-
   function medalla(t, listo) {
     const nv = t.nivel || 1, m = el('span', `medalla n${nv <= 2 ? 1 : nv <= 4 ? 2 : 3}` + (listo ? ' lograda' : ''));
     m.append(icono('trofeos', 24));
@@ -85,19 +67,19 @@
     if (errorCarga) { cont.append(el('p', 'vacio', 'No se pudo cargar la lista de trofeos. Revisa tu conexión e inténtalo de nuevo.')); return; }
     if (!cargado) { cont.append(el('p', 'vacio', 'Cargando…')); return; }
     const st = estadisticas();
-    const hechos = lista.filter((t) => cumplido(t, st)).length;
-    const canjeados = lista.filter((t) => (reclamos[clave(t.id)] || {}).estado === 'canjeado').length;
-
-    // A nombre de quién salen los premios: siempre el de la cuenta, con el nombre ya verificado.
-    const ses = cuenta(), verif = ses && Social.estado().verificada, caja = el('div', 'panel trofeos-jugador'); caja.append(el('h3', null, ses ? `Premios para ${ses.usuario}` : 'Inicia sesión para reclamar'));
-    caja.append(el('p', 'vista-sub', !ses ? 'Tu progreso se guarda en este celular. Para convertirlo en premios del servidor necesitas tu cuenta.' : verif ? `Los códigos solo funcionan con tu nombre dentro del servidor. Puedes reclamar hasta 12 trofeos al día.` : 'Falta un paso: verifica que este nombre es tuyo. Se hace una sola vez.'));
-    if (!verif) { const b = el('button', 'btn-madera chico', ses ? 'Verificar mi nombre' : 'Entrar o crear cuenta'); b.type = 'button'; b.addEventListener('click', () => Nav.ir('cuenta')); caja.append(b); }
-    cont.append(caja);
-
-    const resumen = el('p', 'trofeos-resumen');
-    resumen.textContent = `${hechos} de ${lista.length} trofeos logrados` + (canjeados ? `, ${canjeados} canjeados` : '');
-    cont.append(resumen);
-    if (!API) cont.append(el('p', 'aviso-premios', 'Los códigos de premio se activarán pronto. Mientras tanto, tu progreso se va guardando.'));
+    const esLogro = seccion === 'logro', visibles = lista.filter((t) => (t.tipo === 'logro') === esLogro);
+    if (window.Buzon) cont.append(Buzon.acceso());
+    const ses = cuenta();
+    if (!ses || !Social.estado().verificada) {
+      const caja = el('div', 'panel trofeos-jugador'); caja.append(el('h3', null, ses ? 'Verifica tu nombre' : 'Inicia sesión para recibir premios'), el('p', 'vista-sub', ses ? 'Falta un paso para que tus premios lleguen al Buzón. Se hace una sola vez.' : 'Tu progreso se guarda en este celular. Para recibir los premios en el servidor necesitas tu cuenta.'));
+      const b = el('button', 'btn-madera chico', ses ? 'Verificar mi nombre' : 'Entrar o crear cuenta'); b.type = 'button'; b.addEventListener('click', () => Nav.ir('cuenta')); caja.append(b); cont.append(caja);
+    }
+    const tab = el('div', 'vista-sel'); tab.setAttribute('role', 'group'); tab.setAttribute('aria-label', 'Trofeos o logros');
+    for (const [id, nom] of [['trofeo', 'Trofeos'], ['logro', 'Logros']]) {
+      const l = lista.filter((t) => (t.tipo === 'logro') === (id === 'logro')), b = el('button', 'vista-op' + (seccion === id ? ' activa' : ''), `${nom} ${l.filter((t) => cumplido(t, st)).length}/${l.length}`); b.type = 'button'; b.setAttribute('aria-pressed', String(seccion === id));
+      b.addEventListener('click', () => { if (seccion !== id) { seccion = id; AX.vibrar(6); pintar(); } }); tab.append(b);
+    }
+    cont.append(tab, el('p', 'trofeos-resumen', esLogro ? `Cada logro te da ${PUNTOS_LOGRO} puntos para la Tienda.` : 'Cada juego tiene 5 trofeos, uno por nivel. Todos dan puntos y un premio del servidor.'));
 
     // Selector de vista: lista o cuadrícula de 3 por fila
     const sel = el('div', 'vista-sel'); sel.setAttribute('role', 'group'); sel.setAttribute('aria-label', 'Vista de trofeos');
@@ -108,7 +90,7 @@
     }
     cont.append(sel);
     for (const g of grupos) {
-      const ts = lista.filter((t) => t.grupo === g);
+      const ts = visibles.filter((t) => t.grupo === g);
       if (!ts.length) continue;
       const logrados = ts.filter((t) => cumplido(t, st)).length;
       const tit = el('h3', 'grupo-titulo', g); tit.append(el('small', 'grupo-cuenta', `${logrados}/${ts.length}`)); cont.append(tit);
@@ -125,16 +107,27 @@
     if (detalleId) { const t = lista.find((x) => x.id === detalleId); if (t) mostrarDetalle(t); else cerrarDetalle(); }
   }
   const vistaModo = () => (AX.leer('trofeosVista', 'lista') === 'cuadricula' ? 'cuadricula' : 'lista');
-  let detalleId = '';
+  let detalleId = '', seccion = 'trofeo';
 
+  // Qué pasa con el premio de un trofeo cumplido: lo dice el Buzón. Devuelve [texto corto, texto largo, clase].
+  function estado(t) {
+    if (t.tipo === 'logro') return ['Logrado', `Ganaste ${PUNTOS_LOGRO} puntos`, 'ok'];
+    const s = cuenta(), d = window.Buzon && Buzon.datos(), e = d && d.trofeos ? d.trofeos[t.id] : undefined;
+    if (!s) return ['Logrado', 'Inicia sesión para recibir el premio', ''];
+    if (!Social.estado().verificada) return ['Logrado', 'Verifica tu nombre para recibir el premio', ''];
+    if (e === 2) return ['Recibido', 'Recibido en el servidor', 'ok'];
+    if (e === 3) return ['En revisión', 'El equipo lo está revisando', ''];
+    if (e === 4) return ['No aprobado', 'El equipo no aprobó este premio. Escribe a Soporte si es un error.', ''];
+    if (e !== undefined) return ['En tu Buzón', 'El premio está en tu Buzón', 'buzon'];
+    const faltan = d ? Math.ceil((t.minMin || 0) - d.minutos) : 0;
+    return faltan > 0 ? ['En camino', `Este premio llega cuando lleves más tiempo en la app: falta${faltan === 1 ? '' : 'n'} ${faltan < 90 ? `${faltan} min` : `${Math.round(faltan / 60)} horas`}`, ''] : ['En camino', 'El premio va en camino a tu Buzón', ''];
+  }
   // Mosaico compacto de la cuadrícula: toca para ver el detalle
   function mosaico(t, st) {
-    const listo = cumplido(t, st), rec = reclamos[clave(t.id)];
-    const b = el('button', 'mosaico' + (listo ? ' listo' : '') + (rec ? ' reclamado' : '')); b.type = 'button';
-    b.setAttribute('aria-label', `${t.nombre}. ${rec ? (rec.estado === 'canjeado' ? 'Canjeado' : 'Código listo') : listo ? 'Listo para reclamar' : Math.round(progreso(t, st) * 100) + '%'}`);
+    const listo = cumplido(t, st), e = listo ? estado(t) : null, b = el('button', 'mosaico' + (listo ? ' listo' : '') + (e && e[2] === 'ok' ? ' reclamado' : '')); b.type = 'button';
+    b.setAttribute('aria-label', `${t.nombre}. ${e ? e[0] : Math.round(progreso(t, st) * 100) + '%'}`);
     b.append(medalla(t, listo), el('span', 'mosaico-n', t.nombre));
-    if (rec) b.append(el('span', 'mosaico-e', rec.estado === 'canjeado' ? 'Canjeado' : 'Con código'));
-    else if (listo) b.append(el('span', 'mosaico-e', 'Reclamar'));
+    if (e) b.append(el('span', 'mosaico-e', e[0]));
     else { const bar = el('span', 'tbarra'); const r = el('span'); r.style.width = Math.round(progreso(t, st) * 100) + '%'; bar.append(r); b.append(bar); }
     b.addEventListener('click', () => { AX.vibrar(6); detalleId = t.id; mostrarDetalle(t); });
     return b;
@@ -150,10 +143,11 @@
   }
 
   function tarjeta(t, st) {
-    const listo = cumplido(t, st), rec = reclamos[clave(t.id)];
-    const c = el('article', 'trofeo' + (listo ? ' listo' : '') + (rec ? ' reclamado' : ''));
+    const listo = cumplido(t, st), e = listo ? estado(t) : null;
+    const c = el('article', 'trofeo' + (listo ? ' listo' : '') + (e && e[2] === 'ok' ? ' reclamado' : ''));
     c.append(medalla(t, listo));
     const cuerpo = el('div', 'trofeo-cuerpo');
+    if (t.tipo !== 'logro') cuerpo.append(el('span', 'trofeo-nivel v' + t.nivel, NIVEL[t.nivel]));
     cuerpo.append(el('h4', null, t.nombre), el('p', 'trofeo-desc', t.desc));
     if (!listo) {
       const b = el('div', 'tbarra'); const r = el('span'); r.style.width = Math.round(progreso(t, st) * 100) + '%'; b.append(r);
@@ -161,60 +155,13 @@
       cuerpo.append(b);
       cuerpo.append(el('p', 'trofeo-prog', t.menor ? (st[t.stat] ? `Tu mejor marca: ${st[t.stat]} movimientos` : 'Aún sin marca') : `${AX.formato(valorDe(t, st))} de ${AX.formato(t.meta)}`));
     }
-    cuerpo.append(el('p', 'trofeo-premio', `Premio: ${t.premio}`));
-    if (listo && !rec) {
-      const b = el('button', 'btn-madera chico', ocupado === t.id ? 'Reclamando…' : 'Reclamar código'); b.type = 'button'; b.disabled = !API || ocupado === t.id;
-      if (!API) b.textContent = 'Disponible pronto';
-      b.addEventListener('click', () => pedirReclamo(t));
-      cuerpo.append(b);
-    }
-    if (rec) {
-      if (rec.estado === 'canjeado') {
-        const p = el('p', 'estado-canje ok'); p.append(icono('check', 16), el('span', null, ' Canjeado en el servidor')); cuerpo.append(p);
-      } else {
-        const caja = el('div', 'codigo-caja');
-        const cod = el('strong', 'codigo', formatoCodigo(rec.codigo));
-        const cb = el('button', 'btn-vidrio chico', 'Copiar'); cb.type = 'button';
-        cb.addEventListener('click', () => { copiar(rec.codigo); });
-        caja.append(cod, cb); cuerpo.append(caja);
-        cuerpo.append(el('p', 'trofeo-prog', `En el servidor escribe /canjear ${formatoCodigo(rec.codigo)}`));
-      }
+    if (t.tipo !== 'logro') cuerpo.append(el('p', 'trofeo-premio', `Premio: ${t.premio} y ${PUNTOS[t.nivel]} puntos`));
+    if (e) {
+      const p = el('p', 'estado-canje' + (e[2] === 'ok' ? ' ok' : '')); if (e[2]) p.append(icono(e[2] === 'ok' ? 'check' : 'buzon', 16)); p.append(el('span', null, e[1])); cuerpo.append(p);
+      if (e[2] === 'buzon') { const b = el('button', 'btn-madera chico', 'Ver mi Buzón'); b.type = 'button'; b.addEventListener('click', () => { cerrarDetalle(); Nav.ir('buzon'); }); cuerpo.append(b); }
     }
     c.append(cuerpo);
     return c;
-  }
-  async function copiar(codigo) {
-    try { await navigator.clipboard.writeText(`/canjear ${formatoCodigo(codigo)}`); AX.toast('Copiado. Pégalo en el chat del servidor.'); AX.vibrar(10); }
-    catch (e) { AX.toast('No se pudo copiar. Escríbelo a mano.'); }
-  }
-
-  // Ventana de confirmación: el código queda ligado al nombre para siempre.
-  function pedirReclamo(t) {
-    const nombre = jugador();
-    if (!cuenta()) { AX.toast('Inicia sesión para reclamar tus premios.'); Nav.ir('cuenta'); return; }
-    if (!Social.estado().verificada) { AX.toast('Primero verifica tu nombre. Se hace una sola vez.'); Nav.ir('cuenta'); return; }
-    const velo = el('div', 'modal-velo'); const caja = el('div', 'modal bloque'); caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true');
-    caja.append(el('h3', null, `Reclamar “${t.nombre}”`));
-    const p = el('p'); p.append('El código solo servirá para el jugador '); p.append(el('strong', null, nombre)); p.append(', dentro del servidor.');
-    caja.append(p);
-    const fila = el('div', 'modal-fila');
-    const no = el('button', 'btn-vidrio chico', 'Cancelar'); no.type = 'button';
-    const si = el('button', 'btn-madera chico', 'Reclamar'); si.type = 'button';
-    fila.append(no, si); caja.append(fila); velo.append(caja); document.body.append(velo);
-    const cerrar = () => velo.remove();
-    no.addEventListener('click', cerrar); velo.addEventListener('click', (e) => { if (e.target === velo) cerrar(); });
-    si.addEventListener('click', () => { cerrar(); reclamar(t); });
-    si.focus();
-  }
-  async function reclamar(t) {
-    ocupado = t.id; pintar();
-    try {
-      const d = await Social.api('/premios/reclamar', { dispositivo: dispositivo(), trofeo: t.id, stats: estadisticas() });
-      reclamos[clave(t.id)] = { codigo: d.codigo, estado: d.estado || 'pendiente' };
-      AX.guardar('reclamos', reclamos);
-      AX.confeti(); AX.vibrar([20, 30, 20]); AX.toast('Código listo. Cópialo y canjéalo en el servidor.');
-    } catch (e) { AX.toast(e.message); }
-    ocupado = ''; pintar(); actualizarInsignia();
   }
 
   // ---------- Avisos de trofeos nuevos ----------
@@ -222,19 +169,17 @@
     if (!cargado) return;
     const st = estadisticas(), vistos = AX.leer('trofeosVistos', null);
     const hechos = lista.filter((t) => cumplido(t, st)).map((t) => t.id);
-    if (vistos === null) { AX.guardar('trofeosVistos', hechos); actualizarInsignia(); return; }
+    if (vistos === null) { AX.guardar('trofeosVistos', hechos); notificar(); return; }
     const nuevos = hechos.filter((id) => !vistos.includes(id));
     if (nuevos.length) {
       AX.guardar('trofeosVistos', hechos);
-      const nombres = nuevos.map((id) => lista.find((t) => t.id === id).nombre);
-      AX.toast(nuevos.length === 1 ? `Trofeo logrado: ${nombres[0]}. Reclámalo en Trofeos.` : `${nuevos.length} trofeos logrados. Reclámalos en Trofeos.`);
+      const uno = lista.find((t) => t.id === nuevos[0]), logros = nuevos.every((id) => lista.find((t) => t.id === id).tipo === 'logro');
+      AX.toast(nuevos.length > 1 ? `${nuevos.length} ${logros ? 'logros' : 'trofeos y logros'} nuevos. Míralos en Trofeos.` : logros ? `Logro: ${uno.nombre}. +${PUNTOS_LOGRO} puntos.` : cuenta() && Social.estado().verificada ? `Trofeo: ${uno.nombre}. El premio va a tu Buzón.` : `Trofeo: ${uno.nombre}. Míralo en Trofeos.`);
       AX.confeti(); AX.vibrar([20, 30, 20]);
     }
-    actualizarInsignia();
+    notificar();
   }
-  function actualizarInsignia() {
-    const ins = document.getElementById('insignia-trofeos'); if (!ins) return;
-    const n = listosParaReclamar(); ins.textContent = String(n); ins.hidden = n === 0 || document.getElementById('v-trofeos')?.classList.contains('activa');
+  function notificar() {
     window.dispatchEvent(new Event('trofeos-cambio'));
   }
 
@@ -246,15 +191,18 @@
       lista = d.trofeos || []; grupos = d.grupos || [...new Set(lista.map((t) => t.grupo))];
       cargado = true; errorCarga = false;
     } catch (e) { errorCarga = !cargado; }
-    pintar(); actualizarInsignia(); revisar();
+    pintar(); notificar(); revisar();
   }
 
+  window.addEventListener('buzon-cambio', () => { if (document.getElementById('v-trofeos')?.classList.contains('activa')) pintar(); });
   window.Trofeos = {
     revisar,
-    mostrar() { pintar(); actualizarInsignia(); sincronizar(); if (!cargado) cargar(); },
-    iniciar() { avisarPresencia(); cargar().then(sincronizar); },
+    mostrar() { pintar(); notificar(); if (window.Buzon) Buzon.recargar(100); if (!cargado) cargar(); },
+    sincronizar() { if (window.Buzon) Buzon.recargar(); },
+    iniciar() { avisarPresencia(); cargar(); },
     estadisticas: () => estadisticas(),
-    resumen() { const st = estadisticas(); return { cargado, total: lista.length, logrados: lista.filter((x) => cumplido(x, st)).length, listos: listosParaReclamar() }; },
-    _estado: () => ({ lista, reclamos, estadisticas: estadisticas() })
+    // "total" y "logrados" cuentan solo trofeos; "listos" son los premios que esperan en el Buzón.
+    resumen() { const st = estadisticas(), l = lista.filter((x) => x.tipo !== 'logro'); return { cargado, total: l.length, logrados: l.filter((x) => cumplido(x, st)).length, listos: window.Buzon ? Buzon.total() : 0 }; },
+    _estado: () => ({ lista, estadisticas: estadisticas() })
   };
 })();

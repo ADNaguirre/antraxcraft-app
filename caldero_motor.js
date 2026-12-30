@@ -67,7 +67,7 @@
     };
     J.sacar = function () { var e = J.ev; J.ev = []; return e; };
     J.copia = function () { return { v: 1, puntos: J.puntos, toca: J.toca, sigue: J.sigue, mayor: J.mayor, juntas: J.juntas, P: J.P.map(function (p) { return [p.n, +((p.x - X0) / (X1 - X0)).toFixed(4), +((Y1 - p.y) / (X1 - X0)).toFixed(4), +p.a.toFixed(2)]; }) }; };
-    J.volver = function (c) { J.puntos = c.puntos; J.toca = c.toca; J.sigue = c.sigue; J.mayor = c.mayor; J.juntas = c.juntas; J.P = c.P.map(function (d) { var p = pieza(d[0], X0 + d[1] * (X1 - X0), Y1 - d[2] * (X1 - X0)); p.a = p.pa = d[3]; p.tocado = true; return p; }); J.apuntar(J.x); };
+    J.volver = function (c) { J.puntos = c.puntos; J.toca = c.toca; J.sigue = c.sigue; J.mayor = c.mayor; J.juntas = c.juntas; J.P = c.P.filter(function (d) { return d[0] >= 0 && d[0] <= ULT && isFinite(d[1] + d[2] + d[3]) && d[1] !== null && d[2] !== null; }).map(function (d) { var p = pieza(d[0], X0 + d[1] * (X1 - X0), Y1 - d[2] * (X1 - X0)); p.a = p.pa = d[3]; p.tocado = true; return p; }); J.apuntar(J.x); };
     return J;
   }
   var M = { crear: crear, RADIO: RADIO, PUNTOS: PUNTOS, LIMITE: LIMITE, ESPERA: ESPERA };

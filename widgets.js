@@ -64,7 +64,7 @@
       const d = window.Recompensas && Recompensas.datos ? Recompensas.datos() : null, listo = d && !d.hoyReclamado; n.classList.toggle('listo', !!listo);
       const ll = el('span', 'g-llama' + (d && d.racha ? ' viva' : '')); ll.append(icono('fuego', t === 's' ? 46 : 38));
       const x = el('span', 'g-racha'); x.append(el('b', '', d ? String(d.racha) : '0'), el('small', '', d && d.racha === 1 ? 'día seguido' : 'días seguidos'));
-      const m = !sesion() ? 'Entra cada día y gana premios' : listo ? 'Reclama el de hoy' : d && d.pendientes ? `Recoge ${d.pendientes} en el servidor` : 'Vuelve mañana';
+      const m = !sesion() ? 'Entra cada día y gana premios' : listo ? 'Reclama el de hoy' : window.Buzon && Buzon.total() ? `${Buzon.total()} en tu Buzón` : 'Vuelve mañana';
       if (t === 's') { n.append(ll, x, el('span', 'g-pie', m)); return; }
       const a = el('span', 'g-fila'); a.append(ll, x, el('span', 'g-pie', m)); n.append(a);
       const s = el('span', 'g-semana'); (d ? d.diarias : Array.from({ length: 7 }, () => ({ estado: 'futuro' }))).forEach((q, i) => { const k = el('i', 'd-' + q.estado); k.append(q.estado === 'reclamada' ? icono('check', 13) : q.estado === 'hoy' ? icono('regalo', 15) : document.createTextNode(String(i + 1))); s.append(k); }); n.append(s);
@@ -79,8 +79,8 @@
     trofeos: { nombre: 'Trofeos', tam: ['s', 'm'], ir: 'trofeos', pintar(n, t) {
       const r = window.Trofeos ? Trofeos.resumen() : { total: 0, logrados: 0, listos: 0 }; n.classList.toggle('listo', r.listos > 0);
       const o = el('span', 'g-orbe'); o.append(anillo(r.total ? r.logrados / r.total : 0, 'var(--ambar)', 42, 8)); const c = el('span', 'g-orbe-n'); c.append(icono('trofeos', 24), el('b', '', String(r.logrados))); o.append(c);
-      const p = r.listos ? (r.listos === 1 ? '1 premio por reclamar' : `${r.listos} premios por reclamar`) : `de ${r.total || '…'} trofeos`;
-      if (t === 's') { n.append(o, el('span', 'g-pie', r.listos ? `${r.listos} por reclamar` : p)); return; }
+      const p = r.listos ? (r.listos === 1 ? '1 premio en tu Buzón' : `${r.listos} premios en tu Buzón`) : `de ${r.total || '…'} trofeos`;
+      if (t === 's') { n.append(o, el('span', 'g-pie', r.listos ? `${r.listos} en tu Buzón` : p)); return; }
       const d = el('span', 'g-col'); d.append(el('span', 'g-pie', p)); const e = window.Trofeos ? Trofeos._estado() : null;
       if (e && e.lista) { const cerca = e.lista.filter((q) => !q.menor && q.meta > 0).map((q) => ({ q, k: (Number(e.estadisticas[q.stat]) || 0) / q.meta })).filter((q) => q.k < 1).sort((a, b) => b.k - a.k).slice(0, 2); for (const { q, k } of cerca) { const f = el('span', 'g-cerca'); f.append(el('span', '', q.nombre)); const b = el('i'); b.style.setProperty('--p', Math.round(k * 100) + '%'); f.append(b); d.append(f); } }
       n.append(o, d);
@@ -115,7 +115,7 @@
       const d = datos.cartas || {}, g = d.gratis || 0; n.classList.toggle('listo', g > 0); const s = el('span', 'g-sobre'); s.append(el('i'), el('i'), el('i')); const x = el('span', 'g-col'); if (t === 'm') x.append(el('b', 'g-tit', 'Cartas de Antrax')); x.append(el('span', 'g-pie', g ? (g === 1 ? '1 sobre gratis' : `${g} sobres gratis`) : `${d.n || 0} de 180`)); n.append(s, x);
     } }
   };
-  function juegoDe() { const l = Juegos.lista, u = AX.leer('ultimoJuego', ''); return l.find((j) => j.id === u) || l[new Date().getDate() % l.length]; }
+  function juegoDe() { const l = Juegos.todos, u = AX.leer('ultimoJuego', ''); return l.find((j) => j.id === u) || l[new Date().getDate() % l.length]; }
 
   // ---------- Configuración: qué widgets hay, en qué página y de qué tamaño ----------
   const DEF = [['reloj', 1, 'm'], ['servidor', 1, 's'], ['recompensas', 1, 's'], ['mensajes', 2, 'm'], ['juego', 2, 's'], ['trofeos', 2, 's'], ['contactos', 2, 'm'], ['galeria', 2, 's'], ['misiones', 2, 's'], ['ranking', 2, 'm'], ['novedades', 2, 'm']].map(([id, p, t]) => ({ id, p, t }));
@@ -220,11 +220,12 @@
   window.addEventListener('pointerup', soltar); window.addEventListener('pointercancel', soltar);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editando) { e.stopImmediatePropagation(); editar(false); } }, true);
   $('btn-editar-casa').addEventListener('click', () => editar(true));
+  $('btn-juegos-inicio').addEventListener('click', () => Personal.juegosInicio());
   $('btn-editar-ajustes').addEventListener('click', () => { Nav.ir('casa'); setTimeout(() => { irPagina(1); editar(true); }, 450); });
 
   let min = -1; setInterval(() => { const m = new Date().getMinutes(); if (m !== min) { min = m; pintar('reloj'); } }, 1000);
   window.addEventListener('social-cambio', () => { if (!sesion()) for (const k of Object.keys(RUTAS)) delete datos[k]; pintar('mensajes'); pintar('recompensas'); traer(); });
-  window.addEventListener('trofeos-cambio', () => pintar('trofeos')); window.addEventListener('juego-cerrado', () => pintar('juego'));
+  for (const q of ['trofeos-cambio', 'buzon-cambio']) window.addEventListener(q, () => { pintar('trofeos'); if (q === 'buzon-cambio') pintar('recompensas'); }); window.addEventListener('juego-cerrado', () => pintar('juego'));
   window.addEventListener('resize', () => { if (cuerpo.dataset.vista === 'casa' && !pr) pr = requestAnimationFrame(alDeslizar); });
 
   window.Widgets = {

@@ -4,6 +4,24 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-30",
+      "titulo": "Versión 0.39: Buzón de premios",
+      "texto": "Todos tus premios caen solos en tu Buzón, sin códigos. Recógelos en el servidor: escribe /canjear o usa el celular del juego."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "75 trofeos y 43 logros nuevos",
+      "texto": "Todos los juegos tienen trofeos, y cada premio va con su juego. Los trofeos dan cosas para el servidor y los logros dan puntos. Empezamos de cero: todos arrancan igual."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "Pon tus juegos en el inicio",
+      "texto": "Elige tus minijuegos favoritos y ábrelos desde la pantalla de inicio. Las Cartas ahora están en Juegos."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
       "titulo": "Versión 0.38: Caldero de Antrax",
       "texto": "Nuevo juego: deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Empieza con semillas y llega al huevo de dragón sin pasar la línea."
     },

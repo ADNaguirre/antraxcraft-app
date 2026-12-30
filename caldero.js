@@ -26,11 +26,16 @@
     (u, v) => { if (!disco(u, v)) return; const q = u / Math.sqrt(1.03 - v * v), z = Math.sin(v * 17) * .05, s = Math.abs(((q + z + 1.02) * 3.5) % 1 - .5); if (caja(u, v, -.09, -1, .09, -.9)) return '#8a6a32'; return s < .19 ? tono(['#4f8f34', '#356f28', '#25531f', '#173816'], L(u, v)) : tono(['#c4ea6c', '#93cc48', '#6aa838', '#477a28'], L(u, v)); },
     (u, v) => { const w = v < 0 ? .72 + .28 * (1 - v * v) : 1; if (!disco(u / w, v)) return; const n = ruido(Math.floor((u + 1) * 7), Math.floor((v + 1) * 7), 21), n2 = ruido(Math.floor((u + 1) * 13), Math.floor((v + 1) * 13), 5); if (n > .84) return n2 > .45 ? '#e58bff' : '#a94fe0'; return tono(['#80589f', '#573680', '#3a2258', '#25143a'], L(u, v) + (n2 - .5) * .3); }
   ];
-  const hechos = {};
+  const COL = ['#c9d463', '#ec3b4c', '#7fd468', '#2fa394', '#ffd84a', '#ff9b24', '#7df0e8', '#f6932a', '#a9ea5c', '#93cc48', '#c66bff'];
+  // Al dejar la app, el celular puede vaciar los lienzos guardados. Por eso se guardan en memoria normal y se vuelven a hacer si aparecen en blanco.
+  let hechos = {};
+  const enMemoria = (c) => c.getContext('2d', { willReadFrequently: true });
+  const blanco = (c) => { try { return !c.width || enMemoria(c).getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3] === 0; } catch { return true; } };
+  const revisar = () => { for (const k in hechos) if (blanco(hechos[k])) delete hechos[k]; };
   // Pinta la cosa n con radio r. El píxel mide 2 unidades del juego, igual para todas, como en un mismo dibujo.
   function sprite(n, r) {
     const k = n + '|' + Math.round(r); if (hechos[k]) return hechos[k];
-    const N = Math.max(9, Math.round(r)) | 1, c = document.createElement('canvas'), e = 8; c.width = c.height = (N + 2) * e; const g = c.getContext('2d'), m = [];
+    const N = Math.max(9, Math.round(r)) | 1, c = document.createElement('canvas'), e = 8; c.width = c.height = (N + 2) * e; const g = enMemoria(c), m = [];
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) m[y * N + x] = DIB[n]((x + .5) / N * 2 - 1, (y + .5) / N * 2 - 1, x, y) || null;
     const hay = (x, y) => x >= 0 && y >= 0 && x < N && y < N && m[y * N + x];
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (hay(x, y)) { const b = !hay(x - 1, y) || !hay(x + 1, y) || !hay(x, y - 1) || !hay(x, y + 1); g.fillStyle = m[y * N + x]; g.fillRect((x + 1) * e, (y + 1) * e, e, e); if (b && N > 11) { g.fillStyle = 'rgba(16,6,22,.5)'; g.fillRect((x + 1) * e, (y + 1) * e, e, e); } }
@@ -46,29 +51,36 @@
     const velo = el('div', 'atrapa-velo ag-velo'); cj.append(velo);
     const bSon = el('button', 'ag-mini cd-son', Son && Son.mudo() ? '♪̸' : '♪'); bSon.type = 'button'; bSon.setAttribute('aria-label', 'Sonido'); bSon.hidden = true; cj.append(bSon);
     const boton = (t, c, f) => { const b = el('button', c, t); b.type = 'button'; b.addEventListener('click', f); return b; };
-    let vivo = true, raf = 0, ult = 0, J = null, datos = leer(), chis = [], tex = [], sac = 0, dedo = false, marcado = 0, golpeT = 0;
+    let vivo = true, raf = 0, ult = 0, J = null, datos = leer(), chis = [], tex = [], sac = 0, dedo = false, marcado = 0, golpeT = 0, repaso = 0;
 
     // fondo fijo: cueva, brasas y caldero de hierro
-    const fondo = document.createElement('canvas'); fondo.width = LW / 2; fondo.height = Math.ceil(LH / 2);
-    (() => {
-      const f = fondo.getContext('2d'), H = fondo.height, W = fondo.width, r = (x, y, w, h, c) => { f.fillStyle = c; f.fillRect(x, y, w, h); };
+    let fondo;
+    const hacerFondo = () => {
+      fondo = document.createElement('canvas'); fondo.width = LW / 2; fondo.height = Math.ceil(LH / 2);
+      const f = enMemoria(fondo), H = fondo.height, W = fondo.width, r = (x, y, w, h, c) => { f.fillStyle = c; f.fillRect(x, y, w, h); };
       const P = ['#1c1830', '#211c38', '#262040', '#2c2549']; for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) r(x, y, 2, 2, P[Math.min(3, Math.floor(ruido(x >> 3, y >> 3, 2) * 2 + ruido(x, y, 5) * 2))]);
       for (let k = 0; k < 5; k++) { const x = 50 + ruido(k, 1, 7) * 42 | 0, y = 6 + ruido(k, 2, 7) * 34 | 0, c = ['#46d6e0', '#ffcf4a', '#4be08a'][k % 3]; r(x, y, 3, 2, c); r(x + 2, y + 2, 3, 2, c); }
       const a = X0 / 2, b = X1 / 2, l = LIN / 2 - 4, s = Y1 / 2; r(a, l, b - a, s - l, 'rgba(8,5,16,.74)');
       const M1 = (x, y, w, h) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) r(x + i, y + j, 1, 1, ['#4a4e5e', '#434756', '#3b3f4d'][Math.floor(ruido(x + i >> 1, y + j >> 1, 8) * 3)]); };
       M1(a - 5, l, 5, s - l + 6); M1(b, l, 5, s - l + 6); M1(a - 5, s, b - a + 10, 6); r(a - 7, l - 4, 9, 5, '#6a7084'); r(b - 2, l - 4, 9, 5, '#6a7084'); r(a - 7, l - 4, 9, 1, '#99a0b6'); r(b - 2, l - 4, 9, 1, '#99a0b6'); r(a - 1, l + 1, 1, s - l, '#20222c'); r(b, l + 1, 1, s - l, '#20222c'); r(a, s, b - a, 1, '#6a7084');
-    })();
+    };
+    hacerFondo(); hechos = {};
+    const alVolver = () => { ult = 0; if (document.hidden) { salvar(); return; } revisar(); hacerFondo(); };
+    document.addEventListener('visibilitychange', alVolver); window.addEventListener('pageshow', alVolver);
 
-    const pon = (n, x, y, r, a = 0, alfa = 1) => { const s = sprite(n, J ? J.R[n] : M.RADIO[n]), t = r * 2 * s._k; g.save(); g.globalAlpha = alfa; g.translate(x, y); g.rotate(a); g.drawImage(s, -t / 2, -t / 2, t, t); g.restore(); };
+    const pon = (n, x, y, r, a = 0) => {
+      g.save(); g.translate(x, y); g.fillStyle = COL[n]; g.beginPath(); g.arc(0, 0, r * .6, 0, 6.3); g.fill();   // debajo va un círculo: una pieza nunca queda invisible
+      try { const s = sprite(n, J ? J.R[n] : M.RADIO[n]), t = r * 2 * s._k; g.rotate(a || 0); g.drawImage(s, -t / 2, -t / 2, t, t); } catch { hechos = {}; } g.restore();
+    };
     function letrero(t, x, y, tam, c, al = 'center') { g.font = `700 ${tam}px Figtree, sans-serif`; g.textAlign = al; g.lineWidth = 3.5; g.strokeStyle = 'rgba(10,4,20,.85)'; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); }
     function dibujar() {
-      g.imageSmoothingEnabled = false; g.save(); if (sac > 0) g.translate((Math.random() - .5) * sac * 9, (Math.random() - .5) * sac * 9); g.drawImage(fondo, 0, 0, LW, fondo.height * 2); g.imageSmoothingEnabled = true;
+      g.setTransform(E, 0, 0, E, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; g.save(); if (sac > 0) g.translate((Math.random() - .5) * sac * 9, (Math.random() - .5) * sac * 9); g.drawImage(fondo, 0, 0, LW, fondo.height * 2); g.imageSmoothingEnabled = true;
       if (J) {
         const alto = J.arriba > .25, late = alto && Math.floor(J.t * 6) % 2;
         g.strokeStyle = alto ? (late ? '#ff5a5a' : '#ffb0a0') : 'rgba(255,255,255,.34)'; g.lineWidth = alto ? 2.5 : 1.5; g.setLineDash([7, 6]); g.beginPath(); g.moveTo(X0, LIN); g.lineTo(X1, LIN); g.stroke(); g.setLineDash([]);
         if (!J.fin) {
           const r = J.R[J.toca], y = LIN - r - 12; g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 2; g.setLineDash([3, 7]); g.beginPath(); g.moveTo(J.x, y + r); g.lineTo(J.x, Y1); g.stroke(); g.setLineDash([]);
-          const k = 1 - J.espera / M.ESPERA; if (k > .35) pon(J.toca, J.x, y, r * Math.min(1, (k - .35) / .4), 0, 1);
+          const k = 1 - J.espera / M.ESPERA; if (k > .35) pon(J.toca, J.x, y, r * Math.min(1, (k - .35) / .4));
         }
         for (const p of J.P) pon(p.n, p.x, p.y, p.r, p.a);
         letrero(String(J.puntos), 14, 32, 28, '#ffffff', 'left'); letrero(`Récord ${Math.max(datos.mejor, J.puntos)}`, 15, 47, 12.5, '#ffd98a', 'left');
@@ -79,7 +91,6 @@
       for (const c of chis) { g.globalAlpha = Math.min(1, c.v * 2.4); g.fillStyle = c.c; g.fillRect(c.x - 2, c.y - 2, 4, 4); } g.globalAlpha = 1;
       for (const t of tex) { g.globalAlpha = Math.min(1, t.v * 2); letrero(t.t, t.x, t.y, t.s, t.c); } g.globalAlpha = 1; g.restore();
     }
-    const COL = ['#c9d463', '#ec3b4c', '#7fd468', '#2fa394', '#ffd84a', '#ff9b24', '#7df0e8', '#f6932a', '#a9ea5c', '#93cc48', '#c66bff'];
     function sucesos() {
       for (const e of J.sacar()) {
         if (e.e === 'junta') {
@@ -94,7 +105,7 @@
     function bucle(t) {
       if (!vivo) return; raf = requestAnimationFrame(bucle); const dt = Math.min(.034, ult ? (t - ult) / 1000 : .016); ult = t; if (document.hidden) return;
       if (J && velo.hidden) { if (!J.fin) { J.paso(dt); sucesos(); } }
-      sac = Math.max(0, sac - dt); for (const c of chis) { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 260 * dt; c.v -= dt; } chis = chis.filter((c) => c.v > 0); for (const x of tex) { x.y -= 26 * dt; x.v -= dt; } tex = tex.filter((x) => x.v > 0); dibujar();
+      sac = Math.max(0, sac - dt); for (const c of chis) { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 260 * dt; c.v -= dt; } chis = chis.filter((c) => c.v > 0); for (const x of tex) { x.y -= 26 * dt; x.v -= dt; } tex = tex.filter((x) => x.v > 0); if ((repaso += dt) > 1) { repaso = 0; revisar(); if (blanco(fondo)) hacerFondo(); } dibujar();
     }
     function salvar() { if (J && !J.fin && J.P.length) datos.curso = J.copia(); guardar(datos); }
     function empezar(c) { J = M.crear({ x0: X0, x1: X1, suelo: Y1, linea: LIN }); if (c) J.volver(c); else { datos.curso = null; guardar(datos); } chis = []; tex = []; marcado = -1; velo.hidden = true; bSon.hidden = false; if (Son) Son.abrir(); }
@@ -122,7 +133,7 @@
     window.addEventListener('keydown', tecla);
     bSon.addEventListener('click', () => { if (Son) bSon.textContent = Son.alternar() ? '♪̸' : '♪'; });
     menu(); raf = requestAnimationFrame(bucle);
-    return { destruir() { vivo = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); salvar(); }, _J: () => J, _empezar: empezar, _menu: menu };
+    return { destruir() { vivo = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', alVolver); window.removeEventListener('pageshow', alVolver); salvar(); }, _J: () => J, _empezar: empezar, _menu: menu };
   }
-  window.CalderoAntrax = { crear, sprite, COSAS, resumen: () => { const d = leer(); return { puntosCaldero: d.mejor, huevosCaldero: d.huevos }; }, mejor: () => { const d = leer(); return d.mejor ? `Récord: ${d.mejor} puntos` : 'Sin jugar'; } };
+  window.CalderoAntrax = { crear, sprite, COSAS, resumen: () => { const d = leer(); return { puntosCaldero: d.mejor, huevosCaldero: d.huevos, mayorCaldero: Math.max(d.mayor, d.huevos ? 10 : -1) + 1 }; }, mejor: () => { const d = leer(); return d.mejor ? `Récord: ${d.mejor} puntos` : 'Sin jugar'; } };
 })();
