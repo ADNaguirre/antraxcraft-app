@@ -2,7 +2,7 @@
 
 ## Corrección de la 0.37.2
 
-- Antraxheim: la pantalla de comida empezaba con lo del día anterior ya elegido, así que tocar una comida la quitaba y bajaban las barras. Ahora el plato empieza vacío, tocar siempre suma y solo se quita desde el plato.
+- Antraxheim: en la comida, tocar una ya elegida la quitaba sin avisar y bajaban las barras. Ahora se ve el plato con lo de la última vez, solo se quita desde ahí, y el botón de salir siempre dice qué falta.
 
 ## Corrección de la 0.37.1
 

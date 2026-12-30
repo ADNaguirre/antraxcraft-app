@@ -90,20 +90,20 @@
 
     // ---------------------------------------------------------------- comida
     function comer() {
-      // El plato empieza vacío: tocar una comida siempre suma. Solo se quita tocándola en el plato.
-      pantalla('no-comer'); const ayer = E.comida.filter((id) => M.comida(id) && M.comida(id).fog <= E.obras.fogata).slice(0, 3); let sel = [], dicho = '';
+      // El plato empieza como quedó el día anterior. Tocar una comida nunca la quita: eso se hace en el plato.
+      pantalla('no-comer'); const ayer = E.comida.filter((id) => M.comida(id) && M.comida(id).fog <= E.obras.fogata).slice(0, 3); let sel = ayer.slice(), dicho = E.dia > 1 && ayer.length === 3 ? 'Ya traes lo de la última vez. Sal así o cambia algo.' : '';
       const plato = el('div', 'no-plato'), barras = el('div', 'no-barras'), rej = el('div', 'no-comidas'), ban = el('p', 'no-banquete'), pie = el('div', 'no-pie'), arriba = el('div', 'no-arriba'); arriba.append(plato, barras, ban);
-      const ir = boton('', 'btn-madera', () => { E.comida = sel; M.empezarDia(E); SFX.cuerno(); guardar(); explorar(); }), otra = boton('Repetir lo de la última vez', 'btn-vidrio chico no-repetir', () => { SFX.clic(); sel = ayer.slice(); dicho = ''; pintar(); });
+      const ir = boton('', 'btn-madera', () => { E.comida = sel; M.empezarDia(E); SFX.cuerno(); guardar(); explorar(); }), otra = boton('Volver a lo de la última vez', 'btn-vidrio chico no-repetir', () => { SFX.clic(); sel = ayer.slice(); dicho = ''; pintar(); });
       const filas = [['Vida', 'vida', 220, 'v'], ['Aguante', 'aguante', 180, 'a'], ['Magia', 'magia', 180, 'm']].map(([n, c, m, k]) => { const f = el('div', 'no-barra ' + k), i = el('i'), v = el('b'); f.append(i, el('span', '', n), v); barras.append(f); return (s) => { i.style.width = Math.min(100, s[c] / m * 100) + '%'; v.textContent = String(s[c]); }; }), luz = el('small'); barras.append(luz);
       const suma = (q) => [[q.v, 'de vida'], [q.a, 'de aguante'], [q.m, 'de magia']].filter((x) => x[0]).map((x) => `+${x[0]} ${x[1]}`).join(', ');
       pie.append(boton('Atrás', 'btn-vidrio chico', campamento), ir); ban.setAttribute('role', 'status');
-      raiz.append(el('h3', '', 'Llena tu plato'), el('p', 'no-nota', 'Cada comida sube tus barras. La carne da vida; bayas y miel, aguante; lo azul, magia.'), arriba); if (ayer.length === 3) raiz.append(otra); raiz.append(rej, pie);
+      raiz.append(el('h3', '', 'Tu comida de hoy'), el('p', 'no-nota', 'Tus barras salen de estas 3 comidas. Para cambiar una, quítala del plato y elige otra abajo.'), arriba); if (ayer.length === 3) raiz.append(otra); raiz.append(rej, pie);
       const pintar = () => {
         const s = M.cuerpo({ ...E, comida: sel, dones: [] }), falta = 3 - sel.length; filas.forEach((f) => f(s)); luz.textContent = `Luz para explorar: ${M.energia({ ...E, comida: sel, dones: [] })}`;
         plato.replaceChildren(...[0, 1, 2].map((k) => { const q = M.comida(sel[k]); if (!q) return el('span', 'no-hueco', 'Vacío'); const b = boton('', 'no-hueco lleno', () => { SFX.clic(); sel = sel.filter((x) => x !== q.id); dicho = `Quitaste ${q.n}.`; pintar(); }); b.append(pinta(q.id, 'g'), el('small', '', 'Quitar')); b.setAttribute('aria-label', `Quitar ${q.n} del plato`); return b; }));
         ban.textContent = dicho || (s.banquete === 'g' ? 'Banquete de guerrero: recuperas aguante más rápido.' : s.banquete === 'm' ? 'Banquete de mago: recuperas magia más rápido.' : falta ? 'Tu plato está vacío.' : 'Comida variada: un poco de todo.'); dicho = '';
         rej.replaceChildren(...M.COMIDAS.map((q) => {
-          const cerr = q.fog > E.obras.fogata, ya = sel.includes(q.id), b = boton('', 'no-comida', () => { SFX.clic(); if (ya) dicho = `${q.n} ya está en tu plato. Para quitarla, tócala arriba.`; else if (sel.length > 2) dicho = 'Tu plato está lleno. Quita una arriba para cambiarla.'; else { sel.push(q.id); if (sel.length < 3) dicho = `${q.n}: ${suma(q)}.`; } pintar(); });
+          const cerr = q.fog > E.obras.fogata, ya = sel.includes(q.id), b = boton('', 'no-comida', () => { SFX.clic(); if (ya) dicho = 'Ya la llevas. Para quitarla, tócala arriba.'; else if (sel.length > 2) dicho = 'Plato lleno. Quita una arriba para cambiarla.'; else { sel.push(q.id); if (sel.length < 3) dicho = `${q.n}: ${suma(q)}.`; } pintar(); });
           b.setAttribute('aria-pressed', String(ya)); b.disabled = cerr; b.append(pinta(q.id, 'g'), el('b', '', q.n)); if (cerr) b.append(el('small', '', `Fogata nivel ${q.fog}`)); else { const x = el('small'); for (const [k, v] of [['v', q.v], ['a', q.a], ['m', q.m]]) if (v) x.append(el('span', k, '+' + v)); b.append(x); b.setAttribute('aria-label', `${q.n}: ${suma(q)}`); } return b;
         }));
         ir.disabled = falta > 0; ir.textContent = falta === 3 ? 'Elige 3 comidas' : falta === 2 ? 'Elige 2 más' : falta ? 'Elige 1 más' : 'Salir a explorar';
