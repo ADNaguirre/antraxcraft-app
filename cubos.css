@@ -1,0 +1,92 @@
+/* Estilo de bloques (0.37). Todo depende de data-letra, data-marco o de la clase .mc: sin elegirlo, nada cambia. */
+@font-face{font-family:AntraxPixel;src:url(fonts/antrax-pixel.woff2) format('woff2');font-weight:100 640;font-display:swap;size-adjust:92%}
+@font-face{font-family:AntraxPixel;src:url(fonts/antrax-pixel-negra.woff2) format('woff2');font-weight:641 900;font-display:swap;size-adjust:92%}
+
+/* ---------- Letra ---------- */
+body[data-letra=pixel]{--serif:AntraxPixel,ui-monospace,monospace;--sans:AntraxPixel,ui-monospace,monospace}
+body[data-letra=titulos]{--serif:AntraxPixel,ui-monospace,monospace}
+body:is([data-letra=pixel],[data-letra=titulos]){-webkit-font-smoothing:none}
+body[data-letra=pixel] *{letter-spacing:0!important}
+body[data-letra=pixel] .acentos{grid-template-columns:1fr 1fr}
+body[data-letra=pixel] .app-nom{font-size:11.5px;font-weight:500;text-shadow:1.5px 1.5px 0 #1c1c1c,0 0 6px rgba(0,0,0,.7)}
+body[data-letra=pixel] :is(.vista-titulo,.barra-titulo,.panel h3,.subtit,.g-cab b,.btn-madera,.btn-vidrio){font-weight:600}
+
+/* ---------- Íconos ---------- */
+.mc-obj{position:relative;z-index:2;width:75%;height:75%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.app-ico.mc>svg{display:none}
+.app-ico.mc.pixel>svg{display:block;filter:none}
+.app-ico.mc::before{display:none}
+.app-ico.mc.mc{border-radius:0!important;overflow:visible}
+.app-ico.mc-slot{background:#8b8b8b!important;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff,0 4px 0 rgba(0,0,0,.35)!important}
+.app-ico.mc-barra{background:rgba(20,20,24,.62)!important;box-shadow:inset 0 0 0 3px #b9b9b9,inset 0 0 0 5px #4a4a4a,0 0 0 2px #0e0e0e!important}
+.app:active .app-ico.mc-barra{box-shadow:inset 0 0 0 4px #fff,0 0 0 2px #0e0e0e!important}
+.app-ico.mc-libre{background:none!important;box-shadow:none!important}
+.app-ico.mc-libre>.mc-obj{width:92%;height:92%;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))}
+.app-ico.mc.carpeta-ico .mini-juego{border-radius:0;background:rgba(0,0,0,.3)}
+.app-ico.mc.mc-libre.carpeta-ico{background:rgba(20,20,24,.55)!important;box-shadow:0 0 0 2px #0e0e0e!important}
+.app-ico.mc+.app-nom+.insignia,.app .app-ico.mc~.insignia{border-radius:0;background:#c9251f;box-shadow:0 0 0 2px #0e0e0e}
+.pack .app-ico.mc.mc,.tema-iconos .app-ico.mc.mc{border-radius:0!important}
+.tema-iconos .app-ico.mc-slot{box-shadow:inset 1.5px 1.5px 0 #373737,inset -1.5px -1.5px 0 #fff!important}
+.tema-iconos .app-ico.mc-barra{box-shadow:inset 0 0 0 1.5px #b9b9b9,0 0 0 1px #0e0e0e!important}
+
+/* ---------- Relojes ---------- */
+.mc-hora{display:block;font-family:AntraxPixel,ui-monospace,monospace;font-weight:500;color:#fff;letter-spacing:0;line-height:1}
+.bq-hora.rj-mc-oro,.bq-hora.rj-mc-cielo,.bq-hora.rj-mc-exp,.bq-hora.rj-mc-letra{display:grid;justify-items:center;gap:14px;line-height:1;text-shadow:none}
+.mc-oro-c,.mc-cielo-c{display:block;image-rendering:pixelated}
+.rj-mc-oro .mc-oro-c{width:192px;height:192px;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}.rj-mc-oro .mc-hora{font-size:52px;text-shadow:5px 5px 0 #3e3e3e}
+.mc-marco{position:relative;display:block;padding:6px;background:#8b8b8b;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,0 0 0 3px #0e0e0e}
+.rj-mc-cielo .mc-cielo-c{width:288px;height:120px}.rj-mc-cielo .mc-hora{font-size:64px;text-shadow:6px 6px 0 #3e3e3e}
+.rj-mc-exp .mc-hora{font-size:92px;color:#80ff20;text-shadow:5px 0 0 #000,-5px 0 0 #000,0 5px 0 #000,0 -5px 0 #000}
+.mc-xp{display:block;width:290px;height:15px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(0,0,0,.6) 14px 16px),linear-gradient(90deg,#80ff20 var(--p),#2b3a1c var(--p));box-shadow:0 0 0 3px #0e0e0e,inset 0 3px 0 rgba(255,255,255,.28),inset 0 -4px 0 rgba(0,0,0,.3)}
+.rj-mc-letra .mc-hora{font-size:104px;text-shadow:8px 8px 0 #3e3e3e}
+.reloj-mini[class*=rj-mc]{gap:5px;align-content:center;justify-items:center}
+.reloj-mini .mc-oro-c{width:64px!important;height:64px!important;filter:none!important}.reloj-mini.rj-mc-oro .mc-hora{font-size:19px;text-shadow:2px 2px 0 #3e3e3e}
+.reloj-mini .mc-marco{padding:3px;box-shadow:inset 1.5px 1.5px 0 #fff,inset -1.5px -1.5px 0 #555,0 0 0 2px #0e0e0e}.reloj-mini .mc-cielo-c{width:122px;height:51px}.reloj-mini.rj-mc-cielo .mc-hora{font-size:22px;text-shadow:2px 2px 0 #3e3e3e}
+.reloj-mini.rj-mc-exp .mc-hora{font-size:36px;text-shadow:2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000,0 -2px 0 #000}.reloj-mini .mc-xp{width:118px;height:8px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.6) 6px 7px),linear-gradient(90deg,#80ff20 var(--p),#2b3a1c var(--p));box-shadow:0 0 0 2px #0e0e0e}
+.reloj-mini.rj-mc-letra .mc-hora{font-size:40px;text-shadow:3px 3px 0 #3e3e3e}
+.g-reloj .mc-oro-c{width:96px;height:96px}
+
+/* ---------- Ventanas y botones de bloques ---------- */
+body[data-marco=bloques]{--r1:0px;--r2:0px;--r3:0px;--suave:#cfcfd6;--tenue:#a9a9b2;--borde:rgba(255,255,255,.16);
+  --mc-caja:inset 3px 3px 0 #6d6d75,inset -3px -3px 0 #1d1d21,0 0 0 2px #0a0a0c;--canto:var(--mc-caja);--caida:0 0 0 2px #0a0a0c;--mc-hueco:inset 2px 2px 0 #101013,inset -2px -2px 0 #56565e;--relleno:rgba(45,45,51,.95)}
+body[data-marco=bloques] #telefono :not(.orbe,.orbe *,.anillo,.g-orbe *,svg *,.forma i){border-radius:0!important}
+body[data-marco=bloques] #telefono :is(.camino li,.fondo-op,.g-chat,.cinta)::before,body[data-marco=bloques] .fondo-op::after{border-radius:0!important}
+body[data-marco=bloques] :is(.panel,.bloque,.widget,.anuncio,.trofeo,.tienda-item,.rec-racha,.rec-unico,.mision,.lista-chats,.modal,.carpeta-hoja,.hoja-editar,.centro-hoja,.dato,.ct-dato,.aviso-tarjeta){background:rgba(45,45,51,.95)!important;box-shadow:var(--mc-caja)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body[data-marco=bloques] .mision{background:none!important;box-shadow:none!important}
+body[data-marco=bloques] .anuncio{border-left:0!important;box-shadow:var(--mc-caja),inset 8px 0 0 var(--c)!important}
+/* Los widgets toman el recuadro morado de los objetos */
+body[data-marco=bloques] .gadget{background:rgba(18,4,26,.9);box-shadow:inset 0 0 0 2px #0b0110,inset 0 0 0 4px #3f1a86,0 0 0 2px #0b0110!important}
+body[data-marco=bloques] .gadget.listo{box-shadow:inset 0 0 0 2px #0b0110,inset 0 0 0 4px var(--ambar),0 0 0 2px #0b0110!important}
+body[data-marco=bloques] .g-cielo{inset:4px}body[data-marco=bloques] .g-cielo .sol{box-shadow:0 0 0 5px #ffd83d}body[data-marco=bloques] .g-cielo .luna{box-shadow:0 0 0 4px #aeb8d6}
+body[data-marco=bloques] .dock{background:rgba(24,24,28,.95);box-shadow:inset 0 0 0 3px #8a8a90,inset 0 0 0 5px #3a3a40,0 0 0 2px #0a0a0c!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Botones de piedra: el principal toma el color elegido */
+body[data-marco=bloques] :is(.btn-madera,.btn-vidrio,.icono-btn,.chip,.g-boton,.pack,.reloj-op,.forma,.vista-op){background:#6f6f76;color:#fff;text-shadow:2px 2px 0 #2c2c30;box-shadow:inset 2px 2px 0 #adadb5,inset -2px -4px 0 #48484e,0 0 0 2px #0a0a0c}
+body[data-marco=bloques] :is(.btn-madera,.g-boton,.chip[aria-pressed=true]){background:color-mix(in srgb,var(--ambar) 62%,#1c2a1c);box-shadow:inset 2px 2px 0 color-mix(in srgb,var(--ambar) 72%,#fff),inset -2px -4px 0 color-mix(in srgb,var(--ambar) 40%,#0a0a0c),0 0 0 2px #0a0a0c}
+body[data-marco=bloques] :is(.vista-op[aria-pressed=true],.vista-op[aria-selected=true],.vista-op.activa){background:color-mix(in srgb,var(--ambar) 62%,#1c2a1c)!important;color:#fff!important}
+body[data-marco=bloques] :is(.btn-madera,.btn-vidrio,.icono-btn,.chip):active{transform:none;filter:brightness(1.15);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #0a0a0c}
+body[data-marco=bloques] :is(.pack,.reloj-op,.forma){background:#3c3c43;box-shadow:var(--mc-hueco)}
+body[data-marco=bloques] :is(.pack,.reloj-op,.forma,.acento)[aria-checked=true]{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #0a0a0c}
+body[data-marco=bloques] :is(.tema,.fondo-op)[aria-checked=true]{box-shadow:0 0 0 2px #0a0a0c,0 0 0 5px #fff}
+body[data-marco=bloques] :is(.campo,.chat-form,.chat-form textarea,.vista-sel,.chat-ico){background:#0f0f12!important;box-shadow:inset 0 0 0 2px #a0a0a6!important}
+body[data-marco=bloques] .interruptor{background:#0f0f12;box-shadow:inset 0 0 0 2px #0a0a0c,inset 0 0 0 4px #56565e}
+body[data-marco=bloques] .interruptor[aria-checked=true]{background:color-mix(in srgb,var(--ambar) 62%,#1c2a1c)}
+body[data-marco=bloques] .interruptor::after,body[data-marco=bloques] .interruptor[aria-checked=true]::after{top:2px;left:2px;width:24px;height:30px;background:#8b8b92;box-shadow:inset 2px 2px 0 #d5d5da,inset -2px -3px 0 #56565e,0 0 0 1px #0a0a0c;transition-timing-function:steps(4)}
+body[data-marco=bloques] .interruptor[aria-checked=true]::after{transform:translateX(30px)}
+body[data-marco=bloques] :is(.tbarra,.barra){box-shadow:0 0 0 2px #0a0a0c!important;background:#24242a!important}
+body[data-marco=bloques] :is(.tbarra>span,#barra-fill){background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(0,0,0,.42) 10px 12px),linear-gradient(rgba(255,255,255,.3) 0 35%,transparent 35% 65%,rgba(0,0,0,.25) 65%),var(--ambar)!important}
+/* El aviso corto se ve como un logro */
+body[data-marco=bloques] .toast{background:#212124;color:#fff;box-shadow:inset 0 0 0 2px #0a0a0c,inset 0 0 0 4px #56565e,0 0 0 1px #0a0a0c;border-left:0;padding-left:20px;transition-timing-function:steps(6)}
+body[data-marco=bloques] .burbuja{background:#3c3c43;box-shadow:var(--mc-hueco)}body[data-marco=bloques] .burbuja.mio{background:color-mix(in srgb,var(--mb,#6a4be0) 78%,#101013)!important}
+body[data-marco=bloques] .jugadores li{background:#3c3c43;box-shadow:var(--mc-hueco)}
+body[data-marco=bloques] .juego-poster{box-shadow:0 0 0 2px #0a0a0c}body[data-marco=bloques] .juego-poster::after{background:none;box-shadow:inset 3px 3px 0 rgba(255,255,255,.4),inset -3px -3px 0 rgba(0,0,0,.45)}
+body[data-marco=bloques] :is(.fin,.atrapa-velo){background:rgba(30,30,35,.95);box-shadow:var(--mc-caja)}
+body[data-marco=bloques] .destello{display:none}
+
+/* ---------- Muestras en Ajustes ---------- */
+#temas-mc{grid-template-columns:repeat(3,1fr)}#temas-mc .tema b{font:500 13.5px/1.1 AntraxPixel,monospace;text-shadow:2px 2px 0 #1c1c1c}#temas-mc .tema{border-radius:0}
+.packs-mc{margin-top:10px}#relojes-mc{margin-top:10px}
+.letra-op b{font:600 21px/1 Grenze,serif}.letra-op b{height:24px;display:grid;place-items:center}.letra-op[data-l=normal] b{font:600 17px/1 Figtree,sans-serif}.letra-op:not([data-l=normal]) b{font:500 17px/1 AntraxPixel,monospace}.letra-op[data-l=titulos] span,.letra-op[data-l=normal] span{font-family:Figtree,sans-serif}.letra-op[data-l=pixel] span{font-family:AntraxPixel,monospace;font-weight:500;font-size:12.5px}
+#marcos{grid-template-columns:1fr 1fr}.forma.marco-op i{display:block;width:84px;height:36px;border:0;border-radius:12px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.14) 49%,rgba(255,255,255,.04) 51%,rgba(255,255,255,.16));box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.forma.marco-op[data-m=bloques] i{border-radius:0!important;background:#6f6f76;box-shadow:inset 2px 2px 0 #adadb5,inset -2px -4px 0 #48484e,0 0 0 2px #0a0a0c}
+.fondos-tit{margin-top:16px}
+body[data-letra=pixel] .ajuste>.btn-vidrio{flex:none;font-size:13.5px;padding-inline:12px}

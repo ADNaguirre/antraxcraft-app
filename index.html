@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="nuevo.css">
   <link rel="stylesheet" href="cartas.css">
   <link rel="stylesheet" href="norte.css">
+  <link rel="stylesheet" href="cubos.css">
 </head>
 <body class="cargando">
 <div id="telefono" class="telefono">
@@ -351,12 +352,17 @@
         <h3>Temas</h3>
         <p class="panel-sub">Cambian de un toque el fondo, el color y los iconos.</p>
         <div id="temas" class="temas" role="radiogroup" aria-label="Tema"></div>
+        <h4 class="subtit">Estilo Minecraft</h4>
+        <p class="panel-sub">Cambian todo a la vez: fondo de bloques, íconos del inventario, reloj, letra de píxeles y botones de piedra. Para volver, toca un tema de arriba.</p>
+        <div id="temas-mc" class="temas" role="radiogroup" aria-label="Tema estilo Minecraft"></div>
       </section>
 
       <section class="panel">
         <h3>Fondo de pantalla</h3>
         <p class="panel-sub">Los paisajes se mueven: parpadean los faroles, corre el agua y la profundidad sigue a tu celular.</p>
         <div id="fondos" class="fondos" role="radiogroup" aria-label="Fondo de pantalla"></div>
+        <h4 class="subtit fondos-tit">Paisajes de bloques</h4>
+        <div id="fondos-mc" class="fondos" role="radiogroup" aria-label="Paisajes de bloques"></div>
         <input id="fondo-archivo" type="file" accept="image/*" hidden>
       </section>
 
@@ -366,6 +372,7 @@
         <button id="btn-color-fondo" class="btn-vidrio chico" type="button">Usar el color de mi fondo</button>
         <h4 class="subtit">Estilo de los iconos</h4>
         <div id="packs" class="formas" role="radiogroup" aria-label="Estilo de los iconos"></div>
+        <div id="packs-mc" class="formas packs-mc" role="radiogroup" aria-label="Iconos estilo Minecraft"></div>
         <h4 class="subtit">Forma</h4>
         <div id="formas" class="formas" role="radiogroup" aria-label="Forma de los íconos"></div>
         <label class="ajuste-rango"><span><strong>Transparencia del cristal</strong></span><input id="rango-cristal" type="range" min="20" max="90" step="5" aria-label="Transparencia del cristal"></label>
@@ -374,6 +381,15 @@
       <section class="panel">
         <h3>Reloj de la pantalla de bloqueo</h3>
         <div id="relojes-bq" class="relojes-bq" role="radiogroup" aria-label="Estilo del reloj"></div>
+        <div id="relojes-mc" class="relojes-bq" role="radiogroup" aria-label="Relojes estilo Minecraft"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Letra y ventanas</h3>
+        <h4 class="subtit">Tipo de letra</h4>
+        <div id="letras" class="formas" role="radiogroup" aria-label="Tipo de letra"></div>
+        <h4 class="subtit">Ventanas y botones</h4>
+        <div id="marcos" class="formas" role="radiogroup" aria-label="Ventanas y botones"></div>
       </section>
 
       <section class="panel">
@@ -523,6 +539,8 @@
   <script src="navegador.js"></script>
   <script src="buscador.js"></script>
   <script src="bloqueo.js"></script>
+  <script src="cubos_arte.js"></script>
+  <script src="cubos.js"></script>
   <script src="personal.js"></script>
   <script src="aero.js"></script>
   <script src="widgets.js"></script>

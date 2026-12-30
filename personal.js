@@ -42,7 +42,7 @@
   }
   function hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l]; const h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h / 6, d / (1 - Math.abs(2 * l - 1)), l]; }
   function hex(h, s, l) { const f = (n) => { const k = (n + h / 30) % 12, c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); }
-  const aplicarPack = (id) => { document.body.dataset.pack = ['aero', 'cristal', 'bloque'].includes(id) ? id : 'aero'; };
+  const aplicarPack = (id) => { document.body.dataset.pack = ['aero', 'cristal', 'bloque'].includes(id) ? id : 'aero'; if (window.Cubos) Cubos.aplicar(); };
   function aplicarForma(id) {
     if (!FORMAS.some((f) => f.id === id)) id = 'redondeado';
     document.body.dataset.icono = id;

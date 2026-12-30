@@ -4,8 +4,14 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-30",
-      "titulo": "Versión 0.37: pronto podrás invitar amigos",
-      "texto": "La app ya tiene la sección «Invita amigos», con tu enlace, un código QR y el avance de cada invitado. Muy pronto la abriremos: cuando tu amigo juegue 3 horas en 2 días distintos, ganan premios los dos."
+      "titulo": "Versión 0.37: tu celular, estilo Minecraft",
+      "texto": "Entra en Ajustes, Temas, y elige Pradera, Aldea, Mina, Fortaleza o El End. De un toque cambian el fondo, los íconos, el reloj, la letra y los botones."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "Combínalo a tu gusto",
+      "texto": "En Ajustes también puedes cambiar solo una cosa: íconos de inventario, cuatro relojes nuevos, letra de píxeles o ventanas de bloques. Si te gusta la app como estaba, no tienes que hacer nada."
     },
     {
       "tipo": "novedad",

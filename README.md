@@ -2,16 +2,15 @@
 
 ## Novedades de la 0.37.0
 
-- **Invita amigos** (`referidos.js`): enlace `?invita=NOMBRE`, código QR, avance de cada invitado, premios y tabla. Quien abre el enlace ve una página con los pasos para entrar.
-- **Staff > Invitaciones**: revisar las dudosas y, solo el dueño, abrir o cerrar el sistema. **Empieza cerrado.**
-- El título y el marco «Reclutador» no se venden; solo los ve quien los gana.
-- Requiere el `worker.js` 0.35 y, para funcionar, el mod de canje 1.9.0 y Gatehouse en el servidor. **Publica primero el worker.** Las tablas se crean solas.
+- **Estilo Minecraft**, opcional: cinco temas que cambian de un toque fondo, íconos, reloj, letra y ventanas. Cada pieza se puede elegir por separado en Ajustes.
+- `cubos_arte.js` tiene los dibujos de 16x16 de los íconos, `cubos.js` las opciones y los relojes, y `cubos.css` el aspecto. Todo depende de `data-letra`, `data-marco` y la clase `.mc`: sin elegirlo, nada cambia.
+- Arte y letra son propios: no se usan texturas ni tipografías de Minecraft. Los fondos se dibujan con `herramientas/paisajes.js` y la letra con `herramientas/letra.py`.
 
 ## Novedades de la 0.36.0
 
 - **Antraxheim**, minijuego de supervivencia: comidas, mapa del día, refugio, noches por oleadas y dos guardianes. Las reglas están en `norte_motor.js` (sin pantalla, se pueden probar en Node), los dibujos en `norte_arte.js` y las pantallas en `norte.js` y `norte.css`.
 - La partida se guarda solo en el celular, en la clave `norte`. No usa el worker ni da premios todavía.
-- La 0.35 no se publicó: su contenido salió en la 0.37.
+- La 0.35 quedó reservada para otra función que aún no se publica.
 
 ## Novedades de la 0.34.0
 
