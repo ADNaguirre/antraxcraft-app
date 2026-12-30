@@ -61,10 +61,10 @@
         else if (x.reclamada) f.append(icono('check', 22));
         p.append(f);
       }
-      const b = boton(m.bonoReclamado ? 'Bono reclamado' : `Reclamar bono de las 3 (+${m.bonoTodas})`, 'btn-madera', async (e) => { e.target.disabled = true; try { await api('/misiones/reclamar', { id: 'todas' }); AX.toast(`+${m.bonoTodas} puntos`); AX.confeti && AX.confeti(innerWidth / 2, innerHeight / 2); pintarMisiones(); } catch (er) { AX.toast(er.message); e.target.disabled = false; } });
-      b.disabled = !m.todasListas || m.bonoReclamado; p.append(b); cont.append(p);
+      const b = boton(m.bonoReclamado ? 'Bono reclamado' : `Reclamar bono de las 3 (+${m.bonoTodas}${m.bonoItem ? ' y premio' : ''})`, 'btn-madera', async (e) => { e.target.disabled = true; try { await api('/misiones/reclamar', { id: 'todas' }); AX.toast(m.bonoItem ? `+${m.bonoTodas} puntos y ${m.bonoItem} en tu Buzón` : `+${m.bonoTodas} puntos`); if (window.Buzon) Buzon.recargar(100); AX.confeti && AX.confeti(innerWidth / 2, innerHeight / 2); pintarMisiones(); } catch (er) { AX.toast(er.message); e.target.disabled = false; } });
+      b.disabled = !m.todasListas || m.bonoReclamado; p.append(b); if (m.bonoItem) p.append(el('p', 'nota', `Premio por las 3: ${m.bonoItem}. Cae en tu Buzón.`)); cont.append(p);
 
-      const q = panel('Liga de la semana', 'Quien gane más puntos entre lunes y domingo entra al podio y se lleva puntos extra: 50, 30 y 20.');
+      const q = panel('Liga de la semana', 'Quien gane más puntos entre lunes y domingo entra al podio y se lleva puntos extra (50, 30 y 20) y un premio en su Buzón.');
       if (l.mia.pos) q.append(el('p', 'nota', `Vas en el puesto ${l.mia.pos} con ${AX.formato(l.mia.puntos)} puntos esta semana.`));
       else q.append(el('p', 'nota', 'Todavía no tienes puntos esta semana. Cumple trofeos o misiones para entrar.'));
       if (!l.actual.length) q.append(el('p', 'vacio', 'Nadie ha sumado puntos aún.'));

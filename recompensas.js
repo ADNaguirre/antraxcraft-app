@@ -1,5 +1,5 @@
 // Recompensas: racha diaria, premios exclusivos de la app y entrega dentro del servidor.
-// El servicio guarda la racha; los premios se recogen en el juego con /celular → Recompensas.
+// El servicio guarda la racha; los premios caen en el Buzón (buzon.js).
 (() => {
   'use strict';
   const { el, icono } = AX;
@@ -22,13 +22,13 @@
       const d = await Social.api('/premios/diario');
       datos = { ...d, t: Date.now() }; AX.guardar('racha.mejor', d.mejor || 0);
       AX.vibrar([20, 40, 30]); AX.confeti && AX.confeti();
-      AX.toast(`¡Racha de ${d.racha} ${d.racha === 1 ? 'día' : 'días'}!`);
+      AX.toast(`¡Racha de ${d.racha} ${d.racha === 1 ? 'día' : 'días'}! El premio está en tu Buzón.`); if (window.Buzon) Buzon.recargar(100);
       window.dispatchEvent(new Event('trofeos-cambio'));
     } catch (e) { AX.toast(e.message); }
     reclamando = false; pintar(); pintarWidget();
   }
 
-  const ESTADO_U = { bloqueado: 'Pendiente', pendiente: 'Listo para recoger', entregado: 'Recibido' };
+  const ESTADO_U = { bloqueado: 'Pendiente', pendiente: 'En tu Buzón', entregado: 'Recibido' };
 
   function pintar() {
     const c = document.getElementById('recompensas-contenido'); if (!c) return;
@@ -47,6 +47,7 @@
     const num = el('div', 'rec-num'); num.append(el('b', '', String(d.racha)), el('small', '', d.racha === 1 ? 'día seguido' : 'días seguidos'));
     r.append(llama, num, el('span', 'rec-mejor', 'Mejor racha: ' + d.mejor));
     c.append(r);
+    if (window.Buzon) c.append(Buzon.acceso());
     const b = el('button', 'btn-madera rec-boton', d.hoyReclamado ? 'Ya reclamaste hoy · vuelve mañana' : (reclamando ? 'Reclamando…' : 'Reclamar recompensa de hoy'));
     b.type = 'button'; b.disabled = d.hoyReclamado || reclamando; b.addEventListener('click', reclamar); c.append(b);
     if (d.racha > 0 && !d.hoyReclamado) c.append(el('p', 'rec-aviso', 'Reclama hoy para no perder tu racha.'));
@@ -69,11 +70,6 @@
       lu.append(f);
     }
     c.append(lu);
-    // Cómo recogerlos
-    const g = el('div', 'panel rec-como');
-    g.append(el('h3', 'panel-t', d.pendientes ? (d.pendientes === 1 ? 'Tienes 1 premio esperándote' : `Tienes ${d.pendientes} premios esperándote`) : 'Cómo recoger tus premios'));
-    g.append(el('p', 'panel-sub', 'Entra al servidor, escribe /celular y abre Recompensas. Necesitas tener tu nombre verificado.'));
-    c.append(g);
   }
 
   function pintarWidget() {
@@ -82,6 +78,7 @@
     if (window.Widgets) Widgets.pintar('recompensas');
   }
 
+  window.addEventListener('buzon-cambio', () => { if (document.getElementById('v-recompensas')?.classList.contains('activa')) pintar(); });
   function mostrar() { pintar(); cargar(true); }
   function recargar() { datos = null; cargar(true); }
   window.Recompensas = {

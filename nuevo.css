@@ -142,3 +142,22 @@ body[data-vista=navegador] #vistas{padding-bottom:0!important}.seg svg{flex:none
 #bq-avisos .aviso-fila{touch-action:none}
 
 .cal-foto{display:block;width:100%;height:auto;image-rendering:pixelated}.cal-gran{width:110px;margin:0 auto}.cal-tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}.cal-tira figure{margin:0;display:grid;justify-items:center;gap:3px}.cal-tira .cal-foto{width:44px}.cal-tira figcaption{font-size:13px;line-height:1.15;text-align:center;color:var(--suave)}.ag-menu.cal-fin::before{display:none!important}.ag-menu.cal-fin{text-align:center}
+
+/* 0.39: juegos en el inicio */
+.acc-juego b{flex:1;min-width:0;font-weight:600}.acc-juego .interruptor{display:block;pointer-events:none}.acc-juego .op-ic svg{width:28px;height:28px}
+.carpeta-hoja .btn-madera{width:100%;margin-bottom:10px}
+.juego-poster>.insignia{top:10px;right:10px;left:auto}
+/* Buzón (0.39) */
+.bz-acceso{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:0;border-radius:var(--r2,18px);background:linear-gradient(168deg,rgba(255,255,255,.12),transparent 50%),var(--relleno);color:var(--pergamino);text-align:left;font:inherit;cursor:pointer}
+.bz-acceso>svg{flex:none;color:var(--suave)}
+.bz-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:rgba(162,91,255,.2);color:#d9b8ff}
+.bz-acceso.lleno,.bz-fila.lleno{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ambar) 60%,transparent)}
+.lleno .bz-ico{background:rgba(255,179,71,.2);color:var(--ambar)}
+.bz-cab{text-align:center}.bz-gran{display:grid;place-items:center;width:78px;height:78px;margin:2px auto 10px;border-radius:26px;background:rgba(162,91,255,.2);color:#d9b8ff}
+.bz-cab.lleno .bz-gran{background:rgba(255,179,71,.2);color:var(--ambar)}
+.bz-nota{margin:10px 0 8px;font-size:13.5px;line-height:1.4;color:var(--suave)}
+.bz-ir{display:flex;justify-content:center;gap:10px}
+.bz-fila{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:var(--r2,16px);background:var(--relleno)}
+.bz-fila.hecho{opacity:.72}.bz-fila.hecho .rec-est{color:#7ed99a}
+.trofeo-nivel{display:inline-block;margin:0 0 4px;font:700 12px/1.2 var(--sans);color:var(--v,#cbb9a0)}
+.trofeo-nivel.v2{--v:#7ed99a}.trofeo-nivel.v3{--v:#6db8ff}.trofeo-nivel.v4{--v:#d79bff}.trofeo-nivel.v5{--v:#ffc34d}

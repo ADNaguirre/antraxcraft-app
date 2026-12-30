@@ -1,4 +1,12 @@
-# AntraxCraft App v0.38.1
+# AntraxCraft App v0.39.0
+
+## Novedades de la 0.39.0
+
+- **Buzón de premios** (`buzon.js`): trofeos, racha, misiones, liga y sorteos caen solos ahí. Se recoge en el servidor con `/canjear` o con el celular del juego. Ya no hay códigos.
+- **Trofeos y logros desde cero**: 75 trofeos y 43 logros en `trofeos.json`; premios de la racha, liga y sorteos en `premios_app.json`. El servicio lee los dos archivos en línea.
+- Accesos directos a los juegos en el inicio y Cartas dentro de Juegos.
+- **Todos empiezan de cero**: `EPOCA` en `util.js` quita una sola vez el progreso guardado en el celular. El servicio ignora el progreso que mande una app con otra `EPOCA`.
+- Necesita el servicio 0.39 y el mod de canje 2.0.0. Se publica en este orden: servicio, app, mod.
 
 ## Corrección de la 0.38.1
 

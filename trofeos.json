@@ -4,1039 +4,1830 @@
   "Memoria de Antrax",
   "Atrapagemas",
   "Filo de diamante",
-  "Constancia",
   "Gemas de Antrax",
   "Trivia de Antrax",
   "Defensa de la Taberna",
   "Carrera de Antrax",
   "Forja de Antrax",
   "Pesca de Antrax",
+  "Antraxheim",
+  "Caldero de Antrax",
   "Cartas de Antrax",
+  "Constancia",
   "Comunidad"
  ],
  "trofeos": [
   {
-   "id": "mina_toques_100",
-   "grupo": "Mina de Antrax",
-   "nombre": "Primeros golpes",
-   "desc": "Pica 100 veces.",
-   "stat": "toques",
-   "meta": 100,
-   "minMin": 2,
-   "nivel": 1,
-   "premio": "16 panes"
-  },
-  {
    "id": "mina_toques_1000",
    "grupo": "Mina de Antrax",
+   "tipo": "trofeo",
    "nombre": "Brazo de minero",
    "desc": "Pica 1.000 veces.",
    "stat": "toques",
    "meta": 1000,
-   "minMin": 15,
-   "nivel": 2,
-   "premio": "12 lingotes de hierro"
-  },
-  {
-   "id": "mina_toques_10000",
-   "grupo": "Mina de Antrax",
-   "nombre": "Manos de piedra",
-   "desc": "Pica 10.000 veces.",
-   "stat": "toques",
-   "meta": 10000,
-   "minMin": 120,
-   "nivel": 3,
-   "premio": "16 lingotes de oro"
-  },
-  {
-   "id": "mina_pico_10",
-   "grupo": "Mina de Antrax",
-   "nombre": "Pico bien afilado",
-   "desc": "Lleva el pico reforzado al nivel 10.",
-   "stat": "nivelPico",
-   "meta": 10,
-   "minMin": 5,
    "nivel": 1,
-   "premio": "1 pico de hierro"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:coal",
+     "n": 32,
+     "nombre": "Carbón"
+    }
+   ],
+   "premio": "32 × Carbón"
   },
   {
    "id": "mina_pico_50",
    "grupo": "Mina de Antrax",
+   "tipo": "trofeo",
    "nombre": "Herrero experto",
    "desc": "Lleva el pico reforzado al nivel 50.",
    "stat": "nivelPico",
    "meta": 50,
-   "minMin": 90,
    "nivel": 2,
-   "premio": "1 pico de diamante"
-  },
-  {
-   "id": "mina_bloques_8",
-   "grupo": "Mina de Antrax",
-   "nombre": "Coleccionista",
-   "desc": "Descubre 8 bloques distintos en la mina.",
-   "stat": "bloques",
-   "meta": 8,
-   "minMin": 30,
-   "nivel": 1,
-   "premio": "32 antorchas"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "cosmicore:titanium_ingot",
+     "n": 4,
+     "nombre": "Lingote de titanio"
+    }
+   ],
+   "premio": "4 × Lingote de titanio"
   },
   {
    "id": "mina_bloques_20",
    "grupo": "Mina de Antrax",
+   "tipo": "trofeo",
    "nombre": "Geólogo",
    "desc": "Descubre 20 bloques distintos.",
    "stat": "bloques",
    "meta": 20,
-   "minMin": 240,
-   "nivel": 2,
-   "premio": "8 manzanas doradas"
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:fortune\":3}}]",
+     "n": 1,
+     "nombre": "Libro de Fortuna III"
+    }
+   ],
+   "premio": "1 × Libro de Fortuna III"
   },
   {
    "id": "mina_obsidiana",
    "grupo": "Mina de Antrax",
+   "tipo": "trofeo",
    "nombre": "Corazón de obsidiana",
    "desc": "Rompe tu primer bloque de obsidiana.",
    "stat": "obsidiana",
    "meta": 1,
+   "nivel": 4,
    "minMin": 480,
-   "nivel": 3,
-   "premio": "1 lingote de netherita"
+   "items": [
+    {
+     "id": "minecraft:diamond_block",
+     "n": 1,
+     "nombre": "Bloque de diamante"
+    }
+   ],
+   "premio": "1 × Bloque de diamante"
+  },
+  {
+   "id": "mina_toques_100000",
+   "grupo": "Mina de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Leyenda de la mina",
+   "desc": "Pica 100.000 veces.",
+   "stat": "toques",
+   "meta": 100000,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "minecraft:diamond_pickaxe[enchantments={levels:{\"minecraft:efficiency\":5,\"minecraft:fortune\":3,\"minecraft:unbreaking\":3,\"minecraft:mending\":1}}]",
+     "n": 1,
+     "nombre": "Pico de diamante maestro"
+    }
+   ],
+   "premio": "1 × Pico de diamante maestro"
+  },
+  {
+   "id": "mina_toques_100",
+   "grupo": "Mina de Antrax",
+   "tipo": "logro",
+   "nombre": "Primeros golpes",
+   "desc": "Pica 100 veces.",
+   "stat": "toques",
+   "meta": 100
+  },
+  {
+   "id": "mina_toques_10000",
+   "grupo": "Mina de Antrax",
+   "tipo": "logro",
+   "nombre": "Manos de piedra",
+   "desc": "Pica 10.000 veces.",
+   "stat": "toques",
+   "meta": 10000
+  },
+  {
+   "id": "mina_pico_10",
+   "grupo": "Mina de Antrax",
+   "tipo": "logro",
+   "nombre": "Pico bien afilado",
+   "desc": "Lleva el pico reforzado al nivel 10.",
+   "stat": "nivelPico",
+   "meta": 10
+  },
+  {
+   "id": "mina_bloques_8",
+   "grupo": "Mina de Antrax",
+   "tipo": "logro",
+   "nombre": "Coleccionista",
+   "desc": "Descubre 8 bloques distintos en la mina.",
+   "stat": "bloques",
+   "meta": 8
   },
   {
    "id": "memoria_nivel_3",
    "grupo": "Memoria de Antrax",
+   "tipo": "trofeo",
    "nombre": "Buena memoria",
    "desc": "Supera el nivel 3.",
    "stat": "nivelMemoria",
    "meta": 3,
-   "minMin": 3,
    "nivel": 1,
-   "premio": "8 zanahorias doradas"
-  },
-  {
-   "id": "memoria_nivel_6",
-   "grupo": "Memoria de Antrax",
-   "nombre": "Mente de elefante",
-   "desc": "Supera el nivel 6.",
-   "stat": "nivelMemoria",
-   "meta": 6,
-   "minMin": 12,
-   "nivel": 2,
-   "premio": "16 filetes cocidos"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_chocolate_gold",
+     "n": 8,
+     "nombre": "Moneda de chocolate"
+    }
+   ],
+   "premio": "8 × Moneda de chocolate"
   },
   {
    "id": "memoria_nivel_9",
    "grupo": "Memoria de Antrax",
+   "tipo": "trofeo",
    "nombre": "Gran memoria",
    "desc": "Supera el nivel 9.",
    "stat": "nivelMemoria",
    "meta": 9,
-   "minMin": 30,
    "nivel": 2,
-   "premio": "10 niveles de experiencia"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "camera:camera",
+     "n": 1,
+     "nombre": "Cámara"
+    }
+   ],
+   "premio": "1 × Cámara"
   },
   {
    "id": "memoria_nivel_12",
    "grupo": "Memoria de Antrax",
+   "tipo": "trofeo",
    "nombre": "Memoria de Antrax",
    "desc": "Supera el nivel 12, el último.",
    "stat": "nivelMemoria",
    "meta": 12,
-   "minMin": 60,
    "nivel": 3,
-   "premio": "4 diamantes"
-  },
-  {
-   "id": "memoria_estrellas_12",
-   "grupo": "Memoria de Antrax",
-   "nombre": "Coleccionista de estrellas",
-   "desc": "Reúne 12 estrellas en total.",
-   "stat": "estrellasMemoria",
-   "meta": 12,
-   "minMin": 20,
-   "nivel": 2,
-   "premio": "16 lingotes de hierro"
+   "minMin": 180,
+   "items": [
+    {
+     "id": "travelersbackpack:fox",
+     "n": 1,
+     "nombre": "Mochila de zorro"
+    }
+   ],
+   "premio": "1 × Mochila de zorro"
   },
   {
    "id": "memoria_estrellas_30",
    "grupo": "Memoria de Antrax",
+   "tipo": "trofeo",
    "nombre": "Mente perfecta",
    "desc": "Reúne 30 estrellas en total.",
    "stat": "estrellasMemoria",
    "meta": 30,
-   "minMin": 60,
-   "nivel": 3,
-   "premio": "1 bloque de diamante"
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "moa_toys:p_allay",
+     "n": 1,
+     "nombre": "Peluche de Allay"
+    }
+   ],
+   "premio": "1 × Peluche de Allay"
+  },
+  {
+   "id": "memoria_estrellas_36",
+   "grupo": "Memoria de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Memoria infalible",
+   "desc": "Reúne las 36 estrellas.",
+   "stat": "estrellasMemoria",
+   "meta": 36,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "littleframes:creative_pic_frame",
+     "n": 1,
+     "nombre": "Little Frame"
+    }
+   ],
+   "premio": "1 × Little Frame"
+  },
+  {
+   "id": "memoria_nivel_6",
+   "grupo": "Memoria de Antrax",
+   "tipo": "logro",
+   "nombre": "Mente de elefante",
+   "desc": "Supera el nivel 6.",
+   "stat": "nivelMemoria",
+   "meta": 6
+  },
+  {
+   "id": "memoria_estrellas_12",
+   "grupo": "Memoria de Antrax",
+   "tipo": "logro",
+   "nombre": "Coleccionista de estrellas",
+   "desc": "Reúne 12 estrellas en total.",
+   "stat": "estrellasMemoria",
+   "meta": 12
   },
   {
    "id": "memoria_sin_fallos",
    "grupo": "Memoria de Antrax",
+   "tipo": "logro",
    "nombre": "Sin errores",
    "desc": "Supera un nivel de 8 parejas o más sin ningún fallo.",
    "stat": "perfectoMemoria",
-   "meta": 8,
-   "minMin": 30,
-   "nivel": 3,
-   "premio": "12 lingotes de oro"
+   "meta": 8
   },
   {
    "id": "atrapa_50",
    "grupo": "Atrapagemas",
+   "tipo": "trofeo",
    "nombre": "Buenas manos",
    "desc": "Llega a 50 puntos.",
    "stat": "puntosAtrapa",
    "meta": 50,
-   "minMin": 3,
    "nivel": 1,
-   "premio": "16 lingotes de cobre"
-  },
-  {
-   "id": "atrapa_150",
-   "grupo": "Atrapagemas",
-   "nombre": "Ojo de halcón",
-   "desc": "Llega a 150 puntos.",
-   "stat": "puntosAtrapa",
-   "meta": 150,
-   "minMin": 15,
-   "nivel": 2,
-   "premio": "3 diamantes"
-  },
-  {
-   "id": "atrapa_300",
-   "grupo": "Atrapagemas",
-   "nombre": "Lluvia de gemas",
-   "desc": "Llega a 300 puntos.",
-   "stat": "puntosAtrapa",
-   "meta": 300,
-   "minMin": 40,
-   "nivel": 3,
-   "premio": "6 diamantes"
-  },
-  {
-   "id": "atrapa_gemas_500",
-   "grupo": "Atrapagemas",
-   "nombre": "Coleccionista",
-   "desc": "Atrapa 500 gemas en total.",
-   "stat": "gemasAtrapa",
-   "meta": 500,
-   "minMin": 25,
-   "nivel": 4,
-   "premio": "8 lingotes de oro"
-  },
-  {
-   "id": "atrapa_gemas_3000",
-   "grupo": "Atrapagemas",
-   "nombre": "Dragón de tesoros",
-   "desc": "Atrapa 3000 gemas en total.",
-   "stat": "gemasAtrapa",
-   "meta": 3000,
-   "minMin": 120,
-   "nivel": 5,
-   "premio": "5 diamantes"
-  },
-  {
-   "id": "atrapa_combo_30",
-   "grupo": "Atrapagemas",
-   "nombre": "Mano caliente",
-   "desc": "Encadena 30 gemas seguidas sin fallar.",
-   "stat": "comboAtrapa",
-   "meta": 30,
-   "minMin": 15,
-   "nivel": 6,
-   "premio": "12 esmeraldas"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:iron_ingot",
+     "n": 8,
+     "nombre": "Lingote de hierro"
+    }
+   ],
+   "premio": "8 × Lingote de hierro"
   },
   {
    "id": "atrapa_jefe_1",
    "grupo": "Atrapagemas",
+   "tipo": "trofeo",
    "nombre": "Rompepiedras",
    "desc": "Vence a un jefe de Atrapagemas.",
    "stat": "jefesAtrapa",
    "meta": 1,
-   "minMin": 10,
-   "nivel": 7,
-   "premio": "4 manzanas doradas"
+   "nivel": 2,
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:emerald",
+     "n": 8,
+     "nombre": "Esmeralda"
+    }
+   ],
+   "premio": "8 × Esmeralda"
   },
   {
-   "id": "atrapa_jefe_5",
+   "id": "atrapa_300",
    "grupo": "Atrapagemas",
-   "nombre": "Cazajefes",
-   "desc": "Vence a 5 jefes de Atrapagemas.",
-   "stat": "jefesAtrapa",
-   "meta": 5,
-   "minMin": 60,
-   "nivel": 8,
-   "premio": "8 diamantes"
+   "tipo": "trofeo",
+   "nombre": "Lluvia de gemas",
+   "desc": "Llega a 300 puntos.",
+   "stat": "puntosAtrapa",
+   "meta": 300,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 6,
+     "nombre": "Diamante"
+    }
+   ],
+   "premio": "6 × Diamante"
   },
   {
    "id": "atrapa_mundos_4",
    "grupo": "Atrapagemas",
+   "tipo": "trofeo",
    "nombre": "Viajero del vacío",
    "desc": "Desbloquea los 4 mundos de Atrapagemas.",
    "stat": "mundosAtrapa",
    "meta": 4,
-   "minMin": 90,
-   "nivel": 9,
-   "premio": "1 bloque de diamante"
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "ironchest:diamond_chest",
+     "n": 1,
+     "nombre": "Cofre de diamante"
+    }
+   ],
+   "premio": "1 × Cofre de diamante"
+  },
+  {
+   "id": "atrapa_jefe_50",
+   "grupo": "Atrapagemas",
+   "tipo": "trofeo",
+   "nombre": "Terror de los jefes",
+   "desc": "Vence a 50 jefes de Atrapagemas.",
+   "stat": "jefesAtrapa",
+   "meta": 50,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "minecraft:diamond_block",
+     "n": 3,
+     "nombre": "Bloque de diamante"
+    }
+   ],
+   "premio": "3 × Bloque de diamante"
+  },
+  {
+   "id": "atrapa_150",
+   "grupo": "Atrapagemas",
+   "tipo": "logro",
+   "nombre": "Ojo de halcón",
+   "desc": "Llega a 150 puntos.",
+   "stat": "puntosAtrapa",
+   "meta": 150
+  },
+  {
+   "id": "atrapa_gemas_500",
+   "grupo": "Atrapagemas",
+   "tipo": "logro",
+   "nombre": "Coleccionista",
+   "desc": "Atrapa 500 gemas en total.",
+   "stat": "gemasAtrapa",
+   "meta": 500
+  },
+  {
+   "id": "atrapa_gemas_3000",
+   "grupo": "Atrapagemas",
+   "tipo": "logro",
+   "nombre": "Dragón de tesoros",
+   "desc": "Atrapa 3000 gemas en total.",
+   "stat": "gemasAtrapa",
+   "meta": 3000
+  },
+  {
+   "id": "atrapa_combo_30",
+   "grupo": "Atrapagemas",
+   "tipo": "logro",
+   "nombre": "Mano caliente",
+   "desc": "Encadena 30 gemas seguidas sin fallar.",
+   "stat": "comboAtrapa",
+   "meta": 30
+  },
+  {
+   "id": "atrapa_jefe_5",
+   "grupo": "Atrapagemas",
+   "tipo": "logro",
+   "nombre": "Cazajefes",
+   "desc": "Vence a 5 jefes de Atrapagemas.",
+   "stat": "jefesAtrapa",
+   "meta": 5
   },
   {
    "id": "ninja_puntos_30",
    "grupo": "Filo de diamante",
+   "tipo": "trofeo",
    "nombre": "Aprendiz del filo",
    "desc": "Llega a 30 puntos.",
    "stat": "puntosNinja",
    "meta": 30,
-   "minMin": 3,
    "nivel": 1,
-   "premio": "8 lingotes de hierro"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:cooked_beef",
+     "n": 16,
+     "nombre": "Filete"
+    }
+   ],
+   "premio": "16 × Filete"
   },
   {
    "id": "ninja_puntos_100",
    "grupo": "Filo de diamante",
+   "tipo": "trofeo",
    "nombre": "Filo afilado",
    "desc": "Llega a 100 puntos.",
    "stat": "puntosNinja",
    "meta": 100,
-   "minMin": 15,
    "nivel": 2,
-   "premio": "10 lingotes de oro"
-  },
-  {
-   "id": "ninja_puntos_250",
-   "grupo": "Filo de diamante",
-   "nombre": "Maestro del filo",
-   "desc": "Llega a 250 puntos.",
-   "stat": "puntosNinja",
-   "meta": 250,
-   "minMin": 40,
-   "nivel": 3,
-   "premio": "Espada de diamante"
-  },
-  {
-   "id": "ninja_cabezas_100",
-   "grupo": "Filo de diamante",
-   "nombre": "Primeros cortes",
-   "desc": "Corta 100 cabezas en total.",
-   "stat": "cabezasNinja",
-   "meta": 100,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "16 filetes asados"
-  },
-  {
-   "id": "ninja_cabezas_1000",
-   "grupo": "Filo de diamante",
-   "nombre": "Mil cortes",
-   "desc": "Corta 1.000 cabezas en total.",
-   "stat": "cabezasNinja",
-   "meta": 1000,
-   "minMin": 45,
-   "nivel": 2,
-   "premio": "4 manzanas doradas"
-  },
-  {
-   "id": "ninja_corte_3",
-   "grupo": "Filo de diamante",
-   "nombre": "Corte triple",
-   "desc": "Corta 3 cabezas de un solo tajo.",
-   "stat": "corteNinja",
-   "meta": 3,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "32 flechas"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "dummmmmmy:target_dummy",
+     "n": 1,
+     "nombre": "Muñeco de pruebas"
+    }
+   ],
+   "premio": "1 × Muñeco de pruebas"
   },
   {
    "id": "ninja_corte_5",
    "grupo": "Filo de diamante",
+   "tipo": "trofeo",
    "nombre": "Torbellino",
    "desc": "Corta 5 cabezas de un solo tajo.",
    "stat": "corteNinja",
    "meta": 5,
-   "minMin": 20,
    "nivel": 3,
-   "premio": "8 esmeraldas"
+   "minMin": 180,
+   "items": [
+    {
+     "id": "narutos_hitaiate:hitaiate_armor_helmet",
+     "n": 1,
+     "nombre": "Banda ninja"
+    }
+   ],
+   "premio": "1 × Banda ninja"
   },
   {
-   "id": "racha_3",
-   "grupo": "Constancia",
-   "nombre": "Tres días seguidos",
-   "desc": "Entra a la app 3 días seguidos.",
-   "stat": "racha_mejor",
-   "meta": 3,
-   "minMin": 0,
-   "nivel": 1,
-   "premio": "8 lingotes de hierro"
-  },
-  {
-   "id": "racha_7",
-   "grupo": "Constancia",
-   "nombre": "Una semana entera",
-   "desc": "Entra a la app 7 días seguidos.",
-   "stat": "racha_mejor",
-   "meta": 7,
-   "minMin": 0,
-   "nivel": 2,
-   "premio": "6 lingotes de oro"
-  },
-  {
-   "id": "racha_14",
-   "grupo": "Constancia",
-   "nombre": "Quincena fiel",
-   "desc": "Entra a la app 14 días seguidos.",
-   "stat": "racha_mejor",
-   "meta": 14,
-   "minMin": 0,
-   "nivel": 3,
-   "premio": "3 diamantes"
-  },
-  {
-   "id": "racha_30",
-   "grupo": "Constancia",
-   "nombre": "Un mes de aventuras",
-   "desc": "Entra a la app 30 días seguidos.",
-   "stat": "racha_mejor",
-   "meta": 30,
-   "minMin": 0,
+   "id": "ninja_puntos_250",
+   "grupo": "Filo de diamante",
+   "tipo": "trofeo",
+   "nombre": "Maestro del filo",
+   "desc": "Llega a 250 puntos.",
+   "stat": "puntosNinja",
+   "meta": 250,
    "nivel": 4,
-   "premio": "6 diamantes"
+   "minMin": 480,
+   "items": [
+    {
+     "id": "minecraft:diamond_sword[enchantments={levels:{\"minecraft:sharpness\":4,\"minecraft:unbreaking\":3}}]",
+     "n": 1,
+     "nombre": "Espada de diamante encantada"
+    }
+   ],
+   "premio": "1 × Espada de diamante encantada"
   },
   {
-   "id": "racha_60",
-   "grupo": "Constancia",
-   "nombre": "Leyenda constante",
-   "desc": "Entra a la app 60 días seguidos.",
-   "stat": "racha_mejor",
-   "meta": 60,
-   "minMin": 0,
+   "id": "ninja_cabezas_10000",
+   "grupo": "Filo de diamante",
+   "tipo": "trofeo",
+   "nombre": "Diez mil cortes",
+   "desc": "Corta 10.000 cabezas en total.",
+   "stat": "cabezasNinja",
+   "meta": 10000,
    "nivel": 5,
-   "premio": "1 bloque de diamante"
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "minecraft:diamond_sword[enchantments={levels:{\"minecraft:sharpness\":5,\"minecraft:looting\":3,\"minecraft:unbreaking\":3,\"minecraft:mending\":1}}]",
+     "n": 1,
+     "nombre": "Espada de diamante maestra"
+    }
+   ],
+   "premio": "1 × Espada de diamante maestra"
   },
   {
-   "id": "racha_100",
-   "grupo": "Constancia",
-   "nombre": "Cien días de gloria",
-   "desc": "Entra a la app 100 días seguidos.",
-   "stat": "racha_mejor",
-   "meta": 100,
-   "minMin": 0,
-   "nivel": 6,
-   "premio": "1 lingote de netherita"
+   "id": "ninja_cabezas_100",
+   "grupo": "Filo de diamante",
+   "tipo": "logro",
+   "nombre": "Primeros cortes",
+   "desc": "Corta 100 cabezas en total.",
+   "stat": "cabezasNinja",
+   "meta": 100
+  },
+  {
+   "id": "ninja_cabezas_1000",
+   "grupo": "Filo de diamante",
+   "tipo": "logro",
+   "nombre": "Mil cortes",
+   "desc": "Corta 1.000 cabezas en total.",
+   "stat": "cabezasNinja",
+   "meta": 1000
+  },
+  {
+   "id": "ninja_corte_3",
+   "grupo": "Filo de diamante",
+   "tipo": "logro",
+   "nombre": "Corte triple",
+   "desc": "Corta 3 cabezas de un solo tajo.",
+   "stat": "corteNinja",
+   "meta": 3
   },
   {
    "id": "candy_nivel_5",
    "grupo": "Gemas de Antrax",
+   "tipo": "trofeo",
    "nombre": "Aprendiz de gemas",
    "desc": "Supera el nivel 5.",
    "stat": "nivelCandy",
    "meta": 5,
-   "minMin": 10,
    "nivel": 1,
-   "premio": "16 lingotes de hierro"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_chocolate_gold",
+     "n": 8,
+     "nombre": "Moneda de chocolate"
+    }
+   ],
+   "premio": "8 × Moneda de chocolate"
   },
   {
    "id": "candy_nivel_15",
    "grupo": "Gemas de Antrax",
+   "tipo": "trofeo",
    "nombre": "Joyero experto",
    "desc": "Supera el nivel 15.",
    "stat": "nivelCandy",
    "meta": 15,
-   "minMin": 40,
    "nivel": 2,
-   "premio": "4 diamantes"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 3,
+     "nombre": "Diamante"
+    }
+   ],
+   "premio": "3 × Diamante"
   },
   {
    "id": "candy_nivel_30",
    "grupo": "Gemas de Antrax",
+   "tipo": "trofeo",
    "nombre": "Maestro de gemas",
    "desc": "Supera el nivel 30.",
    "stat": "nivelCandy",
    "meta": 30,
-   "minMin": 120,
    "nivel": 3,
-   "premio": "8 diamantes"
+   "minMin": 180,
+   "items": [
+    {
+     "id": "travelersbackpack:cake",
+     "n": 1,
+     "nombre": "Mochila de pastel"
+    }
+   ],
+   "premio": "1 × Mochila de pastel"
+  },
+  {
+   "id": "candy_nivel_50",
+   "grupo": "Gemas de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Joyero real",
+   "desc": "Supera el nivel 50.",
+   "stat": "nivelCandy",
+   "meta": 50,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "minecraft:diamond_block",
+     "n": 1,
+     "nombre": "Bloque de diamante"
+    }
+   ],
+   "premio": "1 × Bloque de diamante"
+  },
+  {
+   "id": "candy_nivel_80",
+   "grupo": "Gemas de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Corona de gemas",
+   "desc": "Supera el nivel 80.",
+   "stat": "nivelCandy",
+   "meta": 80,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_diamond",
+     "n": 3,
+     "nombre": "Moneda de diamante"
+    }
+   ],
+   "premio": "3 × Moneda de diamante"
   },
   {
    "id": "candy_estrellas_30",
    "grupo": "Gemas de Antrax",
+   "tipo": "logro",
    "nombre": "Cielo estrellado",
    "desc": "Consigue 30 estrellas en total.",
    "stat": "estrellasCandy",
-   "meta": 30,
-   "minMin": 60,
-   "nivel": 4,
-   "premio": "10 esmeraldas"
+   "meta": 30
   },
   {
    "id": "candy_especiales_25",
    "grupo": "Gemas de Antrax",
+   "tipo": "logro",
    "nombre": "Artificiero",
    "desc": "Crea 25 gemas especiales.",
    "stat": "especialesCandy",
-   "meta": 25,
-   "minMin": 30,
-   "nivel": 5,
-   "premio": "6 manzanas doradas"
+   "meta": 25
   },
   {
    "id": "candy_cascada_5",
    "grupo": "Gemas de Antrax",
+   "tipo": "logro",
    "nombre": "Efecto dominó",
    "desc": "Encadena 5 cascadas en una jugada.",
    "stat": "cascadaCandy",
-   "meta": 5,
-   "minMin": 20,
-   "nivel": 6,
-   "premio": "6 lingotes de oro"
+   "meta": 5
   },
   {
    "id": "trivia_puntos_1500",
    "grupo": "Trivia de Antrax",
+   "tipo": "trofeo",
    "nombre": "Cerebro minero",
    "desc": "Llega a 1500 puntos en una partida de Trivia.",
    "stat": "puntosTrivia",
    "meta": 1500,
-   "minMin": 10,
    "nivel": 1,
-   "premio": "8 lingotes de hierro"
-  },
-  {
-   "id": "trivia_puntos_5000",
-   "grupo": "Trivia de Antrax",
-   "nombre": "Sabelotodo",
-   "desc": "Llega a 5000 puntos en una partida de Trivia.",
-   "stat": "puntosTrivia",
-   "meta": 5000,
-   "minMin": 60,
-   "nivel": 2,
-   "premio": "4 diamantes"
-  },
-  {
-   "id": "trivia_correctas_100",
-   "grupo": "Trivia de Antrax",
-   "nombre": "Estudioso",
-   "desc": "Acierta 100 preguntas en total.",
-   "stat": "correctasTrivia",
-   "meta": 100,
-   "minMin": 40,
-   "nivel": 3,
-   "premio": "12 esmeraldas"
-  },
-  {
-   "id": "trivia_correctas_500",
-   "grupo": "Trivia de Antrax",
-   "nombre": "Enciclopedia andante",
-   "desc": "Acierta 500 preguntas en total.",
-   "stat": "correctasTrivia",
-   "meta": 500,
-   "minMin": 200,
-   "nivel": 4,
-   "premio": "8 diamantes"
-  },
-  {
-   "id": "trivia_racha_12",
-   "grupo": "Trivia de Antrax",
-   "nombre": "En racha",
-   "desc": "Acierta 12 preguntas seguidas.",
-   "stat": "rachaTrivia",
-   "meta": 12,
-   "minMin": 20,
-   "nivel": 5,
-   "premio": "6 lingotes de oro"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_copper",
+     "n": 10,
+     "nombre": "Moneda de cobre"
+    }
+   ],
+   "premio": "10 × Moneda de cobre"
   },
   {
    "id": "trivia_perfecto_1",
    "grupo": "Trivia de Antrax",
+   "tipo": "trofeo",
    "nombre": "Ronda perfecta",
    "desc": "Responde 15 preguntas seguidas sin errores.",
    "stat": "perfectosTrivia",
    "meta": 1,
-   "minMin": 30,
-   "nivel": 6,
-   "premio": "3 diamantes"
+   "nivel": 2,
+   "minMin": 60,
+   "items": [
+    {
+     "id": "ad_astra:ti_69",
+     "n": 1,
+     "nombre": "Calculadora TI-69"
+    }
+   ],
+   "premio": "1 × Calculadora TI-69"
+  },
+  {
+   "id": "trivia_puntos_5000",
+   "grupo": "Trivia de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Sabelotodo",
+   "desc": "Llega a 5000 puntos en una partida de Trivia.",
+   "stat": "puntosTrivia",
+   "meta": 5000,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "ad_astra:earth_globe",
+     "n": 1,
+     "nombre": "Globo terráqueo"
+    }
+   ],
+   "premio": "1 × Globo terráqueo"
+  },
+  {
+   "id": "trivia_correctas_500",
+   "grupo": "Trivia de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Enciclopedia andante",
+   "desc": "Acierta 500 preguntas en total.",
+   "stat": "correctasTrivia",
+   "meta": 500,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "rpg_attribute_system:scroll_of_rebirth",
+     "n": 1,
+     "nombre": "Pergamino de renacimiento"
+    }
+   ],
+   "premio": "1 × Pergamino de renacimiento"
+  },
+  {
+   "id": "trivia_dominadas_150",
+   "grupo": "Trivia de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Sabio de Antrax",
+   "desc": "Domina 150 preguntas distintas.",
+   "stat": "dominadasTrivia",
+   "meta": 150,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "a_man_with_plushies:glados_plush",
+     "n": 1,
+     "nombre": "Peluche de GLaDOS"
+    }
+   ],
+   "premio": "1 × Peluche de GLaDOS"
+  },
+  {
+   "id": "trivia_correctas_100",
+   "grupo": "Trivia de Antrax",
+   "tipo": "logro",
+   "nombre": "Estudioso",
+   "desc": "Acierta 100 preguntas en total.",
+   "stat": "correctasTrivia",
+   "meta": 100
+  },
+  {
+   "id": "trivia_racha_12",
+   "grupo": "Trivia de Antrax",
+   "tipo": "logro",
+   "nombre": "En racha",
+   "desc": "Acierta 12 preguntas seguidas.",
+   "stat": "rachaTrivia",
+   "meta": 12
   },
   {
    "id": "trivia_dominadas_100",
    "grupo": "Trivia de Antrax",
+   "tipo": "logro",
    "nombre": "Maestro de Minecraft",
    "desc": "Domina 100 preguntas distintas.",
    "stat": "dominadasTrivia",
-   "meta": 100,
-   "minMin": 120,
-   "nivel": 7,
-   "premio": "1 bloque de diamante"
+   "meta": 100
   },
   {
    "id": "defensa_oleada_5",
    "grupo": "Defensa de la Taberna",
+   "tipo": "trofeo",
    "nombre": "Primera guardia",
    "desc": "Sobrevive 5 oleadas.",
    "stat": "oleadaDefensa",
    "meta": 5,
-   "minMin": 5,
    "nivel": 1,
-   "premio": "16 panes"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:cooked_beef",
+     "n": 16,
+     "nombre": "Filete"
+    }
+   ],
+   "premio": "16 × Filete"
   },
   {
    "id": "defensa_oleada_10",
    "grupo": "Defensa de la Taberna",
+   "tipo": "trofeo",
    "nombre": "Muralla viva",
    "desc": "Sobrevive 10 oleadas.",
    "stat": "oleadaDefensa",
    "meta": 10,
-   "minMin": 15,
    "nivel": 2,
-   "premio": "12 lingotes de hierro"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "dummmmmmy:target_dummy",
+     "n": 1,
+     "nombre": "Muñeco de pruebas"
+    }
+   ],
+   "premio": "1 × Muñeco de pruebas"
   },
   {
    "id": "defensa_oleada_20",
    "grupo": "Defensa de la Taberna",
+   "tipo": "trofeo",
    "nombre": "Defensor de Antrax",
    "desc": "Sobrevive 20 oleadas.",
    "stat": "oleadaDefensa",
    "meta": 20,
-   "minMin": 40,
-   "nivel": 4,
-   "premio": "4 diamantes"
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "minecraft:shield[enchantments={levels:{\"minecraft:unbreaking\":3,\"minecraft:mending\":1}}]",
+     "n": 1,
+     "nombre": "Escudo encantado"
+    }
+   ],
+   "premio": "1 × Escudo encantado"
   },
   {
    "id": "defensa_oleada_30",
    "grupo": "Defensa de la Taberna",
+   "tipo": "trofeo",
    "nombre": "Leyenda de la taberna",
    "desc": "Sobrevive 30 oleadas.",
    "stat": "oleadaDefensa",
    "meta": 30,
-   "minMin": 90,
-   "nivel": 6,
-   "premio": "8 diamantes"
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "cosmicore:cosmic_shield",
+     "n": 1,
+     "nombre": "Escudo cósmico"
+    }
+   ],
+   "premio": "1 × Escudo cósmico"
+  },
+  {
+   "id": "defensa_bajas_10000",
+   "grupo": "Defensa de la Taberna",
+   "tipo": "trofeo",
+   "nombre": "Guardián eterno",
+   "desc": "Derrota 10.000 monstruos en total.",
+   "stat": "bajasDefensa",
+   "meta": 10000,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "runicclaims:piedra_runica_2x2",
+     "n": 1,
+     "nombre": "Piedra Rúnica de 2x2"
+    }
+   ],
+   "premio": "1 × Piedra Rúnica de 2x2"
   },
   {
    "id": "defensa_bajas_100",
    "grupo": "Defensa de la Taberna",
+   "tipo": "logro",
    "nombre": "Cazamonstruos",
    "desc": "Derrota 100 monstruos en total.",
    "stat": "bajasDefensa",
-   "meta": 100,
-   "minMin": 20,
-   "nivel": 2,
-   "premio": "10 lingotes de oro"
+   "meta": 100
   },
   {
    "id": "defensa_bajas_1000",
    "grupo": "Defensa de la Taberna",
+   "tipo": "logro",
    "nombre": "Azote de las hordas",
    "desc": "Derrota 1000 monstruos en total.",
    "stat": "bajasDefensa",
-   "meta": 1000,
-   "minMin": 120,
-   "nivel": 5,
-   "premio": "1 bloque de diamante"
+   "meta": 1000
   },
   {
    "id": "corredor_300",
    "grupo": "Carrera de Antrax",
+   "tipo": "trofeo",
    "nombre": "Calentamiento",
    "desc": "Corre 300 metros en una carrera.",
    "stat": "metrosCorredor",
    "meta": 300,
-   "minMin": 3,
    "nivel": 1,
-   "premio": "16 zanahorias doradas"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:golden_carrot",
+     "n": 16,
+     "nombre": "Zanahoria dorada"
+    }
+   ],
+   "premio": "16 × Zanahoria dorada"
   },
   {
    "id": "corredor_1000",
    "grupo": "Carrera de Antrax",
+   "tipo": "trofeo",
    "nombre": "Corredor veloz",
    "desc": "Corre 1000 metros en una carrera.",
    "stat": "metrosCorredor",
    "meta": 1000,
-   "minMin": 15,
    "nivel": 2,
-   "premio": "12 lingotes de hierro"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:saddle",
+     "n": 1,
+     "nombre": "Montura"
+    }
+   ],
+   "premio": "1 × Montura"
   },
   {
    "id": "corredor_3000",
    "grupo": "Carrera de Antrax",
+   "tipo": "trofeo",
    "nombre": "Maratón minero",
    "desc": "Corre 3000 metros en una carrera.",
    "stat": "metrosCorredor",
    "meta": 3000,
-   "minMin": 45,
-   "nivel": 4,
-   "premio": "4 diamantes"
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "aether:white_moa_egg",
+     "n": 1,
+     "nombre": "Huevo de Moa blanco"
+    }
+   ],
+   "premio": "1 × Huevo de Moa blanco"
   },
   {
    "id": "corredor_6000",
    "grupo": "Carrera de Antrax",
+   "tipo": "trofeo",
    "nombre": "Sin frenos",
    "desc": "Corre 6000 metros en una carrera.",
    "stat": "metrosCorredor",
    "meta": 6000,
-   "minMin": 100,
-   "nivel": 6,
-   "premio": "8 diamantes"
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "ad_astra:tier_1_rover",
+     "n": 1,
+     "nombre": "Vehículo espacial"
+    }
+   ],
+   "premio": "1 × Vehículo espacial"
+  },
+  {
+   "id": "corredor_10000",
+   "grupo": "Carrera de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Más allá del mapa",
+   "desc": "Corre 10.000 metros en una carrera.",
+   "stat": "metrosCorredor",
+   "meta": 10000,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "waystones:warp_stone",
+     "n": 1,
+     "nombre": "Piedra de viaje"
+    }
+   ],
+   "premio": "1 × Piedra de viaje"
   },
   {
    "id": "corredor_monedas_200",
    "grupo": "Carrera de Antrax",
+   "tipo": "logro",
    "nombre": "Bolsillos llenos",
    "desc": "Junta 200 monedas en total.",
    "stat": "monedasCorredor",
-   "meta": 200,
-   "minMin": 20,
-   "nivel": 3,
-   "premio": "10 lingotes de oro"
+   "meta": 200
   },
   {
    "id": "forja_100",
    "grupo": "Forja de Antrax",
+   "tipo": "trofeo",
    "nombre": "Aprendiz de herrero",
    "desc": "Forja 100 lingotes en total.",
    "stat": "lingotesForja",
    "meta": 100,
-   "minMin": 5,
    "nivel": 1,
-   "premio": "16 lingotes de cobre"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:iron_ingot",
+     "n": 8,
+     "nombre": "Lingote de hierro"
+    }
+   ],
+   "premio": "8 × Lingote de hierro"
   },
   {
    "id": "forja_1000",
    "grupo": "Forja de Antrax",
+   "tipo": "trofeo",
    "nombre": "Herrero",
    "desc": "Forja 1000 lingotes en total.",
    "stat": "lingotesForja",
    "meta": 1000,
-   "minMin": 25,
    "nivel": 2,
-   "premio": "12 lingotes de hierro"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:gold_ingot",
+     "n": 8,
+     "nombre": "Lingote de oro"
+    }
+   ],
+   "premio": "8 × Lingote de oro"
   },
   {
    "id": "forja_10000",
    "grupo": "Forja de Antrax",
+   "tipo": "trofeo",
    "nombre": "Maestro herrero",
    "desc": "Forja 10000 lingotes en total.",
    "stat": "lingotesForja",
    "meta": 10000,
-   "minMin": 90,
-   "nivel": 4,
-   "premio": "5 diamantes"
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:mending\":1}}]",
+     "n": 1,
+     "nombre": "Libro de Reparación"
+    }
+   ],
+   "premio": "1 × Libro de Reparación"
   },
   {
    "id": "forja_100000",
    "grupo": "Forja de Antrax",
+   "tipo": "trofeo",
    "nombre": "Señor de la forja",
    "desc": "Forja 100000 lingotes en total.",
    "stat": "lingotesForja",
    "meta": 100000,
-   "minMin": 240,
-   "nivel": 6,
-   "premio": "1 lingote de netherita"
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "n": 1,
+     "nombre": "Lingote de netherita"
+    }
+   ],
+   "premio": "1 × Lingote de netherita"
+  },
+  {
+   "id": "forja_10000000",
+   "grupo": "Forja de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Forja legendaria",
+   "desc": "Forja 10 millones de lingotes en total.",
+   "stat": "lingotesForja",
+   "meta": 10000000,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "n": 3,
+     "nombre": "Lingote de netherita"
+    }
+   ],
+   "premio": "3 × Lingote de netherita"
   },
   {
    "id": "forja_mejoras_10",
    "grupo": "Forja de Antrax",
+   "tipo": "logro",
    "nombre": "Taller completo",
    "desc": "Compra 10 mejoras de la forja.",
    "stat": "mejorasForja",
-   "meta": 10,
-   "minMin": 30,
-   "nivel": 3,
-   "premio": "8 esmeraldas"
+   "meta": 10
   },
   {
    "id": "pesca_10",
    "grupo": "Pesca de Antrax",
+   "tipo": "trofeo",
    "nombre": "Primer anzuelo",
    "desc": "Pesca 10 peces.",
    "stat": "pecesPesca",
    "meta": 10,
-   "minMin": 3,
    "nivel": 1,
-   "premio": "6 bacalaos cocidos"
-  },
-  {
-   "id": "pesca_100",
-   "grupo": "Pesca de Antrax",
-   "nombre": "Pescador de río",
-   "desc": "Pesca 100 peces.",
-   "stat": "pecesPesca",
-   "meta": 100,
-   "minMin": 3,
-   "nivel": 3,
-   "premio": "1 caña de pescar encantada"
-  },
-  {
-   "id": "pesca_500",
-   "grupo": "Pesca de Antrax",
-   "nombre": "Lobo de mar",
-   "desc": "Pesca 500 peces.",
-   "stat": "pecesPesca",
-   "meta": 500,
-   "minMin": 3,
-   "nivel": 5,
-   "premio": "3 diamantes"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:cooked_salmon",
+     "n": 16,
+     "nombre": "Salmón cocido"
+    }
+   ],
+   "premio": "16 × Salmón cocido"
   },
   {
    "id": "pesca_esp_8",
    "grupo": "Pesca de Antrax",
+   "tipo": "trofeo",
    "nombre": "Coleccionista",
    "desc": "Descubre 8 especies de peces.",
    "stat": "especiesPesca",
    "meta": 8,
-   "minMin": 3,
    "nivel": 2,
-   "premio": "12 salmones cocidos"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:fishing_rod[enchantments={levels:{\"minecraft:lure\":3,\"minecraft:luck_of_the_sea\":3,\"minecraft:unbreaking\":3}}]",
+     "n": 1,
+     "nombre": "Caña de pescar encantada"
+    }
+   ],
+   "premio": "1 × Caña de pescar encantada"
+  },
+  {
+   "id": "pesca_100",
+   "grupo": "Pesca de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Pescador de río",
+   "desc": "Pesca 100 peces.",
+   "stat": "pecesPesca",
+   "meta": 100,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "travelersbackpack:sponge",
+     "n": 1,
+     "nombre": "Mochila de esponja"
+    }
+   ],
+   "premio": "1 × Mochila de esponja"
+  },
+  {
+   "id": "pesca_500",
+   "grupo": "Pesca de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Lobo de mar",
+   "desc": "Pesca 500 peces.",
+   "stat": "pecesPesca",
+   "meta": 500,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "a_man_with_plushies:pufferfish_plush",
+     "n": 1,
+     "nombre": "Peluche de pez globo"
+    }
+   ],
+   "premio": "1 × Peluche de pez globo"
   },
   {
    "id": "pesca_esp_16",
    "grupo": "Pesca de Antrax",
+   "tipo": "trofeo",
    "nombre": "Acuario completo",
    "desc": "Descubre las 16 especies de peces.",
    "stat": "especiesPesca",
    "meta": 16,
-   "minMin": 3,
-   "nivel": 6,
-   "premio": "1 corazón del mar"
-  },
-  {
-   "id": "com_perfil",
-   "grupo": "Comunidad",
-   "nombre": "Tarjeta de presentación",
-   "desc": "Completa tu perfil: escribe una frase y elige tu juego favorito.",
-   "stat": "perfil_ok",
-   "meta": 1,
-   "minMin": 3,
-   "nivel": 1,
-   "premio": "8 panes"
-  },
-  {
-   "id": "com_foto_1",
-   "grupo": "Comunidad",
-   "nombre": "Fotógrafo",
-   "desc": "Publica tu primera foto en la galería.",
-   "stat": "fotos",
-   "meta": 1,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "8 lingotes de hierro"
-  },
-  {
-   "id": "com_foto_5",
-   "grupo": "Comunidad",
-   "nombre": "Galería propia",
-   "desc": "Publica 5 fotos en la galería.",
-   "stat": "fotos",
-   "meta": 5,
-   "minMin": 20,
-   "nivel": 3,
-   "premio": "4 esmeraldas"
-  },
-  {
-   "id": "com_votante_10",
-   "grupo": "Comunidad",
-   "nombre": "Buen público",
-   "desc": "Vota 10 fotos de otros jugadores.",
-   "stat": "votos_dados",
-   "meta": 10,
-   "minMin": 10,
-   "nivel": 2,
-   "premio": "6 lingotes de oro"
-  },
-  {
-   "id": "com_votos_10",
-   "grupo": "Comunidad",
-   "nombre": "Querido por todos",
-   "desc": "Recibe 10 votos en tus fotos.",
-   "stat": "votos_recibidos",
-   "meta": 10,
-   "minMin": 30,
-   "nivel": 3,
-   "premio": "3 diamantes"
-  },
-  {
-   "id": "com_votos_50",
-   "grupo": "Comunidad",
-   "nombre": "Estrella de la comunidad",
-   "desc": "Recibe 50 votos en tus fotos.",
-   "stat": "votos_recibidos",
-   "meta": 50,
-   "minMin": 60,
    "nivel": 5,
-   "premio": "6 diamantes"
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "smallships:oak_cog",
+     "n": 1,
+     "nombre": "Barco Coca"
+    }
+   ],
+   "premio": "1 × Barco Coca"
   },
   {
-   "id": "com_encuestas_3",
-   "grupo": "Comunidad",
-   "nombre": "Voz del pueblo",
-   "desc": "Vota en 3 encuestas.",
-   "stat": "encuestas",
-   "meta": 3,
+   "id": "norte_noche_1",
+   "grupo": "Antraxheim",
+   "tipo": "trofeo",
+   "nombre": "Primer amanecer",
+   "desc": "Aguanta tu primera noche.",
+   "stat": "nochesNorte",
+   "meta": 1,
+   "nivel": 1,
    "minMin": 10,
-   "nivel": 2,
-   "premio": "6 lingotes de hierro"
+   "items": [
+    {
+     "id": "minecraft:cooked_beef",
+     "n": 16,
+     "nombre": "Filete"
+    }
+   ],
+   "premio": "16 × Filete"
   },
   {
-   "id": "com_sorteo_1",
-   "grupo": "Comunidad",
-   "nombre": "Con suerte",
-   "desc": "Participa en un sorteo.",
-   "stat": "sorteos",
-   "meta": 1,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "4 manzanas doradas"
-  },
-  {
-   "id": "tienda_1",
-   "grupo": "Comunidad",
-   "nombre": "Cliente",
-   "desc": "Compra un artículo en la tienda.",
-   "stat": "compras",
-   "meta": 1,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "4 manzanas doradas"
-  },
-  {
-   "id": "mision_5",
-   "grupo": "Comunidad",
-   "nombre": "Constante",
-   "desc": "Completa 5 misiones semanales.",
-   "stat": "misiones",
+   "id": "norte_noche_5",
+   "grupo": "Antraxheim",
+   "tipo": "trofeo",
+   "nombre": "Refugio firme",
+   "desc": "Aguanta 5 noches.",
+   "stat": "nochesNorte",
    "meta": 5,
-   "minMin": 5,
    "nivel": 2,
-   "premio": "1 diamante"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "waystones:return_scroll",
+     "n": 2,
+     "nombre": "Pergamino para volver"
+    }
+   ],
+   "premio": "2 × Pergamino para volver"
   },
   {
-   "id": "clan_1",
-   "grupo": "Comunidad",
-   "nombre": "Pertenezco a algo",
-   "desc": "Crea un clan o únete a uno.",
-   "stat": "clan_ok",
+   "id": "norte_bjornak",
+   "grupo": "Antraxheim",
+   "tipo": "trofeo",
+   "nombre": "Cazador de Bjornak",
+   "desc": "Vence a Bjornak, el Oso Runa.",
+   "stat": "bjornakNorte",
    "meta": 1,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "8 panes"
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "minecraft:goat_horn[instrument=\"minecraft:call_goat_horn\"]",
+     "n": 1,
+     "nombre": "Cuerno de cabra"
+    }
+   ],
+   "premio": "1 × Cuerno de cabra"
   },
   {
-   "id": "duelo_1",
-   "grupo": "Comunidad",
-   "nombre": "Retador",
-   "desc": "Gana un duelo contra un contacto.",
-   "stat": "duelos_ganados",
+   "id": "norte_hrafna",
+   "grupo": "Antraxheim",
+   "tipo": "trofeo",
+   "nombre": "Domador de tormentas",
+   "desc": "Vence a Hrafna, Cuerva de Tormenta.",
+   "stat": "hrafnaNorte",
    "meta": 1,
-   "minMin": 5,
-   "nivel": 2,
-   "premio": "2 esmeraldas"
-  },
-  {
-   "id": "torneo_1",
-   "grupo": "Comunidad",
-   "nombre": "Torneo diario",
-   "desc": "Juega un torneo diario.",
-   "stat": "torneos",
-   "meta": 1,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "6 zanahorias doradas"
-  },
-  {
-   "id": "cartas_25",
-   "grupo": "Cartas de Antrax",
-   "nombre": "Coleccionista",
-   "desc": "Reúne 25 cartas distintas.",
-   "stat": "cartas_unicas",
-   "meta": 25,
-   "minMin": 5,
-   "nivel": 1,
-   "premio": "6 panes"
-  },
-  {
-   "id": "cartas_75",
-   "grupo": "Cartas de Antrax",
-   "nombre": "Archivista",
-   "desc": "Reúne 75 cartas distintas.",
-   "stat": "cartas_unicas",
-   "meta": 75,
-   "minMin": 5,
-   "nivel": 2,
-   "premio": "3 esmeraldas"
-  },
-  {
-   "id": "cartas_150",
-   "grupo": "Cartas de Antrax",
-   "nombre": "Álbum completo",
-   "desc": "Reúne 150 cartas distintas.",
-   "stat": "cartas_unicas",
-   "meta": 150,
-   "minMin": 5,
    "nivel": 4,
-   "premio": "1 lingote de netherita"
+   "minMin": 480,
+   "items": [
+    {
+     "id": "runicclaims:piedra_runica_1x1",
+     "n": 1,
+     "nombre": "Piedra Rúnica de 1x1"
+    }
+   ],
+   "premio": "1 × Piedra Rúnica de 1x1"
+  },
+  {
+   "id": "norte_noche_30",
+   "grupo": "Antraxheim",
+   "tipo": "trofeo",
+   "nombre": "Señor del invierno",
+   "desc": "Aguanta 30 noches.",
+   "stat": "nochesNorte",
+   "meta": 30,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "smallships:oak_drakkar",
+     "n": 1,
+     "nombre": "Barco Drakkar"
+    }
+   ],
+   "premio": "1 × Barco Drakkar"
+  },
+  {
+   "id": "norte_bajas_100",
+   "grupo": "Antraxheim",
+   "tipo": "logro",
+   "nombre": "Sin miedo al frío",
+   "desc": "Vence a 100 enemigos.",
+   "stat": "bajasNorte",
+   "meta": 100
+  },
+  {
+   "id": "norte_paradas_25",
+   "grupo": "Antraxheim",
+   "tipo": "logro",
+   "nombre": "Escudo de hierro",
+   "desc": "Haz 25 paradas perfectas.",
+   "stat": "paradasNorte",
+   "meta": 25
+  },
+  {
+   "id": "caldero_diamante",
+   "grupo": "Caldero de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Brillo en el caldero",
+   "desc": "Llega al diamante.",
+   "stat": "mayorCaldero",
+   "meta": 7,
+   "nivel": 1,
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:melon_slice",
+     "n": 16,
+     "nombre": "Rebanada de sandía"
+    }
+   ],
+   "premio": "16 × Rebanada de sandía"
+  },
+  {
+   "id": "caldero_1000",
+   "grupo": "Caldero de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Buen cocinero",
+   "desc": "Haz 1.000 puntos en una partida.",
+   "stat": "puntosCaldero",
+   "meta": 1000,
+   "nivel": 2,
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:golden_apple",
+     "n": 2,
+     "nombre": "Manzana dorada"
+    }
+   ],
+   "premio": "2 × Manzana dorada"
+  },
+  {
+   "id": "caldero_sandia",
+   "grupo": "Caldero de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Sandía gigante",
+   "desc": "Llega a la sandía.",
+   "stat": "mayorCaldero",
+   "meta": 10,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "travelersbackpack:cow",
+     "n": 1,
+     "nombre": "Mochila de vaca"
+    }
+   ],
+   "premio": "1 × Mochila de vaca"
+  },
+  {
+   "id": "caldero_2500",
+   "grupo": "Caldero de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Maestro del caldero",
+   "desc": "Haz 2.500 puntos en una partida.",
+   "stat": "puntosCaldero",
+   "meta": 2500,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "minecraft:golden_apple",
+     "n": 8,
+     "nombre": "Manzana dorada"
+    }
+   ],
+   "premio": "8 × Manzana dorada"
+  },
+  {
+   "id": "caldero_huevo",
+   "grupo": "Caldero de Antrax",
+   "tipo": "trofeo",
+   "nombre": "El huevo de dragón",
+   "desc": "Consigue el huevo de dragón.",
+   "stat": "huevosCaldero",
+   "meta": 1,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "moa_toys:p_enderman",
+     "n": 1,
+     "nombre": "Peluche de enderman"
+    }
+   ],
+   "premio": "1 × Peluche de enderman"
+  },
+  {
+   "id": "caldero_500",
+   "grupo": "Caldero de Antrax",
+   "tipo": "logro",
+   "nombre": "Primer hervor",
+   "desc": "Haz 500 puntos en una partida.",
+   "stat": "puntosCaldero",
+   "meta": 500
   },
   {
    "id": "sobres_10",
    "grupo": "Cartas de Antrax",
+   "tipo": "trofeo",
    "nombre": "Primeros sobres",
    "desc": "Abre 10 sobres de cartas.",
    "stat": "cartas_sobres",
    "meta": 10,
-   "minMin": 5,
    "nivel": 1,
-   "premio": "4 manzanas doradas"
-  },
-  {
-   "id": "sobres_50",
-   "grupo": "Cartas de Antrax",
-   "nombre": "Fanático de los sobres",
-   "desc": "Abre 50 sobres de cartas.",
-   "stat": "cartas_sobres",
-   "meta": 50,
-   "minMin": 5,
-   "nivel": 3,
-   "premio": "2 diamantes"
+   "minMin": 10,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_copper",
+     "n": 10,
+     "nombre": "Moneda de cobre"
+    }
+   ],
+   "premio": "10 × Moneda de cobre"
   },
   {
    "id": "cartasia_10",
    "grupo": "Cartas de Antrax",
+   "tipo": "trofeo",
    "nombre": "Estratega",
    "desc": "Gana 10 partidas contra la IA en Cartas.",
    "stat": "cartas_ia",
    "meta": 10,
-   "minMin": 5,
    "nivel": 2,
-   "premio": "4 esmeraldas"
+   "minMin": 60,
+   "items": [
+    {
+     "id": "lightmanscurrency:wallet_leather",
+     "n": 1,
+     "nombre": "Monedero"
+    }
+   ],
+   "premio": "1 × Monedero"
+  },
+  {
+   "id": "cartas_75",
+   "grupo": "Cartas de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Archivista",
+   "desc": "Reúne 75 cartas distintas.",
+   "stat": "cartas_unicas",
+   "meta": 75,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_gold",
+     "n": 5,
+     "nombre": "Moneda de oro"
+    }
+   ],
+   "premio": "5 × Moneda de oro"
   },
   {
    "id": "campana_10",
    "grupo": "Cartas de Antrax",
+   "tipo": "trofeo",
    "nombre": "Rey del servidor",
    "desc": "Vence a los 10 rivales de la campaña de Cartas.",
    "stat": "cartas_campana",
    "meta": 10,
-   "minMin": 5,
    "nivel": 4,
-   "premio": "6 diamantes"
+   "minMin": 480,
+   "items": [
+    {
+     "id": "moa_toys:p_warden",
+     "n": 1,
+     "nombre": "Peluche de warden"
+    }
+   ],
+   "premio": "1 × Peluche de warden"
+  },
+  {
+   "id": "cartas_150",
+   "grupo": "Cartas de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Álbum completo",
+   "desc": "Reúne 150 cartas distintas.",
+   "stat": "cartas_unicas",
+   "meta": 150,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "a_man_with_plushies:herobrine_plush",
+     "n": 1,
+     "nombre": "Peluche de Herobrine"
+    }
+   ],
+   "premio": "1 × Peluche de Herobrine"
+  },
+  {
+   "id": "cartas_25",
+   "grupo": "Cartas de Antrax",
+   "tipo": "logro",
+   "nombre": "Coleccionista",
+   "desc": "Reúne 25 cartas distintas.",
+   "stat": "cartas_unicas",
+   "meta": 25
+  },
+  {
+   "id": "sobres_50",
+   "grupo": "Cartas de Antrax",
+   "tipo": "logro",
+   "nombre": "Fanático de los sobres",
+   "desc": "Abre 50 sobres de cartas.",
+   "stat": "cartas_sobres",
+   "meta": 50
   },
   {
    "id": "cartaspvp_5",
    "grupo": "Cartas de Antrax",
+   "tipo": "logro",
    "nombre": "Duelista de mazos",
    "desc": "Gana 5 duelos de mazos contra contactos.",
    "stat": "cartas_pvp",
-   "meta": 5,
-   "minMin": 5,
-   "nivel": 3,
-   "premio": "3 esmeraldas"
+   "meta": 5
   },
   {
    "id": "cartasleg_1",
    "grupo": "Cartas de Antrax",
+   "tipo": "logro",
    "nombre": "Carta dorada",
    "desc": "Consigue una carta legendaria.",
    "stat": "cartas_leg",
-   "meta": 1,
-   "minMin": 5,
+   "meta": 1
+  },
+  {
+   "id": "racha_3",
+   "grupo": "Constancia",
+   "tipo": "trofeo",
+   "nombre": "Tres días seguidos",
+   "desc": "Entra a la app 3 días seguidos.",
+   "stat": "racha_mejor",
+   "meta": 3,
+   "nivel": 1,
+   "minMin": 0,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_copper",
+     "n": 10,
+     "nombre": "Moneda de cobre"
+    }
+   ],
+   "premio": "10 × Moneda de cobre"
+  },
+  {
+   "id": "racha_7",
+   "grupo": "Constancia",
+   "tipo": "trofeo",
+   "nombre": "Una semana entera",
+   "desc": "Entra a la app 7 días seguidos.",
+   "stat": "racha_mejor",
+   "meta": 7,
+   "nivel": 2,
+   "minMin": 0,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_iron",
+     "n": 10,
+     "nombre": "Moneda de hierro"
+    }
+   ],
+   "premio": "10 × Moneda de hierro"
+  },
+  {
+   "id": "racha_14",
+   "grupo": "Constancia",
+   "tipo": "trofeo",
+   "nombre": "Quincena fiel",
+   "desc": "Entra a la app 14 días seguidos.",
+   "stat": "racha_mejor",
+   "meta": 14,
    "nivel": 3,
-   "premio": "1 diamante"
+   "minMin": 0,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_gold",
+     "n": 5,
+     "nombre": "Moneda de oro"
+    }
+   ],
+   "premio": "5 × Moneda de oro"
+  },
+  {
+   "id": "racha_30",
+   "grupo": "Constancia",
+   "tipo": "trofeo",
+   "nombre": "Un mes de aventuras",
+   "desc": "Entra a la app 30 días seguidos.",
+   "stat": "racha_mejor",
+   "meta": 30,
+   "nivel": 4,
+   "minMin": 0,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_emerald",
+     "n": 3,
+     "nombre": "Moneda de esmeralda"
+    }
+   ],
+   "premio": "3 × Moneda de esmeralda"
+  },
+  {
+   "id": "racha_60",
+   "grupo": "Constancia",
+   "tipo": "trofeo",
+   "nombre": "Leyenda constante",
+   "desc": "Entra a la app 60 días seguidos.",
+   "stat": "racha_mejor",
+   "meta": 60,
+   "nivel": 5,
+   "minMin": 0,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_diamond",
+     "n": 1,
+     "nombre": "Moneda de diamante"
+    }
+   ],
+   "premio": "1 × Moneda de diamante"
+  },
+  {
+   "id": "racha_100",
+   "grupo": "Constancia",
+   "tipo": "logro",
+   "nombre": "Cien días de gloria",
+   "desc": "Entra a la app 100 días seguidos.",
+   "stat": "racha_mejor",
+   "meta": 100
+  },
+  {
+   "id": "com_perfil",
+   "grupo": "Comunidad",
+   "tipo": "trofeo",
+   "nombre": "Tarjeta de presentación",
+   "desc": "Completa tu perfil: escribe una frase y elige tu juego favorito.",
+   "stat": "perfil_ok",
+   "meta": 1,
+   "nivel": 1,
+   "minMin": 10,
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_chocolate_gold",
+     "n": 8,
+     "nombre": "Moneda de chocolate"
+    }
+   ],
+   "premio": "8 × Moneda de chocolate"
+  },
+  {
+   "id": "mision_5",
+   "grupo": "Comunidad",
+   "tipo": "trofeo",
+   "nombre": "Constante",
+   "desc": "Completa 5 misiones semanales.",
+   "stat": "misiones",
+   "meta": 5,
+   "nivel": 2,
+   "minMin": 60,
+   "items": [
+    {
+     "id": "camera:camera",
+     "n": 1,
+     "nombre": "Cámara"
+    }
+   ],
+   "premio": "1 × Cámara"
+  },
+  {
+   "id": "com_foto_5",
+   "grupo": "Comunidad",
+   "tipo": "trofeo",
+   "nombre": "Galería propia",
+   "desc": "Publica 5 fotos en la galería.",
+   "stat": "fotos",
+   "meta": 5,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "ad_astra:moon_globe",
+     "n": 1,
+     "nombre": "Globo de la Luna"
+    }
+   ],
+   "premio": "1 × Globo de la Luna"
+  },
+  {
+   "id": "mision_20",
+   "grupo": "Comunidad",
+   "tipo": "trofeo",
+   "nombre": "Siempre cumple",
+   "desc": "Completa 20 misiones semanales.",
+   "stat": "misiones",
+   "meta": 20,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "waystones:waystone",
+     "n": 1,
+     "nombre": "Waystone"
+    }
+   ],
+   "premio": "1 × Waystone"
+  },
+  {
+   "id": "mision_50",
+   "grupo": "Comunidad",
+   "tipo": "trofeo",
+   "nombre": "Pilar de la comunidad",
+   "desc": "Completa 50 misiones semanales.",
+   "stat": "misiones",
+   "meta": 50,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "littleframes:creative_pic_frame",
+     "n": 1,
+     "nombre": "Little Frame"
+    }
+   ],
+   "premio": "1 × Little Frame"
+  },
+  {
+   "id": "com_foto_1",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Fotógrafo",
+   "desc": "Publica tu primera foto en la galería.",
+   "stat": "fotos",
+   "meta": 1
+  },
+  {
+   "id": "com_votante_10",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Buen público",
+   "desc": "Vota 10 fotos de otros jugadores.",
+   "stat": "votos_dados",
+   "meta": 10
+  },
+  {
+   "id": "com_votos_10",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Querido por todos",
+   "desc": "Recibe 10 votos en tus fotos.",
+   "stat": "votos_recibidos",
+   "meta": 10
+  },
+  {
+   "id": "com_votos_50",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Estrella de la comunidad",
+   "desc": "Recibe 50 votos en tus fotos.",
+   "stat": "votos_recibidos",
+   "meta": 50
+  },
+  {
+   "id": "com_encuestas_3",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Voz del pueblo",
+   "desc": "Vota en 3 encuestas.",
+   "stat": "encuestas",
+   "meta": 3
+  },
+  {
+   "id": "com_sorteo_1",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Con suerte",
+   "desc": "Participa en un sorteo.",
+   "stat": "sorteos",
+   "meta": 1
+  },
+  {
+   "id": "tienda_1",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Cliente",
+   "desc": "Compra un artículo en la tienda.",
+   "stat": "compras",
+   "meta": 1
+  },
+  {
+   "id": "clan_1",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Pertenezco a algo",
+   "desc": "Crea un clan o únete a uno.",
+   "stat": "clan_ok",
+   "meta": 1
+  },
+  {
+   "id": "duelo_1",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Retador",
+   "desc": "Gana un duelo contra un contacto.",
+   "stat": "duelos_ganados",
+   "meta": 1
+  },
+  {
+   "id": "torneo_1",
+   "grupo": "Comunidad",
+   "tipo": "logro",
+   "nombre": "Torneo diario",
+   "desc": "Juega un torneo diario.",
+   "stat": "torneos",
+   "meta": 1
   }
  ]
 }

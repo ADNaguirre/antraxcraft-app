@@ -1,76 +1,471 @@
 {
-  "diarias": [
+ "diarias": [
+  {
+   "id": "dia_1",
+   "nombre": "Día 1",
+   "desc": "Raciones para el camino.",
+   "premio": "16 × Pan",
+   "items": [
     {
-      "id": "dia_1",
-      "nombre": "Día 1",
-      "desc": "Raciones para el camino.",
-      "premio": "8 panes"
-    },
-    {
-      "id": "dia_2",
-      "nombre": "Día 2",
-      "desc": "Hierro de la mina.",
-      "premio": "6 lingotes de hierro"
-    },
-    {
-      "id": "dia_3",
-      "nombre": "Día 3",
-      "desc": "Luz para las cuevas.",
-      "premio": "32 antorchas"
-    },
-    {
-      "id": "dia_4",
-      "nombre": "Día 4",
-      "desc": "Un poco de oro.",
-      "premio": "8 lingotes de oro"
-    },
-    {
-      "id": "dia_5",
-      "nombre": "Día 5",
-      "desc": "Brillo verde.",
-      "premio": "4 esmeraldas"
-    },
-    {
-      "id": "dia_6",
-      "nombre": "Día 6",
-      "desc": "Sabiduría de aventurero.",
-      "premio": "15 niveles de experiencia"
-    },
-    {
-      "id": "dia_7",
-      "nombre": "Día 7",
-      "desc": "El gran premio de la semana.",
-      "premio": "3 diamantes"
+     "id": "minecraft:bread",
+     "n": 16,
+     "nombre": "Pan"
     }
+   ]
+  },
+  {
+   "id": "dia_2",
+   "nombre": "Día 2",
+   "desc": "Hierro de la mina.",
+   "premio": "6 × Lingote de hierro",
+   "items": [
+    {
+     "id": "minecraft:iron_ingot",
+     "n": 6,
+     "nombre": "Lingote de hierro"
+    }
+   ]
+  },
+  {
+   "id": "dia_3",
+   "nombre": "Día 3",
+   "desc": "Luz para las cuevas.",
+   "premio": "32 × Antorcha",
+   "items": [
+    {
+     "id": "minecraft:torch",
+     "n": 32,
+     "nombre": "Antorcha"
+    }
+   ]
+  },
+  {
+   "id": "dia_4",
+   "nombre": "Día 4",
+   "desc": "Un poco de oro.",
+   "premio": "8 × Zanahoria dorada",
+   "items": [
+    {
+     "id": "minecraft:golden_carrot",
+     "n": 8,
+     "nombre": "Zanahoria dorada"
+    }
+   ]
+  },
+  {
+   "id": "dia_5",
+   "nombre": "Día 5",
+   "desc": "Brillo verde.",
+   "premio": "4 × Esmeralda",
+   "items": [
+    {
+     "id": "minecraft:emerald",
+     "n": 4,
+     "nombre": "Esmeralda"
+    }
+   ]
+  },
+  {
+   "id": "dia_6",
+   "nombre": "Día 6",
+   "desc": "Sabiduría de aventurero.",
+   "premio": "32 × Carbón",
+   "items": [
+    {
+     "id": "minecraft:coal",
+     "n": 32,
+     "nombre": "Carbón"
+    }
+   ]
+  },
+  {
+   "id": "dia_7",
+   "nombre": "Día 7",
+   "desc": "El gran premio de la semana.",
+   "premio": "2 × Moneda de oro",
+   "items": [
+    {
+     "id": "lightmanscurrency:coin_gold",
+     "n": 2,
+     "nombre": "Moneda de oro"
+    }
+   ]
+  }
+ ],
+ "unicos": [
+  {
+   "id": "bienvenida",
+   "nombre": "Ciudadano verificado",
+   "desc": "Verifica tu nombre con un código de la app.",
+   "cond": "verificada",
+   "premio": "3 × Diamante",
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 3,
+     "nombre": "Diamante"
+    }
+   ]
+  },
+  {
+   "id": "instalada",
+   "nombre": "Aventurero móvil",
+   "desc": "Abre la app desde el ícono de tu pantalla de inicio.",
+   "cond": "instalada",
+   "premio": "8 × Esmeralda",
+   "items": [
+    {
+     "id": "minecraft:emerald",
+     "n": 8,
+     "nombre": "Esmeralda"
+    }
+   ]
+  },
+  {
+   "id": "avisos",
+   "nombre": "Siempre al día",
+   "desc": "Activa las notificaciones en Ajustes.",
+   "cond": "avisos",
+   "premio": "2 × Manzana dorada",
+   "items": [
+    {
+     "id": "minecraft:golden_apple",
+     "n": 2,
+     "nombre": "Manzana dorada"
+    }
+   ]
+  },
+  {
+   "id": "amigo",
+   "nombre": "Nunca solo",
+   "desc": "Consigue tu primer contacto.",
+   "cond": "amigo",
+   "premio": "1 × Bloque de oro",
+   "items": [
+    {
+     "id": "minecraft:gold_block",
+     "n": 1,
+     "nombre": "Bloque de oro"
+    }
+   ]
+  }
+ ],
+ "semana": [
+  {
+   "id": "minecraft:diamond",
+   "n": 3,
+   "nombre": "Diamante"
+  }
+ ],
+ "liga": [
+  [
+   {
+    "id": "lightmanscurrency:coin_emerald",
+    "n": 1,
+    "nombre": "Moneda de esmeralda"
+   }
   ],
-  "unicos": [
-    {
-      "id": "bienvenida",
-      "nombre": "Ciudadano verificado",
-      "desc": "Verifica tu nombre con /celular CODIGO.",
-      "cond": "verificada",
-      "premio": "3 diamantes"
-    },
-    {
-      "id": "instalada",
-      "nombre": "Aventurero móvil",
-      "desc": "Abre la app desde el ícono de tu pantalla de inicio.",
-      "cond": "instalada",
-      "premio": "16 esmeraldas"
-    },
-    {
-      "id": "avisos",
-      "nombre": "Siempre al día",
-      "desc": "Activa las notificaciones en Ajustes.",
-      "cond": "avisos",
-      "premio": "4 manzanas doradas"
-    },
-    {
-      "id": "amigo",
-      "nombre": "Nunca solo",
-      "desc": "Consigue tu primer contacto.",
-      "cond": "amigo",
-      "premio": "1 bloque de oro"
-    }
+  [
+   {
+    "id": "lightmanscurrency:coin_gold",
+    "n": 5,
+    "nombre": "Moneda de oro"
+   }
+  ],
+  [
+   {
+    "id": "lightmanscurrency:coin_gold",
+    "n": 3,
+    "nombre": "Moneda de oro"
+   }
   ]
+ ],
+ "catalogo": [
+  {
+   "clave": "hierro",
+   "nivel": 1,
+   "items": [
+    {
+     "id": "minecraft:iron_ingot",
+     "n": 8,
+     "nombre": "Lingote de hierro"
+    }
+   ]
+  },
+  {
+   "clave": "diamantes_3",
+   "nivel": 2,
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 3,
+     "nombre": "Diamante"
+    }
+   ]
+  },
+  {
+   "clave": "camara",
+   "nivel": 2,
+   "items": [
+    {
+     "id": "camera:camera",
+     "n": 1,
+     "nombre": "Cámara"
+    }
+   ]
+  },
+  {
+   "clave": "manzanas",
+   "nivel": 2,
+   "items": [
+    {
+     "id": "minecraft:golden_apple",
+     "n": 2,
+     "nombre": "Manzana dorada"
+    }
+   ]
+  },
+  {
+   "clave": "diamantes_6",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "minecraft:diamond",
+     "n": 6,
+     "nombre": "Diamante"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_zorro",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:fox",
+     "n": 1,
+     "nombre": "Mochila de zorro"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_vaca",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:cow",
+     "n": 1,
+     "nombre": "Mochila de vaca"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_esponja",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:sponge",
+     "n": 1,
+     "nombre": "Mochila de esponja"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_wolf",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:wolf",
+     "n": 1,
+     "nombre": "Mochila de lobo"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_horse",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:horse",
+     "n": 1,
+     "nombre": "Mochila de caballo"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_coal",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:coal",
+     "n": 1,
+     "nombre": "Mochila de carbón"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_melon",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:melon",
+     "n": 1,
+     "nombre": "Mochila de sandía"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_pumpkin",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:pumpkin",
+     "n": 1,
+     "nombre": "Mochila de calabaza"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_chicken",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:chicken",
+     "n": 1,
+     "nombre": "Mochila de gallina"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_sheep",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:sheep",
+     "n": 1,
+     "nombre": "Mochila de oveja"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_snow",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:snow",
+     "n": 1,
+     "nombre": "Mochila de nieve"
+    }
+   ]
+  },
+  {
+   "clave": "mochila_skeleton",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "travelersbackpack:skeleton",
+     "n": 1,
+     "nombre": "Mochila de esqueleto"
+    }
+   ]
+  },
+  {
+   "clave": "ajolote",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "minecraft:axolotl_bucket",
+     "n": 1,
+     "nombre": "Cubo con ajolote"
+    }
+   ]
+  },
+  {
+   "clave": "globo_tierra",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "ad_astra:earth_globe",
+     "n": 1,
+     "nombre": "Globo terráqueo"
+    }
+   ]
+  },
+  {
+   "clave": "banda",
+   "nivel": 3,
+   "items": [
+    {
+     "id": "narutos_hitaiate:hitaiate_armor_helmet",
+     "n": 1,
+     "nombre": "Banda ninja"
+    }
+   ]
+  },
+  {
+   "clave": "netherita",
+   "nivel": 4,
+   "items": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "n": 1,
+     "nombre": "Lingote de netherita"
+    }
+   ]
+  },
+  {
+   "clave": "waystone",
+   "nivel": 4,
+   "items": [
+    {
+     "id": "waystones:waystone",
+     "n": 1,
+     "nombre": "Waystone"
+    }
+   ]
+  },
+  {
+   "clave": "peluche_warden",
+   "nivel": 4,
+   "items": [
+    {
+     "id": "moa_toys:p_warden",
+     "n": 1,
+     "nombre": "Peluche de warden"
+    }
+   ]
+  },
+  {
+   "clave": "frame",
+   "nivel": 5,
+   "items": [
+    {
+     "id": "littleframes:creative_pic_frame",
+     "n": 1,
+     "nombre": "Little Frame"
+    }
+   ]
+  },
+  {
+   "clave": "coca",
+   "nivel": 5,
+   "items": [
+    {
+     "id": "smallships:oak_cog",
+     "n": 1,
+     "nombre": "Barco Coca"
+    }
+   ]
+  },
+  {
+   "clave": "drakkar",
+   "nivel": 5,
+   "items": [
+    {
+     "id": "smallships:oak_drakkar",
+     "n": 1,
+     "nombre": "Barco Drakkar"
+    }
+   ]
+  }
+ ]
 }

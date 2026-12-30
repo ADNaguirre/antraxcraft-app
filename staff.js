@@ -13,7 +13,7 @@
   const hace = (t) => { const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'ahora'; if (m < 60) return `hace ${m} min`; if (m < 1440) return `hace ${Math.round(m / 60)} h`; return `hace ${Math.round(m / 1440)} d`; };
   const fecha = (t) => new Date(t).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const DESC_ROL = { dueno: 'Puedes todo, incluido nombrar administradores.', admin: 'Gestionas contenido, sanciones y moderadores.', mod: 'Revisas fotos y soporte, y puedes silenciar o suspender por poco tiempo.' };
-  const ACCIONES = { soporte_responder: 'respondió soporte a', soporte_cerrar: 'cerró soporte de', foto_borrar: 'borró una foto de', foto_ocultar: 'ocultó una foto de', foto_mostrar: 'restauró una foto de', sancion_silencio: 'silenció a', sancion_suspension: 'suspendió a', sancion_ban: 'bloqueó a', sancion_levantar: 'levantó la sanción de', limpiar_estado: 'quitó el estado de', limpiar_foto: 'quitó la foto de perfil de', limpiar_galeria: 'ocultó la galería de', limpiar_cosmeticos: 'quitó los cosméticos de', rol_poner: 'dio un rol a', rol_quitar: 'quitó el rol a', noticia_crear: 'publicó la noticia', noticia_editar: 'editó la noticia', noticia_borrar: 'borró una noticia', banner_poner: 'puso el banner', banner_quitar: 'quitó el banner', reglas_guardar: 'actualizó las reglas', clan_borrar: 'disolvió un clan', encuesta_crear: 'creó la encuesta', sorteo_crear: 'creó el sorteo', cerrar_encuesta: 'cerró una encuesta', cerrar_sorteo: 'cerró un sorteo', borrar_encuesta: 'borró una encuesta', borrar_sorteo: 'borró un sorteo' };
+  const ACCIONES = { soporte_responder: 'respondió soporte a', soporte_cerrar: 'cerró soporte de', foto_borrar: 'borró una foto de', foto_ocultar: 'ocultó una foto de', foto_mostrar: 'restauró una foto de', premio_aprobar: 'aprobó un premio de', premio_rechazar: 'rechazó un premio de', sancion_silencio: 'silenció a', sancion_suspension: 'suspendió a', sancion_ban: 'bloqueó a', sancion_levantar: 'levantó la sanción de', limpiar_estado: 'quitó el estado de', limpiar_foto: 'quitó la foto de perfil de', limpiar_galeria: 'ocultó la galería de', limpiar_cosmeticos: 'quitó los cosméticos de', rol_poner: 'dio un rol a', rol_quitar: 'quitó el rol a', noticia_crear: 'publicó la noticia', noticia_editar: 'editó la noticia', noticia_borrar: 'borró una noticia', banner_poner: 'puso el banner', banner_quitar: 'quitó el banner', reglas_guardar: 'actualizó las reglas', clan_borrar: 'disolvió un clan', encuesta_crear: 'creó la encuesta', sorteo_crear: 'creó el sorteo', cerrar_encuesta: 'cerró una encuesta', cerrar_sorteo: 'cerró un sorteo', borrar_encuesta: 'borró una encuesta', borrar_sorteo: 'borró un sorteo' };
 
   let est = null, res = null, tab = 'resumen', sub = 'noticias', fichaDe = '';
   const raiz = () => $('staff-contenido');
@@ -43,7 +43,7 @@
     try { res = await api('/staff/resumen'); } catch (e) { /* se queda con lo anterior */ }
     const cab = el('div', 'st-rol'); const av = AX.avatar(Social.sesion().usuario); av.classList.add('grande');
     const tx = el('div'); tx.append(el('span', 'rol-pill rol-' + est.rol, est.nombreRol), el('p', '', DESC_ROL[est.rol])); cab.append(av, tx); r.append(cab);
-    const defs = [['resumen', 'Resumen', true], ['soporte', 'Soporte', can('soporte'), res && res.soporte], ['fotos', 'Fotos', can('galeria'), res && res.fotos], ['usuarios', 'Jugadores', can('usuarios')], ['contenido', 'Contenido', can('contenido')], ['equipo', 'Equipo', can('equipo_mod')], ['registro', 'Registro', can('registro')]];
+    const defs = [['resumen', 'Resumen', true], ['soporte', 'Soporte', can('soporte'), res && res.soporte], ['fotos', 'Fotos', can('galeria'), res && res.fotos], ['premios', 'Premios', can('usuarios'), res && res.premios], ['usuarios', 'Jugadores', can('usuarios')], ['contenido', 'Contenido', can('contenido')], ['equipo', 'Equipo', can('equipo_mod')], ['registro', 'Registro', can('registro')]];
     const tabs = el('div', 'filtros st-tabs'); tabs.setAttribute('role', 'tablist');
     for (const [id, n, ver, num] of defs) {
       if (!ver) continue;
@@ -51,7 +51,7 @@
       if (num) b.append(el('span', 'n', String(num))); tabs.append(b);
     }
     const cuerpo = el('div'); r.append(tabs, cuerpo);
-    const f = { resumen: tResumen, soporte: tSoporte, fotos: tFotos, usuarios: tUsuarios, contenido: tContenido, equipo: tEquipo, registro: tRegistro }[tab] || tResumen;
+    const f = { resumen: tResumen, soporte: tSoporte, fotos: tFotos, premios: tPremios, usuarios: tUsuarios, contenido: tContenido, equipo: tEquipo, registro: tRegistro }[tab] || tResumen;
     try { await f(cuerpo); } catch (e) { cuerpo.replaceChildren(panel('No se pudo cargar', e.message)); }
   }
 
@@ -60,7 +60,7 @@
     const p = panel('Resumen', 'Toca una cifra para ir a esa sección.'); const g = el('div', 'st-num');
     const item = (v, t, ir, alerta) => { const e = el(ir ? 'button' : 'div', alerta && v ? 'alerta' : ''); if (ir) { e.type = 'button'; e.addEventListener('click', () => { tab = ir; repintar(); }); } e.append(el('b', '', String(v)), el('small', '', t)); return e; };
     if (res) {
-      g.append(item(res.soporte, 'mensajes de soporte', can('soporte') ? 'soporte' : '', true), item(res.fotos, 'fotos por revisar', can('galeria') ? 'fotos' : '', true), item(res.sanciones, 'sanciones activas', can('usuarios') ? 'usuarios' : ''), item(res.activos, 'jugadores activos hoy'), item(res.verificadas + ' / ' + res.cuentas, 'cuentas verificadas'), item(res.equipo, 'personas en el equipo', can('equipo_mod') ? 'equipo' : ''));
+      g.append(item(res.soporte, 'mensajes de soporte', can('soporte') ? 'soporte' : '', true), item(res.fotos, 'fotos por revisar', can('galeria') ? 'fotos' : '', true), ...(can('usuarios') ? [item(res.premios || 0, 'premios por revisar', 'premios', true)] : []), item(res.sanciones, 'sanciones activas', can('usuarios') ? 'usuarios' : ''), item(res.activos, 'jugadores activos hoy'), item(res.verificadas + ' / ' + res.cuentas, 'cuentas verificadas'), item(res.equipo, 'personas en el equipo', can('equipo_mod') ? 'equipo' : ''));
     }
     p.append(g); c.append(p);
     if (res && (res.dudosos || []).length) {
@@ -105,6 +105,15 @@
   }
   async function verFoto(x) {
     try { const f = await api('/staff/galeria/ver', { id: x.id }); const im = el('img', 'gal-grande'); im.src = f.img; im.alt = x.titulo; modal(`${x.titulo} · ${x.usuario}`, [im, boton('Cerrar', 'btn-vidrio chico', () => document.querySelector('.com-modal').remove())]); } catch (e) { mensaje(e); }
+  }
+
+  // ---------- Premios en revisión ----------
+  async function tPremios(c) {
+    const d = await api('/staff/premios/lista'); const p = panel('Premios por revisar', d.premios.length ? 'Son premios épicos y legendarios de cuentas con un puntaje raro reciente. Mira al jugador antes de decidir.' : 'No hay premios esperando revisión.'); c.append(p);
+    for (const x of d.premios) {
+      const k = el('article', 'st-card'), h = el('header'), ac = el('div', 'st-acc'); h.append(el('strong', '', x.usuario), el('small', '', hace(x.t))); k.append(h, el('p', '', `${x.titulo}: ${x.texto}`)); if (x.alerta) k.append(el('small', '', `Aviso: ${x.alerta}`));
+      ac.append(boton('Aprobar', 'btn-madera chico', () => hacer('/staff/premios/decidir', { id: x.id, ok: true }, 'Premio aprobado')), boton('Rechazar', 'btn-vidrio chico', () => { if (confirm(`¿Rechazar el premio de ${x.usuario}? No lo volverá a recibir.`)) hacer('/staff/premios/decidir', { id: x.id, ok: false }, 'Premio rechazado'); }), boton('Ver jugador', 'btn-vidrio chico', () => { tab = 'usuarios'; fichaDe = x.usuario; repintar(); })); k.append(ac); p.append(k);
+    }
   }
 
   // ---------- Jugadores y sanciones ----------
@@ -206,9 +215,10 @@
     listaExtra(c, 'Encuestas del equipo', 'Todavía no hay encuestas publicadas aquí.', d.encuestas, 'encuesta', (x) => x.pregunta);
   }
   function sSorteos(c, d) {
-    const p = panel('Nuevo sorteo', 'Se sortea solo al cerrar y los ganadores reciben aviso.'); const f = el('div', 'st-form');
+    const p = panel('Nuevo sorteo', 'Se sortea solo al cerrar. Si eliges un premio de la lista, le cae al ganador en su Buzón.'); const f = el('div', 'st-form');
     const ti = campo('Título', 80), pm = campo('Premio', 120), di = campo('Días abierto', 2, 'number'), gn = campo('Ganadores', 2, 'number'); di.value = '7'; gn.value = '1';
-    f.append(ti, pm, di, gn, boton('Publicar sorteo', 'btn-madera', () => hacer('/staff/sorteo/crear', { titulo: ti.value, premio: pm.value, dias: Number(di.value) || 7, ganadores: Number(gn.value) || 1 }, 'Sorteo publicado'))); p.append(f); c.append(p);
+    const NV = ['', 'Común', 'Poco común', 'Raro', 'Épico', 'Legendario'], it = opciones([['', 'Otro premio (se entrega a mano)'], ...(d.premios || []).map((x) => [x.clave, `${x.texto} · ${NV[x.nivel] || ''}`])], ((d.premios || [])[0] || {}).clave); it.setAttribute('aria-label', 'Premio'); const ver = () => { pm.hidden = !!it.value; }; it.addEventListener('change', ver); ver();
+    f.append(ti, it, pm, di, gn, boton('Publicar sorteo', 'btn-madera', () => hacer('/staff/sorteo/crear', { titulo: ti.value, item: it.value, premio: pm.value, dias: Number(di.value) || 7, ganadores: Number(gn.value) || 1 }, 'Sorteo publicado'))); p.append(f); c.append(p);
     listaExtra(c, 'Sorteos del equipo', 'Todavía no hay sorteos publicados aquí.', d.sorteos, 'sorteo', (x) => x.titulo + (x.premio ? ' · ' + x.premio : ''));
   }
   async function sReglas(c, d) {

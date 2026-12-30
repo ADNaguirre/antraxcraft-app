@@ -135,5 +135,5 @@
     menu(); raf = requestAnimationFrame(bucle);
     return { destruir() { vivo = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', alVolver); window.removeEventListener('pageshow', alVolver); salvar(); }, _J: () => J, _empezar: empezar, _menu: menu };
   }
-  window.CalderoAntrax = { crear, sprite, COSAS, resumen: () => { const d = leer(); return { puntosCaldero: d.mejor, huevosCaldero: d.huevos }; }, mejor: () => { const d = leer(); return d.mejor ? `Récord: ${d.mejor} puntos` : 'Sin jugar'; } };
+  window.CalderoAntrax = { crear, sprite, COSAS, resumen: () => { const d = leer(); return { puntosCaldero: d.mejor, huevosCaldero: d.huevos, mayorCaldero: Math.max(d.mayor, d.huevos ? 10 : -1) + 1 }; }, mejor: () => { const d = leer(); return d.mejor ? `Récord: ${d.mejor} puntos` : 'Sin jugar'; } };
 })();

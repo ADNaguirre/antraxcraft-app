@@ -34,6 +34,7 @@
     servidor: '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/>',
     mas: '<circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="5" cy="12" r="1.2"/>',
     mensajes: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+    buzon: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
     regalo: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
     fuego: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
     contactos: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -72,7 +73,21 @@
     espada2: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>'
   };
 
+  // 0.39: todos empiezan de cero. La primera vez que se abre esta versión se quita el progreso de juegos y trofeos del celular
+  // (queda una copia en "antes39"). Cuenta, ajustes, fondos y gadgets no se tocan. EPOCA va igual en el servicio.
+  const EPOCA = 39, DE_JUEGO = /^(stats|statsServidor|trofeosVistos|racha\.mejor|cos|mina2|memoria3|atrapa2|candy2|trivia2|defensa2|corredor2|forja2|pesca|norte|caldero|mejor\..+|cartas\.partida\..+)$/;
+  try {
+    if (Number(localStorage.getItem(PREFIJO + 'epoca')) !== EPOCA) {
+      const copia = {}, quitar = [];
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PREFIJO) && DE_JUEGO.test(k.slice(PREFIJO.length))) quitar.push(k); }
+      for (const k of quitar) { copia[k.slice(PREFIJO.length)] = localStorage.getItem(k); localStorage.removeItem(k); }
+      localStorage.setItem(PREFIJO + 'epoca', String(EPOCA));
+      if (quitar.length) localStorage.setItem(PREFIJO + 'antes39', JSON.stringify(copia));
+    }
+  } catch { /* sin almacenamiento */ }
+
   const AX = {
+    EPOCA,
     leer(clave, def) {
       try { const v = localStorage.getItem(PREFIJO + clave); return v === null ? def : JSON.parse(v); } catch { return def; }
     },

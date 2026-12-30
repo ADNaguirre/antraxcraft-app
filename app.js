@@ -54,11 +54,11 @@
   $('btn-atras').append(icono('volver', 22));
 
   // ---------- Celular: aplicaciones, dock y navegación ----------
-  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
+  const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', buzon: 'Buzón', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
-  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff' };
-  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo', candy: 'Combina', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca', norte: 'Antraxheim', caldero: 'Caldero' };
+  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', cartas: '#8f6bff' };
+  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo', candy: 'Combina', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca', norte: 'Antraxheim', caldero: 'Caldero', cartas: 'Cartas' };
   let vistaActual = 'casa';
 
   function crearApp(def) {
@@ -70,16 +70,23 @@
     ic.append(def.pixel || icono(def.ico, 30)); if (def.ico) ic.dataset.ico = def.ico; if (window.Cubos) Cubos.vestir(ic);
     b.append(ic, el('span', 'app-nom', def.corto || def.nombre));
     if (def.insignia) { const i = el('span', 'insignia'); i.id = def.insignia; i.hidden = true; b.append(i); }
+    if (def.id === 'cartas' || def.id === 'juegos') b.append(insCartas());
     b.addEventListener('click', () => { AX.vibrar(8); if (def.accion) def.accion(); else if (def.juego) Juegos.abrir(def.juego); else if (def.vista) ir(def.vista); });
     return b;
   }
+  // Turnos de cartas pendientes: el número sale en Cartas, en su carpeta y en Juegos.
+  const pendientes = () => (window.Social && Social.sesion() && Social.estado().cartas) || 0;
+  function ponerIns(i) { const n = pendientes(); i.textContent = String(n); i.hidden = !n; }
+  function insCartas() { const i = el('span', 'insignia ins-cartas'); ponerIns(i); return i; }
+  window.addEventListener('social-cambio', () => document.querySelectorAll('.ins-cartas').forEach(ponerIns));
+  const appJuego = (j) => crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, tono: TONO[j.id], ...(j.vista ? { vista: j.vista, ico: j.vista } : { juego: j.id, pixel: j.icono() }) });
   // Los minijuegos viven en una carpeta: así la pantalla de inicio no se llena de íconos.
   function crearCarpeta() {
     const b = el('button', 'app carpeta'); b.type = 'button'; b.dataset.app = 'carpeta'; b.setAttribute('aria-label', 'Carpeta de juegos');
     const ic = el('span', 'app-ico carpeta-ico'); ic.style.setProperty('--tono', '#46d6e0');
     for (const j of Juegos.lista.slice(0, 4)) { const m = el('span', 'mini-juego'); m.append(j.icono()); ic.append(m); }
     if (window.Cubos) Cubos.vestir(ic);
-    b.append(ic, el('span', 'app-nom', 'Juegos'));
+    b.append(ic, el('span', 'app-nom', 'Juegos'), insCartas());
     b.addEventListener('click', () => { AX.vibrar(8); abrirCarpeta(); });
     return b;
   }
@@ -88,8 +95,8 @@
     const velo = el('div', 'modal-velo carpeta-velo'), hoja = el('div', 'carpeta-hoja bloque');
     hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-label', 'Juegos');
     hoja.append(el('h3', '', 'Juegos')); const rej = el('div', 'carpeta-rej');
-    for (const j of Juegos.lista) { const a = crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, juego: j.id, pixel: j.icono(), tono: TONO[j.id] }); a.addEventListener('click', () => velo.remove()); rej.append(a); }
-    hoja.append(rej); const x = el('button', 'btn-vidrio chico', 'Cerrar'); x.type = 'button'; x.addEventListener('click', () => velo.remove()); hoja.append(x);
+    for (const j of Juegos.todos) { const a = appJuego(j); a.addEventListener('click', () => velo.remove()); rej.append(a); }
+    hoja.append(rej); const mas = el('button', 'btn-madera chico', 'Poner juegos en el inicio'); mas.type = 'button'; mas.addEventListener('click', () => { AX.vibrar(8); velo.remove(); Personal.juegosInicio(); }); hoja.append(mas); const x = el('button', 'btn-vidrio chico', 'Cerrar'); x.type = 'button'; x.addEventListener('click', () => velo.remove()); hoja.append(x);
     velo.append(hoja); velo.addEventListener('click', (e) => { if (e.target === velo) velo.remove(); });
     document.getElementById('telefono').append(velo);
   }
@@ -100,6 +107,7 @@
     apps.append(
       crearCarpeta(),
       crearApp({ id: 'recompensas', nombre: 'Recompensas', vista: 'recompensas', ico: 'regalo', tono: '#ff9ad5', insignia: 'ins-recompensas' }),
+      crearApp({ id: 'buzon', nombre: 'Buzón', vista: 'buzon', ico: 'buzon', tono: '#c98bff', insignia: 'ins-buzon' }),
       crearApp({ id: 'mensajes', nombre: 'Mensajes', vista: 'mensajes', ico: 'mensajes', tono: '#4be08a', insignia: 'ins-mensajes' }),
       crearApp({ id: 'contactos', nombre: 'Contactos', vista: 'contactos', ico: 'contactos', tono: '#46d6e0', insignia: 'ins-contactos' }),
       crearApp({ id: 'navegador', nombre: 'Navegador', vista: 'navegador', ico: 'navegador', tono: '#3d8bff' }),
@@ -107,20 +115,20 @@
       crearApp({ id: 'comunidad', nombre: 'Comunidad', vista: 'comunidad', ico: 'comunidad', tono: '#ff9ad5', insignia: 'ins-comunidad' }),
       crearApp({ id: 'misiones', nombre: 'Misiones', vista: 'misiones', ico: 'mision', tono: '#4be08a' }),
       crearApp({ id: 'tienda', nombre: 'Tienda', vista: 'tienda', ico: 'tienda', tono: '#ffb347' }),
-      crearApp({ id: 'cartas', nombre: 'Cartas', vista: 'cartas', ico: 'cartas', tono: '#8f6bff', insignia: 'ins-cartas' }),
       crearApp({ id: 'soporte', nombre: 'Soporte', vista: 'soporte', ico: 'soporte', tono: '#5cd6ff', insignia: 'ins-soporte' }),
       crearApp({ id: 'staff', nombre: 'Staff', vista: 'staff', ico: 'staff', tono: '#ff6b5e' }),
       crearApp({ id: 'cuenta', nombre: 'Perfil', vista: 'cuenta', accion: miPerfil, ico: 'cuenta', tono: '#ffd36a' }),
       crearApp({ id: 'guia', nombre: 'Guía', vista: 'guia', ico: 'guia', tono: '#ffb347' }),
       crearApp({ id: 'discord', nombre: 'Discord', enlace: C.discord, ico: 'chat', tono: '#8f6bff' }),
       crearApp({ id: 'facebook', nombre: 'Facebook', enlace: C.facebook, ico: 'facebook', tono: '#4d7cff' }),
-      crearApp({ id: 'ajustes', nombre: 'Ajustes', vista: 'ajustes', ico: 'ajustes', tono: '#cdbb9c' })
+      crearApp({ id: 'ajustes', nombre: 'Ajustes', vista: 'ajustes', ico: 'ajustes', tono: '#cdbb9c' }),
+      ...Juegos.todos.map(appJuego)   // accesos directos: solo se ven los que cada quien elija
     );
     dock.append(
       crearApp({ id: 'inicio', nombre: 'Servidor', vista: 'inicio', ico: 'servidor', tono: '#4be08a' }),
       crearApp({ id: 'novedades', nombre: 'Novedades', vista: 'novedades', ico: 'novedades', tono: '#ffb347', insignia: 'insignia' }),
       crearApp({ id: 'juegos', nombre: 'Juegos', vista: 'juegos', ico: 'juegos', tono: '#46d6e0' }),
-      crearApp({ id: 'trofeos', nombre: 'Trofeos', vista: 'trofeos', ico: 'trofeos', tono: '#ffd36a', insignia: 'insignia-trofeos' })
+      crearApp({ id: 'trofeos', nombre: 'Trofeos', vista: 'trofeos', ico: 'trofeos', tono: '#ffd36a' })
     );
   }
   construirCasa();
@@ -133,7 +141,7 @@
     comunidad: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()], ['novedades', 'Actividad', () => Muro.actividad()]],
     chat: () => [['aviso', 'Información del chat', () => Social.infoChat()]],
     ranking: () => con() && [['lupa', 'Buscar jugadores', () => Comunidad.buscarJugador()]],
-    juegos: () => [['trofeos', 'Trofeos', () => ir('trofeos')]], trofeos: () => [['juegos', 'Juegos', () => ir('juegos')]],
+    juegos: () => [['mas2', 'Poner juegos en el inicio', () => Personal.juegosInicio()], ['trofeos', 'Trofeos', () => ir('trofeos')]], trofeos: () => [['juegos', 'Juegos', () => ir('juegos')]], buzon: () => [['trofeos', 'Trofeos', () => ir('trofeos')], ['regalo', 'Recompensas', () => ir('recompensas')]],
     recompensas: () => [['mision', 'Misiones', () => ir('misiones')]], misiones: () => [['tienda', 'Tienda', () => ir('tienda')]], tienda: () => [['mision', 'Misiones', () => ir('misiones')]],
     guia: () => [['soporte', 'Soporte', () => ir('soporte')]], ajustes: () => [['lupa', 'Buscar', () => Buscador.abrir()]], inicio: () => [['guia', 'Cómo jugar', () => ir('guia')]]
   };
@@ -157,7 +165,10 @@
     if (nombre === 'novedades') setTimeout(marcarVistos, 900);
     if (nombre === 'trofeos' && window.Trofeos) Trofeos.mostrar();
     if (nombre === 'recompensas' && window.Recompensas) Recompensas.mostrar();
+    if (nombre === 'buzon') Buzon.mostrar();
     if (nombre === 'casa') pintarCasa();
+    if (nombre === 'cartas') AX.guardar('ultimoJuego', 'cartas');
+    if (nombre === 'juegos') pintarJuegos();
     if (window.Social) Social.alMostrar(nombre);
     if (window.Comunidad) Comunidad.alMostrar(nombre);
     if (window.Extras) Extras.alMostrar(nombre);
@@ -187,7 +198,8 @@
       if (vistaActual === 'navegador') cerrarNavegador(0); else if (d > 0) history.go(-d); else mostrar('casa');
       return;
     }
-    if (PROFUNDAS.includes(nombre) || nombre === 'navegador' || vistaActual === 'casa') history.pushState({ app: nombre, d: d + 1 }, '');
+    const deJuegos = nombre === 'cartas' && vistaActual === 'juegos';   // Atrás regresa a la lista de juegos
+    if (PROFUNDAS.includes(nombre) || nombre === 'navegador' || vistaActual === 'casa' || deJuegos) history.pushState({ app: nombre, d: d + 1, deJuegos }, '');
     else history.replaceState({ app: nombre, d: Math.max(1, d) }, '');
     mostrar(nombre, arriba);
   }
@@ -199,7 +211,7 @@
     if (destino !== vistaActual && NOMBRES.includes(destino)) mostrar(destino, false);
   });
   window.Nav = { ir: (n) => ir(n), actual: () => vistaActual, cerrarNavegador, tituloChat: '', titulo: (t) => { Nav.tituloChat = t; if (vistaActual === 'chat') $('barra-titulo').textContent = t; } };
-  $('btn-atras').addEventListener('click', () => { AX.vibrar(6); if (PROFUNDAS.includes(vistaActual)) history.back(); else ir('casa'); });
+  $('btn-atras').addEventListener('click', () => { AX.vibrar(6); if (PROFUNDAS.includes(vistaActual) || (vistaActual === 'cartas' && history.state && history.state.deJuegos)) history.back(); else ir('casa'); });
   $('pill').addEventListener('click', () => { AX.vibrar(6); ir('casa'); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !Juegos.activo() && vistaActual !== 'casa') ir('casa'); });
 
@@ -544,11 +556,11 @@
 
   // ---------- Juegos ----------
   function pintarJuegos() {
-    const cont = $('lista-juegos'); cont.replaceChildren(); const ult = AX.leer('ultimoJuego', ''), orden = [...Juegos.lista].sort((a, b) => (b.id === ult) - (a.id === ult));
+    const cont = $('lista-juegos'); cont.replaceChildren(); const ult = AX.leer('ultimoJuego', ''), orden = [...Juegos.todos].sort((a, b) => (b.id === ult) - (a.id === ult));
     orden.forEach((j, i) => {
       const b = el('button', 'juego-poster' + (i ? '' : ' primero')); b.type = 'button'; b.style.setProperty('--tv', FX.TONO[j.id]); b.setAttribute('aria-label', `${j.nombre}. ${j.desc} ${j.mejor()}`);
       const im = el('img'); im.src = FX.portada(j.id); im.alt = ''; const tx = el('span', 'jp-tx'); tx.append(el('b', '', j.nombre)); if (!i) tx.append(el('span', 'jp-desc', j.desc)); tx.append(el('small', '', j.mejor()));
-      b.append(im, tx); if (!i) b.append(el('span', 'g-boton', ult ? 'Seguir' : 'Jugar'));
+      b.append(im, tx); if (j.id === 'cartas') b.append(insCartas()); if (!i) b.append(el('span', 'g-boton', ult ? 'Seguir' : 'Jugar'));
       b.addEventListener('click', () => { AX.vibrar(10); Juegos.abrir(j.id); }); cont.append(b);
     });
   }

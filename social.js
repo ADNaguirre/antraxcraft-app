@@ -38,7 +38,7 @@
     if (['cuenta', 'contactos', 'mensajes', 'chat'].includes(Nav.actual())) alMostrar(Nav.actual() === 'chat' ? 'mensajes' : Nav.actual());
   }
   function notificar() {
-    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', (estado.comunidad || 0) + (estado.clan || 0)], ['ins-soporte', estado.soporte || 0], ['ins-cartas', estado.cartas || 0]]) {
+    for (const [id, n] of [['ins-mensajes', estado.noLeidos], ['ins-contactos', estado.solicitudes], ['ins-comunidad', (estado.comunidad || 0) + (estado.clan || 0)], ['ins-soporte', estado.soporte || 0]]) {
       const b = $(id); if (!b) continue; b.textContent = n > 99 ? '99+' : String(n); b.hidden = n === 0;
     }
     window.dispatchEvent(new Event('social-cambio'));
@@ -514,7 +514,7 @@
       if (!sesion) return;
       const st = Trofeos.estadisticas(); for (const k of ['racha_mejor', 'fotos', 'votos_recibidos', 'votos_dados', 'encuestas', 'sorteos', 'perfil_ok']) delete st[k]; if (AX.leer('abiertaComoApp', false)) st.instalada = 1; const j = JSON.stringify(st);
       if (j === ultimoProgreso) return;
-      try { const r = await api('/cuenta/progreso', { stats: st }); if (!r.pendiente) ultimoProgreso = j; } catch (e) { /* se reintenta en el próximo cambio */ }
+      try { const r = await api('/cuenta/progreso', { stats: st, epoca: AX.EPOCA }); if (!r.pendiente) ultimoProgreso = j; if (window.Buzon) Buzon.recargar(); } catch (e) { /* se reintenta en el próximo cambio */ }
     }, espera);
   }
   window.addEventListener('trofeos-cambio', () => sincronizarProgreso());
