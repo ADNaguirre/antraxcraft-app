@@ -1,4 +1,8 @@
-# AntraxCraft App v0.37.1
+# AntraxCraft App v0.37.2
+
+## Corrección de la 0.37.2
+
+- Antraxheim: la pantalla de comida empezaba con lo del día anterior ya elegido, así que tocar una comida la quitaba y bajaban las barras. Ahora el plato empieza vacío, tocar siempre suma y solo se quita desde el plato.
 
 ## Corrección de la 0.37.1
 
