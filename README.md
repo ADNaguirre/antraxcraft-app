@@ -1,4 +1,10 @@
-# AntraxCraft App v0.36.0
+# AntraxCraft App v0.37.0
+
+## Novedades de la 0.37.0
+
+- **Estilo Minecraft**, opcional: cinco temas que cambian de un toque fondo, íconos, reloj, letra y ventanas. Cada pieza se puede elegir por separado en Ajustes.
+- `cubos_arte.js` tiene los dibujos de 16x16 de los íconos, `cubos.js` las opciones y los relojes, y `cubos.css` el aspecto. Todo depende de `data-letra`, `data-marco` y la clase `.mc`: sin elegirlo, nada cambia.
+- Arte y letra son propios: no se usan texturas ni tipografías de Minecraft. Los fondos se dibujan con `herramientas/paisajes.js` y la letra con `herramientas/letra.py`.
 
 ## Novedades de la 0.36.0
 

@@ -17,7 +17,7 @@
     { id: 'cascadas', nombre: 'Cascadas', archivo: 'img/fondo-cascadas.webp', mini: 'img/mini/fondo-cascadas.jpg' },
     { id: 'portal', nombre: 'El portal', archivo: 'img/fondo-portal.webp', mini: 'img/mini/fondo-portal.jpg' },
     { id: 'castillo', nombre: 'El castillo', archivo: 'img/fondo-castillo.webp', mini: 'img/mini/fondo-castillo.jpg' },
-    { id: 'aurora', nombre: 'Aurora', vivo: true }, { id: 'nether', nombre: 'Nether', vivo: true }, { id: 'vacio', nombre: 'El vacío', vivo: true }
+    { id: 'aurora', nombre: 'Aurora', vivo: true }, { id: 'nether', nombre: 'Nether', vivo: true }, { id: 'vacio', nombre: 'El vacío', vivo: true }, ...(window.Cubos ? Cubos.FONDOS : [])
   ];
   const FONDO_INICIAL = 'plaza';
   const hayGL = !!(window.Fondo && Fondo.iniciar($('fondo-gl')));
@@ -67,7 +67,7 @@
     b.dataset.app = def.id; b.setAttribute('aria-label', def.nombre);
     const ic = el('span', 'app-ico' + (def.pixel ? ' pixel' : ''));
     const tono = (window.Aero && def.vista && Aero.TONOS[def.vista]) || def.tono; if (tono) ic.style.setProperty('--tono', tono);
-    ic.append(def.pixel || icono(def.ico, 30));
+    ic.append(def.pixel || icono(def.ico, 30)); if (def.ico) ic.dataset.ico = def.ico; if (window.Cubos) Cubos.vestir(ic);
     b.append(ic, el('span', 'app-nom', def.corto || def.nombre));
     if (def.insignia) { const i = el('span', 'insignia'); i.id = def.insignia; i.hidden = true; b.append(i); }
     b.addEventListener('click', () => { AX.vibrar(8); if (def.accion) def.accion(); else if (def.juego) Juegos.abrir(def.juego); else if (def.vista) ir(def.vista); });
@@ -78,6 +78,7 @@
     const b = el('button', 'app carpeta'); b.type = 'button'; b.dataset.app = 'carpeta'; b.setAttribute('aria-label', 'Carpeta de juegos');
     const ic = el('span', 'app-ico carpeta-ico'); ic.style.setProperty('--tono', '#46d6e0');
     for (const j of Juegos.lista.slice(0, 4)) { const m = el('span', 'mini-juego'); m.append(j.icono()); ic.append(m); }
+    if (window.Cubos) Cubos.vestir(ic);
     b.append(ic, el('span', 'app-nom', 'Juegos'));
     b.addEventListener('click', () => { AX.vibrar(8); abrirCarpeta(); });
     return b;
@@ -557,7 +558,7 @@
 
   // ---------- Ajustes ----------
   function pintarFondos() {
-    const cont = $('fondos'); cont.replaceChildren();
+    const cont = $('fondos'), otros = $('fondos-mc'); cont.replaceChildren(); if (otros) otros.replaceChildren();
     const opciones = [...FONDOS];
     if (AX.leer('fondoFoto', '')) opciones.push({ id: 'foto', nombre: 'Mi foto', archivo: 'x' });
     for (const f of opciones) {
@@ -567,7 +568,7 @@
       if (f.id === 'foto') b.style.backgroundImage = `url("${AX.leer('fondoFoto', '')}")`;
       b.append(el('span', '', f.nombre));
       b.addEventListener('click', () => { AX.vibrar(8); AX.guardar('fondo', f.id); aplicarFondo(f.id); if (window.Aero) Aero.construir(); });
-      cont.append(b);
+      (f.cubos && otros ? otros : cont).append(b);
     }
     const sub = el('button', 'fondo-op noche'); sub.type = 'button'; sub.setAttribute('aria-label', 'Usar una foto mía');
     sub.append(icono('camara', 30), el('span', '', 'Subir foto'));
