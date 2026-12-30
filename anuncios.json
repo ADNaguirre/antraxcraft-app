@@ -4,6 +4,18 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-30",
+      "titulo": "Versión 0.38: Caldero de Antrax",
+      "texto": "Nuevo juego: deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Empieza con semillas y llega al huevo de dragón sin pasar la línea."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
+      "titulo": "Antraxheim: comida más clara",
+      "texto": "Ahora ves tu plato con las 3 comidas de la última vez. Sal así, o quita una y elige otra."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-30",
       "titulo": "Versión 0.37: tu celular, estilo Minecraft",
       "texto": "Entra en Ajustes, Temas, y elige Pradera, Aldea, Mina, Fortaleza o El End. De un toque cambian el fondo, los íconos, el reloj, la letra y los botones."
     },
