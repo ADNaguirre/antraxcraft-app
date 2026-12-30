@@ -1,4 +1,8 @@
-# AntraxCraft App v0.38.0
+# AntraxCraft App v0.38.1
+
+## Corrección de la 0.38.1
+
+- Caldero de Antrax: al volver a la app, los dibujos guardados podían quedar en blanco y las piezas no se veían. Ahora se revisan y se rehacen.
 
 ## Novedades de la 0.38.0
 
