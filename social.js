@@ -514,7 +514,7 @@
       if (!sesion) return;
       const st = Trofeos.estadisticas(); for (const k of ['racha_mejor', 'fotos', 'votos_recibidos', 'votos_dados', 'encuestas', 'sorteos', 'perfil_ok']) delete st[k]; if (AX.leer('abiertaComoApp', false)) st.instalada = 1; const j = JSON.stringify(st);
       if (j === ultimoProgreso) return;
-      try { const r = await api('/cuenta/progreso', { stats: st }); if (!r.pendiente) ultimoProgreso = j; if (window.Buzon) Buzon.recargar(); } catch (e) { /* se reintenta en el próximo cambio */ }
+      try { const r = await api('/cuenta/progreso', { stats: st, epoca: AX.EPOCA }); if (!r.pendiente) ultimoProgreso = j; if (window.Buzon) Buzon.recargar(); } catch (e) { /* se reintenta en el próximo cambio */ }
     }, espera);
   }
   window.addEventListener('trofeos-cambio', () => sincronizarProgreso());

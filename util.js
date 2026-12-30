@@ -73,7 +73,21 @@
     espada2: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>'
   };
 
+  // 0.39: todos empiezan de cero. La primera vez que se abre esta versión se quita el progreso de juegos y trofeos del celular
+  // (queda una copia en "antes39"). Cuenta, ajustes, fondos y gadgets no se tocan. EPOCA va igual en el servicio.
+  const EPOCA = 39, DE_JUEGO = /^(stats|statsServidor|trofeosVistos|racha\.mejor|cos|mina2|memoria3|atrapa2|candy2|trivia2|defensa2|corredor2|forja2|pesca|norte|caldero|mejor\..+|cartas\.partida\..+)$/;
+  try {
+    if (Number(localStorage.getItem(PREFIJO + 'epoca')) !== EPOCA) {
+      const copia = {}, quitar = [];
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PREFIJO) && DE_JUEGO.test(k.slice(PREFIJO.length))) quitar.push(k); }
+      for (const k of quitar) { copia[k.slice(PREFIJO.length)] = localStorage.getItem(k); localStorage.removeItem(k); }
+      localStorage.setItem(PREFIJO + 'epoca', String(EPOCA));
+      if (quitar.length) localStorage.setItem(PREFIJO + 'antes39', JSON.stringify(copia));
+    }
+  } catch { /* sin almacenamiento */ }
+
   const AX = {
+    EPOCA,
     leer(clave, def) {
       try { const v = localStorage.getItem(PREFIJO + clave); return v === null ? def : JSON.parse(v); } catch { return def; }
     },
