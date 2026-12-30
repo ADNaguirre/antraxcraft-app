@@ -1,4 +1,10 @@
-# AntraxCraft App v0.34.0
+# AntraxCraft App v0.36.0
+
+## Novedades de la 0.36.0
+
+- **Antraxheim**, minijuego de supervivencia: comidas, mapa del día, refugio, noches por oleadas y dos guardianes. Las reglas están en `norte_motor.js` (sin pantalla, se pueden probar en Node), los dibujos en `norte_arte.js` y las pantallas en `norte.js` y `norte.css`.
+- La partida se guarda solo en el celular, en la clave `norte`. No usa el worker ni da premios todavía.
+- La 0.35 quedó reservada para otra función que aún no se publica.
 
 ## Novedades de la 0.34.0
 
