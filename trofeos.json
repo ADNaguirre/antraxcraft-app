@@ -12,6 +12,7 @@
   "Pesca de Antrax",
   "Antraxheim",
   "Caldero de Antrax",
+  "El Montacargas",
   "Cartas de Antrax",
   "Constancia",
   "Comunidad"
@@ -1408,6 +1409,119 @@
    "desc": "Haz 500 puntos en una partida.",
    "stat": "puntosCaldero",
    "meta": 500
+  },
+  {
+   "id": "monta_superficie",
+   "grupo": "El Montacargas",
+   "tipo": "trofeo",
+   "nombre": "Primera subida",
+   "desc": "Llega a la superficie con al menos 6 personas.",
+   "stat": "viajesMonta",
+   "meta": 1,
+   "nivel": 1,
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:torch",
+     "n": 32,
+     "nombre": "Antorcha"
+    }
+   ],
+   "premio": "32 × Antorcha"
+  },
+  {
+   "id": "monta_ojo",
+   "grupo": "El Montacargas",
+   "tipo": "trofeo",
+   "nombre": "Buen ojo",
+   "desc": "Descubre 8 impostores distintos.",
+   "stat": "albumMonta",
+   "meta": 8,
+   "nivel": 2,
+   "minMin": 60,
+   "items": [
+    {
+     "id": "waystones:return_scroll",
+     "n": 2,
+     "nombre": "Pergamino para volver"
+    }
+   ],
+   "premio": "2 × Pergamino para volver"
+  },
+  {
+   "id": "monta_100",
+   "grupo": "El Montacargas",
+   "tipo": "trofeo",
+   "nombre": "Nadie se queda",
+   "desc": "Rescata a 100 personas.",
+   "stat": "salvadosMonta",
+   "meta": 100,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "travelersbackpack:coal",
+     "n": 1,
+     "nombre": "Mochila de carbón"
+    }
+   ],
+   "premio": "1 × Mochila de carbón"
+  },
+  {
+   "id": "monta_perfecto",
+   "grupo": "El Montacargas",
+   "tipo": "trofeo",
+   "nombre": "Viaje perfecto",
+   "desc": "Salva a las 12 personas en un solo viaje.",
+   "stat": "perfectoMonta",
+   "meta": 1,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "ironchest:diamond_chest",
+     "n": 1,
+     "nombre": "Cofre de diamante"
+    }
+   ],
+   "premio": "1 × Cofre de diamante"
+  },
+  {
+   "id": "monta_60",
+   "grupo": "El Montacargas",
+   "tipo": "trofeo",
+   "nombre": "Hasta el fondo",
+   "desc": "Pasa 60 paradas en el modo sin fin.",
+   "stat": "pisosMonta",
+   "meta": 60,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "minecraft:diamond_block",
+     "n": 3,
+     "nombre": "Bloque de diamante"
+    }
+   ],
+   "premio": "3 × Bloque de diamante"
+  },
+  {
+   "id": "monta_10",
+   "grupo": "El Montacargas",
+   "tipo": "logro",
+   "nombre": "Operador de elevador",
+   "desc": "Rescata a 10 personas.",
+   "stat": "salvadosMonta",
+   "meta": 10
+  },
+  {
+   "id": "monta_album",
+   "grupo": "El Montacargas",
+   "tipo": "logro",
+   "nombre": "Nadie me engaña",
+   "desc": "Descubre los 16 impostores.",
+   "stat": "albumMonta",
+   "meta": 16
   },
   {
    "id": "sobres_10",
