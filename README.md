@@ -8,6 +8,7 @@ Corre `python3 herramientas/version.py`. Escribe en `sw.js` la huella de cada ar
 
 - **El Montacargas**: juego nuevo de reflejos y sustos. En cada parada llega una persona, un impostor, alguien perseguido o nadie, y solo hay un botón: cerrar la reja. Cuatro archivos: reglas (`montacargas_motor.js`, sin pantalla, se prueba en Node), dibujo por píxel con luces (`montacargas_arte.js`), sonido generado con Web Audio (`montacargas_audio.js`) y pantalla (`montacargas.js`). Todo es propio: sin imágenes ni audios descargados.
 - Tres niveles de susto (todas las edades, sustos leves, más terror), tres volúmenes y luces que parpadean opcionales. Respeta «reducir movimiento».
+- Diez pisos de minerales (`ZONAS` en `montacargas_arte.js`), dos paradas cada uno: cuarzo, diamante, redstone, amatista, oro, lapislázuli, hierro, cobre, carbón y esmeralda, con vetas, vagonetas y montones dibujados aquí.
 - 16 tipos de impostor con álbum, modo sin fin, 5 trofeos y 2 logros. Los topes de sus cifras (`viajesMonta`, `salvadosMonta`, `albumMonta`, `perfectoMonta`, `pisosMonta`) van en `LIMITES` del servicio.
 
 ## Novedades de la 0.40.0

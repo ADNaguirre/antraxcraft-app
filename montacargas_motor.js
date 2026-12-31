@@ -97,7 +97,7 @@
     };
     J.sacar = function () { var e = ev; ev = []; return e; };
     J.nivel = function () { return J.sinfin ? -(60 + J.parada * 5) : Math.round(-60 + J.parada * 6.2); };          // altura que marca el tablero
-    J.zona = function () { return J.sinfin ? Math.floor(J.parada / 4) % 5 : Math.min(4, Math.floor(J.parada / 4)); };
+    J.zona = function () { return J.sinfin ? Math.floor(J.parada / 3) % 10 : Math.min(9, Math.floor(J.parada / 2)); };
     J.estrellas = function () { return J.salvados.length >= PERSONAS ? 3 : J.salvados.length >= 9 ? 2 : J.gano ? 1 : 0; };
     fase('viaje'); return J;
   }

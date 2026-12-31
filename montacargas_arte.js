@@ -100,15 +100,34 @@
   }
 
   // ---------- Túneles: se calculan una vez por parada ----------
+  // Un piso por mineral, de lo más hondo a la superficie. p: roca; s: suelo; m: madera; o: mineral (claro, medio, oscuro); vk: cuántas vetas; e: cuánto brilla solo.
+  const HONDA = [[70, 72, 84], [56, 58, 70], [86, 88, 102]], PIEDRA = [[122, 120, 120], [102, 100, 102], [142, 140, 138]];
   const ZONAS = [
-    { n: 'Roca madre', p: [[58, 56, 64], [44, 42, 50], [74, 72, 80]], s: [52, 48, 54], m: [92, 62, 40], v: [255, 90, 30], vk: .05, luz: [1.15, .68, .4], amb: [.05, .035, .05] },
-    { n: 'Pizarra profunda', p: [[70, 74, 88], [56, 59, 72], [86, 91, 106]], s: [60, 62, 74], m: [106, 76, 48], v: [70, 225, 235], vk: .045, luz: [1.15, .74, .4], amb: [.035, .045, .07] },
-    { n: 'Geoda de amatista', p: [[98, 74, 140], [78, 58, 116], [128, 98, 176]], s: [66, 58, 86], m: [112, 80, 66], v: [225, 150, 255], vk: .11, luz: [.95, .6, 1.15], amb: [.055, .035, .085] },
-    { n: 'Cueva frondosa', p: [[76, 92, 62], [62, 78, 52], [96, 116, 70]], s: [74, 80, 50], m: [104, 82, 50], v: [255, 190, 70], vk: .06, luz: [1.1, .85, .4], amb: [.035, .065, .05] },
-    { n: 'Mina vieja', p: [[118, 114, 112], [98, 95, 95], [138, 134, 130]], s: [104, 88, 70], m: [138, 98, 58], v: [255, 214, 90], vk: .03, luz: [1.25, .82, .45], amb: [.06, .06, .08] }
+    { n: 'Cuarzo', c: '#fff0e4', p: [[116, 48, 48], [92, 36, 38], [138, 62, 58]], s: [98, 46, 44], m: [92, 58, 42], o: [[255, 252, 246], [236, 222, 212], [176, 146, 138]], vk: .22, e: .16, brasa: 1, luz: [1.25, .74, .46], amb: [.07, .036, .036] },
+    { n: 'Diamante', c: '#7df0e8', p: HONDA, s: [58, 60, 72], m: [98, 70, 46], o: [[214, 255, 250], [92, 226, 222], [34, 142, 152]], vk: .2, e: .3, luz: [.95, .86, .68], amb: [.035, .06, .075] },
+    { n: 'Redstone', c: '#ff6a58', p: HONDA, s: [62, 54, 60], m: [96, 60, 44], o: [[255, 130, 110], [226, 32, 28], [120, 8, 12]], vk: .22, e: .5, polvo: 1, luz: [1.2, .62, .48], amb: [.075, .032, .04] },
+    { n: 'Amatista', c: '#d9a0ff', p: [[92, 72, 128], [74, 58, 106], [116, 90, 156]], s: [66, 58, 84], m: [108, 78, 66], o: [[246, 214, 255], [190, 122, 238], [108, 62, 164]], vk: .2, e: .32, cristal: 1, luz: [.95, .66, 1.1], amb: [.055, .038, .085] },
+    { n: 'Oro', c: '#ffd84a', p: HONDA, s: [68, 62, 62], m: [120, 80, 44], o: [[255, 246, 170], [246, 200, 52], [168, 112, 18]], vk: .19, e: .2, luz: [1.25, .92, .42], amb: [.06, .05, .035] },
+    { n: 'Lapislázuli', c: '#7aa2ff', p: HONDA, s: [56, 60, 82], m: [100, 74, 54], o: [[122, 164, 255], [38, 82, 212], [18, 38, 124]], vk: .24, e: .3, polvo: 1, luz: [.86, .8, .95], amb: [.032, .045, .1] },
+    { n: 'Hierro', c: '#f0c4a0', p: PIEDRA, s: [96, 92, 92], m: [126, 92, 60], o: [[255, 226, 200], [222, 172, 138], [146, 100, 76]], vk: .22, e: .04, luz: [1.15, .84, .56], amb: [.05, .05, .06] },
+    { n: 'Cobre', c: '#ff9a68', p: PIEDRA, s: [100, 90, 82], m: [128, 86, 58], o: [[255, 178, 134], [214, 110, 70], [70, 160, 132]], vk: .24, e: .07, verdin: 1, luz: [1.18, .8, .52], amb: [.055, .05, .048] },
+    { n: 'Carbón', c: '#c4c8d4', p: PIEDRA, s: [74, 72, 74], m: [112, 80, 52], o: [[92, 92, 102], [36, 35, 42], [14, 13, 18]], vk: .3, e: 0, polvo: 1, luz: [1.12, .84, .56], amb: [.05, .05, .058] },
+    { n: 'Esmeralda', c: '#5cf09a', p: [[132, 134, 130], [112, 114, 112], [152, 154, 148]], s: [104, 104, 94], m: [140, 100, 62], o: [[200, 255, 218], [44, 214, 112], [12, 124, 66]], vk: .14, e: .3, gema: 1, luz: [1.12, .92, .6], amb: [.06, .07, .066] }
   ];
+  // Dibujo de una veta dentro de su bloque de 10 x 10: devuelve 0 (nada), 1 claro, 2 medio, 3 oscuro o 4 borde.
+  function veta(x, y, h, gema) {
+    let r = 0; for (let k = 0; k < (gema ? 2 : 5); k++) { const cx = gema ? 3 + k * 4 : 1.500 + Math.floor(ruido(k, h, 21) * 8), cy = gema ? 3.5 + ruido(k, h, 23) * 3 : 1.500 + Math.floor(ruido(k, h, 22) * 8), dx = x + .5 - cx, dy = y + .5 - cy, d = gema ? Math.abs(dx) * 1.25 + Math.abs(dy) * .62 : Math.max(Math.abs(dx), Math.abs(dy)) + (Math.abs(dx) > .9 && Math.abs(dy) > .9 && ruido(x + k, y, h) > .45 ? 1 : 0); if (d < (gema ? 1.7 : 1.1)) return dx + dy < -.6 ? 1 : dx + dy > .7 ? 3 : 2; if (d < (gema ? 2.5 : 2.1)) r = 4; } return r;
+  }
+  const rica = (bu, bv, s, vk) => ruido(bu, bv, s + 40) < vk * (ruido(bu >> 1, bv >> 1, s + 41) > .5 ? 1.9 : .5);
+  // Vagoneta cargada y montón del mineral del piso, que se quedan dentro del túnel.
+  function adorno(h, Z, sem, vagon) {
+    limpiar(h); const p = pintor(h, sem), C = 42, O = Z.o, bul = (cx, y, w, n) => { for (let i = 0; i < n; i++) { const a = ruido(i, 1, sem) * 2 - 1, b = ruido(i, 2, sem), s = 5 + ruido(i, 3, sem) * 5, x = cx + a * w * (1 - b * .55), Y = y - b * w * .55; p.r(x - s / 2, Y - s, s, s, O[1], { k: .95 }); p.r(x - s / 2, Y - s, s * .55, s * .45, O[0]); p.r(x + s * .1, Y - s * .4, s * .4, s * .4, O[2]); } };
+    if (vagon) { bul(C, PIE - 25, 17, 22); p.r(C - 23, PIE - 29, 46, 5, '#9aa0b0'); p.r(C - 21, PIE - 24, 42, 17, '#666c7c'); p.r(C - 21, PIE - 14, 42, 3, '#474c5a'); for (const x of [-16, 0, 14]) p.r(C + x, PIE - 23, 3, 15, '#828898'); for (const x of [-15, 7]) { p.r(C + x, PIE - 9, 10, 9, '#2a2c34'); p.r(C + x + 3, PIE - 6, 4, 4, '#8a90a0'); } }
+    else if (Z.cristal) for (let i = 0; i < 9; i++) { const x = C - 20 + i * 4.6, H = 12 + ruido(i, 5, sem) * 30, w = 5; for (let j = 0; j < H; j++) { const k = Math.min(w, (j + 1) * 1.1), q = x + (i - 4) * (1 - j / H) * .9; p.r(q - k / 2, PIE - H + j, k, 1, O[1]); p.r(q - k / 2, PIE - H + j, k * .4, 1, O[0]); } }
+    else bul(C, PIE, 17, 26);
+  }
   function tunel(W, H, F, zona, sem) {
-    const Z = ZONAS[zona], n = W * H, alb = new Float32Array(n * 3), emi = new Float32Array(n * 3), X = new Float32Array(n), Y = new Float32Array(n), P = new Float32Array(n), B = new Float32Array(n), S = new Uint8Array(n), cx = W / 2, cy = H * .47, PZ = [];
+    const Z = ZONAS[zona], n = W * H, alb = new Float32Array(n * 3), emi = new Float32Array(n * 3), X = new Float32Array(n), Y = new Float32Array(n), P = new Float32Array(n), B = new Float32Array(n), S = new Uint8Array(n), chi = [], cx = W / 2, cy = H * .47, PZ = [];
     for (let k = 0; k < 6; k++) PZ.push(2.9 + k * 2.4);
     const lam = PZ.map((z, k) => ({ z: z - .16, x: ruido(k, 3, sem) > .5 ? .62 : -.62, y: .7, on: k === 0 ? 1 : ruido(k, 7, sem) > .34 ? 1 : 0 }));
     const FONDO = 16;
@@ -121,21 +140,27 @@
       else {
         const u = suelo || techo ? wx + 8 : z, v = suelo || techo ? z : wy + 8, tu = Math.floor(u * 24), tv = Math.floor(v * 24), bu = Math.floor(u * 2.4), bv = Math.floor(v * 2.4), cara = suelo ? 1 : techo ? 2 : wx > 0 ? 3 : 4, h = ruido(bu, bv, sem + cara), t = ruido(tu, tv, sem + cara * 3), t2 = ruido(tu >> 1, tv >> 1, sem + cara * 5);
         c = suelo ? Z.s : Z.p[h < .5 ? 0 : h < .78 ? 1 : 2]; b = .72 + t * .28 + t2 * .28; const fu = u * 2.4 - bu, fv = v * 2.4 - bv; if (fu < .06 || fv < .06) b *= .62; else if (fu < .14 || fv < .14) b *= 1.12;
-        if (!suelo && ruido(bu, bv, sem + cara + 40) < Z.vk * 2.2 && ruido(tu, tv, sem + 60) > .7 - Math.max(0, .3 - Math.hypot(fu - .5, fv - .5)) * .9) { c = Z.v; b = .7 + t * .4; e = zona === 0 || zona === 2 || zona === 3 ? .55 : .1; }
+        if (!suelo && rica(bu, bv, sem + cara, Z.vk)) { const q = veta(Math.floor(fu * 10), Math.floor(fv * 10), Math.floor(h * 9999), Z.gema); if (q === 4) b *= .68; else if (q) { c = Z.o[q - 1]; b = 1; e = Z.e; if (q === 1 && z < 8 && ruido(tu, tv, sem + 90) > .6) chi.push(i); } }
         if (suelo) { const ax = Math.abs(wx); if (ax < .62 && (z * 2.2) % 1 < .4) { c = Z.m; b = .62 + t * .3; } if (Math.abs(ax - .42) < .032) { c = [150, 152, 166]; b = .85 + (ax < .42 ? .3 : 0); } if (ax > .86) b *= .75; }
         if (techo) b *= .72; if (pared) { b *= wx > 0 ? .86 : .96; if (wy < -1.36) b *= .7; }
-        if (zona === 3 && (techo || pared && wy > .55) && ruido(tu, tv >> 3, sem + 70) > .55) { c = [70, 128, 52]; b = .8 + t * .5; if (t2 > .93) { c = [255, 196, 84]; e = .8; } }
-        if (zona === 0 && suelo && ruido(tu >> 2, tv >> 2, sem + 71) > .93) { c = [255, 110, 34]; e = .6; }
+        if (Z.polvo && suelo && Math.abs(wx) > .55 && ruido(tu >> 1, tv >> 1, sem + 71) > .72 + Math.max(0, .95 - Math.abs(wx)) * .55) { c = Z.o[t > .7 ? 0 : 1]; b = .9; e = Z.e * .5; }
+        if (Z.brasa && suelo && Math.abs(wx) > .6 && ruido(tu >> 1, tv >> 2, sem + 74) > .9) { c = [255, 116, 36]; b = .9; e = .5; }
+        if (Z.verdin && !suelo && ruido(tu >> 2, tv >> 3, sem + 72) > .86) { c = [84, 150, 128]; b *= .9; }
+        if (Z.cristal && techo) { const H = ruido(Math.floor(u * 9), bv, sem + 73); if (H > .72) { c = Z.o[t > .5 ? 0 : 1]; b = .8; e = Z.e * .8; } }
       }
       for (const l of lam) { if (l.z > z + .3) break; const g = Math.abs(dy * l.z - l.y), a2 = Math.abs(dx * l.z - l.x); if (l.z <= z && a2 < .085 && g < .12) { const v = a2 < .055 && g < .08; c = v ? [255, 226, 150] : [50, 46, 50]; e = v ? (l.on ? 1.2 : 0) : null; b = v && !l.on ? .3 : 1; z = l.z; break; } if (l.z <= z && a2 < .012 && dy * l.z > l.y && dy * l.z < .95) { c = [40, 36, 40]; b = 1; z = l.z; break; } }
       X[i] = dx * z; Y[i] = dy * z; P[i] = z; S[i] = suelo && poste < 0 ? 1 : 0; let s = 0; for (const l of lam) if (l.on) { const a = X[i] - l.x, q = Y[i] - l.y, w = z - l.z; s += .5 / (.28 + a * a + q * q + w * w * (w > .1 ? 1.4 : 1)); } B[i] = s;
       for (let k = 0; k < 3; k++) { alb[i * 3 + k] = c[k] * b; emi[i * 3 + k] = e ? c[k] * e : 0; }
     }
-    return { W, H, F, cx, cy, Z, alb, emi, X, Y, P, B, S, lam };
+    // vagoneta y montones: se meten al túnel ya dibujado para que suban y bajen con él
+    const ho = hoja(), la = ruido(1, 1, sem) > .5 ? 1 : -1, lista = [[1, la * .74, 3.5 + ruido(2, 1, sem) * 1.6], [0, -la * .82, 2.5 + ruido(3, 1, sem) * .9], [0, la * .86, 6.6]];
+    for (const [vag, x0, z0] of lista) { adorno(ho, Z, sem + vag, vag); const es = F * U / z0 * (vag ? 1.08 : .72), a = cx + x0 / z0 * F - GW / 2 * es, d = cy + 1.5 / z0 * F - PIE * es; let s = 0; for (const l of lam) if (l.on) { const w = z0 - l.z, q = x0 - l.x; s += .5 / (.5 + q * q + 1.2 + w * w); }
+      for (let y = Math.max(0, Math.floor(d)); y < Math.min(H, d + GH * es); y++) for (let x = Math.max(0, Math.floor(a)); x < Math.min(W, a + GW * es); x++) { const u = Math.floor((x + .5 - a) / es), v = Math.floor((y + .5 - d) / es); if (u < 0 || v < 0 || u >= GW || v >= GH) continue; const k = v * GW + u, i = y * W + x; if (!ho.a[k] || P[i] < z0) continue; P[i] = z0; X[i] = (x + .5 - cx) / F * z0; Y[i] = (cy - y - .5) / F * z0; S[i] = 0; B[i] = s; const mi = vag ? v < PIE - 28 : true; for (let c = 0; c < 3; c++) { alb[i * 3 + c] = ho.c[k * 3 + c]; emi[i * 3 + c] = mi ? ho.c[k * 3 + c] * Z.e * .55 : 0; } } }
+    return { W, H, F, cx, cy, Z, alb, emi, X, Y, P, B, S, lam, chi: chi.filter((i) => P[i] < 8 && emi[i * 3 + 1] + Z.e >= 0) };
   }
   // Roca del tiro, que se ve pasar mientras sube.
   function roca(W, H, zona) {
-    const Z = ZONAS[zona], h = 256, a = new Float32Array(W * h * 3); for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) { const f = y >> 5, bx = Math.floor((x + (f % 2) * 20) / 40), bh = ruido(bx, f % 8, zona * 9 + 3), c = Z.p[bh < .5 ? 0 : bh < .8 ? 1 : 2]; let b = .55 + ruido(x >> 1, y >> 1, 4) * .25 + ruido(x >> 2, y >> 2, 8) * .25; if (y % 32 < 2 || (x + (f % 2) * 20) % 40 < 2) b *= .5; if (ruido(bx, f, zona + 80) > .9 && ruido(x >> 2, y >> 2, 31) > .5) { for (let k = 0; k < 3; k++) a[(y * W + x) * 3 + k] = Z.v[k] * .9; continue; } for (let k = 0; k < 3; k++) a[(y * W + x) * 3 + k] = c[k] * b; } return { a, h };
+    const Z = ZONAS[zona], h = 256, a = new Float32Array(W * h * 3); for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) { const f = y >> 5, bx = Math.floor((x + (f % 2) * 20) / 40), bh = ruido(bx, f % 8, zona * 9 + 3), c = Z.p[bh < .5 ? 0 : bh < .8 ? 1 : 2]; let b = .55 + ruido(x >> 1, y >> 1, 4) * .25 + ruido(x >> 2, y >> 2, 8) * .25; if (y % 32 < 2 || (x + (f % 2) * 20) % 40 < 2) b *= .5; if (rica(bx, f % 8, zona, Math.max(.12, Z.vk))) { const q = veta(Math.floor(((x + (f % 2) * 20) % 40) / 4), Math.floor((y % 32) / 3.2), bx * 7 + f % 8, Z.gema); if (q === 4) b *= .7; else if (q) { for (let k = 0; k < 3; k++) a[(y * W + x) * 3 + k] = Z.o[q - 1][k] * .95; continue; } } for (let k = 0; k < 3; k++) a[(y * W + x) * 3 + k] = c[k] * b; } return { a, h };
   }
 
   // ---------- Escena ----------
@@ -173,6 +198,8 @@
           const gra = 1 + (((s * 73 + gx * 131) & 31) - 15) * .0035 * (1.4 - far), m = vin[i] * gra, j = s * 3; D[k] = T.alb[j] * l0 * m + T.emi[j] * vin[i]; D[k + 1] = T.alb[j + 1] * l1 * m + T.emi[j + 1] * vin[i]; D[k + 2] = T.alb[j + 2] * l2 * m + T.emi[j + 2] * vin[i]; D[k + 3] = 255;
         }
       }
+      // destellos del mineral
+      if (T && des > -H && des < H) for (let n = 0; n < T.chi.length; n++) { const s = T.chi[n], f = Math.sin(gr * .055 + n * 2.399); if (f < .86) continue; const y = Math.floor(s / W) + des; if (y < 0 || y >= H) continue; const k = (y * W + s % W) * 4, m = (f - .86) * 6 * vin[s]; D[k] += (255 - D[k]) * m; D[k + 1] += (255 - D[k + 1]) * m; D[k + 2] += (250 - D[k + 2]) * m; }
       if (T && des === 0) {
         const M = o.hondo, F2 = { farol: far, lam, amb: o.amb }, ojos = () => { if (M.gracioso || M.z < 4) return; const e = T.F * U / M.z, w = Math.max(2, Math.round(4 * e)), y = Math.round(T.cy + 1.5 / M.z * T.F - (PIE - 27) * e); for (const s of [-1, 1]) for (let b = 0; b < w; b++) for (let a = 0; a < w; a++) px(Math.round(T.cx + (M.x || 0) / M.z * T.F + s * Math.max(2.5, 7 * e)) + a - 1, y + b, 255, 96, 40); }; if (M && (!q || M.z > q.z)) { hondo(h2, M.f, M.gracioso); pega(h2, M.z, M.x || 0, null, F2); ojos(); }
         if (q) pega(h1, q.z, q.x, info.luz, F2, 0, { negro: q.negro }); if (q && q.negro) for (const s of [-1, 1]) { const e = T.F * U / q.z, x = Math.round(T.cx + q.x / q.z * T.F + s * 5 * e), y = Math.round(T.cy + 1.5 / q.z * T.F - (PIE - info.cab - 12) * e); for (let b = 0; b < Math.max(2, 4 * e); b++) for (let a = 0; a < Math.max(2, 3 * e); a++) { const p = ((y + b) * W + x + a) * 4; D[p] = 255; D[p + 1] = 50; D[p + 2] = 30; } }
