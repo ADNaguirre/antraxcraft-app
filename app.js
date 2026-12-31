@@ -57,8 +57,8 @@
   const TITULOS = { inicio: 'Servidor', novedades: 'Novedades', juegos: 'Juegos', trofeos: 'Trofeos', buzon: 'Buzón', recompensas: 'Recompensas', ranking: 'Ranking', comunidad: 'Comunidad', misiones: 'Misiones', tienda: 'Tienda', cartas: 'Cartas', staff: 'Staff', soporte: 'Soporte', guia: 'Guía', ajustes: 'Ajustes', mensajes: 'Mensajes', contactos: 'Contactos', cuenta: 'Mi cuenta', perfil: 'Perfil', navegador: 'Navegador', chat: '' };
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
-  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', cartas: '#8f6bff' };
-  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Atrapa', ninja: 'Filo', candy: 'Gemas', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca', norte: 'Antraxheim', caldero: 'Caldero', cartas: 'Cartas' };
+  const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', montacargas: '#ff8a4a', cartas: '#8f6bff' };
+  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Atrapa', ninja: 'Filo', candy: 'Gemas', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca', norte: 'Antraxheim', caldero: 'Caldero', montacargas: 'Montacargas', cartas: 'Cartas' };
   let vistaActual = 'casa';
 
   function crearApp(def) {

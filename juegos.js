@@ -766,7 +766,8 @@
     { id: 'forja', nombre: 'Forja de Antrax', desc: 'Forja lingotes, contrata ayudantes y compra mejoras. Sigue produciendo cuando no juegas.', crear: (c, m) => ForjaAntrax.crear(c, m), mejor: () => ForjaAntrax.mejor() },
     { id: 'pesca', nombre: 'Pesca de Antrax', desc: 'Lanza la caña, espera a que pique y saca 16 especies de peces. Colecciónalas todas.', crear: (c, m) => PescaAntrax.crear(c, m), mejor: () => PescaAntrax.mejor() },
     { id: 'norte', nombre: 'Antraxheim', desc: 'Come, explora de día, mejora tu refugio y aguanta la noche como guerrero, mago o ambos. Invoca al guardián y véncelo.', crear: (c, m) => TierrasNorte.crear(c, m), mejor: () => TierrasNorte.mejor() },
-    { id: 'caldero', nombre: 'Caldero de Antrax', desc: 'Deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Llega al huevo de dragón sin pasar la línea.', crear: (c, m) => CalderoAntrax.crear(c, m), mejor: () => CalderoAntrax.mejor() }
+    { id: 'caldero', nombre: 'Caldero de Antrax', desc: 'Deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Llega al huevo de dragón sin pasar la línea.', crear: (c, m) => CalderoAntrax.crear(c, m), mejor: () => CalderoAntrax.mejor() },
+    { id: 'montacargas', nombre: 'El Montacargas', desc: 'Sube a la gente de la mina y cierra la reja antes de que entre un impostor. Tú eliges cuánto miedo quieres.', crear: (c, m) => Montacargas.crear(c, m), mejor: () => Montacargas.mejor() }
   ];
 
   // Cartas vive en su propia pantalla (tiene cuenta, sobres y mesas), pero se muestra y se abre como un juego más.

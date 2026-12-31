@@ -4,6 +4,24 @@
     {
       "tipo": "novedad",
       "fecha": "2026-12-31",
+      "titulo": "Juego nuevo: El Montacargas",
+      "texto": "La mina se derrumba y el elevador sube. Deja entrar a las personas y cierra la reja antes de que entre un impostor. Hay 16 tipos de impostor por descubrir."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-31",
+      "titulo": "Tú eliges cuánto miedo quieres",
+      "texto": "El Montacargas tiene tres niveles: todas las edades, sustos leves y más terror. En sus ajustes también cambias el volumen del ambiente, los efectos y los sustos."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-31",
+      "titulo": "Trofeos de El Montacargas",
+      "texto": "Hay 5 trofeos nuevos con premios que llegan a tu Buzón: antorchas, pergaminos para volver, una mochila de carbón, un cofre de diamante y bloques de diamante."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-31",
       "titulo": "Versión 0.40: la app abre más rápido",
       "texto": "La app se guarda en tu celular y solo baja lo que cambió, así gasta mucho menos con datos móviles. En Ajustes puedes elegir el uso de datos."
     },
