@@ -58,7 +58,7 @@
   const PROFUNDAS = ['chat', 'perfil'];       // se abren desde otra aplicación: Atrás vuelve a ella
   const NOMBRES = ['casa', ...Object.keys(TITULOS)];
   const TONO = { mina: '#46d6e0', memoria: '#8f6bff', atrapa: '#4be08a', ninja: '#ff6b5e', candy: '#ff4d5e', trivia: '#ffb347', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', cartas: '#8f6bff' };
-  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Gemas', ninja: 'Filo', candy: 'Combina', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca', norte: 'Antraxheim', caldero: 'Caldero', cartas: 'Cartas' };
+  const NOMBRE_CORTO = { mina: 'Mina', memoria: 'Memoria', atrapa: 'Atrapa', ninja: 'Filo', candy: 'Gemas', trivia: 'Trivia', defensa: 'Defensa', corredor: 'Carrera', forja: 'Forja', pesca: 'Pesca', norte: 'Antraxheim', caldero: 'Caldero', cartas: 'Cartas' };
   let vistaActual = 'casa';
 
   function crearApp(def) {
@@ -79,7 +79,7 @@
   function ponerIns(i) { const n = pendientes(); i.textContent = String(n); i.hidden = !n; }
   function insCartas() { const i = el('span', 'insignia ins-cartas'); ponerIns(i); return i; }
   window.addEventListener('social-cambio', () => document.querySelectorAll('.ins-cartas').forEach(ponerIns));
-  const appJuego = (j) => crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, tono: TONO[j.id], ...(j.vista ? { vista: j.vista, ico: j.vista } : { juego: j.id, pixel: j.icono() }) });
+  const appJuego = (j) => crearApp({ id: j.id, nombre: j.nombre, corto: NOMBRE_CORTO[j.id] || j.nombre, tono: TONO[j.id], pixel: j.icono(), ...(j.vista ? { vista: j.vista } : { juego: j.id }) });
   // Los minijuegos viven en una carpeta: así la pantalla de inicio no se llena de íconos.
   function crearCarpeta() {
     const b = el('button', 'app carpeta'); b.type = 'button'; b.dataset.app = 'carpeta'; b.setAttribute('aria-label', 'Carpeta de juegos');
@@ -694,14 +694,31 @@
   setTimeout(() => document.body.classList.remove('cargando'), 1100);
   if (window.Bloqueo) Bloqueo.alIniciar();
 
+  // ---------- Datos móviles ----------
+  // Con wifi se guardan también los fondos que no se han usado; con datos se bajan solo al elegirlos.
+  // El iPhone y algunos navegadores no dicen qué conexión hay: ahí se cuida como si fueran datos.
+  const conexion = () => { const c = navigator.connection; if (!c) return 'desconocida'; if (c.saveData || c.type === 'cellular' || /2g|3g/.test(c.effectiveType || '')) return 'datos'; return c.type === 'wifi' || c.type === 'ethernet' ? 'wifi' : 'desconocida'; };
+  const ligera = () => { const p = AX.leer('datos', 'auto'); return p === 'auto' ? conexion() !== 'wifi' : p === 'menos'; };
+  function completar() { if (!ligera() && navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ que: 'completar' }); }
+  function notaDatos() { $('datos-nota').textContent = { auto: { wifi: 'Automático: hay wifi, se guarda todo.', datos: 'Automático: usas datos, se baja solo lo necesario.', desconocida: 'Automático: tu celular no dice si hay wifi, se baja solo lo necesario.' }[conexion()], menos: 'Se baja solo lo necesario.', todo: 'Se guardan también todos los fondos.' }[AX.leer('datos', 'auto')]; }
+  $('sel-datos').value = AX.leer('datos', 'auto'); notaDatos();
+  $('sel-datos').addEventListener('change', (e) => { AX.guardar('datos', e.target.value); notaDatos(); completar(); });
+  if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', () => { notaDatos(); completar(); });
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const tuvoControl = !!navigator.serviceWorker.controller;
     let recargado = false;
     // Cuando una versión nueva toma el control, recarga una sola vez para mostrarla.
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (tuvoControl && !recargado) { recargado = true; location.reload(); } });
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    // Si estás jugando o escribiendo, espera a que vuelvas al inicio o salgas de la app.
+    const libre = () => document.hidden || (vistaActual === 'casa' && !document.body.classList.contains('en-juego') && !document.querySelector('.modal-velo'));
+    const recargar = () => { if (recargado) return; if (libre()) { recargado = true; location.reload(); } else setTimeout(recargar, 1500); };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (tuvoControl) recargar(); });
+    // Se registra cuando la app ya abrió, para no competir por la conexión.
+    const registrar = () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
       document.addEventListener('visibilitychange', () => { if (!document.hidden) (reg && reg.update ? reg.update() : Promise.resolve()).catch(() => undefined); });
+      setTimeout(completar, 8000);
     }).catch(() => undefined);
+    if (document.readyState === 'complete') registrar(); else window.addEventListener('load', registrar, { once: true });
   }
   // Botón de rescate: borra lo guardado de la app (no toca tus récords ni tu progreso) y la vuelve a descargar.
   $('btn-actualizar')?.addEventListener('click', async () => {

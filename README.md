@@ -1,4 +1,15 @@
-# AntraxCraft App v0.39.0
+# AntraxCraft App v0.40.0
+
+## Antes de publicar cualquier cambio
+
+Corre `python3 herramientas/version.py`. Escribe en `sw.js` la huella de cada archivo; si no se corre, los celulares que ya tienen la app no reciben el cambio.
+
+## Novedades de la 0.40.0
+
+- **La app abre desde el celular**: los archivos se guardan una vez y solo se bajan los que cambian (`sw.js`). Al abrir se piden las noticias y poco más: unos 12 KB en lugar de 794 KB. Con wifi se guardan también los fondos sin usar; ajuste «Uso de datos». Logos e íconos de instalación más ligeros.
+- **Defensa de la Taberna**: los jefes de las rondas 10, 20 y 30 aguantan menos y quitan 2 vidas menos (`fuerzaJefe` en `defensa_motor.js`). Los jefes finales de las rondas 15, 25 y 35 siguen igual.
+- **Gemas de Antrax**: los movimientos suben de 8 a 34 a lo largo de los 60 niveles, con metas y telarañas ajustadas simulando partidas. Los movimientos que sobran estallan juntos.
+- **Iconos nuevos** para los 13 juegos, cada uno con su dibujo (`iconos_juegos.js`).
 
 ## Novedades de la 0.39.0
 

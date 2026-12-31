@@ -18,17 +18,20 @@
   const ELOGIOS = ['', '', '¡Bien!', '¡Genial!', '¡Increíble!', '¡Espectacular!', '¡Leyenda!'];
 
   // ---------- Niveles ----------
+  const META_PUNTOS = [600, 660, 750, 750, 870, 990, 1080, 1230, 1290, 1380, 1500, 1560, 1650, 1830, 1890, 2100, 2250, 2250, 2370, 2490], META_COLOR = [10, 10, 10, 10, 12, 12, 15, 15, 16, 18, 20, 21, 22, 24, 24, 27, 27, 29, 29, 32], SEMILLA_TELA = [0, 0, 5, 2, 39, 21, 37, 34, 24, 2, 10, 0, 0, 0, 6, 1, 2, 12, 13, 8];
   function nivelDef(n) {
-    const colores = n < 4 ? 4 : n < 10 ? 5 : 6;
-    const movs = Math.max(16, 26 - Math.floor(n / 5));
+    // Los movimientos suben con la dificultad. Metas y telarañas salen de simular cada nivel: un jugador normal
+    // gana casi siempre los primeros y unas 2 de cada 3 veces los últimos, y le sobran unos 5 movimientos en los primeros.
+    const colores = n < 4 ? 4 : n < 10 ? 5 : 6, i = Math.min(19, Math.floor((n - 1) / 3));
+    const movs = Math.round(8 + 26 * Math.pow((n - 1) / 59, 0.7));
     const tipo = ['puntos', 'color', 'telas'][(n - 1) % 3];
     const d = { n, colores, movs, tipo, fondo: Math.floor((n - 1) / 5) % FONDOS.length };
-    if (tipo === 'puntos') d.meta = Math.min(3400, 600 + n * 90);
-    else if (tipo === 'color') { d.color = (n * 7) % colores; d.meta = Math.min(24, 10 + Math.floor(n * 0.45)); }
+    if (tipo === 'puntos') d.meta = META_PUNTOS[i];
+    else if (tipo === 'color') { d.color = (n * 7) % colores; d.meta = META_COLOR[i]; }
     else {
-      d.meta = Math.min(24, 6 + Math.floor(n * 0.7));
-      const r = AX.rng(n * 7919 + 13), cel = new Set();
-      while (cel.size < d.meta) cel.add(Math.floor(r() * COLS * FILAS));
+      d.meta = 4 + Math.round(20 * (n - 3) / 57);
+      const r = AX.rng(n * 7919 + 13 + SEMILLA_TELA[i] * 101), cel = new Set();   // nunca en la orilla: ahí casi no se pueden romper
+      while (cel.size < d.meta) { const k = Math.floor(r() * COLS * FILAS), f = Math.floor(k / COLS), c = k % COLS; if (f > 0 && f < FILAS - 1 && c > 0 && c < COLS - 1) cel.add(k); }
       d.telas = [...cel];
     }
     return d;
@@ -268,16 +271,18 @@
     async function ganar() {
       G.fin = true; G.ocupado = true;
       // Movimientos que sobran: cada uno vuelve una gema especial y la activa
-      let sobra = G.movs;
+      const sobra = G.movs;
       banner('¡Nivel superado!', '#7dffa8'); sfx(523, 0.2, 'triangle', 0.07); sfx(784, 0.3, 'triangle', 0.07, 0, 0.15); AX.vibrar([30, 30, 60]);
       await esperar(0.5);
-      let bonus = 0;
+      // Todos a la vez, para no hacer esperar: hasta 8 gemas se vuelven especiales y estallan juntas; el resto solo da puntos.
+      const cand = []; for (let r = 0; r < FILAS; r++) for (let c = 0; c < COLS; c++) if (G.tab[r][c] && !G.tab[r][c].e && G.tab[r][c].t >= 0) cand.push([r, c]);
+      const claves = new Set(); sumar(50 * G.movs);
       while (G.movs > 0 && vivo) {
-        G.movs--; const cand = []; for (let r = 0; r < FILAS; r++) for (let c = 0; c < COLS; c++) if (G.tab[r][c] && !G.tab[r][c].e && G.tab[r][c].t >= 0) cand.push([r, c]);
-        if (!cand.length) break; const [r, c] = cand[Math.floor(rr() * cand.length)]; G.tab[r][c].e = rr() < 0.5 ? 'h' : 'v'; G.tab[r][c].flash = 0.4;
-        await esperar(0.12); const ant = G.puntos; await limpiar(new Set([key(r, c)]), new Map(), 1); bonus += 50; sumar(50);
-        await resolver(null, null, 0); void ant;
+        G.movs--; if (claves.size >= 8 || !cand.length) continue;
+        const [r, c] = cand.splice(Math.floor(rr() * cand.length), 1)[0], q = G.tab[r][c]; q.e = rr() < 0.5 ? 'h' : 'v'; q.flash = 0.4; claves.add(key(r, c));
+        sfx(620 + claves.size * 60, 0.06, 'triangle', 0.04); await esperar(0.07);
       }
+      if (claves.size && vivo) { await esperar(0.15); await limpiar(claves, new Map(), 1); if (vivo) await resolver(null, null, 0); }
       const est = estrellasDe(sobra / G.def.movs);
       const d = leer(); d.ok = Math.max(d.ok, G.def.n); d.est[G.def.n] = Math.max(d.est[G.def.n] || 0, est); d.esp += G.datos.esp; d.cas = Math.max(d.cas, G.datos.cas); d.total++;
       guardar(d); datos = d;
@@ -285,7 +290,7 @@
       const r = cv.getBoundingClientRect(); AX.confeti(r.left + r.width / 2, r.top + 120);
       pantallaFin(true, est, sobra);
     }
-    const estrellasDe = (ratio) => ratio >= 0.4 ? 3 : ratio >= 0.2 ? 2 : 1;
+    const estrellasDe = (ratio) => ratio >= 0.3 ? 3 : ratio >= 0.12 ? 2 : 1;
     function perder() {
       G.fin = true; G.ocupado = true; sfx(300, 0.5, 'sawtooth', 0.06, 100);
       const d = leer(); d.esp += G.datos.esp; d.cas = Math.max(d.cas, G.datos.cas); guardar(d); datos = d;
