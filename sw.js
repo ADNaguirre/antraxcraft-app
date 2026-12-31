@@ -1,27 +1,151 @@
-// Guarda la app para que abra sin conexión. Siempre pide primero a internet (sin usar copias viejas del navegador)
-// y solo usa lo guardado cuando no hay conexión, así las versiones nuevas llegan a todos.
-const CACHE = 'antraxcraft-v46';
-const BASE = ['./', 'index.html', 'styles.css', 'aero.css', 'nuevo.css', 'muro.js', 'navegador.js', 'buscador.js', 'fondo.js', 'efectos.js', 'aero.js', 'widgets.js', 'fonts/grenze.woff2', 'fonts/figtree.woff2', 'app.js', 'util.js', 'escena.js', 'juegos.js', 'atrapagemas.js', 'candy.js', 'trivia_datos.js', 'trivia.js', 'memoria.js', 'defensa_motor.js', 'defensa.js', 'corredor.js', 'forja.js', 'pesca.js', 'caldero_motor.js', 'caldero.js', 'norte_motor.js', 'norte_arte.js', 'norte.js', 'norte.css', 'cubos_arte.js', 'cubos.js', 'cubos.css', 'fonts/antrax-pixel.woff2', 'fonts/antrax-pixel-negra.woff2', 'extras.js', 'cartas.js', 'staff.js', 'motor_cartas.js', 'arte_cartas.js', 'duelo.js', 'cartas.css', 'cartas.json', 'modpack.json', 'comunidad.js', 'bloqueo.js', 'personal.js', 'comunidad.json', 'minadatos.js', 'trofeos.js', 'social.js', 'legal.js', 'buzon.js', 'recompensas.js', 'premios_app.json', 'config.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'img/logo-isla.webp', 'img/logo-taberna.webp', 'img/fondo-plaza.webp', 'img/fondo-cascadas.webp', 'img/fondo-portal.webp', 'img/fondo-castillo.webp',
-  'img/mini/fondo-plaza.jpg', 'img/mini/fondo-cascadas.jpg', 'img/mini/fondo-portal.jpg', 'img/mini/fondo-castillo.jpg',
-  'img/mini/cubos-pradera.jpg', 'img/mini/cubos-aldea.jpg', 'img/mini/cubos-mina.jpg', 'img/mini/cubos-nether.jpg', 'img/mini/cubos-fin.jpg'];
+// Guarda la app en el celular para que abra rápido y sin conexión.
+// Los archivos de la app se abren desde lo guardado, sin gastar datos. Cuando se publica algo cambia este archivo (trae la huella
+// de cada uno): el navegador lo nota, baja SOLO los que cambiaron, comprueba que llegaron bien y la app se recarga una vez.
+// Lo que cambia seguido (noticias, trofeos, premios) sí se pide a internet cada vez, y si tarda se usa lo guardado.
+// Las listas las escribe herramientas/version.py. No editarlas a mano.
+// <huellas>
+const BASE = {
+  'index.html': 'bce866fee15a',
+  'styles.css': 'bce27927e7d2',
+  'aero.css': 'badb3cad3665',
+  'nuevo.css': '8e925912f22f',
+  'cartas.css': 'cb6fcd45129d',
+  'norte.css': '22a407908f82',
+  'cubos.css': '56fd9273e324',
+  'config.js': '4296d54186fe',
+  'util.js': 'c10db7ace865',
+  'iconos_juegos.js': '36184e47a6c0',
+  'escena.js': '65afa7ec0788',
+  'fondo.js': '29dc9618f8e5',
+  'efectos.js': '4f6dbbc9fca6',
+  'minadatos.js': 'a9e5ae23aee9',
+  'juegos.js': 'f10bbac765c7',
+  'atrapagemas.js': '7e64e9b50a5d',
+  'candy.js': 'ab9874c0f2cd',
+  'trivia_datos.js': '1a611646de36',
+  'trivia.js': '1e3a0013525b',
+  'memoria.js': '83e7df79859c',
+  'defensa_motor.js': 'a1b4d7ca1093',
+  'defensa.js': '826bba290462',
+  'corredor.js': '64d512a1cf38',
+  'forja.js': '3aadd1c25481',
+  'pesca.js': 'b3ebe6ce533d',
+  'norte_motor.js': '295f8e493556',
+  'motor_cartas.js': '5ba7c7fd8938',
+  'arte_cartas.js': '5b2fdd5dad8e',
+  'norte_arte.js': '443457e45877',
+  'norte.js': 'ea0bf1e63def',
+  'caldero_motor.js': 'f9f6f2746a73',
+  'caldero.js': '723f78b8706e',
+  'duelo.js': '2241d5a541a6',
+  'cartas.js': '0552c023ffc9',
+  'staff.js': 'fa66402b463a',
+  'trofeos.js': '7789dc8e5797',
+  'legal.js': 'fd9efc0870c5',
+  'social.js': '9dab7355fea8',
+  'buzon.js': '5cca0781f165',
+  'recompensas.js': 'd7b33a7e8135',
+  'comunidad.js': '901e0ef326bf',
+  'muro.js': '8430c95941d0',
+  'extras.js': 'c58d9f81b16a',
+  'navegador.js': '7d3b96efcd12',
+  'buscador.js': '42eaf98bc074',
+  'bloqueo.js': 'ab3b5352fa5f',
+  'cubos_arte.js': '0462f0623ded',
+  'cubos.js': '83ad10fc5537',
+  'personal.js': '9978f54fc05a',
+  'aero.js': 'f2a758ff6977',
+  'widgets.js': '6da326d5aaf5',
+  'app.js': 'bc5a3a4eea82',
+  'fonts/figtree.woff2': '85d7f36bea53',
+  'fonts/grenze.woff2': '2ace36c4e036',
+  'fonts/antrax-pixel.woff2': 'ec0ac115160d',
+  'fonts/antrax-pixel-negra.woff2': '37e61bae1797',
+  'manifest.webmanifest': '551145a69278',
+  'cartas.json': '59fbaa6bb2b4',
+  'modpack.json': '74b98a1d3e17',
+  'icons/icon-192.png': '3ef64421db0e',
+  'img/logo-isla.webp': '3305055e3e95',
+  'img/logo-taberna.webp': '15ed0521affa',
+  'img/fondo-plaza.webp': '953fbc780814'
+};
+const EXTRA = {
+  'img/cubos-aldea.webp': '823f1ea23c6d',
+  'img/cubos-fin.webp': '62e52f436ede',
+  'img/cubos-mina.webp': '9187cc33af06',
+  'img/cubos-nether.webp': '06dae4b52e75',
+  'img/cubos-pradera.webp': '7d19c6bcd8e4',
+  'img/fondo-cascadas.webp': '946b0d5341ba',
+  'img/fondo-castillo.webp': 'ab89c4590a3f',
+  'img/fondo-portal.webp': '4183d4be89e8',
+  'img/mini/cubos-aldea.jpg': '5367e803c037',
+  'img/mini/cubos-fin.jpg': '5feae89acd3e',
+  'img/mini/cubos-mina.jpg': 'ab07cbf4e125',
+  'img/mini/cubos-nether.jpg': '3d20b296be3a',
+  'img/mini/cubos-pradera.jpg': '1a23899e7714',
+  'img/mini/fondo-cascadas.jpg': '7f644c19c004',
+  'img/mini/fondo-castillo.jpg': 'd13047293efd',
+  'img/mini/fondo-plaza.jpg': '87fef41622ba',
+  'img/mini/fondo-portal.jpg': '249529fee467'
+};
+// </huellas>
+const TODO = { ...BASE, ...EXTRA };
+const CACHE = 'antraxcraft-v47';   // un solo almacén: la huella de cada archivo dice si sirve
+const NUEVO = CACHE + '-nuevo';
+const ESPERA = 3000;
 
+const huella = async (b) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 6).map((x) => x.toString(16).padStart(2, '0')).join('');
+const sirve = async (r, h) => !!r && r.ok && await huella(await r.clone().arrayBuffer()) === h;
+// Pone un archivo en el almacén: si alguno de los guardados ya es el correcto se copia; si no, se baja y se comprueba.
+async function traer(destino, u, h) {
+  for (const n of await caches.keys()) { const r = await (await caches.open(n)).match(u); if (await sirve(r, h)) { await destino.put(u, r); return; } }
+  let r = await fetch(new Request(u, { cache: 'no-cache' })); if (!(await sirve(r, h))) r = await fetch(new Request(u, { cache: 'reload' }));
+  if (!(await sirve(r, h))) throw new Error('Llegó otra versión de ' + u);   // la publicación va a medias: se queda la app anterior y se intenta después
+  await destino.put(u, r);
+}
 self.addEventListener('install', (e) => {
-  // 'reload' evita que el caché HTTP del navegador (GitHub Pages guarda 10 minutos) meta archivos viejos.
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(BASE.map((u) => fetch(new Request(u, { cache: 'reload' })).then((r) => (r.ok ? c.put(u, r) : undefined))))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    await caches.delete(NUEVO); const c = await caches.open(NUEVO);
+    await Promise.all(Object.entries(BASE).map(([u, h]) => traer(c, u, h)));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE), n = await caches.open(NUEVO);
+    if ((await n.keys()).length) {
+      for (const [u, h] of Object.entries(EXTRA)) if (!(await sirve(await c.match(u), h))) { const viejo = await caches.match(u); if (await sirve(viejo, h)) await c.put(u, viejo); else await c.delete(u); }
+      await Promise.all(Object.keys(BASE).map(async (u) => c.put(u, await n.match(u))));
+      const vale = new Set(Object.keys(TODO).map((u) => new URL(u, self.registration.scope).href));
+      for (const q of await c.keys()) if (!vale.has(q.url) && !q.url.endsWith('.json')) await c.delete(q);
+    }
+    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    await self.clients.claim();
+  })());
 });
+const ruta = (url) => { const b = new URL(self.registration.scope).pathname; return url.pathname.startsWith(b) ? decodeURIComponent(url.pathname.slice(b.length)) : ''; };
+async function dato(req) {   // noticias, trofeos y demás datos: internet primero, con límite de tiempo si hay algo guardado
+  const c = await caches.open(CACHE), hay = await c.match(req, { ignoreSearch: true });
+  const red = fetch(new Request(req, { cache: 'no-cache' })).then(async (r) => { if (r.ok) await c.put(req.url.split('?')[0], r.clone()); return r; });
+  if (!hay) return red; red.catch(() => undefined);
+  return Promise.race([red.then((r) => (r.ok ? r : hay), () => hay), new Promise((s) => setTimeout(() => s(hay), ESPERA))]);
+}
+async function archivo(req, u) {
+  const c = await caches.open(CACHE), hit = await c.match(u); if (hit) return hit;
+  try { const r = await fetch(req); if (EXTRA[u] && await sirve(r, EXTRA[u])) await c.put(u, r.clone()); return r; }
+  catch (err) { if (req.mode === 'navigate') { const i = await c.match('index.html'); if (i) return i; } throw err; }
+}
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return; // las APIs de estado no se tocan
-  e.respondWith(
-    fetch(new Request(req, { cache: 'reload' }))
-      .then((r) => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then((x) => x.put(req, c)); } return r; })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('index.html')))
-  );
+  const u = ruta(url) || 'index.html';
+  if (!TODO[u] && u.endsWith('.json')) { e.respondWith(dato(req)); return; }
+  e.respondWith(archivo(req, u));
+});
+// La app avisa cuando hay wifi (o cuando la persona lo pide) para guardar también los fondos que no se han usado.
+self.addEventListener('message', (e) => {
+  if (!e.data || e.data.que !== 'completar') return;
+  e.waitUntil((async () => { const c = await caches.open(CACHE); for (const [u, h] of Object.entries(EXTRA)) if (!(await c.match(u))) { try { await traer(c, u, h); } catch (err) { return; } } })());
 });
 
 // ---------- Notificaciones push ----------

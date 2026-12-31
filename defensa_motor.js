@@ -195,8 +195,10 @@
     G.oleada++; G.def = oleada(G.mapa, G.oleada, G.dif); G.cola = G.def.lista.slice(); G.espera = 0; G.enOleada = true; G.num = 0; for (const t of G.torres) t.rec = false;
     G.ev.push({ t: 'ronda', n: G.oleada, jefe: G.def.jefe, horda: G.def.horda }); return true;
   }
+  // Los jefes de las rondas 10, 20, 30... aguantan menos y quitan 2 vidas menos que el jefe final de un mapa.
+  const cadaDiez = (n) => n % 10 === 0, fuerzaJefe = (n) => (cadaDiez(n) ? (1 + n * 0.022) * 0.8 : 1 + n * 0.045);
   function nacer(G, id, ruta, s, frac) {
-    const d = ENEMIGOS[id], hp = Math.max(1, Math.round(d.hp * G.def.mult * (d.jefe ? 1 + G.oleada * 0.045 : 1) * (frac || 1)));
+    const d = ENEMIGOS[id], hp = Math.max(1, Math.round(d.hp * G.def.mult * (d.jefe ? fuerzaJefe(G.oleada) : 1) * (frac || 1)));
     const e = { id, hp, max: hp, r: ruta, s: s || 0, vel: d.vel, lento: 0, f: 1, aturdido: 0, ven: 0, venD: 0, fragil: 0, arm: d.armadura || 0, andar: G.rr() * 6, destello: 0, rel: 2 + G.rr() * 2, dx: (G.rr() - 0.5) * 0.24, x: 0, y: 0 };
     ubicar(G, e); G.enemigos.push(e); return e;
   }
@@ -256,7 +258,7 @@
       e.andar += dt * 8;
       if (e.rel <= 0) { if (d.salta) { G.ev.push({ t: 'salto', x: e.x, y: e.y }); e.s += 1.2; e.rel = 3.6; } else if (d.cria) { nacer(G, d.cria, e.r, Math.max(0, e.s - 0.3), 0.6); e.rel = 3; } else e.rel = 9; }
       e.s += e.vel * (e.lento > 0 ? e.f : 1) * (d.furia && e.hp < e.max / 2 ? 1.6 : 1) * dt; ubicar(G, e);
-      if (e.s >= via(G, e).largo) { e.muerto = true; G.vidas -= d.vidas || 1; G.ev.push({ t: 'entra', x: e.x, y: e.y }); }
+      if (e.s >= via(G, e).largo) { e.muerto = true; G.vidas -= (d.vidas || 1) - (d.jefe && cadaDiez(G.oleada) ? 2 : 0); G.ev.push({ t: 'entra', x: e.x, y: e.y }); }
     }
     if (G.vidas <= 0) { G.vidas = 0; G.fin = 'perdio'; G.enOleada = false; return; }
     for (const t of G.torres) {

@@ -420,6 +420,10 @@
           <select id="sel-calidad" class="campo chico" aria-label="Calidad visual"><option value="auto">Automática</option><option value="3">Alta</option><option value="2">Media</option><option value="1">Ahorro</option></select>
         </div>
         <div class="ajuste">
+          <span><strong>Uso de datos</strong><small id="datos-nota"></small></span>
+          <select id="sel-datos" class="campo chico" aria-label="Uso de datos"><option value="auto">Automático</option><option value="menos">Gastar menos</option><option value="todo">Bajar todo</option></select>
+        </div>
+        <div class="ajuste">
           <span><strong>Profundidad con el giro</strong><small>El fondo se mueve al inclinar el celular.</small></span>
           <button id="sw-giro" class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Profundidad con el giro"></button>
         </div>
@@ -508,6 +512,7 @@
 
   <script src="config.js"></script>
   <script src="util.js"></script>
+  <script src="iconos_juegos.js"></script>
   <script src="escena.js"></script>
   <script src="fondo.js"></script>
   <script src="efectos.js"></script>

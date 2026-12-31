@@ -1,6 +1,24 @@
 {
-  "actualizado": "2026-12-30",
+  "actualizado": "2026-12-31",
   "anuncios": [
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-31",
+      "titulo": "Versión 0.40: la app abre más rápido",
+      "texto": "La app se guarda en tu celular y solo baja lo que cambió, así gasta mucho menos con datos móviles. En Ajustes puedes elegir el uso de datos."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-31",
+      "titulo": "Juegos mejor balanceados",
+      "texto": "En Defensa de la Taberna, los jefes de las rondas 10, 20 y 30 son menos duros. En Gemas de Antrax los movimientos suben con la dificultad y ya no esperas al terminar un nivel."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2026-12-31",
+      "titulo": "Iconos nuevos en los juegos",
+      "texto": "Cada minijuego tiene ahora su propio dibujo."
+    },
     {
       "tipo": "novedad",
       "fecha": "2026-12-30",
