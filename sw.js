@@ -61,7 +61,7 @@ const BASE = {
   'aero.js': 'f2a758ff6977',
   'widgets.js': '6da326d5aaf5',
   'app.js': '31e7664d5ad6',
-  'festejo.js': 'd0152df4ac8b',
+  'festejo.js': 'd762b6a48e5e',
   'fonts/figtree.woff2': '85d7f36bea53',
   'fonts/grenze.woff2': '2ace36c4e036',
   'fonts/antrax-pixel.woff2': 'ec0ac115160d',

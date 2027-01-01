@@ -68,7 +68,7 @@
     }
     function textos() {
       const f = MEDIANOCHE - Date.now(), ya = f <= 0, p2 = (n) => String(n).padStart(2, '0'), s = Math.ceil(f / 1000);
-      if (ya !== antes) { tit.textContent = ya ? '¡Feliz Año Nuevo!' : 'Ya casi es Año Nuevo'; cuenta.classList.toggle('ya', ya); if (ya) cuenta.textContent = 'Gracias por compartir la aventura'; if (ya && antes === false && !quieto) for (let i = 0; i < 6; i++) lanzar(az(W * .1, W * .9), az(H * .06, H * .45)); antes = ya; }
+      if (ya !== antes) { tit.textContent = ya ? '¡Feliz Año Nuevo!' : 'Ya casi es Año Nuevo'; cuenta.classList.toggle('ya', ya); if (ya) cuenta.textContent = 'Salud, alegría y nuevas aventuras'; if (ya && antes === false && !quieto) for (let i = 0; i < 6; i++) lanzar(az(W * .1, W * .9), az(H * .06, H * .45)); antes = ya; }
       if (!ya) { const h = `${p2(Math.floor(s / 3600))}:${p2(Math.floor(s / 60) % 60)}:${p2(s % 60)}`; if (!cuenta.firstChild || !cuenta.lastChild.tagName) cuenta.replaceChildren(el('b', '', h), el('small', '', 'para la medianoche, hora del centro de México')); else cuenta.firstChild.textContent = h; }
     }
     medir(); textos(); const tt = setInterval(textos, 250); if (!quieto) raf = requestAnimationFrame(cuadro);
