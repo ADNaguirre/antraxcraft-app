@@ -13,6 +13,8 @@
     minecraft: { nombre: 'Minecraft Wiki', base: 'https://es.minecraft.wiki', pag: '/w/', api: '/api.php' },
     wikipedia: { nombre: 'Wikipedia', base: 'https://es.wikipedia.org', pag: '/wiki/', api: '/w/api.php' }
   };
+  const OFICIAL = 'https://antraxcraft.com/', esOficial = (u) => /^https:\/\/(www\.)?antraxcraft\.com(\/|$)/i.test(u || '');
+  const FAV_OFICIAL = { t: 'AntraxCraft', u: OFICIAL, c: '#5b3a86', i: 'inicio' };
   const FAV_INICIAL = [
     { t: 'Minecraft', u: 'https://es.minecraft.wiki/w/Minecraft_Wiki', c: '#4fa84a', i: 'pico' }, { t: 'Videos', u: 'antrax:videos', c: '#ff4d4d', i: 'jugar' },
     { t: 'Mods', u: 'antrax:mods', c: '#1bb866', i: 'capas' }, { t: 'Wikipedia', u: 'https://es.wikipedia.org/wiki/Wikipedia:Portada', c: '#7f8ba0', i: 'guia' }
@@ -51,6 +53,7 @@
     AX.guardar(cl('hist'), h.slice(0, MAX_HIST));
   }
   const favoritos = () => { const f = AX.leer(cl('fav'), null); return Array.isArray(f) ? f.map((x) => (/^https:\/\/(www\.youtube\.com|modrinth\.com)\/$/.test(x.u) ? FAV_INICIAL[/youtube/.test(x.u) ? 1 : 2] : x)) : FAV_INICIAL; };
+  const favVista = () => { const f = favoritos(); return f.some((x) => esOficial(x.u) && new URL(x.u).pathname === '/') ? f : [FAV_OFICIAL, ...f]; };
   const esFav = (u) => favoritos().some((f) => f.u === u);
   function alternarFav() { const p = actual(); if (!p || !p.url) { AX.toast('Abre una página para guardarla en favoritos.'); return; } const f = favoritos(); AX.guardar(cl('fav'), esFav(p.url) ? f.filter((x) => x.u !== p.url) : [...f, { t: (p.titulo || dominio(p.url)).slice(0, 40), u: p.url }].slice(-24)); AX.vibrar(10); AX.toast(esFav(p.url) ? 'Guardada en favoritos' : 'Quitada de favoritos'); barra(); }
 
@@ -70,12 +73,14 @@
     if (url === 'antrax:videos') return busqueda('', 'videos'); if (url === 'antrax:mods') return busqueda('', 'mods');
     const g = deBuscar(url) || esBuscador(url); if (g) return busqueda(g.q, g.donde);
     if (new URL(url).origin === location.origin) { AX.toast('Ya estás en la app de AntraxCraft.'); return null; }
+    if (esOficial(url)) { const x = new URL(url); return { tipo: 'web', ruta: x.pathname.replace(/(.)\/$/, '$1') + x.search, ancla: x.hash.slice(1), url: OFICIAL.slice(0, -1) + x.pathname + x.search, titulo: 'AntraxCraft' }; }
     const w = esWiki(url); if (w) return { tipo: 'lector', ...w, url, titulo: w.pagina.replace(/_/g, ' ') };
     const v = video(url); if (v) return { tipo: 'video', id: v, url, titulo: 'Video' };
     const m = /^https:\/\/modrinth\.com\/(?:mod|modpack|resourcepack|shader|datapack|plugin)\/([\w!@$()`.+,"\-']+)/.exec(url); if (m) return { tipo: 'mod', id: m[1], url, titulo: m[1] };
     return { tipo: CERRADOS.test(new URL(url).hostname) ? 'cerrado' : 'pagina', url, titulo: dominio(url) };
   }
-  function empezar() { pila = [{ tipo: 'inicio', titulo: 'Inicio' }]; pos = 0; }
+  // Al entrar al navegador lo primero es la página oficial. La ventana privada empieza en el buscador.
+  function empezar() { pila = [privado ? { tipo: 'inicio', titulo: 'Inicio' } : pagina(OFICIAL)]; pos = 0; }
   // Solo se usa si la persona lo pide en el menú; la app nunca sale por su cuenta.
   function abrirFuera(u) { if (confirm('Esto sale de AntraxCraft y abre el navegador de tu celular. ¿Continuar?')) window.open(u, '_blank', 'noopener,noreferrer'); }
 
@@ -90,6 +95,7 @@
     if (p.tipo === 'inicio') return pintarInicio(c);
     if (p.tipo === 'historial') return pintarHistorial(c);
     if (p.tipo === 'buscar') { if (p.q) anotar(p); return pintarBusqueda(c, p, v); }
+    if (p.tipo === 'web') return pintarOficial(c, p, v);
     if (p.tipo === 'lector') return pintarWiki(c, p, v);
     if (p.tipo === 'mod') return pintarMod(c, p, v);
     if (p.tipo === 'video') return pintarVideo(c, p, v);
@@ -173,6 +179,59 @@
     } cierra(); if (cod) out.push('</pre>'); return out.join('');
   }
 
+  // ----- Página oficial (antraxcraft.com): se ve con su propio diseño, sin programas, y no pide cuenta -----
+  // El servicio la trae con sus estilos. La última copia queda guardada: se ve al instante y también sin conexión.
+  const COPIAS = 'antraxcraft-web', memWeb = new Map(), llaveWeb = (r) => new URL('web-oficial/' + encodeURIComponent(r), location.href).href;
+  async function copia(k, d) {
+    if (d !== undefined) memWeb.set(k, d); else if (memWeb.has(k)) return memWeb.get(k);
+    try { const c = await caches.open(COPIAS); if (d !== undefined) { await c.put(llaveWeb(k), new Response(JSON.stringify(d))); return d; } const r = await c.match(llaveWeb(k)); return r ? await r.json() : null; } catch { return null; }
+  }
+  async function bajarOficial(ruta) {
+    const est = await copia('css'), r = await pedir(ANTRAX.apiPremios.replace(/\/+$/, '') + '/web', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ruta, css: est ? est.id : '' }) });
+    const j = await r.json(); if (!j.ok) return { motivo: j.motivo || 'red' };
+    const estilos = j.estilos || (est && est.id === j.css ? est.css : ''); if (j.estilos) await copia('css', { id: j.css, css: j.estilos });
+    const d = { html: j.html, css: estilos }; await copia('p' + ruta, { html: j.html }); return d;
+  }
+  async function pintarOficial(c, p, v) {
+    if (/^\/(soporte|admin)/.test(p.ruta)) { const s = p.ruta[1] === 's', k = tarjeta(p, s ? 'Para pedir ayuda usa Soporte, aquí mismo en la app.' : 'Esta parte es solo para el equipo y se abre en el navegador de tu celular o computadora.', true); if (s) k.insertBefore(boton('Ir a Soporte', 'btn-madera', () => Nav.ir('soporte')), k.lastChild); c.append(k); return; }
+    const vieja = await copia('p' + p.ruta), est = vieja && await copia('css'); if (v !== turno) return; let puesta = '';
+    if (vieja && est) { puesta = vieja.html + est.id; ponerOficial(c, p, vieja.html, est.css, v); }
+    else { c.append(el('p', 'vacio', 'Abriendo antraxcraft.com…')); cargando(true); }
+    let d; try { d = await bajarOficial(p.ruta); } catch { d = { motivo: navigator.onLine ? 'red' : 'sinred' }; }
+    if (v !== turno) return; cargando(false);
+    if (d.html) { const e = await copia('css'); if (v !== turno || puesta === d.html + (e || {}).id) return; if (!puesta || !marco || !marco.contentWindow || marco.contentWindow.scrollY < 40) ponerOficial(c, p, d.html, d.css, v); return; }
+    if (puesta) return;
+    c.replaceChildren(); const k = tarjeta(p, { no_existe: 'Esa página ya no existe.', sinred: 'No tienes conexión a internet.' }[d.motivo] || 'La página de AntraxCraft no respondió.'); k.append(boton('Ir al buscador', 'btn-vidrio', () => irA('inicio'))); c.append(k);
+  }
+  const CSS_OFICIAL = 'html{scroll-behavior:auto!important;scrollbar-width:none}html::-webkit-scrollbar{display:none}.skip-link,.beam [aria-haspopup=dialog],.warp,dialog{display:none!important}@media(max-height:690px){.gate-view,.hero-still{min-height:690px!important}}';
+  function ponerOficial(c, p, html, css, v) {
+    const doc = new DOMParser().parseFromString(html, 'text/html'); p.titulo = (doc.title || 'AntraxCraft').replace(/^ANTRAXCRAFT\s*\|\s*/i, '').replace(/\s*\|\s*ANTRAXCRAFT.*$/i, '').slice(0, 90); barra(); anotar(p);
+    doc.querySelectorAll('script,style,link,meta,base,iframe,object,embed,noscript,template,title').forEach((n) => n.remove());
+    for (const n of doc.querySelectorAll('*')) for (const a of [...n.attributes]) if (/^on|^(action|formaction|target|ping|nonce|srcdoc)$/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*(javascript|data|vbscript):/i.test(a.value))) n.removeAttribute(a.name);
+    estadoOficial(doc);
+    const sube = marco ? 0 : null; quitarMarco(); c.replaceChildren(); marco = el('iframe', 'nv-marco'); marco.title = 'Página de AntraxCraft'; marco.setAttribute('sandbox', 'allow-same-origin'); marco.referrerPolicy = 'no-referrer'; const m = marco;
+    m.srcdoc = `<!doctype html><html lang="es-MX" class="${doc.documentElement.className.replace(/[^\w -]/g, '')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src https: data:;style-src 'unsafe-inline';font-src data:"><base href="${OFICIAL}"><style>${css.replace(/<\/style/gi, '')}</style><style>${CSS_OFICIAL}</style></head>${doc.body.outerHTML}</html>`;
+    m.addEventListener('load', () => {
+      const dc = m.contentDocument; if (!dc || v !== turno) return; const ir = (id) => { const t = id && dc.getElementById(id); if (t) t.scrollIntoView({ block: 'start', behavior: AX.reducido() ? 'auto' : 'smooth' }); return !!t; };
+      dc.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest('button'), a = e.target.closest && e.target.closest('a[href]');
+        if (b) { const g = b.hasAttribute('aria-pressed') && b.parentElement; if (b.getAttribute('aria-haspopup')) { AX.vibrar(5); ir('mundo'); } else if (g) { const n = b.textContent.trim(); AX.vibrar(5); abrir(OFICIAL + 'noticias' + (/^tod[ao]s/i.test(n) ? '' : '?categoria=' + encodeURIComponent(n))); } return; }
+        if (!a) return; e.preventDefault(); AX.vibrar(5); let u; try { u = new URL(a.getAttribute('href'), OFICIAL.slice(0, -1) + p.ruta); } catch { return; }
+        if (esOficial(u.href) && u.hash && u.pathname + u.search === p.ruta && ir(decodeURIComponent(u.hash.slice(1)))) return;
+        if (/\.(exe|msi|zip|jar)$/i.test(u.pathname)) { AX.toast('El launcher es para Windows. Descárgalo desde tu computadora en antraxcraft.com.'); return; }
+        if (CERRADOS.test(u.hostname)) { abrirFuera(u.href); return; }
+        abrir(u.href);
+      });
+      if (p.ancla && sube === null) { const t = dc.getElementById(p.ancla); if (t) t.scrollIntoView(); }
+    });
+    c.append(m);
+  }
+  // La página consulta el servidor con un programa; aquí se llena con lo que la app ya sabe. Si no hay dato, se quita el cartel.
+  function estadoOficial(doc) {
+    const caja = doc.querySelector('.status-strip'); if (!caja) return; const e = AX.servidor; if (!e) { (caja.closest('.status-shell') || caja).remove(); return; }
+    for (const d of caja.children) { const s = d.querySelector('small'), b = d.querySelector('strong'); if (!s || !b) continue; const k = s.textContent.toUpperCase(); let x = null; if (k.includes('ESTADO')) x = e.enLinea ? 'En línea' : 'Apagado'; else if (k.includes('JUGADORES')) x = e.enLinea ? `${e.jugadores} / ${e.max}` : '0'; else if (k.includes('CONSULTA')) x = new Date(e.t).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }); if (x === null) continue; const i = b.querySelector('i'); if (i) i.className = 'status-dot ' + (e.enLinea ? 'online' : 'offline'); b.replaceChildren(...(i ? [i] : []), x); }
+  }
+
   // ----- Página de inicio -----
   function campoBuscar(valor, donde) {
     const f = el('form', 'nv-buscar'); const i = el('input', 'campo'); i.type = 'search'; i.enterKeyHint = 'go'; i.placeholder = 'Busca o escribe una dirección'; i.setAttribute('aria-label', 'Buscar o escribir una dirección'); i.value = valor || ''; i.autocapitalize = 'off'; i.spellcheck = false;
@@ -193,7 +252,7 @@
     const h = el('div', 'nv-hero'); h.append(el('h2', '', privado ? 'Ventana privada' : 'Navegador'), el('p', '', privado ? 'Lo que veas aquí no se guarda en tu historial. Al salir de la ventana privada se olvida todo.' : 'Busca y lee páginas, videos y mods sin salir de AntraxCraft.'), campoBuscar(), selectorDonde()); c.append(h);
     if (privado) { c.append(boton('Salir de la ventana privada', 'btn-vidrio', () => cambiarPrivado(false))); return; }
     const fav = el('section', 'panel'); fav.append(el('h3', '', 'Favoritos')); const g = el('div', 'nv-favs');
-    for (const x of favoritos()) { const b = boton('', 'nv-fav', () => abrir(x.u)), l = el('span', 'nv-letra', x.i ? '' : (x.t[0] || '?').toUpperCase()); if (x.i) l.append(icono(x.i, 26)); l.style.background = x.c || colorDe(x.u); b.append(l, el('span', '', x.t)); g.append(b); }
+    for (const x of favVista()) { const b = boton('', 'nv-fav', () => abrir(x.u)), l = el('span', 'nv-letra', x.i ? '' : (x.t[0] || '?').toUpperCase()); if (x.i) l.append(icono(x.i, 26)); l.style.background = x.c || colorDe(x.u); b.append(l, el('span', '', x.t)); g.append(b); }
     if (!g.childElementCount) fav.append(el('p', 'panel-sub', 'Guarda una página con la estrella de abajo y aparecerá aquí.')); fav.append(g); c.append(fav);
     const p = el('section', 'panel'), hs = historial().slice(0, 4); p.append(el('h3', '', 'Historial'));
     if (!guardaHist()) p.append(el('p', 'panel-sub', 'El historial está apagado: no se guarda lo que visitas.'));
@@ -303,12 +362,12 @@ body.generico{padding-top:12px}body.generico img{display:block;margin:16px auto;
     const cab = el('div', 'nv-cab'), dir = boton('', 'nv-dir', editarDir, 'Buscar o escribir una dirección'); dir.id = 'nv-dir';
     const x = boton('', 'icono-btn', () => { AX.vibrar(6); Nav.cerrarNavegador(base); }, 'Cerrar el navegador'), m = boton('', 'icono-btn', menu, 'Opciones del navegador'); x.append(icono('cerrar', 20)); m.append(icono('mas', 22)); cab.append(x, dir, m);
     const carga = el('div', 'nv-carga'); carga.id = 'nv-carga'; carga.hidden = true; const cu = el('div', 'nv-cuerpo'); cu.id = 'nv-cuerpo';
-    const pie = el('div', 'nv-pie'); for (const [id, ic, et, f] of [['atras', 'volver', 'Atrás', () => history.back()], ['ade', 'adelante', 'Adelante', () => history.forward()], ['casa', 'inicio', 'Página de inicio', () => { if ((actual() || {}).tipo !== 'inicio') irA('inicio'); }], ['fav', 'novedad', 'Guardar en favoritos', alternarFav], ['his', 'historial', 'Historial', () => { if ((actual() || {}).tipo !== 'historial') irA('historial'); }]]) { const b = boton('', 'nv-btn', () => { AX.vibrar(5); f(); }, et); b.id = 'nv-' + id; b.append(icono(ic, 23)); pie.append(b); }
+    const pie = el('div', 'nv-pie'); for (const [id, ic, et, f] of [['atras', 'volver', 'Atrás', () => history.back()], ['ade', 'adelante', 'Adelante', () => history.forward()], ['casa', 'inicio', 'Buscador y favoritos', () => { if ((actual() || {}).tipo !== 'inicio') irA('inicio'); }], ['fav', 'novedad', 'Guardar en favoritos', alternarFav], ['his', 'historial', 'Historial', () => { if ((actual() || {}).tipo !== 'historial') irA('historial'); }]]) { const b = boton('', 'nv-btn', () => { AX.vibrar(5); f(); }, et); b.id = 'nv-' + id; b.append(icono(ic, 23)); pie.append(b); }
     r.append(cab, carga, cu, pie);
   }
   function barra() {
     const p = actual() || {}, d = $('nv-dir'); d.replaceChildren(icono(privado ? 'privado' : p.url ? 'bloqueo' : 'lupa', 16), el('span', '', p.tipo === 'buscar' ? p.q || p.titulo : p.url ? dominio(p.url) + (p.titulo && p.titulo !== dominio(p.url) ? '  ' + p.titulo : '') : privado ? 'Ventana privada' : 'Busca o escribe una dirección'));
-    $('nv-raiz').classList.toggle('privado', privado); $('nv-raiz').classList.toggle('con-pagina', ['lector', 'mod', 'pagina'].includes(p.tipo));
+    $('nv-raiz').classList.toggle('privado', privado); $('nv-raiz').classList.toggle('con-pagina', ['lector', 'mod', 'pagina', 'web'].includes(p.tipo));
     $('nv-fav').classList.toggle('si', !!p.url && esFav(p.url)); $('nv-fav').setAttribute('aria-pressed', String(!!p.url && esFav(p.url))); $('nv-fav').disabled = !p.url; $('nv-ade').disabled = pos >= pila.length - 1;
   }
   function editarDir() {
@@ -337,7 +396,7 @@ body.generico{padding-top:12px}body.generico img{display:block;margin:16px auto;
   function alMostrar(nombre) {
     if (nombre !== 'navegador') { if (marco || turno) { turno++; quitarMarco(); if (montado) $('nv-cuerpo').replaceChildren(); } if (privado) { privado = false; pila = []; pos = -1; } return; }
     if (pos < 0) empezar(); const s = history.state || {};
-    if (s.app === 'navegador' && s.nav === undefined) { pila = [llega || pila[pos]]; pos = 0; base = Math.max(0, (s.d || 1) - 1); history.replaceState({ ...s, nav: 0 }, ''); } else if (s.app === 'navegador' && pila[s.nav]) pos = s.nav;
+    if (s.app === 'navegador' && s.nav === undefined) { if (llega) { pila = [llega]; pos = 0; } else empezar(); base = Math.max(0, (s.d || 1) - 1); history.replaceState({ ...s, nav: 0 }, ''); } else if (s.app === 'navegador' && pila[s.nav]) pos = s.nav;
     llega = null;
     mostrarPagina();
   }

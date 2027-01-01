@@ -1,8 +1,13 @@
-# AntraxCraft App v0.41.0
+# AntraxCraft App v0.41.2
 
 ## Antes de publicar cualquier cambio
 
 Corre `python3 herramientas/version.py`. Escribe en `sw.js` la huella de cada archivo; si no se corre, los celulares que ya tienen la app no reciben el cambio.
+
+## Novedades de la 0.41.2
+
+- **El navegador empieza en antraxcraft.com** (`pintarOficial` en `navegador.js`), con su propio diseño y sin cuenta. El sitio no permite marcos (`X-Frame-Options: DENY`), así que el servicio la trae por `POST /web` (solo esas direcciones, sin programas, con estilos y letras incluidos) y se muestra en un cuadro sin permisos. Por eso el mapa interactivo no abre aquí: su botón lleva a la sección del mundo.
+- El cartel de estado de la página se llena con el dato que la app ya consultó. La última copia queda en el celular. Hay que publicar el servicio antes que la app.
 
 ## Novedades de la 0.41.0
 
