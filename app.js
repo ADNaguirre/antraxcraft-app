@@ -287,6 +287,7 @@
 
   function pintarWidgetServidor(e) {
     $('eb-servidor').className = 'eb-punto' + (e ? (e.enLinea ? ' on' : ' off') : '');
+    AX.servidor = e ? { ...e, t: Date.now() } : null;
     if (window.Widgets) Widgets.dato('servidor', e || { error: true });
   }
   let consultando = false;

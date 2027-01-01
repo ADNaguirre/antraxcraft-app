@@ -1,6 +1,12 @@
 {
-  "actualizado": "2026-12-31",
+  "actualizado": "2027-01-01",
   "anuncios": [
+    {
+      "tipo": "novedad",
+      "fecha": "2027-01-01",
+      "titulo": "La página de AntraxCraft, dentro de la app",
+      "texto": "Al abrir el Navegador lo primero que ves es antraxcraft.com, con sus noticias, biomas y jefes. No necesitas cuenta. Con el botón de la casita vas al buscador y a tus favoritos."
+    },
     {
       "tipo": "novedad",
       "fecha": "2026-12-31",
