@@ -20,6 +20,7 @@
     { id: 'contactos', nombre: 'Contactos' }, { id: 'navegador', nombre: 'Navegador' }, { id: 'ranking', nombre: 'Ranking' }, { id: 'comunidad', nombre: 'Comunidad' },
     { id: 'misiones', nombre: 'Misiones' }, { id: 'tienda', nombre: 'Tienda' }, { id: 'staff', nombre: 'Staff (solo equipo)' },
     { id: 'cuenta', nombre: 'Perfil' }, { id: 'guia', nombre: 'Guía' }, { id: 'soporte', nombre: 'Soporte' }, { id: 'discord', nombre: 'Discord' }, { id: 'facebook', nombre: 'Facebook' },
+    { id: 'referidos', nombre: 'Invita amigos' },
     { id: 'ajustes', nombre: 'Ajustes', fija: true },
     ...Juegos.todos.map((j) => ({ id: j.id, nombre: j.nombre, juego: true }))   // accesos directos a juegos: se eligen aparte
   ];

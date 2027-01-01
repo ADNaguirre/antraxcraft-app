@@ -229,7 +229,7 @@
     // Al abrir la app: solo si no viene de una notificación, de un enlace de instalación o de una pantalla guardada.
     alIniciar() {
       const q = new URLSearchParams(location.search);
-      if (!AX.leer('bloqueo', true) || q.has('i') || q.has('ir') || location.hash || (history.state && history.state.app) || document.body.classList.contains('en-bienvenida')) return;
+      if (!AX.leer('bloqueo', true) || q.has('i') || q.has('invita') || q.has('ir') || location.hash || (history.state && history.state.app) || document.body.classList.contains('en-bienvenida')) return;
       bloquear();
     }
   };
