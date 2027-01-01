@@ -12,7 +12,7 @@ const BASE = {
   'cartas.css': 'cb6fcd45129d',
   'norte.css': '22a407908f82',
   'cubos.css': '56fd9273e324',
-  'config.js': '3407900fd934',
+  'config.js': '1610019f1cb8',
   'util.js': '9b5d885df61c',
   'iconos_juegos.js': '27c620c23892',
   'escena.js': '65afa7ec0788',
