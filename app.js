@@ -710,7 +710,7 @@
     let recargado = false;
     // Cuando una versión nueva toma el control, recarga una sola vez para mostrarla.
     // Si estás jugando o escribiendo, espera a que vuelvas al inicio o salgas de la app.
-    const libre = () => document.hidden || (vistaActual === 'casa' && !document.body.classList.contains('en-juego') && !document.querySelector('.modal-velo'));
+    const libre = () => document.hidden || (vistaActual === 'casa' && !document.body.classList.contains('en-juego') && !document.querySelector('.modal-velo, .festejo'));
     const recargar = () => { if (recargado) return; if (libre()) { recargado = true; location.reload(); } else setTimeout(recargar, 1500); };
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (tuvoControl) recargar(); });
     // Se registra cuando la app ya abrió, para no competir por la conexión.
