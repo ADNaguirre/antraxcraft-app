@@ -5,14 +5,14 @@
 // Las listas las escribe herramientas/version.py. No editarlas a mano.
 // <huellas>
 const BASE = {
-  'index.html': '9ab136bb8223',
+  'index.html': '55b1abc661d9',
   'styles.css': 'bce27927e7d2',
   'aero.css': 'badb3cad3665',
-  'nuevo.css': '66c6ed2099eb',
+  'nuevo.css': '50a439ebe80a',
   'cartas.css': 'cb6fcd45129d',
   'norte.css': '22a407908f82',
   'cubos.css': '56fd9273e324',
-  'config.js': '229e3f70c818',
+  'config.js': 'e6b0fc76245a',
   'util.js': '9b5d885df61c',
   'iconos_juegos.js': '27c620c23892',
   'escena.js': '65afa7ec0788',
@@ -60,7 +60,8 @@ const BASE = {
   'personal.js': '9978f54fc05a',
   'aero.js': 'f2a758ff6977',
   'widgets.js': '6da326d5aaf5',
-  'app.js': 'bef833f2c63e',
+  'app.js': '31e7664d5ad6',
+  'festejo.js': 'd0152df4ac8b',
   'fonts/figtree.woff2': '85d7f36bea53',
   'fonts/grenze.woff2': '2ace36c4e036',
   'fonts/antrax-pixel.woff2': 'ec0ac115160d',
