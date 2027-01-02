@@ -755,6 +755,7 @@
 
   // ---------- Marco común ----------
   const LISTA = [
+    { id: 'torre', nombre: 'La Torre de Antrax', desc: 'Tycoon en 3D: construye una torre de negocios piso por piso, contrata gente, atiende visitantes y múdate a otros mundos.', crear: (c, m) => TorreAntrax.crear(c, m), mejor: () => TorreAntrax.mejor() },
     { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe 29 bloques, de tierra a obsidiana, y mejora tu equipo. Es un juego largo.', crear: juegoMina, mejor: () => { const m = AX.leer('mina2', null); if (!m) return 'Sin jugar'; const d = Object.keys(m.rot || {}).filter((k) => m.rot[k] > 0).length; return `${d} de 29 bloques, ${AX.formato(m.total)} minerales`; } },
     { id: 'memoria', nombre: 'Memoria de Antrax', desc: 'Encuentra las parejas en 12 niveles. Cada uno trae más cartas y menos margen de error.', crear: (c, m) => MemoriaAntrax.crear(c, m), mejor: () => { const p = MemoriaAntrax.progreso(); return p.sup ? `Nivel ${p.sup} superado, ${MemoriaAntrax.totalEstrellas()} estrellas` : 'Sin jugar'; } },
     { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Cuatro mundos, jefes, combos y mejoras permanentes. Atrapa gemas, esquiva peligros y abre cada mundo.', crear: (c, m) => Atrapagemas.crear(c, m), mejor: () => Atrapagemas.mejor() },
@@ -767,8 +768,7 @@
     { id: 'pesca', nombre: 'Pesca de Antrax', desc: 'Lanza la caña en seis lugares, pelea con 24 especies y llena tu acuario con las más raras.', crear: (c, m) => PescaAntrax.crear(c, m), mejor: () => PescaAntrax.mejor() },
     { id: 'norte', nombre: 'Antraxheim', desc: 'Come, explora de día, mejora tu refugio y aguanta la noche como guerrero, mago o ambos. Invoca al guardián y véncelo.', crear: (c, m) => TierrasNorte.crear(c, m), mejor: () => TierrasNorte.mejor() },
     { id: 'caldero', nombre: 'Caldero de Antrax', desc: 'Deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Llega al huevo de dragón sin pasar la línea.', crear: (c, m) => CalderoAntrax.crear(c, m), mejor: () => CalderoAntrax.mejor() },
-    { id: 'montacargas', nombre: 'El Montacargas', desc: 'Sube a la gente de la mina y cierra la reja antes de que entre un impostor. Tú eliges cuánto miedo quieres.', crear: (c, m) => Montacargas.crear(c, m), mejor: () => Montacargas.mejor() },
-    { id: 'torre', nombre: 'La Torre de Antrax', desc: 'Tycoon en 3D: construye una torre de negocios piso por piso, contrata gente, atiende visitantes y múdate a otros mundos.', crear: (c, m) => TorreAntrax.crear(c, m), mejor: () => TorreAntrax.mejor() }
+    { id: 'montacargas', nombre: 'El Montacargas', desc: 'Sube a la gente de la mina y cierra la reja antes de que entre un impostor. Tú eliges cuánto miedo quieres.', crear: (c, m) => Montacargas.crear(c, m), mejor: () => Montacargas.mejor() }
   ];
 
   // Cartas vive en su propia pantalla (tiene cuenta, sobres y mesas), pero se muestra y se abre como un juego más.

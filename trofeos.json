@@ -13,6 +13,7 @@
   "Antraxheim",
   "Caldero de Antrax",
   "El Montacargas",
+  "La Torre de Antrax",
   "Cartas de Antrax",
   "Constancia",
   "Comunidad"
@@ -995,6 +996,15 @@
    "meta": 200
   },
   {
+   "id": "corredor_jefe",
+   "grupo": "Carrera de Antrax",
+   "tipo": "logro",
+   "nombre": "Cazajefes",
+   "desc": "Vence a un jefe en la carrera.",
+   "stat": "jefesCorredor",
+   "meta": 1
+  },
+  {
    "id": "forja_100",
    "grupo": "Forja de Antrax",
    "tipo": "trofeo",
@@ -1178,8 +1188,8 @@
    "id": "pesca_esp_16",
    "grupo": "Pesca de Antrax",
    "tipo": "trofeo",
-   "nombre": "Acuario completo",
-   "desc": "Descubre las 16 especies de peces.",
+   "nombre": "Gran acuario",
+   "desc": "Descubre 16 especies de peces.",
    "stat": "especiesPesca",
    "meta": 16,
    "nivel": 5,
@@ -1192,6 +1202,15 @@
     }
    ],
    "premio": "1 × Barco Coca"
+  },
+  {
+   "id": "pesca_esp_24",
+   "grupo": "Pesca de Antrax",
+   "tipo": "logro",
+   "nombre": "Todos los mares",
+   "desc": "Descubre las 24 especies de peces.",
+   "stat": "especiesPesca",
+   "meta": 24
   },
   {
    "id": "norte_noche_1",
@@ -1522,6 +1541,133 @@
    "desc": "Descubre los 16 impostores.",
    "stat": "albumMonta",
    "meta": 16
+  },
+  {
+   "id": "torre_5",
+   "grupo": "La Torre de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Con buenos cimientos",
+   "desc": "Construye 5 negocios en tu torre.",
+   "stat": "pisosTorre",
+   "meta": 5,
+   "nivel": 1,
+   "minMin": 10,
+   "items": [
+    {
+     "id": "minecraft:bread",
+     "n": 16,
+     "nombre": "Pan"
+    }
+   ],
+   "premio": "16 × Pan"
+  },
+  {
+   "id": "torre_8",
+   "grupo": "La Torre de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Edificio de moda",
+   "desc": "Construye 8 negocios en una misma torre.",
+   "stat": "pisosTorre",
+   "meta": 8,
+   "nivel": 2,
+   "minMin": 60,
+   "items": [
+    {
+     "id": "minecraft:gold_ingot",
+     "n": 8,
+     "nombre": "Lingote de oro"
+    }
+   ],
+   "premio": "8 × Lingote de oro"
+  },
+  {
+   "id": "torre_250",
+   "grupo": "La Torre de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Anfitrión de primera",
+   "desc": "Lleva a 250 visitantes en el elevador.",
+   "stat": "visitasTorre",
+   "meta": 250,
+   "nivel": 3,
+   "minMin": 180,
+   "items": [
+    {
+     "id": "travelersbackpack:pumpkin",
+     "n": 1,
+     "nombre": "Mochila de calabaza"
+    }
+   ],
+   "premio": "1 × Mochila de calabaza"
+  },
+  {
+   "id": "torre_nether",
+   "grupo": "La Torre de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Negocios al rojo vivo",
+   "desc": "Múdate hasta el mundo del Nether.",
+   "stat": "mundosTorre",
+   "meta": 4,
+   "nivel": 4,
+   "minMin": 480,
+   "items": [
+    {
+     "id": "ironchest:diamond_chest",
+     "n": 1,
+     "nombre": "Cofre de diamante"
+    }
+   ],
+   "premio": "1 × Cofre de diamante"
+  },
+  {
+   "id": "torre_end",
+   "grupo": "La Torre de Antrax",
+   "tipo": "trofeo",
+   "nombre": "Magnate de AntraxCraft",
+   "desc": "Múdate hasta El End, el último mundo.",
+   "stat": "mundosTorre",
+   "meta": 5,
+   "nivel": 5,
+   "minMin": 1200,
+   "items": [
+    {
+     "id": "minecraft:gold_block",
+     "n": 8,
+     "nombre": "Bloque de oro"
+    },
+    {
+     "id": "minecraft:diamond_block",
+     "n": 2,
+     "nombre": "Bloque de diamante"
+    }
+   ],
+   "premio": "8 × Bloque de oro, 2 × Bloque de diamante"
+  },
+  {
+   "id": "torre_gente_12",
+   "grupo": "La Torre de Antrax",
+   "tipo": "logro",
+   "nombre": "Buen jefe",
+   "desc": "Ten 12 trabajadores distintos.",
+   "stat": "genteTorre",
+   "meta": 12
+  },
+  {
+   "id": "torre_gente_36",
+   "grupo": "La Torre de Antrax",
+   "tipo": "logro",
+   "nombre": "Todos contratados",
+   "desc": "Encuentra a los 36 trabajadores.",
+   "stat": "genteTorre",
+   "meta": 36
+  },
+  {
+   "id": "torre_feliz_25",
+   "grupo": "La Torre de Antrax",
+   "tipo": "logro",
+   "nombre": "Ritmo de fiesta",
+   "desc": "Llega 25 veces a la Hora feliz.",
+   "stat": "felizTorre",
+   "meta": 25
   },
   {
    "id": "sobres_10",
