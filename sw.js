@@ -48,7 +48,7 @@ const BASE = {
   'montacargas.js': '4d881a70a63f',
   'torre_motor.js': 'e8f2e1188046',
   'torre_arte.js': '463245ca979a',
-  'torre.js': '5b6de4f0671d',
+  'torre.js': 'fc8f7d542294',
   'duelo.js': '2241d5a541a6',
   'cartas.js': '0552c023ffc9',
   'staff.js': 'fa66402b463a',
