@@ -5,7 +5,7 @@
   const W = 96, H = 60;
 
   // ---------- Portadas: cada juego tiene su escena, dibujada una vez y guardada como imagen ----------
-  const TONO = { mina: '#46d6e0', memoria: '#a07bff', atrapa: '#4be08a', candy: '#ff5a76', trivia: '#ffb347', ninja: '#ff6b5e', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', montacargas: '#ff8a4a', cartas: '#8f6bff' };
+  const TONO = { mina: '#46d6e0', memoria: '#a07bff', atrapa: '#4be08a', candy: '#ff5a76', trivia: '#ffb347', ninja: '#ff6b5e', defensa: '#ff9d4d', corredor: '#5cd6ff', forja: '#ff7a3d', pesca: '#46a0ff', norte: '#6ff0c8', caldero: '#c66bff', montacargas: '#ff8a4a', torre: '#ffcf4a', cartas: '#8f6bff' };
   const GEMA = ['..XXXX..', '.XabbcX.', 'XabbbbcX', 'XaabbccX', '.XaabcX.', '..XacX..', '...XX...'];
   function pintor(g) {
     const r = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
@@ -71,7 +71,7 @@
   const desde = (n, o) => { const r = n.getBoundingClientRect(); chispas(r.left + r.width / 2, r.top + r.height / 2, o); };
 
   // ---------- Ambiente de los juegos: partículas lentas con el color de cada uno ----------
-  const AMB = { mina: ['#46d6e0', 1, .2], memoria: ['#a07bff', -1, .3], atrapa: ['#a8f0c4', 1, .3], candy: ['#ff8aa0', -1, .3], trivia: ['#ffcf8a', -1, .22], ninja: ['#7ff2ff', 1, .4], defensa: ['#ff9d4d', -1, .4], corredor: ['#c4f0ff', 1, .7], forja: ['#ff8a3a', -1, .8], pesca: ['#a8d8ff', -1, .5], norte: ['#dff6ff', 1, .35], caldero: ['#d9a0ff', -1, .5], montacargas: ['#ffb070', -1, .25], cartas: ['#c2b0ff', -1, .3] };
+  const AMB = { mina: ['#46d6e0', 1, .2], memoria: ['#a07bff', -1, .3], atrapa: ['#a8f0c4', 1, .3], candy: ['#ff8aa0', -1, .3], trivia: ['#ffcf8a', -1, .22], ninja: ['#7ff2ff', 1, .4], defensa: ['#ff9d4d', -1, .4], corredor: ['#c4f0ff', 1, .7], forja: ['#ff8a3a', -1, .8], pesca: ['#a8d8ff', -1, .5], norte: ['#dff6ff', 1, .35], caldero: ['#d9a0ff', -1, .5], montacargas: ['#ffb070', -1, .25], torre: ['#ffe08a', -1, .3], cartas: ['#c2b0ff', -1, .3] };
   function ambiente(cont, id) {
     cont.style.setProperty('--portada', `url("${portada(id)}")`); cont.style.setProperty('--tv', TONO[id]); if (AX.reducido() || (window.Aero && Aero.nivel() === 1)) return;
     const c = el('canvas', 'fx-ambiente'); c.setAttribute('aria-hidden', 'true'); cont.prepend(c); const g = c.getContext('2d'), [col, dir, vel] = AMB[id] || AMB.mina; const ps = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), s: 2 + Math.random() * 5, f: Math.random() * 6 })); let a0 = 0;

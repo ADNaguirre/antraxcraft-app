@@ -75,7 +75,7 @@
 
   // 0.39: todos empiezan de cero. La primera vez que se abre esta versión se quita el progreso de juegos y trofeos del celular
   // (queda una copia en "antes39"). Cuenta, ajustes, fondos y gadgets no se tocan. EPOCA va igual en el servicio.
-  const EPOCA = 39, DE_JUEGO = /^(stats|statsServidor|trofeosVistos|racha\.mejor|cos|mina2|memoria3|atrapa2|candy2|trivia2|defensa2|corredor2|forja2|pesca|norte|caldero|montacargas|mejor\..+|cartas\.partida\..+)$/;
+  const EPOCA = 39, DE_JUEGO = /^(stats|statsServidor|trofeosVistos|racha\.mejor|cos|mina2|memoria3|atrapa2|candy2|trivia2|defensa2|corredor2|forja2|pesca|norte|caldero|montacargas|torre|mejor\..+|cartas\.partida\..+)$/;
   try {
     if (Number(localStorage.getItem(PREFIJO + 'epoca')) !== EPOCA) {
       const copia = {}, quitar = [];

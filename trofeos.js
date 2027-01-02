@@ -33,6 +33,7 @@
       ...(window.TierrasNorte ? TierrasNorte.resumen() : {}),
       ...(window.CalderoAntrax ? CalderoAntrax.resumen() : {}),
       ...(window.Montacargas ? Montacargas.resumen() : {}),
+      ...(window.TorreAntrax ? TorreAntrax.resumen() : {}),
       ...AX.leer('statsServidor', {}),              // cifras que fija el servicio (fotos, votos, encuestas...)
       racha_mejor: AX.leer('racha.mejor', 0) || 0      // la fija el servicio; aquí solo se muestra
     };
