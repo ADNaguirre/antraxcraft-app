@@ -1,8 +1,17 @@
-# AntraxCraft App v0.41.2
+# AntraxCraft App v0.42.0
 
 ## Antes de publicar cualquier cambio
 
 Corre `python3 herramientas/version.py`. Escribe en `sw.js` la huella de cada archivo; si no se corre, los celulares que ya tienen la app no reciben el cambio.
+
+## Novedades de la 0.42.0
+
+- **Motor 3D propio** (`voxel.js`, WebGL sin bibliotecas): bloques, personajes, letreros, luz y niebla, con texturas de 16 × 16 dibujadas aquí. `juegos3d.js` y `juegos3d.css` ponen la pantalla, la música y los menús que comparten los tres juegos. La calidad baja sola si el celular va lento. Sin WebGL el juego avisa en lugar de fallar.
+- **La Torre de Antrax** (tycoon nuevo): reglas en `torre_motor.js` (sin pantalla, se prueba en Node), bloques y personajes en `torre_arte.js` y pantalla en `torre.js`. 12 negocios, 36 trabajadores, 54 planos, misiones, Hora feliz, elevador con visitantes, cinco sucesos, cinco mundos, estrellas, ocho talentos y ganancias sin jugar. Se guarda en `antrax.torre`.
+- **Carrera de Antrax** rehecha: seis mundos, agacharse, saltar y espada, cinco enemigos, tres jefes, poderes, ocho mejoras, ocho personajes y misiones en serie. Las monedas que ya se tenían se pueden gastar. Reglas en `corredor_motor.js`.
+- **Pesca de Antrax** rehecha: 24 especies con dibujo de píxeles (`pesca_peces.js`), seis lugares, seis cañas, tres carnadas, pelea con el pez, cofres, encargos, álbum y acuario que da monedas.
+- 5 trofeos y 5 logros nuevos: 85 trofeos y 50 logros. Las cifras nuevas (`pisosTorre`, `visitasTorre`, `mundosTorre`, `genteTorre`, `felizTorre`, `jefesCorredor`) tienen su tope en `LIMITES` del servicio, que se publica ANTES que la app.
+- Portadas de estos tres juegos: fotos del propio juego en `img/portada-*.webp`. Se quitó el saludo de Año Nuevo.
 
 ## Novedades de la 0.41.2
 

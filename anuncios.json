@@ -1,6 +1,36 @@
 {
-  "actualizado": "2026-12-31",
+  "actualizado": "2027-01-02",
   "anuncios": [
+    {
+      "tipo": "novedad",
+      "fecha": "2027-01-02",
+      "titulo": "Juego nuevo: La Torre de Antrax",
+      "texto": "Un tycoon en 3D. Empieza con una panadería y construye una torre de 12 negocios, piso por piso. Contrata gente, lleva visitantes en el elevador y múdate a otros mundos. Tu torre gana monedas aunque no estés jugando."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2027-01-02",
+      "titulo": "36 trabajadores para tu torre",
+      "texto": "Abre cofres con esmeraldas y encuentra aprendices, expertos y leyendas. Cada leyenda cambia una regla de toda la torre. También hay zombis que trepan, un dragón dorado y un mercader de paso."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2027-01-02",
+      "titulo": "La Carrera de Antrax, rehecha en 3D",
+      "texto": "Salta, agáchate y usa la espada. Hay seis mundos, cinco enemigos y tres jefes. Tus monedas ya sirven: compra mejoras y personajes en la tienda."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2027-01-02",
+      "titulo": "Pesca nueva con 24 especies",
+      "texto": "Los peces ahora tienen dibujos de píxeles al estilo del juego. Pelea para sacarlos en seis lugares, mejora tu caña, cumple encargos y llena un acuario que da monedas."
+    },
+    {
+      "tipo": "novedad",
+      "fecha": "2027-01-02",
+      "titulo": "Trofeos de La Torre de Antrax",
+      "texto": "Hay 5 trofeos nuevos con premios que llegan a tu Buzón: pan, oro, una mochila de calabaza, un cofre de diamante y bloques de oro y diamante."
+    },
     {
       "tipo": "novedad",
       "fecha": "2026-12-31",

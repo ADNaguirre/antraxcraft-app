@@ -755,6 +755,7 @@
 
   // ---------- Marco común ----------
   const LISTA = [
+    { id: 'torre', nombre: 'La Torre de Antrax', desc: 'Tycoon en 3D: construye una torre de negocios piso por piso, contrata gente, atiende visitantes y múdate a otros mundos.', crear: (c, m) => TorreAntrax.crear(c, m), mejor: () => TorreAntrax.mejor() },
     { id: 'mina', nombre: 'Mina de Antrax', desc: 'Rompe 29 bloques, de tierra a obsidiana, y mejora tu equipo. Es un juego largo.', crear: juegoMina, mejor: () => { const m = AX.leer('mina2', null); if (!m) return 'Sin jugar'; const d = Object.keys(m.rot || {}).filter((k) => m.rot[k] > 0).length; return `${d} de 29 bloques, ${AX.formato(m.total)} minerales`; } },
     { id: 'memoria', nombre: 'Memoria de Antrax', desc: 'Encuentra las parejas en 12 niveles. Cada uno trae más cartas y menos margen de error.', crear: (c, m) => MemoriaAntrax.crear(c, m), mejor: () => { const p = MemoriaAntrax.progreso(); return p.sup ? `Nivel ${p.sup} superado, ${MemoriaAntrax.totalEstrellas()} estrellas` : 'Sin jugar'; } },
     { id: 'atrapa', nombre: 'Atrapagemas', desc: 'Cuatro mundos, jefes, combos y mejoras permanentes. Atrapa gemas, esquiva peligros y abre cada mundo.', crear: (c, m) => Atrapagemas.crear(c, m), mejor: () => Atrapagemas.mejor() },
@@ -762,9 +763,9 @@
     { id: 'trivia', nombre: 'Trivia de Antrax', desc: 'Más de 160 preguntas de Minecraft con tiempo, comodines y dificultad creciente.', crear: (c, m) => TriviaAntrax.crear(c, m), mejor: () => TriviaAntrax.mejor() },
     { id: 'ninja', nombre: 'Filo de diamante', desc: 'Corta cabezas con tu espada, esquiva la dinamita y atrapa bonus.', crear: juegoNinja, mejor: () => { const m = AX.leer('mejor.ninja', 0); return m ? `Récord: ${m} puntos` : 'Sin récord'; } },
     { id: 'defensa', nombre: 'Defensa de la Taberna', desc: 'Seis mapas con jefes, nueve torres con especialidades, poderes y un taller de mejoras permanentes.', crear: (c, m) => DefensaTaberna.crear(c, m), mejor: () => DefensaTaberna.mejor() },
-    { id: 'corredor', nombre: 'Carrera de Antrax', desc: 'Corre sin parar, cambia de carril, salta obstáculos y junta monedas.', crear: (c, m) => CarreraAntrax.crear(c, m), mejor: () => CarreraAntrax.mejor() },
+    { id: 'corredor', nombre: 'Carrera de Antrax', desc: 'Corre en 3D por seis mundos: salta, agáchate, usa la espada, vence jefes y gasta tus monedas en mejoras.', crear: (c, m) => CarreraAntrax.crear(c, m), mejor: () => CarreraAntrax.mejor() },
     { id: 'forja', nombre: 'Forja de Antrax', desc: 'Forja lingotes, contrata ayudantes y compra mejoras. Sigue produciendo cuando no juegas.', crear: (c, m) => ForjaAntrax.crear(c, m), mejor: () => ForjaAntrax.mejor() },
-    { id: 'pesca', nombre: 'Pesca de Antrax', desc: 'Lanza la caña, espera a que pique y saca 16 especies de peces. Colecciónalas todas.', crear: (c, m) => PescaAntrax.crear(c, m), mejor: () => PescaAntrax.mejor() },
+    { id: 'pesca', nombre: 'Pesca de Antrax', desc: 'Lanza la caña en seis lugares, pelea con 24 especies y llena tu acuario con las más raras.', crear: (c, m) => PescaAntrax.crear(c, m), mejor: () => PescaAntrax.mejor() },
     { id: 'norte', nombre: 'Antraxheim', desc: 'Come, explora de día, mejora tu refugio y aguanta la noche como guerrero, mago o ambos. Invoca al guardián y véncelo.', crear: (c, m) => TierrasNorte.crear(c, m), mejor: () => TierrasNorte.mejor() },
     { id: 'caldero', nombre: 'Caldero de Antrax', desc: 'Deja caer cosas de Minecraft y junta dos iguales para hacer una más grande. Llega al huevo de dragón sin pasar la línea.', crear: (c, m) => CalderoAntrax.crear(c, m), mejor: () => CalderoAntrax.mejor() },
     { id: 'montacargas', nombre: 'El Montacargas', desc: 'Sube a la gente de la mina y cierra la reja antes de que entre un impostor. Tú eliges cuánto miedo quieres.', crear: (c, m) => Montacargas.crear(c, m), mejor: () => Montacargas.mejor() }
